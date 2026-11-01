@@ -161,8 +161,9 @@ const problems: Problem[] = [
     highlightIndex: -1,
     align: "left",
     bare: true,
-    imageFlip: true,
-    imageClassName: "brightness-[1.25] contrast-[1.08]",
+    imageFlip: false,
+    imageClassName: "brightness-[1.1] contrast-[1.04]",
+    overlayClassName: "problem-story-overlay-slide2-clarity",
   },
   {
     eyebrow: "Problem 02 · Technical Debt",
