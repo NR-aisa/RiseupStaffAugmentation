@@ -130,8 +130,8 @@ export const PricingCoverShared: React.FC<Props> = ({ copy, recommendations, onN
     <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans">
       <SlideHeader />
 
-      {/* Full-height Marek portrait - seamless dark integration like Alim slide */}
-      <div className="absolute left-[700px] bottom-0 w-[760px] h-[980px] z-[4] pointer-events-none flex items-end justify-center">
+      {/* Full-height Marek portrait - zoomed in on face, framed safely below header */}
+      <div className="absolute left-[700px] bottom-[-110px] w-[800px] h-[1060px] z-[4] pointer-events-none flex items-end justify-center">
         <img
           src={marekImg}
           alt="Marek F."
