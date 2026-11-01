@@ -207,8 +207,7 @@ const problems: Problem[] = [
     // "explain" and "AI" — see SelectWord in PainBeats.
     align: "right",
     bare: true,
-    imageFlip: true,
-    imageClassName: "brightness-[1.45] contrast-[1.12]",
+    imageClassName: "brightness-[1.25] contrast-[1.08]",
   },
   {
     eyebrow: "Problem 03 · Hiring Drag",
