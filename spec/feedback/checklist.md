@@ -1029,3 +1029,34 @@ compare overlay, slide 8, Batch 107 hover, Skilled Slack wording
 | # | Area | Change | Status |
 |---|------|--------|--------|
 | CK11 | Detail pages x3 | Quiet scale, single-column rows, pinned fit | ✅ CODE |
+
+## Hover lift removal, slides 8-11 (2026-11-01, Batch 109 — owner-approved UPDATED plan)
+
+Owner rule: ONLY uplift (position-change) hover goes; every other
+hover animation stays. Gap analysis first (fresh HEAD ae2fd8c):
+7 lift sites mapped exactly — the first plan's gaps were the
+unnamed Back-button whileHover in PricingTiersSlide (kept), no
+expected counts, line-number risk (locate by search strings,
+never line numbers), whileHover vs entrance-transition vs
+whileTap confusion, pixel-diff verification trap (glow + tooltip
+WILL change pixels — verify bounding boxes only), slide 10's
+transition-list cleanup scope, the Tooltip-wrapped gift card,
+and the forbidden-file list. Removals: slide 8 tier-card
+whileHover (1 prop, all 3 cards); slide 9 profile + pillar
+whileHovers (2); slide 10 step + gift whileHovers (2) + CSS
+hover:-translate-y-1 / hover:scale-[1.015] + `transform` from
+that card's transition list (1); slide 11 guarantee whileHover
+(1). Each removed line replaced with a Batch 109 note comment.
+Kept and verified: slide 8 Back-button whileHover (file still
+has exactly 1 whileHover), whileTap press, entrance animations
+(initial/animate/fadeUp/scaleIn), gold border + glow + background
+hover, all tooltips, all clicks. Counts after: whileHover 1/0/0/0
+across the four files; hover:translate/scale 0 everywhere.
+Untouched: TierPlanDetail (detail pills), slide 12, slide 13,
+cover, toolbar, dots, camera, index.css, all copy/prices/colors/
+layout. Visual live verification (bounding boxes per card) runs
+after Lovable sync — code counts above are the pre-push proof.
+
+| # | Area | Change | Status |
+|---|------|--------|--------|
+| CK12 | Slides 8/9/10/11 cards | Hover lift/scale removed, all other hover kept | ✅ CODE |

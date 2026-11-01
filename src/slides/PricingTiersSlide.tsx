@@ -182,7 +182,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   initial={{ opacity: 0, y: 28 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: staggerDelay(idx, 0.3, 0.12), duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -8, scale: 1.015, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+                  // Batch 109: hover lift removed (uplift hover not wanted on slides 8-11); border/glow hover kept.
                   whileTap={{ scale: 0.99 }}
                   // Batch 83: card chrome transplanted from the v1 deck's
                   // pricing slide (same 3 tiers, same price family):
