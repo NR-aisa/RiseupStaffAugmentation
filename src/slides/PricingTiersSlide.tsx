@@ -232,13 +232,13 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                           <div className="h-px w-full bg-white/10 mb-5" />
 
                           {/* Features List with crisp contrast and glowing checks */}
-                          <ul className="space-y-3.5">
+                          <ul className="space-y-4">
                             {tier.features.map((f, fIdx) => (
-                              <li key={fIdx} className="flex items-start gap-3">
-                                <div className="mt-0.5 w-5 h-5 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0">
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-pres-accent" />
+                              <li key={fIdx} className="flex items-start gap-3.5">
+                                <div className="mt-1 w-6 h-6 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0">
+                                  <CheckCircle2 className="h-4 w-4 text-pres-accent" />
                                 </div>
-                                <span className="text-[17px] font-medium text-white/95 leading-snug">
+                                <span className="text-[20px] font-medium text-white leading-snug">
                                   {f}
                                 </span>
                               </li>
