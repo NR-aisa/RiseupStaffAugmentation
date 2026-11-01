@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Award, Clock, ShieldCheck, Zap, Users, ArrowRight, Check } from "lucide-react";
+import { Award, Clock, ShieldCheck, Zap, Users, ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { presentationEase } from "@/lib/presentationMotion";

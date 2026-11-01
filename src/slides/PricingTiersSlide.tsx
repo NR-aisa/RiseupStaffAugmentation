@@ -159,8 +159,6 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        whileHover={{ y: -6 }}
-                        whileTap={{ scale: 0.99 }}
                         className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xl ${
                           tier.highlight
                             ? "bg-gradient-to-b from-[#1b1710] via-pres-surface to-[#0d0d10] border-pres-accent/60 shadow-[0_0_45px_rgba(255,173,1,0.25)] hover:border-pres-accent hover:shadow-[0_0_55px_rgba(255,173,1,0.35)]"
