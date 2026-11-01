@@ -1,9 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Award, CheckCircle, Clock, ShieldCheck, Zap, Users, ArrowRight, Quote } from "lucide-react";
+import { Award, Clock, ShieldCheck, Zap, Users, ArrowRight, Check } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
-import { fadeUp, presentationEase, staggerDelay } from "@/lib/presentationMotion";
+import { presentationEase } from "@/lib/presentationMotion";
 import { TIER_FEATURE_GROUPS, TIER_DIFFERENTIATORS } from "@/data/tierFeatures";
 import {
   Tooltip,
@@ -58,11 +58,41 @@ interface Props {
   onCompare: () => void;
 }
 
+// Dynamic Animated Checkmark that pops in sequentially with an energetic verification ping
+const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, size = "md" }) => {
+  return (
+    <motion.div
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{
+        delay,
+        type: "spring",
+        stiffness: 420,
+        damping: 22,
+      }}
+      className={`relative flex items-center justify-center shrink-0 rounded-full border border-pres-accent/50 bg-gradient-to-br from-pres-accent/30 to-pres-accent/10 shadow-[0_0_12px_rgba(255,173,1,0.35)] ${
+        size === "md" ? "w-6 h-6" : "w-5 h-5"
+      }`}
+    >
+      {/* Pulse ping on entrance */}
+      <motion.span
+        initial={{ scale: 0.8, opacity: 0.9 }}
+        animate={{ scale: 1.8, opacity: 0 }}
+        transition={{ delay: delay + 0.05, duration: 0.6, ease: "easeOut" }}
+        className="absolute inset-0 rounded-full bg-pres-accent"
+      />
+      <Check className={`text-pres-accent stroke-[3] ${size === "md" ? "w-3.5 h-3.5" : "w-3 h-3"}`} />
+    </motion.div>
+  );
+};
+
 export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onCompare }) => {
   const tier = tiers[index];
   const key = KEYS[index];
   const scope = SCOPE_CONFIG[index];
   const ScopeIcon = scope.icon;
+
+  let checkCounter = 0;
 
   return (
     <ScaledSlide>
@@ -79,8 +109,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
           {/* LEFT COLUMN: Executive Tier Identity Card */}
           <motion.div
             key={`left-${index}`}
-            {...fadeUp(0.04, 16)}
-            className="w-[620px] shrink-0 p-8 rounded-3xl bg-[#0d0d12]/90 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
+            initial={{ opacity: 0, y: -28, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="w-[620px] shrink-0 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
           >
             <div>
               {/* Badge */}
@@ -90,7 +122,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                     <Award className="w-3.5 h-3.5 fill-current" /> {tier.badge}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[12px] font-bold uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[12px] font-bold uppercase tracking-wider">
                     {scope.scopeBadge}
                   </span>
                 )}
@@ -145,21 +177,31 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </div>
 
               {/* Audience Mission Box */}
-              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 mb-5 relative">
+              <motion.div
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, duration: 0.55 }}
+                className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 mb-5 relative hover:border-pres-accent/40 transition-colors"
+              >
                 <p className="text-[19px] leading-[1.45] text-white/90 font-medium">
                   “{AUDIENCE[index]}”
                 </p>
-              </div>
+              </motion.div>
 
               {/* Graphical Team Workflow Integration */}
-              <div className="p-4 rounded-xl bg-black/50 border border-pres-accent/25 flex items-center gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25, duration: 0.55 }}
+                className="p-4 rounded-xl bg-black/50 border border-pres-accent/25 flex items-center gap-3"
+              >
                 <div className="w-10 h-10 rounded-lg bg-pres-accent/15 border border-pres-accent/30 flex items-center justify-center text-pres-accent shrink-0">
                   <ScopeIcon className="w-5 h-5" />
                 </div>
                 <div className="text-[14px] font-mono text-white/85 leading-snug">
                   <span className="text-pres-accent font-bold">Workflow:</span> {scope.teamDiagram}
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Bottom Switcher Navigation Pills */}
@@ -203,87 +245,128 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
           {/* RIGHT COLUMN: Specification & Superpower Matrix */}
           <motion.div
             key={`right-${index}`}
-            {...fadeUp(0.08, 16)}
-            className="flex-1 p-8 rounded-3xl bg-[#0d0d12]/90 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
+            initial={{ opacity: 0, y: -28, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="flex-1 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
           >
             <div>
-              {/* Core Superpowers Spotlight Header */}
-              <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/15 via-white/[0.03] to-transparent border border-pres-accent/30 shadow-lg">
-                <div className="flex items-center gap-2 text-pres-accent text-[13px] font-bold uppercase tracking-widest mb-2.5">
+              {/* Core Superpowers Banner Unfurling from Above */}
+              <motion.div
+                initial={{ opacity: 0, y: -30, scaleY: 0.88 }}
+                animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/20 via-[#1b1914] to-transparent border-2 border-pres-accent/40 shadow-[0_15px_40px_rgba(255,173,1,0.12)] relative overflow-hidden"
+              >
+                {/* Glow backdrop pulse */}
+                <div className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-pres-accent/15 blur-2xl" />
+
+                <div className="flex items-center gap-2 text-pres-accent text-[13px] font-black uppercase tracking-widest mb-3">
                   <ShieldCheck className="w-4 h-4" /> Core Superpowers Included
                 </div>
-                <div className="space-y-2">
-                  {TIER_DIFFERENTIATORS[key].map((d) => (
-                    <div key={d.text} className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full bg-pres-accent/20 border border-pres-accent/40 flex items-center justify-center shrink-0">
-                        <CheckCircle className="h-3.5 w-3.5 text-pres-accent" />
-                      </div>
-                      <span className="text-[22px] font-bold text-white leading-tight">
-                        {d.highlight ? (
-                          <>
-                            {d.text.split(d.highlight)[0]}
-                            <span className="text-pres-accent">{d.highlight}</span>
-                            {d.text.split(d.highlight)[1]}
-                          </>
-                        ) : (
-                          d.text
-                        )}
-                      </span>
-                    </div>
-                  ))}
+                <div className="space-y-2.5">
+                  {TIER_DIFFERENTIATORS[key].map((d, dIdx) => {
+                    const currentDelay = 0.28 + dIdx * 0.14;
+                    return (
+                      <motion.div
+                        key={d.text}
+                        initial={{ opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: currentDelay, duration: 0.4 }}
+                        className="flex items-center gap-3.5 group/item"
+                      >
+                        <DynamicCheck delay={currentDelay} size="md" />
+                        <span className="text-[22px] font-bold text-white leading-tight group-hover/item:text-pres-accent transition-colors">
+                          {d.highlight ? (
+                            <>
+                              {d.text.split(d.highlight)[0]}
+                              <span className="text-pres-accent">{d.highlight}</span>
+                              {d.text.split(d.highlight)[1]}
+                            </>
+                          ) : (
+                            d.text
+                          )}
+                        </span>
+                      </motion.div>
+                    );
+                  })}
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Grouped Feature Matrices */}
+              {/* Grouped Feature Matrices Falling like cascading banners */}
               <div className="space-y-5">
                 {TIER_FEATURE_GROUPS.filter((group) => group.label !== "Delivery").map((group, gi) => {
                   const included = group.rows.filter((row) => row[key] !== false);
                   if (included.length === 0) return null;
+                  const groupDelay = 0.35 + gi * 0.16;
+
                   return (
-                    <div key={`${index}-${group.label}`}>
+                    <motion.div
+                      key={`${index}-${group.label}`}
+                      initial={{ opacity: 0, y: -24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: groupDelay, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                    >
                       <div className="mb-2.5 flex items-center gap-2.5">
-                        <span aria-hidden className="h-4 w-1.5 rounded-full bg-pres-accent" />
-                        <span className="font-heading text-[15px] font-bold uppercase tracking-[0.18em] text-white/70">
+                        <span aria-hidden className="h-4 w-1.5 rounded-full bg-pres-accent shadow-[0_0_8px_rgba(255,173,1,0.6)]" />
+                        <span className="font-heading text-[15px] font-bold uppercase tracking-[0.18em] text-white/80">
                           {group.label}
                         </span>
                       </div>
-                      <div className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden divide-y divide-white/5">
+                      <div className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden divide-y divide-white/5 shadow-inner">
                         {included.map((row) => {
                           const v = row[key];
+                          checkCounter++;
+                          const itemDelay = groupDelay + 0.08 + (checkCounter * 0.07);
                           return (
-                            <div
+                            <motion.div
                               key={row.feature}
-                              className="flex items-center justify-between px-4 py-2.5 hover:bg-white/[0.03] transition-colors"
+                              initial={{ opacity: 0, x: -12 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: itemDelay, duration: 0.4 }}
+                              className="flex items-center justify-between px-4 py-2.5 hover:bg-white/[0.05] transition-all group"
                             >
                               <div className="flex items-center gap-3">
-                                <CheckCircle className="h-4 w-4 text-pres-accent" />
-                                <span className="text-[17px] font-medium text-white/95">
+                                <DynamicCheck delay={itemDelay} size="sm" />
+                                <span className="text-[17px] font-medium text-white/95 group-hover:text-white transition-colors">
                                   {row.feature}
                                 </span>
                               </div>
                               {typeof v === "string" && (
-                                <span className="rounded-md bg-pres-accent/15 border border-pres-accent/30 px-2.5 py-0.5 font-mono text-[14px] font-bold text-pres-accent uppercase">
+                                <motion.span
+                                  initial={{ scale: 0.8, opacity: 0 }}
+                                  animate={{ scale: 1, opacity: 1 }}
+                                  transition={{ delay: itemDelay + 0.12, duration: 0.3 }}
+                                  className="rounded-md bg-pres-accent/15 border border-pres-accent/40 px-2.5 py-0.5 font-mono text-[14px] font-bold text-pres-accent uppercase shadow-sm group-hover:border-pres-accent group-hover:bg-pres-accent/25 transition-all"
+                                >
                                   {v}
-                                </span>
+                                </motion.span>
                               )}
-                            </div>
+                            </motion.div>
                           );
                         })}
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
             </div>
 
-            {/* Bottom Shared Delivery Line */}
-            <div className="pt-4 mt-4 border-t border-white/10 text-[15px] text-pres-text-muted">
-              <span className="text-white/80 font-semibold">Every plan includes:</span>{" "}
-              {TIER_FEATURE_GROUPS.find((g) => g.label === "Delivery")!
-                .rows.map((row) => row.feature)
-                .join(", ")}
-              .
-            </div>
+            {/* Bottom Shared Delivery Line with smooth delayed fade */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 0.5 }}
+              className="pt-4 mt-4 border-t border-white/10 text-[15px] text-pres-text-muted flex items-center justify-between"
+            >
+              <div>
+                <span className="text-white/80 font-semibold">Every plan includes:</span>{" "}
+                {TIER_FEATURE_GROUPS.find((g) => g.label === "Delivery")!
+                  .rows.map((row) => row.feature)
+                  .join(", ")}
+                .
+              </div>
+            </motion.div>
           </motion.div>
         </div>
 
