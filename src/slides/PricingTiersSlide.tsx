@@ -145,7 +145,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           </motion.div>
 
           {/* 3-Column Tier Cards Grid */}
-          <TooltipProvider delayDuration={350} skipDelayDuration={150}>
+          <TooltipProvider>
             <div className="absolute left-[80px] right-[80px] top-[215px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
               {effectiveTiers.map((tier, idx) => (
                 <div key={idx} className="flex flex-col h-full">
