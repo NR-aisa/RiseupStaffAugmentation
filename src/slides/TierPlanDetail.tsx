@@ -106,8 +106,14 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         {/* MAIN TWO-COLUMN EXECUTIVE SPEC SHEET CONTAINER */}
         <div className="absolute left-[80px] right-[80px] top-[110px] bottom-[50px] flex gap-8 items-stretch">
           
-          {/* LEFT COLUMN: Executive Tier Identity Card (Completely Stable & Static) */}
-          <div className="w-[620px] shrink-0 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between">
+          {/* LEFT COLUMN: Executive Tier Identity Card */}
+          <motion.div
+            key={`left-${index}`}
+            initial={{ opacity: 0, y: -28, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="w-[620px] shrink-0 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
+          >
             <div>
               {/* Badge */}
               <div className="flex items-center gap-2 mb-3">
@@ -171,21 +177,31 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </div>
 
               {/* Audience Mission Box */}
-              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 mb-5 relative hover:border-pres-accent/40 transition-colors">
+              <motion.div
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, duration: 0.55 }}
+                className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 mb-5 relative hover:border-pres-accent/40 transition-colors"
+              >
                 <p className="text-[19px] leading-[1.45] text-white/90 font-medium">
                   “{AUDIENCE[index]}”
                 </p>
-              </div>
+              </motion.div>
 
               {/* Graphical Team Workflow Integration */}
-              <div className="p-4 rounded-xl bg-black/50 border border-pres-accent/25 flex items-center gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25, duration: 0.55 }}
+                className="p-4 rounded-xl bg-black/50 border border-pres-accent/25 flex items-center gap-3"
+              >
                 <div className="w-10 h-10 rounded-lg bg-pres-accent/15 border border-pres-accent/30 flex items-center justify-center text-pres-accent shrink-0">
                   <ScopeIcon className="w-5 h-5" />
                 </div>
                 <div className="text-[14px] font-mono text-white/85 leading-snug">
                   <span className="text-pres-accent font-bold">Workflow:</span> {scope.teamDiagram}
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Bottom Switcher Navigation Pills */}
@@ -224,13 +240,24 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </motion.button>
               </div>
             </TooltipProvider>
-          </div>
+          </motion.div>
 
-          {/* RIGHT COLUMN: Specification & Superpower Matrix (Completely Stable & Static) */}
-          <div className="flex-1 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between">
+          {/* RIGHT COLUMN: Specification & Superpower Matrix */}
+          <motion.div
+            key={`right-${index}`}
+            initial={{ opacity: 0, y: -28, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="flex-1 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
+          >
             <div>
-              {/* Core Superpowers Banner */}
-              <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/20 via-[#1b1914] to-transparent border-2 border-pres-accent/40 shadow-[0_15px_40px_rgba(255,173,1,0.15)] relative overflow-hidden">
+              {/* Core Superpowers Banner Unfurling from Above */}
+              <motion.div
+                initial={{ opacity: 0, y: -45, scaleY: 0.85 }}
+                animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/20 via-[#1b1914] to-transparent border-2 border-pres-accent/40 shadow-[0_15px_40px_rgba(255,173,1,0.15)] relative overflow-hidden"
+              >
                 {/* Glow backdrop pulse */}
                 <div className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-pres-accent/20 blur-2xl" />
 
@@ -239,10 +266,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </div>
                 <div className="space-y-3">
                   {TIER_DIFFERENTIATORS[key].map((d, dIdx) => {
-                    const currentDelay = 0.2 + dIdx * 0.18;
+                    const currentDelay = 0.38 + dIdx * 0.22;
                     return (
-                      <div
+                      <motion.div
                         key={d.text}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: currentDelay, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                         className="flex items-center gap-3.5 group/item"
                       >
                         <DynamicCheck delay={currentDelay} size="md" />
@@ -257,21 +287,26 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                             d.text
                           )}
                         </span>
-                      </div>
+                      </motion.div>
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Grouped Feature Matrices */}
+              {/* Grouped Feature Matrices Falling like cascading banners */}
               <div className="space-y-5">
                 {TIER_FEATURE_GROUPS.filter((group) => group.label !== "Delivery").map((group, gi) => {
                   const included = group.rows.filter((row) => row[key] !== false);
                   if (included.length === 0) return null;
-                  const groupBaseDelay = 0.7 + gi * 0.25;
+                  const groupDelay = 0.95 + gi * 0.35;
 
                   return (
-                    <div key={`${index}-${group.label}`}>
+                    <motion.div
+                      key={`${index}-${group.label}`}
+                      initial={{ opacity: 0, y: -30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: groupDelay, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                    >
                       <div className="mb-2.5 flex items-center gap-2.5">
                         <span aria-hidden className="h-4 w-1.5 rounded-full bg-pres-accent shadow-[0_0_8px_rgba(255,173,1,0.6)]" />
                         <span className="font-heading text-[15px] font-bold uppercase tracking-[0.18em] text-white/80">
@@ -282,10 +317,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         {included.map((row) => {
                           const v = row[key];
                           checkCounter++;
-                          const itemDelay = groupBaseDelay + (checkCounter * 0.14);
+                          const itemDelay = groupDelay + 0.12 + (checkCounter * 0.16);
                           return (
-                            <div
+                            <motion.div
                               key={row.feature}
+                              initial={{ opacity: 0, x: -16 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: itemDelay, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                               className="flex items-center justify-between px-4 py-2.5 hover:bg-white/[0.05] transition-all group"
                             >
                               <div className="flex items-center gap-3">
@@ -295,22 +333,32 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                 </span>
                               </div>
                               {typeof v === "string" && (
-                                <span className="rounded-md bg-pres-accent/15 border border-pres-accent/40 px-2.5 py-0.5 font-mono text-[14px] font-bold text-pres-accent uppercase shadow-sm group-hover:border-pres-accent group-hover:bg-pres-accent/25 transition-all">
+                                <motion.span
+                                  initial={{ scale: 0.7, opacity: 0 }}
+                                  animate={{ scale: 1, opacity: 1 }}
+                                  transition={{ delay: itemDelay + 0.15, duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
+                                  className="rounded-md bg-pres-accent/15 border border-pres-accent/40 px-2.5 py-0.5 font-mono text-[14px] font-bold text-pres-accent uppercase shadow-sm group-hover:border-pres-accent group-hover:bg-pres-accent/25 transition-all"
+                                >
                                   {v}
-                                </span>
+                                </motion.span>
                               )}
-                            </div>
+                            </motion.div>
                           );
                         })}
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
             </div>
 
-            {/* Bottom Shared Delivery Line */}
-            <div className="pt-4 mt-4 border-t border-white/10 text-[15px] text-pres-text-muted flex items-center justify-between">
+            {/* Bottom Shared Delivery Line with smooth delayed fade */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 0.5 }}
+              className="pt-4 mt-4 border-t border-white/10 text-[15px] text-pres-text-muted flex items-center justify-between"
+            >
               <div>
                 <span className="text-white/80 font-semibold">Every plan includes:</span>{" "}
                 {TIER_FEATURE_GROUPS.find((g) => g.label === "Delivery")!
@@ -318,8 +366,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   .join(", ")}
                 .
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Bottom subtle accent line */}
