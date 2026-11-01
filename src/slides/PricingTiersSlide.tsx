@@ -145,7 +145,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           </motion.div>
 
           {/* 3-Column Tier Cards Grid */}
-          <TooltipProvider delayDuration={100}>
+          <TooltipProvider delayDuration={350} skipDelayDuration={150}>
             <div className="absolute left-[80px] right-[80px] top-[215px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
               {effectiveTiers.map((tier, idx) => (
                 <div key={idx} className="flex flex-col h-full">
@@ -256,32 +256,31 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                       </motion.div>
                     </TooltipTrigger>
 
-                    {/* Luxurious Floating Preview Box on Card Hover */}
+                    {/* Luxurious Floating Preview Box on Card Hover: side="top", solid obsidian, no overlap with neighbors */}
                     <TooltipContent
-                      side={idx === 2 ? "left" : "right"}
-                      sideOffset={20}
-                      align="start"
-                      className="max-w-[420px] p-6 text-left rounded-2xl bg-[#0b0c12] border-2 border-amber-500/30 shadow-[0_30px_70px_rgba(0,0,0,0.95)] z-[300]"
+                      side="top"
+                      sideOffset={14}
+                      className="w-[360px] p-5 text-left rounded-2xl bg-[#090a10] border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.98)] z-[300]"
                     >
-                      <div className="flex items-center justify-between gap-3 mb-2">
-                        <span className="font-heading text-[22px] font-bold text-white tracking-tight">
+                      <div className="flex items-center justify-between gap-3 mb-1.5">
+                        <span className="font-heading text-[19px] font-bold text-white tracking-tight">
                           {tier.name}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-amber-400 font-mono text-[13px] font-semibold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90 font-mono text-[12px] font-semibold">
                           {tier.experience}
                         </span>
                       </div>
-                      <p className="text-[16px] leading-[1.5] text-white/85 font-medium mb-4">
+                      <p className="text-[14px] leading-relaxed text-white/80 font-medium mb-3">
                         {tier.meaning}
                       </p>
-                      <div className="flex items-baseline gap-2 pt-3 border-t border-white/10">
-                        <span className="font-heading text-[26px] font-extrabold text-white">
+                      <div className="flex items-baseline gap-2 pt-2.5 border-t border-white/10">
+                        <span className="font-heading text-[22px] font-extrabold text-white">
                           {tier.price}
                         </span>
-                        <span className="text-[15px] text-white/60 font-semibold">
+                        <span className="text-[14px] text-white/60 font-semibold">
                           {tier.priceSuffix}
                         </span>
-                        <span className="ml-auto text-[13px] text-amber-400/90 font-mono font-medium">
+                        <span className="ml-auto text-[12px] text-white/60 font-mono font-medium">
                           {tier.hours}
                         </span>
                       </div>
