@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { TierDetailSlide } from "@/slides/TierDetailSlide";
 import { TierPlanDetail } from "@/slides/TierPlanDetail";
 import { motion } from "framer-motion";
-import { Award, CheckCircle2, ArrowRight, ArrowLeft, Sparkles, ShieldCheck } from "lucide-react";
+import { Award, CheckCircle2, ArrowRight, ArrowLeft, Sparkles, ShieldCheck, Info } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { fadeUp, staggerDelay, presentationEase } from "@/lib/presentationMotion";
