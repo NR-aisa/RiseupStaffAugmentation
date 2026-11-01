@@ -58,43 +58,9 @@ interface Props {
   onCompare: () => void;
 }
 
-// Custom SVG CheckCircle matching original design: checkmark extends outside the open circle border
-const ExceedingCheckCircle: React.FC<{ size?: "sm" | "md"; className?: string }> = ({ size = "md", className = "" }) => {
-  const dim = size === "md" ? 26 : 22;
-  return (
-    <svg
-      width={dim}
-      height={dim}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 overflow-visible text-pres-accent drop-shadow-[0_0_8px_rgba(255,173,1,0.4)] ${className}`}
-    >
-      {/* Circle with open gap where the checkmark breaks through */}
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeDasharray="46 14"
-        strokeDashoffset="12"
-      />
-      {/* Dynamic checkmark exceeding well past the outer circle perimeter */}
-      <polyline
-        points="7 12.5 11 16.5 21 6.5"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-};
-
-// Dynamic Animated Checkmark that pops in sequentially with deliberate, high-impact presence and exceeding checkmark
+// Dynamic Animated Checkmark that pops in sequentially with deliberate, high-impact presence
 const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, size = "md" }) => {
+  const iconDim = size === "md" ? "w-6 h-6" : "w-5 h-5";
   return (
     <motion.div
       initial={{ scale: 0, opacity: 0 }}
@@ -114,7 +80,7 @@ const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, 
         transition={{ delay: delay + 0.08, duration: 0.75, ease: "easeOut" }}
         className="absolute inset-0 rounded-full bg-pres-accent/30 pointer-events-none"
       />
-      <ExceedingCheckCircle size={size} />
+      <CheckCircle2 className={`${iconDim} text-pres-accent drop-shadow-[0_0_8px_rgba(255,173,1,0.45)]`} />
     </motion.div>
   );
 };
