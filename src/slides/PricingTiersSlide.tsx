@@ -149,24 +149,22 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
             <div className="absolute left-[80px] right-[80px] top-[215px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
               {effectiveTiers.map((tier, idx) => (
                 <div key={idx} className="flex flex-col h-full">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <motion.div
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`View ${tier.name} details`}
-                        onClick={(e) => { e.stopPropagation(); setOverlay(idx); }}
-                        initial={{ opacity: 0, y: 28 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        whileHover={{ y: -6 }}
-                        whileTap={{ scale: 0.99 }}
-                        className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xl ${
-                          tier.highlight
-                            ? "bg-gradient-to-b from-[#1b1710] via-pres-surface to-[#0d0d10] border-pres-accent/60 shadow-[0_0_45px_rgba(255,173,1,0.25)] hover:border-pres-accent hover:shadow-[0_0_55px_rgba(255,173,1,0.35)]"
-                            : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/50 hover:bg-pres-surface hover:shadow-[0_0_35px_rgba(255,173,1,0.18)]"
-                        }`}
-                      >
+                  <motion.div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View ${tier.name} details`}
+                    onClick={(e) => { e.stopPropagation(); setOverlay(idx); }}
+                    initial={{ opacity: 0, y: 28 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -6 }}
+                    whileTap={{ scale: 0.99 }}
+                    className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xl ${
+                      tier.highlight
+                        ? "bg-gradient-to-b from-[#1b1710] via-pres-surface to-[#0d0d10] border-pres-accent/60 shadow-[0_0_45px_rgba(255,173,1,0.25)] hover:border-pres-accent hover:shadow-[0_0_55px_rgba(255,173,1,0.35)]"
+                        : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/50 hover:bg-pres-surface hover:shadow-[0_0_35px_rgba(255,173,1,0.18)]"
+                    }`}
+                  >
                         {/* Top Corner Badge for Best Value */}
                         {tier.badge && (
                           <div className="absolute top-0 right-0 px-4 py-1.5 rounded-bl-2xl rounded-tr-3xl bg-gradient-to-r from-amber-500 to-pres-accent text-pres-bg pres-dark-safe-accent text-[13px] font-black tracking-wider uppercase flex items-center gap-1.5 shadow-md">
@@ -183,10 +181,35 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                             </h3>
                           </div>
 
-                          {/* Experience Subtitle */}
-                          <p className="text-[17px] font-semibold text-pres-accent mb-4 flex items-center gap-1.5">
-                            <Sparkles className="w-4 h-4" /> {tier.experience} Experience
-                          </p>
+                          {/* Experience Subtitle & Dedicated Meaning Hover Pill */}
+                          <div className="flex items-center justify-between mb-4">
+                            <p className="text-[17px] font-semibold text-pres-accent flex items-center gap-1.5">
+                              <Sparkles className="w-4 h-4" /> {tier.experience} Experience
+                            </p>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <span
+                                  role="button"
+                                  tabIndex={0}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 hover:border-pres-accent/50 text-[12px] font-medium text-white/70 hover:text-white transition-all cursor-help"
+                                >
+                                  <Info className="w-3.5 h-3.5 text-pres-accent" />
+                                  <span>Overview</span>
+                                </span>
+                              </TooltipTrigger>
+                              <TooltipContent
+                                side="bottom"
+                                align="end"
+                                sideOffset={8}
+                                className="max-w-[320px] p-4 text-left rounded-xl bg-[#0d0f17] border border-pres-accent/40 shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-[300]"
+                              >
+                                <p className="text-[14px] leading-relaxed text-white/90 font-medium">
+                                  {tier.meaning}
+                                </p>
+                              </TooltipContent>
+                            </Tooltip>
+                          </div>
 
                           {/* Glowing Gold Shimmer Price */}
                           <div className="flex items-baseline gap-1.5 my-2">
@@ -254,38 +277,6 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform" />
                         </div>
                       </motion.div>
-                    </TooltipTrigger>
-
-                    {/* SOPHISTICATED EXECUTIVE PREVIEW POPOVER (SIDE="TOP", 100% OPAQUE OBSIDIAN WITH CLEARANCE) */}
-                    <TooltipContent
-                      side="top"
-                      sideOffset={22}
-                      className="max-w-[380px] p-5 text-left rounded-2xl bg-[#090a10] border border-white/20 shadow-[0_30px_70px_rgba(0,0,0,0.95)] z-[300]"
-                    >
-                      <div className="flex items-center justify-between gap-3 mb-2">
-                        <span className="font-heading text-[18px] font-bold text-white tracking-tight">
-                          {tier.name}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/80 font-mono text-[12px] font-semibold">
-                          {tier.experience}
-                        </span>
-                      </div>
-                      <p className="text-[15px] leading-[1.45] text-white/80 font-medium mb-3">
-                        {tier.meaning}
-                      </p>
-                      <div className="flex items-baseline gap-2 pt-2.5 border-t border-white/10">
-                        <span className="font-heading text-[22px] font-extrabold text-white">
-                          {tier.price}
-                        </span>
-                        <span className="text-[14px] text-white/60 font-semibold">
-                          {tier.priceSuffix}
-                        </span>
-                        <span className="ml-auto text-[12px] text-white/50 font-mono">
-                          {tier.hours}
-                        </span>
-                      </div>
-                    </TooltipContent>
-                  </Tooltip>
                 </div>
               ))}
             </div>
