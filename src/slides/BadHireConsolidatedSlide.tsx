@@ -53,18 +53,19 @@ export const BadHireConsolidatedSlide: React.FC = () => {
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
-        {/* Background photo & layered cinema darkening */}
+        {/* Background photo & balanced cinematic layering */}
         <motion.img
           {...fadeIn(0)}
           src={slide5CostImage}
-          alt="Founder stressed over bad code"
+          alt="Exhausted founder surrounded by financial invoices and calculator at night"
           width={1920}
           height={1088}
           loading="eager"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
+          className="absolute inset-0 w-full h-full object-cover opacity-65"
         />
-        <div className="absolute inset-0 problem-story-overlay" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/85 to-black/90" />
+        {/* Soft edge fade: keep left dark for metrics while letting the founder and desk documents show naturally */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />
         <SlideHeader />
 
         {/* Ambient warm radial glow behind the money metric */}
