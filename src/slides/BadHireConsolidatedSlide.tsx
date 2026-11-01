@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { motion, useSpring, useTransform } from "framer-motion";
+import { motion, useSpring } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
-import { fadeUp, fadeIn, staggerDelay } from "@/lib/presentationMotion";
+import { fadeUp, fadeIn, presentationEase } from "@/lib/presentationMotion";
 import { slide5CostImage } from "@/assets/slide5CostImageData";
 import { AlertTriangle, Clock, RefreshCw, Moon } from "lucide-react";
 
@@ -11,16 +11,19 @@ const UNPRICED_POINTS = [
     icon: Clock,
     title: "Customers who stop waiting.",
     desc: "Lost pipeline, missed ship dates, and early churn you can't reverse.",
+    delay: 0.65,
   },
   {
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
+    delay: 1.05,
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
+    delay: 1.45,
   },
 ];
 
@@ -30,7 +33,7 @@ const BREAKDOWN_CHIPS = [
   "Severance & restart ~$6k",
 ];
 
-// Rolling counter from 0 to 35,000 with format
+// Rolling counter from 0 to 35,000
 const CounterNumber = ({ target }: { target: number }) => {
   const spring = useSpring(0, { stiffness: 45, damping: 20 });
   const [displayValue, setDisplayValue] = useState("$0");
@@ -130,10 +133,10 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           {/* Elegant vertical hairline divider */}
           <div className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
 
-          {/* Right Column: The Uncountable Hidden Toll */}
+          {/* Right Column: The Uncountable Hidden Toll - Sequential Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-4">
             <motion.p
-              {...fadeUp(0.3)}
+              {...fadeUp(0.45)}
               className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1"
             >
               What the money doesn't cover
@@ -144,14 +147,28 @@ export const BadHireConsolidatedSlide: React.FC = () => {
               return (
                 <motion.div
                   key={pt.title}
-                  {...fadeUp(staggerDelay(i, 0.42, 0.12))}
-                  className="group p-6 rounded-2xl bg-[#0e0e12]/80 border border-white/10 hover:border-pres-accent/40 backdrop-blur-md transition-all duration-300 shadow-xl flex items-start gap-5"
+                  initial={{ opacity: 0, x: 36, scale: 0.94 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: pt.delay,
+                    ease: [0.16, 1, 0.3, 1], // Keynote-grade snappy ease-out
+                  }}
+                  className="group relative p-6 rounded-2xl bg-[#0e0e12]/85 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl flex items-start gap-5 overflow-hidden"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-pres-accent/10 border border-pres-accent/25 flex items-center justify-center text-pres-accent shrink-0 group-hover:scale-105 transition-transform">
+                  {/* Subtle arrival glow pulse on reveal */}
+                  <motion.div
+                    initial={{ opacity: 0.6 }}
+                    animate={{ opacity: 0 }}
+                    transition={{ duration: 0.9, delay: pt.delay }}
+                    className="absolute inset-0 bg-pres-accent/10 pointer-events-none"
+                  />
+
+                  <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 flex items-center justify-center text-pres-accent shrink-0 group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(255,173,1,0.15)]">
                     <Icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-[26px] font-bold font-heading text-white leading-tight mb-1.5">
+                    <h3 className="text-[26px] font-bold font-heading text-white leading-tight mb-1.5 flex items-center gap-2">
                       {pt.title}
                     </h3>
                     <p className="text-[17px] text-pres-text-muted leading-relaxed">
