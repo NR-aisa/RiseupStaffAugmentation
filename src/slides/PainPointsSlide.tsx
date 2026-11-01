@@ -42,6 +42,7 @@ type Problem = {
    *  the subject on one side and dark copy space on the other, so the
    *  subject lands opposite the text block. */
   imageFlip?: boolean;
+  imageClassName?: string;
 };
 
 const problems: Problem[] = [
@@ -160,6 +161,7 @@ const problems: Problem[] = [
     align: "left",
     bare: true,
     imageFlip: true,
+    imageClassName: "brightness-[1.25] contrast-[1.08]",
   },
   {
     eyebrow: "Problem 02 · Technical Debt",
@@ -206,6 +208,7 @@ const problems: Problem[] = [
     align: "right",
     bare: true,
     imageFlip: true,
+    imageClassName: "brightness-[1.2] contrast-[1.05]",
   },
   {
     eyebrow: "Problem 03 · Hiring Drag",
@@ -264,7 +267,7 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
           width={1920}
           height={1088}
           loading="eager"
-          className="absolute inset-0 w-full h-full object-cover"
+          className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
           style={problem.imageFlip ? { transform: "scaleX(-1)" } : undefined}
         />
         <div
