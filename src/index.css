@@ -177,6 +177,17 @@
   );
 }
 
+/* Slide 3 clarity overlay: reduced dark vignette opacity across the team and monitors */
+.problem-story-overlay-slide3-clarity {
+  background: linear-gradient(
+    270deg,
+    hsl(var(--pres-bg) / 0.88) 0%,
+    hsl(var(--pres-bg) / 0.72) 32%,
+    hsl(var(--pres-bg) / 0.22) 58%,
+    hsl(var(--pres-bg) / 0.00) 78%
+  );
+}
+
 /* FB-20: Red Hat Display for price numerals */
 .font-price {
   font-family: 'Red Hat Display', 'Poppins', sans-serif;

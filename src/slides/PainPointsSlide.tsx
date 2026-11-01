@@ -43,6 +43,7 @@ type Problem = {
    *  subject lands opposite the text block. */
   imageFlip?: boolean;
   imageClassName?: string;
+  overlayClassName?: string;
 };
 
 const problems: Problem[] = [
@@ -208,7 +209,8 @@ const problems: Problem[] = [
     align: "right",
     bare: true,
     imageFlip: true,
-    imageClassName: "brightness-[1.55] contrast-[1.12]",
+    imageClassName: "",
+    overlayClassName: "problem-story-overlay-slide3-clarity",
   },
   {
     eyebrow: "Problem 03 · Hiring Drag",
@@ -272,9 +274,7 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
           style={problem.imageFlip ? { transform: "scaleX(-1)" } : undefined}
         />
         <div
-          className={`absolute inset-0 ${
-            mirrored ? "problem-story-overlay-right" : "problem-story-overlay"
-          }`}
+          className={`absolute inset-0 ${problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")}`}
         />
         <SlideHeader />
 
