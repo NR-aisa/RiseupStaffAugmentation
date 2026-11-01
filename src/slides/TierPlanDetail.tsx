@@ -58,7 +58,42 @@ interface Props {
   onCompare: () => void;
 }
 
-// Dynamic Animated Checkmark that pops in sequentially with deliberate, high-impact presence
+// Custom SVG CheckCircle matching original design: checkmark extends outside the open circle border
+const ExceedingCheckCircle: React.FC<{ size?: "sm" | "md"; className?: string }> = ({ size = "md", className = "" }) => {
+  const dim = size === "md" ? 26 : 22;
+  return (
+    <svg
+      width={dim}
+      height={dim}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`shrink-0 overflow-visible text-pres-accent drop-shadow-[0_0_8px_rgba(255,173,1,0.4)] ${className}`}
+    >
+      {/* Circle with open gap where the checkmark breaks through */}
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeDasharray="46 14"
+        strokeDashoffset="12"
+      />
+      {/* Dynamic checkmark exceeding well past the outer circle perimeter */}
+      <polyline
+        points="7 12.5 11 16.5 21 6.5"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+// Dynamic Animated Checkmark that pops in sequentially with deliberate, high-impact presence and exceeding checkmark
 const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, size = "md" }) => {
   return (
     <motion.div
@@ -70,18 +105,16 @@ const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, 
         times: [0, 0.65, 1],
         ease: [0.34, 1.56, 0.64, 1], // Spring overshoot pop
       }}
-      className={`relative flex items-center justify-center shrink-0 rounded-full border border-pres-accent/60 bg-gradient-to-br from-pres-accent/35 to-pres-accent/15 shadow-[0_0_16px_rgba(255,173,1,0.45)] ${
-        size === "md" ? "w-7 h-7" : "w-6 h-6"
-      }`}
+      className="relative flex items-center justify-center shrink-0"
     >
       {/* Expanding luminous energy ring */}
       <motion.span
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: [0.6, 2.2, 2.6], opacity: [0, 0.85, 0] }}
         transition={{ delay: delay + 0.08, duration: 0.75, ease: "easeOut" }}
-        className="absolute inset-0 rounded-full bg-pres-accent pointer-events-none"
+        className="absolute inset-0 rounded-full bg-pres-accent/30 pointer-events-none"
       />
-      <Check className={`text-pres-accent stroke-[3.5] ${size === "md" ? "w-4 h-4" : "w-3.5 h-3.5"}`} />
+      <ExceedingCheckCircle size={size} />
     </motion.div>
   );
 };
