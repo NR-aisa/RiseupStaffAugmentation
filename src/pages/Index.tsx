@@ -4,8 +4,7 @@ import { PricingCoverV3 } from "@/slides/PricingCoverV3";
 import { PricingCoverV1 } from "@/slides/PricingCoverV1";
 import { OutagePanicSlide, FragileCodeSlide, HiringSinkholeSlide } from "@/slides/PainPointsSlide";
 import { SolutionBridgeSlide } from "@/slides/SolutionBridgeSlide";
-import { BadHireCostSlide } from "@/slides/BadHireCostSlide";
-import { BadHireProblemsSlide } from "@/slides/BadHireProblemsSlide";
+import { BadHireConsolidatedSlide } from "@/slides/BadHireConsolidatedSlide";
 import { PricingTiersSlide } from "@/slides/PricingTiersSlide";
 import { PremiumExpertSlideV2 } from "@/slides/PremiumExpertSlideV2";
 import { ExpertValuationBreakdownSlide } from "@/slides/ExpertValuationBreakdownSlide";
@@ -97,8 +96,7 @@ const Index = () => {
       // comparison at the owner's word and became the problems behind
       // the $35,000 instead; AnchorComparisonSlide stays in the repo
       // unreferenced, so the comparison can return with a one-line change.
-      BadHireCostSlide,
-      BadHireProblemsSlide,
+      BadHireConsolidatedSlide,
       SolutionBridgeSlide,
       PricingTiersSlide,
       PremiumExpertSlideV2,
