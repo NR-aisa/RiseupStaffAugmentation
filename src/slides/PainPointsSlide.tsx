@@ -243,6 +243,8 @@ const problems: Problem[] = [
     highlightStyle: "drag",
     highlightIndex: -1,
     align: "left",
+    bare: true,
+    imageClassName: "brightness-[1.25] contrast-[1.08]",
     // Batch 57 (owner): letter-object title, heading only — the "i" of
     // Hiring becomes an amber hourglass tile, the "o" of Sinkhole an
     // object letter (plan: letter-object-title-slide4-plan.md).
@@ -250,7 +252,6 @@ const problems: Problem[] = [
     // (oversized, radial-masked); the tile is enlarged to overlap its
     // neighbours like the reference's tile.
     // Photo verified: subject right, dark copy space left — no flip.
-    bare: true,
   },
 ];
 
