@@ -255,10 +255,33 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                         </div>
                       </motion.div>
                     </TooltipTrigger>
-                    <TooltipContent side="top" className="max-w-[320px] p-4 text-left bg-black/95 border border-pres-accent/30 backdrop-blur-md">
-                      <div className="font-heading text-[18px] font-bold text-white">{tier.name}</div>
-                      <div className="mt-1 text-[15px] text-pres-text-muted">{tier.meaning}</div>
-                      <div className="mt-2 text-[15px] text-pres-accent font-bold">{tier.price}{tier.priceSuffix}</div>
+                    <TooltipContent
+                      side="top"
+                      sideOffset={14}
+                      className="max-w-[420px] p-6 text-left rounded-2xl bg-[#12131a]/95 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl z-[300]"
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-2">
+                        <span className="font-heading text-[22px] font-bold text-white tracking-tight">
+                          {tier.name}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/80 font-mono text-[13px] font-semibold">
+                          {tier.experience}
+                        </span>
+                      </div>
+                      <p className="text-[17px] leading-[1.45] text-white/80 font-medium mb-4">
+                        {tier.meaning}
+                      </p>
+                      <div className="flex items-baseline gap-2 pt-3 border-t border-white/10">
+                        <span className="font-heading text-[26px] font-extrabold text-white">
+                          {tier.price}
+                        </span>
+                        <span className="text-[16px] text-white/60 font-semibold">
+                          {tier.priceSuffix}
+                        </span>
+                        <span className="ml-auto text-[13px] text-white/50 font-mono">
+                          {tier.hours}
+                        </span>
+                      </div>
                     </TooltipContent>
                   </Tooltip>
                 </div>
