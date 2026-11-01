@@ -208,7 +208,7 @@ const problems: Problem[] = [
     align: "right",
     bare: true,
     imageFlip: true,
-    imageClassName: "brightness-[1.85] contrast-[1.15]",
+    imageClassName: "brightness-[1.55] contrast-[1.12]",
   },
   {
     eyebrow: "Problem 03 · Hiring Drag",
