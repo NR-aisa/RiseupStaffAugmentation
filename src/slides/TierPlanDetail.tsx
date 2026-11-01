@@ -58,30 +58,30 @@ interface Props {
   onCompare: () => void;
 }
 
-// Dynamic Animated Checkmark that pops in sequentially with an energetic verification ping
+// Dynamic Animated Checkmark that pops in sequentially with deliberate, high-impact presence
 const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, size = "md" }) => {
   return (
     <motion.div
       initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
+      animate={{ scale: [0, 1.35, 1], opacity: 1 }}
       transition={{
         delay,
-        type: "spring",
-        stiffness: 420,
-        damping: 22,
+        duration: 0.45,
+        times: [0, 0.65, 1],
+        ease: [0.34, 1.56, 0.64, 1], // Spring overshoot pop
       }}
-      className={`relative flex items-center justify-center shrink-0 rounded-full border border-pres-accent/50 bg-gradient-to-br from-pres-accent/30 to-pres-accent/10 shadow-[0_0_12px_rgba(255,173,1,0.35)] ${
-        size === "md" ? "w-6 h-6" : "w-5 h-5"
+      className={`relative flex items-center justify-center shrink-0 rounded-full border border-pres-accent/60 bg-gradient-to-br from-pres-accent/35 to-pres-accent/15 shadow-[0_0_16px_rgba(255,173,1,0.45)] ${
+        size === "md" ? "w-7 h-7" : "w-6 h-6"
       }`}
     >
-      {/* Pulse ping on entrance */}
+      {/* Expanding luminous energy ring */}
       <motion.span
-        initial={{ scale: 0.8, opacity: 0.9 }}
-        animate={{ scale: 1.8, opacity: 0 }}
-        transition={{ delay: delay + 0.05, duration: 0.6, ease: "easeOut" }}
-        className="absolute inset-0 rounded-full bg-pres-accent"
+        initial={{ scale: 0.6, opacity: 0 }}
+        animate={{ scale: [0.6, 2.2, 2.6], opacity: [0, 0.85, 0] }}
+        transition={{ delay: delay + 0.08, duration: 0.75, ease: "easeOut" }}
+        className="absolute inset-0 rounded-full bg-pres-accent pointer-events-none"
       />
-      <Check className={`text-pres-accent stroke-[3] ${size === "md" ? "w-3.5 h-3.5" : "w-3 h-3"}`} />
+      <Check className={`text-pres-accent stroke-[3.5] ${size === "md" ? "w-4 h-4" : "w-3.5 h-3.5"}`} />
     </motion.div>
   );
 };
@@ -253,26 +253,26 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             <div>
               {/* Core Superpowers Banner Unfurling from Above */}
               <motion.div
-                initial={{ opacity: 0, y: -30, scaleY: 0.88 }}
+                initial={{ opacity: 0, y: -45, scaleY: 0.85 }}
                 animate={{ opacity: 1, y: 0, scaleY: 1 }}
-                transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/20 via-[#1b1914] to-transparent border-2 border-pres-accent/40 shadow-[0_15px_40px_rgba(255,173,1,0.12)] relative overflow-hidden"
+                transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/20 via-[#1b1914] to-transparent border-2 border-pres-accent/40 shadow-[0_15px_40px_rgba(255,173,1,0.15)] relative overflow-hidden"
               >
                 {/* Glow backdrop pulse */}
-                <div className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-pres-accent/15 blur-2xl" />
+                <div className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-pres-accent/20 blur-2xl" />
 
                 <div className="flex items-center gap-2 text-pres-accent text-[13px] font-black uppercase tracking-widest mb-3">
                   <ShieldCheck className="w-4 h-4" /> Core Superpowers Included
                 </div>
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {TIER_DIFFERENTIATORS[key].map((d, dIdx) => {
-                    const currentDelay = 0.28 + dIdx * 0.14;
+                    const currentDelay = 0.38 + dIdx * 0.22;
                     return (
                       <motion.div
                         key={d.text}
-                        initial={{ opacity: 0, x: -16 }}
+                        initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: currentDelay, duration: 0.4 }}
+                        transition={{ delay: currentDelay, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                         className="flex items-center gap-3.5 group/item"
                       >
                         <DynamicCheck delay={currentDelay} size="md" />
@@ -298,14 +298,14 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 {TIER_FEATURE_GROUPS.filter((group) => group.label !== "Delivery").map((group, gi) => {
                   const included = group.rows.filter((row) => row[key] !== false);
                   if (included.length === 0) return null;
-                  const groupDelay = 0.35 + gi * 0.16;
+                  const groupDelay = 0.95 + gi * 0.35;
 
                   return (
                     <motion.div
                       key={`${index}-${group.label}`}
-                      initial={{ opacity: 0, y: -24 }}
+                      initial={{ opacity: 0, y: -30 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: groupDelay, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ delay: groupDelay, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <div className="mb-2.5 flex items-center gap-2.5">
                         <span aria-hidden className="h-4 w-1.5 rounded-full bg-pres-accent shadow-[0_0_8px_rgba(255,173,1,0.6)]" />
@@ -317,13 +317,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         {included.map((row) => {
                           const v = row[key];
                           checkCounter++;
-                          const itemDelay = groupDelay + 0.08 + (checkCounter * 0.07);
+                          const itemDelay = groupDelay + 0.12 + (checkCounter * 0.16);
                           return (
                             <motion.div
                               key={row.feature}
-                              initial={{ opacity: 0, x: -12 }}
+                              initial={{ opacity: 0, x: -16 }}
                               animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: itemDelay, duration: 0.4 }}
+                              transition={{ delay: itemDelay, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                               className="flex items-center justify-between px-4 py-2.5 hover:bg-white/[0.05] transition-all group"
                             >
                               <div className="flex items-center gap-3">
@@ -334,9 +334,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               </div>
                               {typeof v === "string" && (
                                 <motion.span
-                                  initial={{ scale: 0.8, opacity: 0 }}
+                                  initial={{ scale: 0.7, opacity: 0 }}
                                   animate={{ scale: 1, opacity: 1 }}
-                                  transition={{ delay: itemDelay + 0.12, duration: 0.3 }}
+                                  transition={{ delay: itemDelay + 0.15, duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
                                   className="rounded-md bg-pres-accent/15 border border-pres-accent/40 px-2.5 py-0.5 font-mono text-[14px] font-bold text-pres-accent uppercase shadow-sm group-hover:border-pres-accent group-hover:bg-pres-accent/25 transition-all"
                                 >
                                   {v}
