@@ -130,13 +130,18 @@ export const PricingCoverShared: React.FC<Props> = ({ copy, recommendations, onN
     <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans">
       <SlideHeader />
 
-      {/* Full-height Marek portrait */}
-      <div className="absolute left-[700px] bottom-0 w-[760px] h-[1000px] z-[4] pointer-events-none flex items-end justify-center">
-        <div className="absolute bottom-[80px] left-1/2 -translate-x-1/2 w-[640px] h-[640px] rounded-full bg-pres-accent/10 blur-[120px]" />
+      {/* Full-height Marek portrait with seamless radial glow and zoomed-in face */}
+      <div className="absolute left-[700px] bottom-0 w-[760px] h-[1040px] z-[4] pointer-events-none flex items-end justify-center overflow-visible">
+        <div
+          className="absolute bottom-[100px] left-1/2 -translate-x-1/2 w-[720px] h-[720px] pointer-events-none rounded-full"
+          style={{
+            background: "radial-gradient(circle, rgba(255, 173, 1, 0.12) 0%, rgba(255, 173, 1, 0.04) 40%, transparent 70%)"
+          }}
+        />
         <img
           src={marekImg}
           alt="Marek F."
-          className="relative h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+          className="relative h-full w-auto max-w-none object-contain object-bottom scale-[1.24] origin-bottom -translate-y-4 drop-shadow-[0_25px_50px_rgba(0,0,0,0.70)]"
         />
       </div>
 
