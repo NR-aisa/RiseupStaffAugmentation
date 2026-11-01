@@ -159,6 +159,7 @@ const problems: Problem[] = [
     highlightIndex: -1,
     align: "left",
     bare: true,
+    imageFlip: true,
   },
   {
     eyebrow: "Problem 02 · Technical Debt",
