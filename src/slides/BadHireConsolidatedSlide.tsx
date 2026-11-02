@@ -11,19 +11,19 @@ const UNPRICED_POINTS = [
     icon: Clock,
     title: "Customers who stop waiting.",
     desc: "Lost pipeline, missed ship dates, and early churn you can't reverse.",
-    delay: 0.65,
+    dropDelay: 0.6,
   },
   {
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
-    delay: 1.05,
+    dropDelay: 1.35,
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
-    delay: 1.45,
+    dropDelay: 2.1,
   },
 ];
 
@@ -138,40 +138,68 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
               {UNPRICED_POINTS.map((pt, i) => {
                 const Icon = pt.icon;
+                const landTime = pt.dropDelay + 0.42; // Moment icon finishes dropping onto its station
+                // Distance to drop along the line (drops from the top of the timeline downwards)
+                const dropDistance = -80 - i * 45;
+
                 return (
                   <div key={pt.title} className="relative flex items-center gap-5">
-                    {/* Glowing circular timeline node */}
-                    <motion.div
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{
-                        duration: 0.45,
-                        delay: pt.delay,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="relative z-10 w-[54px] h-[54px] rounded-full bg-[#12131a] border border-pres-accent/50 flex items-center justify-center text-pres-accent shrink-0 shadow-[0_0_20px_rgba(255,173,1,0.3)] group-hover:border-pres-accent transition-colors"
-                    >
-                      <Icon className="w-6 h-6" />
-                    </motion.div>
+                    {/* Icon container: drops down along the line track */}
+                    <div className="relative z-10 w-[54px] h-[54px] shrink-0">
+                      {/* Landing shockwave pulse */}
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: [0, 0.8, 0], scale: [0.6, 1.4, 1.8] }}
+                        transition={{
+                          duration: 0.65,
+                          delay: landTime,
+                          ease: "easeOut",
+                        }}
+                        className="absolute inset-[-4px] rounded-full border border-pres-accent/80 pointer-events-none"
+                      />
 
-                    {/* Folder card expanding/unfolding smoothly from the left icon outward */}
+                      {/* Dropping circular icon node */}
+                      <motion.div
+                        initial={{ y: dropDistance, opacity: 0, scale: 0.7 }}
+                        animate={{ y: 0, opacity: 1, scale: 1 }}
+                        transition={{
+                          y: {
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 18,
+                            delay: pt.dropDelay,
+                          },
+                          opacity: { duration: 0.2, delay: pt.dropDelay },
+                          scale: { duration: 0.35, delay: pt.dropDelay },
+                        }}
+                        className="w-full h-full rounded-full bg-[#12131a] border border-pres-accent/60 flex items-center justify-center text-pres-accent shadow-[0_0_24px_rgba(255,173,1,0.35)]"
+                      >
+                        <Icon className="w-6 h-6" />
+                      </motion.div>
+                    </div>
+
+                    {/* Folder card: unfolds/emerges outward from the icon right after landing */}
                     <motion.div
-                      initial={{ opacity: 0, x: -28, scaleX: 0.92 }}
+                      initial={{ opacity: 0, x: -32, scaleX: 0.82 }}
                       animate={{ opacity: 1, x: 0, scaleX: 1 }}
                       transition={{
-                        duration: 0.55,
-                        delay: pt.delay + 0.12,
+                        duration: 0.5,
+                        delay: landTime + 0.05,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "left center" }}
                       className="group relative flex-1 p-5 rounded-2xl bg-[#0e0e14]/90 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
                     >
-                      {/* Arrival shimmer sweep */}
+                      {/* Emergence light sweep */}
                       <motion.div
-                        initial={{ opacity: 0.5 }}
-                        animate={{ opacity: 0 }}
-                        transition={{ duration: 0.8, delay: pt.delay + 0.15 }}
-                        className="absolute inset-0 bg-gradient-to-r from-pres-accent/15 via-transparent to-transparent pointer-events-none"
+                        initial={{ x: "-100%", opacity: 0.6 }}
+                        animate={{ x: "100%", opacity: 0 }}
+                        transition={{
+                          duration: 0.7,
+                          delay: landTime + 0.1,
+                          ease: "easeOut",
+                        }}
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-pres-accent/20 to-transparent pointer-events-none"
                       />
 
                       <div>
