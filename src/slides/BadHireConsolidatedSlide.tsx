@@ -68,11 +68,11 @@ export const BadHireConsolidatedSlide: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />
         <SlideHeader />
 
-        {/* Ambient warm radial glow behind the money metric */}
+        {/* Ambient neutral radial glow behind the money metric */}
         <div
           className="absolute left-[200px] top-[300px] w-[500px] h-[400px] pointer-events-none rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(255, 173, 1, 0.16) 0%, rgba(255, 173, 1, 0.03) 55%, transparent 75%)",
+            background: "radial-gradient(circle, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 75%)",
           }}
         />
 
@@ -81,15 +81,10 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
 
 
-            {/* Glowing gold shimmer number */}
+            {/* Clean white counter number with subtle neutral glow */}
             <motion.div
               {...fadeUp(0.12)}
-              className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 drop-shadow-[0_10px_35px_rgba(255,173,1,0.35)]"
-              style={{
-                background: "linear-gradient(135deg, #FFFFFF 0%, #FFE082 30%, #FFB300 70%, #FF8F00 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
+              className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
               <CounterNumber target={35000} />
             </motion.div>

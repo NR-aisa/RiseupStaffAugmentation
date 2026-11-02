@@ -18,23 +18,11 @@ interface PhraseDef {
   focus2?: string;
 }
 
-// Batch 64 (owner): in "Save Time Hiring" BOTH "Save" and "Hiring"
-// carry the marker (it previously had none — "Hiring" was only
-// extrabold). Batch 82 (owner): the markers must match OUR colours —
-// L3 "Save"/"Hiring" switch from band orange to our yellow
-// (pres-accent); L4 "Missing" switches from destructive red to its
-// own band red hsl(350, 75%, 55%) = rgb(226, 54, 83) at 70%; L5 "5%"
-// goes SOLID pres-accent with dark text, so the yellow on "Top 5%"
-// is exactly our yellow, not a faded wash.
-// Batch 99 (owner Oct 29: markers = the 5% color, a little bigger,
-// then the padding is right): ALL phrase markers are now solid
-// pres-accent with dark text, like the 5% marker already was —
-// Missing loses its band red, Save/Hiring lose their amber/70
-// wash. Markers are also a little wider: px-2 on these calls
-// overrides the component's px-1 (Tailwind scale order). The
-// shared MarkerHighlight default is untouched, so pain-slide
-// markers (PainBeats) keep their size. Pyramid bands and the
-// numbered circles are untouched.
+// Phrase markers match the pyramid tiers: Gold (bg-pres-accent)
+// for "5%" (Level 5), Coral Red (hsl(350, 75%, 55%)) for "Missing"
+// (Level 4), and Vibrant Amber (hsl(35, 90%, 55%)) for "Save" and
+// "Hiring" (Level 3). Amber/gold highlights use pres-dark-safe-accent
+// for dark text; coral red uses white text.
 const PHRASES: PhraseDef[] = [
   { before: "Find Top ", focus: "5%", after: " Talent" },
   { before: "Avoid ", focus: "Missing", after: " Deadlines" },
@@ -62,8 +50,8 @@ const Phrase: React.FC<{ index: number }> = ({ index }) => {
       )}
       {index === 1 && (
         <MarkerHighlight
-          colorClassName="bg-pres-accent"
-          className="pres-dark-safe-accent px-2"
+          colorClassName="bg-[hsl(350,75%,55%)]"
+          className="px-2 text-white"
           delay={0.25}
         >
           {p.focus}
@@ -71,7 +59,7 @@ const Phrase: React.FC<{ index: number }> = ({ index }) => {
       )}
       {index === 2 && (
         <MarkerHighlight
-          colorClassName="bg-pres-accent"
+          colorClassName="bg-[hsl(35,90%,55%)]"
           className="pres-dark-safe-accent px-2"
           delay={0.25}
         >
@@ -81,7 +69,7 @@ const Phrase: React.FC<{ index: number }> = ({ index }) => {
       {p.after}
       {p.focus2 && (
         <MarkerHighlight
-          colorClassName="bg-pres-accent"
+          colorClassName="bg-[hsl(35,90%,55%)]"
           className="pres-dark-safe-accent px-2"
           delay={0.45}
         >
