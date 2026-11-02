@@ -388,7 +388,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   }`}
                 />
                 <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/90 px-3 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  {`${idx + 1}. ${["Cover", "Outage Panic", "Fragile AI Code", "Hiring Sinkhole", "Bad Hire Cost", "Real Cost", "The Solutions", "Pricing Tiers", "Chief Architect", "Architect Value", "What's Included", "How It Works", "Startup Offer", "Cost Savings", "Contact"][idx] ?? "Presentation"}`}
+                  {`${idx + 1}. ${["Cover", "Outage Panic", "Fragile AI Code", "Hiring Sinkhole", "The True Cost", "The Solutions", "Pricing Tiers", "Chief Architect", "Architect Value", "What's Included", "How It Works", "Startup Offer", "Cost Savings", "Contact"][idx] ?? "Presentation"}`}
                 </span>
               </span>
               {/* Batch 87 (owner: six levels between the solution and pricing dots; Batch 88 moved the solution slide from index 4 to index 6, sub-dots moved with it): while
@@ -396,7 +396,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   and slide 6 dots — one per pyramid step, in order. Tap
                   them one by one to walk the pyramid, or tap any one to
                   jump straight to that level. Reached steps glow amber. */}
-              {idx === 6 && currentIndex === 6 && (
+              {idx === 5 && currentIndex === 5 && (
                 <span className="flex items-center gap-1.5 mx-0.5" role="group" aria-label="Pyramid steps">
                   {["Reveal solution", "Initial Sign Up", "Training & Assessment", "Save Time Hiring", "Avoid Missing Deadlines", "Find Top 5% Talent"].map((label, i) => {
                     const stepNo = i + 1;
