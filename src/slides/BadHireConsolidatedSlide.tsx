@@ -34,7 +34,7 @@ const BREAKDOWN_CHIPS = [
   "Severance & restart ~$6k",
 ];
 
-// Rolling counter from 0 to 35,000 with satisfying ascending monetary tick audio
+// Rolling counter from 0 to 35,000 with satisfying ascending Liquid Marimba drops
 const CounterNumber = ({ target }: { target: number }) => {
   const spring = useSpring(0, { stiffness: 45, damping: 20 });
   const [displayValue, setDisplayValue] = useState("$0");
@@ -42,25 +42,33 @@ const CounterNumber = ({ target }: { target: number }) => {
   const swellPlayed = useRef(false);
 
   useEffect(() => {
-    spring.set(target);
+    // Short 250ms delay to let the slide and ambient audio settle before counting
+    const timer = setTimeout(() => {
+      spring.set(target);
+    }, 280);
+
     const unsubscribe = spring.on("change", (latest) => {
       setDisplayValue(`$${Math.round(latest).toLocaleString("en-US")}`);
 
-      // Play ascending audio ticks every ~$1,500 milestone as the number climbs
-      const currentMilestone = Math.floor(latest / 1500);
+      // Play ascending marimba droplet every ~$2,400 step as the number climbs
+      const currentMilestone = Math.floor(latest / 2400);
       if (currentMilestone > lastTickThreshold.current && latest < target * 0.98) {
         lastTickThreshold.current = currentMilestone;
         const progress = Math.min(1, latest / target);
-        presentationSound.play("counterTick", progress);
+        presentationSound.play("marimbaDrop", progress);
       }
 
-      // Play soft satisfying resolution chime when target is reached
+      // Play soft satisfying resolution chord when target $35,000 is reached
       if (latest >= target * 0.98 && !swellPlayed.current) {
         swellPlayed.current = true;
         presentationSound.play("counterSwell");
       }
     });
-    return () => unsubscribe();
+
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+    };
   }, [spring, target]);
 
   return <span>{displayValue}</span>;

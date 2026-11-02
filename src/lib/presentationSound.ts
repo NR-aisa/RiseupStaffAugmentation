@@ -1,4 +1,12 @@
-export type PresentationSound = "transition" | "click" | "reveal" | "launch" | "rocket" | "counterTick" | "counterSwell";
+export type PresentationSound =
+  | "transition"
+  | "click"
+  | "reveal"
+  | "launch"
+  | "rocket"
+  | "counterTick"
+  | "counterSwell"
+  | "marimbaDrop";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -11,21 +19,37 @@ if (typeof window !== "undefined") {
   } catch {
     muted = false;
   }
-  // Browsers block audio until the first user gesture; unlock it then.
-  const unlock = () => {
-    if (!muted) getContext()?.resume().catch(() => undefined);
-  };
-  window.addEventListener("pointerdown", unlock, { once: true });
-  window.addEventListener("keydown", unlock, { once: true });
 }
 
 const getContext = () => {
-  if (context) return context;
-  const AudioContextConstructor = window.AudioContext;
+  if (context) {
+    if (context.state === "suspended") {
+      context.resume().catch(() => undefined);
+    }
+    return context;
+  }
+  const AudioContextConstructor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   if (!AudioContextConstructor) return null;
   context = new AudioContextConstructor();
+  if (context.state === "suspended") {
+    context.resume().catch(() => undefined);
+  }
   return context;
 };
+
+// Global automatic unlocker: ensure any interaction wakes the AudioContext
+if (typeof window !== "undefined") {
+  const unlockAudio = () => {
+    const ctx = getContext();
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().catch(() => undefined);
+    }
+  };
+  window.addEventListener("pointerdown", unlockAudio, { passive: true });
+  window.addEventListener("keydown", unlockAudio, { passive: true });
+  window.addEventListener("click", unlockAudio, { passive: true });
+  window.addEventListener("touchstart", unlockAudio, { passive: true });
+}
 
 const tone = (frequency: number, duration: number, volume: number, delay = 0) => {
   const audioContext = getContext();
@@ -46,31 +70,60 @@ const tone = (frequency: number, duration: number, volume: number, delay = 0) =>
 };
 
 /**
- * Satisfying rising monetary tick for dynamic number counting:
- * Ascends musically in pitch as the count progresses (e.g. from 0 towards 35,000).
+ * Concept 1: Liquid Marimba / Glass Droplet Ascend
+ * Plays a warm, crystalline wooden bar resonance with soft harmonic overtone
+ * that smoothly ascends in pentatonic pitch as the counter climbs to $35,000.
  */
-const playCounterTick = (progress = 0) => {
+const PENTATONIC_SCALE = [
+  261.63, 293.66, 329.63, 392.00, 440.00, // C4, D4, E4, G4, A4
+  523.25, 587.33, 659.25, 783.99, 880.00, // C5, D5, E5, G5, A5
+  1046.50, 1174.66, 1318.51, 1567.98       // C6, D6, E6, G6
+];
+
+const playLiquidMarimbaDrop = (progress = 0) => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  // Base frequency ascends smoothly from 500Hz up to 1400Hz as the counter climbs
-  const freq = 520 + progress * 880;
+  // Pick ascending note based on count progress
+  const noteIndex = Math.min(
+    PENTATONIC_SCALE.length - 1,
+    Math.floor(progress * (PENTATONIC_SCALE.length - 1))
+  );
+  const fundamental = PENTATONIC_SCALE[noteIndex];
 
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(freq, now);
-  osc.frequency.exponentialRampToValueAtTime(freq * 0.9, now + 0.02);
+  // 1. Fundamental warm wooden tone (Marimba bar strike)
+  const osc1 = ctx.createOscillator();
+  const gain1 = ctx.createGain();
+  osc1.type = "sine";
+  osc1.frequency.setValueAtTime(fundamental, now);
+  // Subtle wooden pitch bend at impact
+  osc1.frequency.exponentialRampToValueAtTime(fundamental * 0.985, now + 0.08);
 
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.002);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+  gain1.gain.setValueAtTime(0.0001, now);
+  gain1.gain.exponentialRampToValueAtTime(0.045, now + 0.003);
+  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
 
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.028);
+  osc1.connect(gain1);
+  gain1.connect(ctx.destination);
+  osc1.start(now);
+  osc1.stop(now + 0.1);
+
+  // 2. Liquid Glass droplet harmonic shimmer (3rd harmonic)
+  const osc2 = ctx.createOscillator();
+  const gain2 = ctx.createGain();
+  osc2.type = "sine";
+  osc2.frequency.setValueAtTime(fundamental * 3, now);
+  osc2.frequency.exponentialRampToValueAtTime(fundamental * 2.8, now + 0.04);
+
+  gain2.gain.setValueAtTime(0.0001, now);
+  gain2.gain.exponentialRampToValueAtTime(0.018, now + 0.002);
+  gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+  osc2.connect(gain2);
+  gain2.connect(ctx.destination);
+  osc2.start(now);
+  osc2.stop(now + 0.05);
 };
 
 /**
@@ -81,21 +134,22 @@ const playCounterCompleteSwell = () => {
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  // Rich double-harmonic chime
-  [660, 990, 1320].forEach((freq, idx) => {
+  // Rich quadruple-harmonic acoustic resolution chord (C maj9: C, E, G, B, D)
+  [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((freq, idx) => {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now + idx * 0.03);
+    const startOffset = now + idx * 0.025;
+    osc.frequency.setValueAtTime(freq, startOffset);
 
-    gain.gain.setValueAtTime(0.0001, now + idx * 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.035 / (idx + 1), now + idx * 0.03 + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.5);
+    gain.gain.setValueAtTime(0.0001, startOffset);
+    gain.gain.exponentialRampToValueAtTime(0.035 / (idx * 0.4 + 1), startOffset + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startOffset + 0.65);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
-    osc.start(now + idx * 0.03);
-    osc.stop(now + idx * 0.03 + 0.55);
+    osc.start(startOffset);
+    osc.stop(startOffset + 0.7);
   });
 };
 
@@ -268,8 +322,8 @@ export const presentationSound = {
     if (kind === "transition") {
       playSlideSlidingTransitionSound();
     }
-    if (kind === "counterTick") {
-      playCounterTick(param ?? 0);
+    if (kind === "counterTick" || kind === "marimbaDrop") {
+      playLiquidMarimbaDrop(param ?? 0);
     }
     if (kind === "counterSwell") {
       playCounterCompleteSwell();
