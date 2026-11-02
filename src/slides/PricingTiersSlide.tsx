@@ -126,8 +126,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
         <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans">
           <SlideHeader />
 
-          {/* Ambient subtle lighting */}
-          <div className="pointer-events-none absolute left-1/2 top-[180px] -translate-x-1/2 w-[1000px] h-[500px] rounded-full bg-pres-accent/8 blur-[180px]" />
+          {/* Ambient subtle lighting - toned down for calm luxury */}
+          <div className="pointer-events-none absolute left-1/2 top-[180px] -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-pres-accent/[0.04] blur-[180px]" />
 
           {/* Header */}
           <motion.div {...fadeUp(0)} className="absolute left-[80px] top-[80px] z-10 flex flex-col">
@@ -159,10 +159,10 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xl ${
+                        className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-xl ${
                           tier.highlight
-                            ? "bg-gradient-to-b from-[#1b1710] via-pres-surface to-[#0d0d10] border-pres-accent/60 shadow-[0_0_45px_rgba(255,173,1,0.25)] hover:border-pres-accent hover:shadow-[0_0_55px_rgba(255,173,1,0.35)]"
-                            : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/50 hover:bg-pres-surface hover:shadow-[0_0_35px_rgba(255,173,1,0.18)]"
+                            ? "bg-gradient-to-b from-[#16130d] via-pres-surface to-[#0d0d10] border-pres-accent/35 shadow-[0_0_24px_rgba(255,173,1,0.10)] hover:border-pres-accent/60 hover:shadow-[0_0_32px_rgba(255,173,1,0.16)]"
+                            : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(255,173,1,0.08)]"
                         }`}
                       >
                         {/* Top Corner Badge for Best Value */}
