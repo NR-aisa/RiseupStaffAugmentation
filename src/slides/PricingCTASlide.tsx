@@ -83,17 +83,29 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
             </span>
             contact@riseup-asia.com
           </motion.a>
-          <div className="flex flex-col items-start gap-5">
+          <div className="flex flex-col items-start gap-4">
             <motion.div {...fadeUp(0.36, 12)}>
-              <DeckButton href="https://meet.rasia.pro/intro-call" target="_blank" rel="noopener noreferrer" className="w-[400px]">
-                <CalendarCheck className="w-[18px] h-[18px]" />
+              <DeckButton
+                variant="primary"
+                href="https://meet.rasia.pro/intro-call"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-[400px] !py-[15px] !text-[19px] shadow-[0_0_25px_rgba(255,173,1,0.25)]"
+              >
+                <CalendarCheck className="w-[20px] h-[20px]" />
                 Schedule a Call
-                <ArrowRight className="w-[18px] h-[18px]" />
+                <ArrowRight className="w-[20px] h-[20px]" />
               </DeckButton>
             </motion.div>
             <motion.div {...fadeUp(0.44, 12)}>
-              <DeckButton href="https://call.rasia.pro/riseup-offical-v1" target="_blank" rel="noopener noreferrer" className="w-[400px]">
-                <Phone className="w-[18px] h-[18px]" />
+              <DeckButton
+                variant="outline"
+                href="https://call.rasia.pro/riseup-offical-v1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-[400px] !py-[15px] !text-[19px] !border-white/20 !bg-white/[0.04] !text-white hover:!border-pres-accent hover:!text-pres-accent hover:!bg-pres-accent/10"
+              >
+                <Phone className="w-[20px] h-[20px]" />
                 Call Now
               </DeckButton>
             </motion.div>
