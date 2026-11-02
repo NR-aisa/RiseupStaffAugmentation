@@ -145,6 +145,7 @@ const problems: Problem[] = [
         // Batch 82 (owner): "sleep" gets the slide 3 "explain"
         // selection-box animation (same device, same timing logic).
         selectWords: ["sleep"],
+        fillWords: ["sleep"],
         indentClass: "ml-[385px]",
         className:
           "whitespace-nowrap mt-[10px]",

@@ -477,7 +477,7 @@ export const PainBeats: React.FC<{
               return (
                 <React.Fragment key={wi}>
                   {isSelect ? (
-                    <SelectWord delay={delay} fill={beat.fillWords ? beat.fillWords.includes(clean) : true}>{w}</SelectWord>
+                    <SelectWord delay={delay} fill={Boolean(beat.fillWords && beat.fillWords.includes(clean))}>{w}</SelectWord>
                   ) : (
                     w
                   )}
@@ -548,7 +548,7 @@ export const PainBeats: React.FC<{
               }}
             >
               {isSelect ? (
-                <SelectWord delay={enterDelay + 0.6} fill={beat.fillWords ? beat.fillWords.includes(clean) : true}>{word}</SelectWord>
+                <SelectWord delay={enterDelay + 0.6} fill={Boolean(beat.fillWords && beat.fillWords.includes(clean))}>{word}</SelectWord>
               ) : (
                 word
               )}
