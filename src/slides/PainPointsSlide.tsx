@@ -112,7 +112,7 @@ const problems: Problem[] = [
         fontFamily: "'Plus Jakarta Sans', sans-serif",
         fontWeight: 800,
         wordAnim: true,
-        indentClass: "ml-[40px]",
+        indentClass: "ml-[171px]",
         className:
           "whitespace-nowrap",
       },
@@ -145,7 +145,7 @@ const problems: Problem[] = [
         // Batch 82 (owner): "sleep" gets the slide 3 "explain"
         // selection-box animation (same device, same timing logic).
         selectWords: ["sleep"],
-        indentClass: "ml-[120px]",
+        indentClass: "ml-[385px]",
         className:
           "whitespace-nowrap mt-[10px]",
       },
@@ -162,7 +162,7 @@ const problems: Problem[] = [
     align: "left",
     bare: true,
     imageFlip: false,
-    imageClassName: "brightness-[1.1] contrast-[1.04] object-[80%_center]",
+    imageClassName: "brightness-[1.1] contrast-[1.04]",
     overlayClassName: "problem-story-overlay-slide2-clarity",
   },
   {
