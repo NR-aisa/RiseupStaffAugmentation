@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { motion, useSpring } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { fadeUp, fadeIn, presentationEase } from "@/lib/presentationMotion";
 import { slide5CostImage } from "@/assets/slide5CostImageData";
 import { AlertTriangle, Clock, RefreshCw, Moon } from "lucide-react";
+import { presentationSound } from "@/lib/presentationSound";
 
 const UNPRICED_POINTS = [
   {
@@ -33,15 +34,31 @@ const BREAKDOWN_CHIPS = [
   "Severance & restart ~$6k",
 ];
 
-// Rolling counter from 0 to 35,000
+// Rolling counter from 0 to 35,000 with satisfying ascending monetary tick audio
 const CounterNumber = ({ target }: { target: number }) => {
   const spring = useSpring(0, { stiffness: 45, damping: 20 });
   const [displayValue, setDisplayValue] = useState("$0");
+  const lastTickThreshold = useRef(0);
+  const swellPlayed = useRef(false);
 
   useEffect(() => {
     spring.set(target);
     const unsubscribe = spring.on("change", (latest) => {
       setDisplayValue(`$${Math.round(latest).toLocaleString("en-US")}`);
+
+      // Play ascending audio ticks every ~$1,500 milestone as the number climbs
+      const currentMilestone = Math.floor(latest / 1500);
+      if (currentMilestone > lastTickThreshold.current && latest < target * 0.98) {
+        lastTickThreshold.current = currentMilestone;
+        const progress = Math.min(1, latest / target);
+        presentationSound.play("counterTick", progress);
+      }
+
+      // Play soft satisfying resolution chime when target is reached
+      if (latest >= target * 0.98 && !swellPlayed.current) {
+        swellPlayed.current = true;
+        presentationSound.play("counterSwell");
+      }
     });
     return () => unsubscribe();
   }, [spring, target]);

@@ -1,4 +1,4 @@
-export type PresentationSound = "transition" | "click" | "reveal" | "launch" | "rocket";
+export type PresentationSound = "transition" | "click" | "reveal" | "launch" | "rocket" | "counterTick" | "counterSwell";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -46,10 +46,61 @@ const tone = (frequency: number, duration: number, volume: number, delay = 0) =>
 };
 
 /**
- * Ultra-crisp, tight, high-end mechanical slide click with silky airy whoosh:
- * - High-speed tactile keycap snap (3200Hz -> 1400Hz over 8ms) - zero muddiness/fatness.
- * - Glassy micro-tick transient.
- * - Whispering airy slide whoosh through high-shelf filtering (700Hz to 2800Hz) for clean elegance.
+ * Satisfying rising monetary tick for dynamic number counting:
+ * Ascends musically in pitch as the count progresses (e.g. from 0 towards 35,000).
+ */
+const playCounterTick = (progress = 0) => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // Base frequency ascends smoothly from 500Hz up to 1400Hz as the counter climbs
+  const freq = 520 + progress * 880;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freq, now);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.9, now + 0.02);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.028);
+};
+
+/**
+ * Satisfying soft golden swell chime when the monetary count hits the full $35,000 mark.
+ */
+const playCounterCompleteSwell = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // Rich double-harmonic chime
+  [660, 990, 1320].forEach((freq, idx) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + idx * 0.03);
+
+    gain.gain.setValueAtTime(0.0001, now + idx * 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.035 / (idx + 1), now + idx * 0.03 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.5);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + idx * 0.03);
+    osc.stop(now + idx * 0.03 + 0.55);
+  });
+};
+
+/**
+ * Ultra-crisp, tight, high-end mechanical slide click with silky airy whoosh
  */
 const playSlideSlidingTransitionSound = () => {
   const ctx = getContext();
@@ -73,7 +124,7 @@ const playSlideSlidingTransitionSound = () => {
   oscClick.start(now);
   oscClick.stop(now + 0.015);
 
-  // 2. High-frequency tactile friction snap (the crisp "clack" texture)
+  // 2. High-frequency tactile friction snap
   const snapBufferSize = Math.floor(ctx.sampleRate * 0.018);
   const snapBuffer = ctx.createBuffer(1, snapBufferSize, ctx.sampleRate);
   const snapData = snapBuffer.getChannelData(0);
@@ -99,7 +150,7 @@ const playSlideSlidingTransitionSound = () => {
   snapSource.start(now);
   snapSource.stop(now + 0.02);
 
-  // 3. Silky, airy slide whoosh (light high-passed air breeze, no boomy low-end)
+  // 3. Silky, airy slide whoosh
   const whooshBufferSize = Math.floor(ctx.sampleRate * slideDuration);
   const whooshBuffer = ctx.createBuffer(1, whooshBufferSize, ctx.sampleRate);
   const whooshData = whooshBuffer.getChannelData(0);
@@ -211,11 +262,17 @@ export const presentationSound = {
     }
     listeners.forEach((listener) => listener(muted));
   },
-  play(kind: PresentationSound) {
+  play(kind: PresentationSound, param?: number) {
     if (muted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (kind === "click") tone(420, 0.07, 0.025);
     if (kind === "transition") {
       playSlideSlidingTransitionSound();
+    }
+    if (kind === "counterTick") {
+      playCounterTick(param ?? 0);
+    }
+    if (kind === "counterSwell") {
+      playCounterCompleteSwell();
     }
     if (kind === "reveal") {
       tone(440, 0.12, 0.03);
