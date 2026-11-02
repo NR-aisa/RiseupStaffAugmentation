@@ -7,7 +7,6 @@ import { SolutionBridgeSlide } from "@/slides/SolutionBridgeSlide";
 import { BadHireConsolidatedSlide } from "@/slides/BadHireConsolidatedSlide";
 import { PricingTiersSlide } from "@/slides/PricingTiersSlide";
 import { PremiumExpertSlideV2 } from "@/slides/PremiumExpertSlideV2";
-import { ExpertValuationBreakdownSlide } from "@/slides/ExpertValuationBreakdownSlide";
 import { PricingSavingsSlide } from "@/slides/PricingSavingsSlide";
 import { WhatsIncludedSlide } from "@/slides/WhatsIncludedSlide";
 import { PricingHowItWorksSlide } from "@/slides/PricingHowItWorksSlide";
@@ -100,7 +99,6 @@ const Index = () => {
       SolutionBridgeSlide,
       PricingTiersSlide,
       PremiumExpertSlideV2,
-      ExpertValuationBreakdownSlide,
       WhatsIncludedSlide,
       PricingHowItWorksSlide,
       StarterTierSlideV9Clone,
