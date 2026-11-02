@@ -151,13 +151,13 @@ export const RocketAnimation: React.FC<RocketAnimationProps> = ({
   useEffect(() => {
     if (active) {
       setIsPlaying(true);
-      // Play acoustic rocket flight sound with jet whoosh
+      // Play acoustic rocket ignition + flight sound
       presentationSound.play("rocket");
 
       const timer = setTimeout(() => {
         setIsPlaying(false);
         onComplete?.();
-      }, 2600);
+      }, 3500);
       return () => clearTimeout(timer);
     }
   }, [active, onComplete]);
@@ -167,16 +167,24 @@ export const RocketAnimation: React.FC<RocketAnimationProps> = ({
       {isPlaying && (
         <div className="pointer-events-none absolute inset-0 z-40 overflow-hidden">
           <motion.div
-            initial={reduce ? { opacity: 0 } : { y: 1180, x: 0 }}
+            initial={reduce ? { opacity: 0 } : { y: 1100, x: 0 }}
             animate={
               reduce
                 ? { opacity: [0, 1, 1, 0] }
                 : {
-                    y: [1180, 600, 320, -450],
-                    x: [0, 12, -8, 20],
+                    // Stage 1 (0 to 0.28): Emerges from bottom to launchpad hover (y: 840)
+                    // Stage 2 (0.28 to 0.48): Initialization rumble / pre-ignition hover at y: 840
+                    // Stage 3 (0.48 to 0.72): Thrust build-up and steady ascent (y: 420)
+                    // Stage 4 (0.72 to 1.0): Full hypersonic blast-off into space (y: -500)
+                    y: [1100, 840, 836, 842, 838, 420, -500],
+                    x: [0, 0, -2, 2, -1, 14, 25],
                   }
             }
-            transition={{ duration: 2.5, times: [0, 0.35, 0.62, 1], ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{
+              duration: 3.4,
+              times: [0, 0.25, 0.32, 0.4, 0.48, 0.72, 1],
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="absolute left-[33%] top-0 -ml-[110px] flex w-[240px] flex-col items-center"
           >
             <div className="relative">
@@ -184,14 +192,14 @@ export const RocketAnimation: React.FC<RocketAnimationProps> = ({
             </div>
 
             {/* Glowing Atmospheric Thruster Smoke Trail */}
-            <div className="-mt-10 h-[320px] w-[60px] rounded-full bg-gradient-to-b from-sky-400/50 via-pres-accent/20 to-transparent blur-2xl pointer-events-none" />
+            <div className="-mt-10 h-[340px] w-[65px] rounded-full bg-gradient-to-b from-sky-400/50 via-pres-accent/20 to-transparent blur-2xl pointer-events-none" />
 
             {/* Floating Banner Tag */}
             {flyingLabel && (
               <motion.span
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: [0.8, 1.05, 1], opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.4 }}
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: [0, 1.1, 1], opacity: 1 }}
+                transition={{ delay: 0.9, duration: 0.45, ease: "easeOut" }}
                 className="pres-dark-safe-accent absolute top-[85px] left-[175px] whitespace-nowrap rounded-full bg-pres-accent px-4 py-1.5 font-heading text-[20px] font-bold uppercase text-pres-bg shadow-[0_0_20px_rgba(255,173,1,0.6)] border border-amber-300"
               >
                 {flyingLabel}

@@ -45,12 +45,12 @@ const tone = (frequency: number, duration: number, volume: number, delay = 0) =>
   oscillator.stop(start + duration + 0.02);
 };
 
-/** Synthesize an authentic acoustic rocket thruster + flight whoosh sound */
+/** Synthesize an authentic acoustic rocket pre-ignition rumble + blast-off whoosh sound */
 const playRocketFlightSound = () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const duration = 2.4;
+  const duration = 3.4;
 
   // 1. Noise buffer for rocket engine jet combustion
   const bufferSize = Math.floor(ctx.sampleRate * duration);
@@ -63,18 +63,24 @@ const playRocketFlightSound = () => {
   const whiteNoise = ctx.createBufferSource();
   whiteNoise.buffer = noiseBuffer;
 
-  // Bandpass filter to sculpt the jet roar
+  // Bandpass filter to sculpt the jet roar (idling rumble initially, then accelerating high whoosh)
   const bandpass = ctx.createBiquadFilter();
   bandpass.type = "bandpass";
-  bandpass.frequency.setValueAtTime(140, now);
-  bandpass.frequency.exponentialRampToValueAtTime(580, now + 0.9);
-  bandpass.frequency.exponentialRampToValueAtTime(220, now + duration);
+  bandpass.frequency.setValueAtTime(110, now);
+  // Pre-ignition low rumble phase (0 to 1.3s)
+  bandpass.frequency.linearRampToValueAtTime(140, now + 1.2);
+  // Full throttle blast off (1.2 to 2.4s)
+  bandpass.frequency.exponentialRampToValueAtTime(640, now + 2.3);
+  bandpass.frequency.exponentialRampToValueAtTime(260, now + duration);
   bandpass.Q.setValueAtTime(1.8, now);
 
   const noiseGain = ctx.createGain();
   noiseGain.gain.setValueAtTime(0.0001, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.05, now + 0.3);
-  noiseGain.gain.exponentialRampToValueAtTime(0.07, now + 0.8);
+  // Low idle rumble
+  noiseGain.gain.exponentialRampToValueAtTime(0.025, now + 0.3);
+  noiseGain.gain.linearRampToValueAtTime(0.035, now + 1.2);
+  // Hypersonic launch peak
+  noiseGain.gain.exponentialRampToValueAtTime(0.08, now + 2.1);
   noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   whiteNoise.connect(bandpass);
@@ -88,12 +94,15 @@ const playRocketFlightSound = () => {
   const subOsc = ctx.createOscillator();
   const subGain = ctx.createGain();
   subOsc.type = "triangle";
-  subOsc.frequency.setValueAtTime(75, now);
-  subOsc.frequency.exponentialRampToValueAtTime(130, now + 0.7);
-  subOsc.frequency.exponentialRampToValueAtTime(60, now + duration);
+  subOsc.frequency.setValueAtTime(65, now);
+  subOsc.frequency.linearRampToValueAtTime(80, now + 1.2);
+  subOsc.frequency.exponentialRampToValueAtTime(140, now + 2.0);
+  subOsc.frequency.exponentialRampToValueAtTime(50, now + duration);
 
   subGain.gain.setValueAtTime(0.0001, now);
-  subGain.gain.exponentialRampToValueAtTime(0.045, now + 0.2);
+  subGain.gain.exponentialRampToValueAtTime(0.035, now + 0.3);
+  subGain.gain.linearRampToValueAtTime(0.045, now + 1.2);
+  subGain.gain.exponentialRampToValueAtTime(0.07, now + 2.0);
   subGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   subOsc.connect(subGain);
