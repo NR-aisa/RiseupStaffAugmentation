@@ -95,7 +95,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         <div className="pointer-events-none absolute left-[-100px] bottom-[100px] h-[450px] w-[550px] rounded-full bg-pres-accent/[0.03] blur-[160px]" />
 
         {/* MAIN TWO-COLUMN EXECUTIVE SPEC SHEET CONTAINER */}
-        <div className="absolute left-[80px] right-[80px] top-[110px] bottom-[50px] flex gap-8 items-stretch">
+        <div className="absolute left-[80px] right-[80px] top-[110px] bottom-[90px] flex gap-8 items-stretch">
           
           {/* LEFT COLUMN: Executive Tier Identity Card */}
           <motion.div
@@ -103,7 +103,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             initial={{ opacity: 0, y: -28, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[620px] shrink-0 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-between"
+            className="w-[620px] shrink-0 p-8 rounded-3xl bg-[#0d0d12]/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col justify-start gap-4"
           >
             <div>
               {/* Badge */}
@@ -186,43 +186,6 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </div>
               </motion.div>
             </div>
-
-            {/* Bottom Switcher Navigation Pills */}
-            <TooltipProvider delayDuration={300}>
-              <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                {tiers.map((t, i) =>
-                  i === index ? null : (
-                    <Tooltip key={t.name}>
-                      <TooltipTrigger asChild>
-                        <motion.button
-                          type="button"
-                          onClick={() => onSelect(i)}
-                          whileHover={{ y: -3, scale: 1.02 }}
-                          transition={{ duration: 0.3, ease: presentationEase }}
-                          className="flex-1 py-3 px-4 rounded-xl border border-white/15 bg-white/[0.04] text-center font-heading text-[16px] font-semibold text-white/75 hover:border-pres-accent hover:text-pres-accent hover:bg-pres-accent/10 transition-all"
-                        >
-                          {t.name.replace(/^Tier\s+[^\s—–-]+\s*[—–-]\s*/i, "").replace(/^[—–-]\s*/, "")}
-                        </motion.button>
-                      </TooltipTrigger>
-                      <TooltipContent side="top" className="max-w-[300px] p-4 text-left bg-black/95 border border-pres-accent/30">
-                        <div className="font-heading text-[16px] font-bold text-white">{t.name}</div>
-                        <div className="mt-1 text-[13px] text-pres-text-muted">{AUDIENCE[i]}</div>
-                        <div className="mt-1.5 text-[14px] text-pres-accent font-bold">{t.price}{t.priceSuffix}</div>
-                      </TooltipContent>
-                    </Tooltip>
-                  )
-                )}
-                <motion.button
-                  type="button"
-                  onClick={onCompare}
-                  whileHover={{ y: -3, scale: 1.02 }}
-                  transition={{ duration: 0.3, ease: presentationEase }}
-                  className="py-3 px-5 rounded-xl border border-pres-accent/50 bg-pres-accent/15 text-center font-heading text-[16px] font-bold text-pres-accent hover:bg-pres-accent hover:text-pres-bg transition-all"
-                >
-                  Compare All →
-                </motion.button>
-              </div>
-            </TooltipProvider>
           </motion.div>
 
           {/* RIGHT COLUMN: Specification & Superpower Matrix */}
@@ -352,6 +315,53 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Centered Bottom Navigation Dock */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35, duration: 0.5, ease: presentationEase }}
+          className="absolute bottom-[22px] left-1/2 -translate-x-1/2 z-30"
+        >
+          <TooltipProvider delayDuration={300}>
+            <div className="flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#090a10]/90 border border-white/15 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.85)]">
+              {tiers.map((t, i) =>
+                i === index ? null : (
+                  <Tooltip key={t.name}>
+                    <TooltipTrigger asChild>
+                      <motion.button
+                        type="button"
+                        onClick={() => onSelect(i)}
+                        whileHover={{ y: -2, scale: 1.03 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.25, ease: presentationEase }}
+                        className="py-2 px-6 rounded-xl border border-white/10 bg-white/[0.04] text-center font-heading text-[16px] font-semibold text-white/80 hover:border-pres-accent/60 hover:text-pres-accent hover:bg-pres-accent/10 transition-all"
+                      >
+                        {t.name.replace(/^Tier\s+[^\s—–-]+\s*[—–-]\s*/i, "").replace(/^[—–-]\s*/, "")}
+                      </motion.button>
+                    </TooltipTrigger>
+                    <TooltipContent side="top" sideOffset={12} className="max-w-[300px] p-4 text-left bg-black/95 border border-pres-accent/30 shadow-2xl">
+                      <div className="font-heading text-[16px] font-bold text-white">{t.name}</div>
+                      <div className="mt-1 text-[13px] text-pres-text-muted">{AUDIENCE[i]}</div>
+                      <div className="mt-1.5 text-[14px] text-pres-accent font-bold">{t.price}{t.priceSuffix}</div>
+                    </TooltipContent>
+                  </Tooltip>
+                )
+              )}
+              <div className="h-5 w-px bg-white/15 mx-1" />
+              <motion.button
+                type="button"
+                onClick={onCompare}
+                whileHover={{ y: -2, scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.25, ease: presentationEase }}
+                className="py-2 px-6 rounded-xl border border-pres-accent/50 bg-pres-accent/15 text-center font-heading text-[16px] font-bold text-pres-accent hover:bg-pres-accent hover:text-pres-bg transition-all shadow-sm"
+              >
+                Compare All →
+              </motion.button>
+            </div>
+          </TooltipProvider>
+        </motion.div>
 
         {/* Bottom subtle accent line */}
         <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
