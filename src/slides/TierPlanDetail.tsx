@@ -58,29 +58,21 @@ interface Props {
   onCompare: () => void;
 }
 
-// Dynamic Animated Checkmark that pops in sequentially with deliberate, high-impact presence
+// Dynamic Animated Checkmark with clean, subtle presence
 const DynamicCheck: React.FC<{ delay: number; size?: "sm" | "md" }> = ({ delay, size = "md" }) => {
-  const iconDim = size === "md" ? "w-6 h-6" : "w-5 h-5";
+  const iconDim = size === "md" ? "w-5 h-5" : "w-4 h-4";
   return (
     <motion.div
       initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: [0, 1.35, 1], opacity: 1 }}
+      animate={{ scale: [0, 1.15, 1], opacity: 1 }}
       transition={{
         delay,
-        duration: 0.45,
-        times: [0, 0.65, 1],
-        ease: [0.34, 1.56, 0.64, 1], // Spring overshoot pop
+        duration: 0.35,
+        ease: [0.34, 1.2, 0.64, 1],
       }}
       className="relative flex items-center justify-center shrink-0"
     >
-      {/* Expanding luminous energy ring */}
-      <motion.span
-        initial={{ scale: 0.6, opacity: 0 }}
-        animate={{ scale: [0.6, 2.2, 2.6], opacity: [0, 0.85, 0] }}
-        transition={{ delay: delay + 0.08, duration: 0.75, ease: "easeOut" }}
-        className="absolute inset-0 rounded-full bg-pres-accent/30 pointer-events-none"
-      />
-      <CheckCircle2 className={`${iconDim} text-pres-accent drop-shadow-[0_0_8px_rgba(255,173,1,0.45)]`} />
+      <CheckCircle2 className={`${iconDim} text-pres-accent/90`} />
     </motion.div>
   );
 };
@@ -98,9 +90,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       <section className="slide-dark-bg relative h-[1080px] w-[1920px] overflow-hidden font-sans text-pres-text select-none">
         <SlideHeader />
 
-        {/* Ambient subtle lighting */}
-        <div className="pointer-events-none absolute right-[-100px] top-[120px] h-[650px] w-[850px] rounded-full bg-pres-accent/8 blur-[180px]" />
-        <div className="pointer-events-none absolute left-[-100px] bottom-[100px] h-[550px] w-[700px] rounded-full bg-pres-accent/5 blur-[160px]" />
+        {/* Ambient subtle lighting - softened */}
+        <div className="pointer-events-none absolute right-[-100px] top-[120px] h-[550px] w-[700px] rounded-full bg-pres-accent/[0.04] blur-[180px]" />
+        <div className="pointer-events-none absolute left-[-100px] bottom-[100px] h-[450px] w-[550px] rounded-full bg-pres-accent/[0.03] blur-[160px]" />
 
         {/* MAIN TWO-COLUMN EXECUTIVE SPEC SHEET CONTAINER */}
         <div className="absolute left-[80px] right-[80px] top-[110px] bottom-[50px] flex gap-8 items-stretch">
@@ -149,20 +141,12 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </div>
               )}
 
-              {/* Glowing Metallic Gold Price */}
+              {/* Clean White Price Amount */}
               <div className="flex items-baseline gap-2 my-3">
-                <span
-                  className="font-heading text-[62px] font-black leading-none tracking-tight"
-                  style={{
-                    background: "linear-gradient(135deg, #FFFFFF 15%, #FFE082 45%, #FFB300 80%, #FF8F00 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    filter: "drop-shadow(0 4px 18px rgba(255,173,1,0.40))",
-                  }}
-                >
+                <span className="font-heading text-[62px] font-black leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)]">
                   {tier.price}
                 </span>
-                <span className="text-[24px] font-semibold text-white/60">
+                <span className="text-[24px] font-semibold text-white/70">
                   {tier.priceSuffix}
                 </span>
               </div>
@@ -217,7 +201,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           transition={{ duration: 0.3, ease: presentationEase }}
                           className="flex-1 py-3 px-4 rounded-xl border border-white/15 bg-white/[0.04] text-center font-heading text-[16px] font-semibold text-white/75 hover:border-pres-accent hover:text-pres-accent hover:bg-pres-accent/10 transition-all"
                         >
-                          {t.name.replace(/^Tier\s+\S+\s+/, "")}
+                          {t.name.replace(/^Tier\s+[^\s—–-]+\s*[—–-]\s*/i, "").replace(/^[—–-]\s*/, "")}
                         </motion.button>
                       </TooltipTrigger>
                       <TooltipContent side="top" className="max-w-[300px] p-4 text-left bg-black/95 border border-pres-accent/30">
@@ -255,15 +239,15 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 initial={{ opacity: 0, y: -45, scaleY: 0.85 }}
                 animate={{ opacity: 1, y: 0, scaleY: 1 }}
                 transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-pres-accent/20 via-[#1b1914] to-transparent border-2 border-pres-accent/40 shadow-[0_15px_40px_rgba(255,173,1,0.15)] relative overflow-hidden"
+                className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-pres-accent/[0.08] via-[#141312] to-transparent border border-pres-accent/25 shadow-lg relative overflow-hidden"
               >
-                {/* Glow backdrop pulse */}
-                <div className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-pres-accent/20 blur-2xl" />
+                {/* Subtle soft backdrop glow */}
+                <div className="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-pres-accent/[0.06] blur-2xl" />
 
-                <div className="flex items-center gap-2 text-pres-accent text-[13px] font-black uppercase tracking-widest mb-3">
+                <div className="flex items-center gap-2 text-pres-accent/90 text-[13px] font-bold uppercase tracking-widest mb-4">
                   <ShieldCheck className="w-4 h-4" /> Core Superpowers Included
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {TIER_DIFFERENTIATORS[key].map((d, dIdx) => {
                     const currentDelay = 0.38 + dIdx * 0.22;
                     return (
@@ -272,10 +256,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: currentDelay, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-center gap-3.5 group/item"
+                        className="flex items-center gap-4 group/item"
                       >
                         <DynamicCheck delay={currentDelay} size="md" />
-                        <span className="text-[22px] font-bold text-white leading-tight group-hover/item:text-pres-accent transition-colors">
+                        <span className="text-[22px] font-bold text-white leading-relaxed group-hover/item:text-pres-accent transition-colors">
                           {d.highlight ? (
                             <>
                               {d.text.split(d.highlight)[0]}
@@ -293,7 +277,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </motion.div>
 
               {/* Grouped Feature Matrices Falling like cascading banners */}
-              <div className="space-y-5">
+              <div className="space-y-6">
                 {TIER_FEATURE_GROUPS.filter((group) => group.label !== "Delivery").map((group, gi) => {
                   const included = group.rows.filter((row) => row[key] !== false);
                   if (included.length === 0) return null;
@@ -306,13 +290,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: groupDelay, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <div className="mb-2.5 flex items-center gap-2.5">
-                        <span aria-hidden className="h-4 w-1.5 rounded-full bg-pres-accent shadow-[0_0_8px_rgba(255,173,1,0.6)]" />
-                        <span className="font-heading text-[15px] font-bold uppercase tracking-[0.18em] text-white/80">
+                      <div className="mb-3 flex items-center gap-2.5">
+                        <span aria-hidden className="h-3.5 w-1 rounded-full bg-pres-accent/80" />
+                        <span className="font-heading text-[15px] font-bold uppercase tracking-[0.18em] text-white/70">
                           {group.label}
                         </span>
                       </div>
-                      <div className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden divide-y divide-white/5 shadow-inner">
+                      <div className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden divide-y divide-white/5 shadow-sm">
                         {included.map((row) => {
                           const v = row[key];
                           checkCounter++;
@@ -323,11 +307,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, x: -16 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: itemDelay, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                              className="flex items-center justify-between px-4 py-2.5 hover:bg-white/[0.05] transition-all group"
+                              className="flex items-center justify-between px-5 py-3.5 hover:bg-white/[0.04] transition-all group"
                             >
-                              <div className="flex items-center gap-3">
+                              <div className="flex items-center gap-3.5">
                                 <DynamicCheck delay={itemDelay} size="sm" />
-                                <span className="text-[17px] font-medium text-white/95 group-hover:text-white transition-colors">
+                                <span className="text-[17px] font-medium text-white/90 group-hover:text-white transition-colors">
                                   {row.feature}
                                 </span>
                               </div>
@@ -336,7 +320,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                   initial={{ scale: 0.7, opacity: 0 }}
                                   animate={{ scale: 1, opacity: 1 }}
                                   transition={{ delay: itemDelay + 0.15, duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
-                                  className="rounded-md bg-pres-accent/15 border border-pres-accent/40 px-2.5 py-0.5 font-mono text-[14px] font-bold text-pres-accent uppercase shadow-sm group-hover:border-pres-accent group-hover:bg-pres-accent/25 transition-all"
+                                  className="rounded-md bg-pres-accent/10 border border-pres-accent/30 px-2.5 py-0.5 font-mono text-[13px] font-bold text-pres-accent uppercase shadow-sm group-hover:border-pres-accent/50 group-hover:bg-pres-accent/20 transition-all"
                                 >
                                   {v}
                                 </motion.span>
