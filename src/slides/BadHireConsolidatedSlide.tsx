@@ -11,19 +11,19 @@ const UNPRICED_POINTS = [
     icon: Clock,
     title: "Customers who stop waiting.",
     desc: "Lost pipeline, missed ship dates, and early churn you can't reverse.",
-    dropDelay: 0.6,
+    dropDelay: 2.1, // 3rd (last to drop, fills top)
   },
   {
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
-    dropDelay: 1.35,
+    dropDelay: 1.35, // 2nd (middle)
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
-    dropDelay: 2.1,
+    dropDelay: 0.6, // 1st (first to drop all the way to the bottom)
   },
 ];
 
