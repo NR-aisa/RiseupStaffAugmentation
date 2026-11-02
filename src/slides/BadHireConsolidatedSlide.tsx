@@ -123,51 +123,70 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           {/* Elegant vertical hairline divider */}
           <div className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
 
-          {/* Right Column: The Uncountable Hidden Toll - Sequential Reveal */}
-          <div className="flex-1 flex flex-col justify-center gap-5 pl-4">
+          {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
+          <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
               {...fadeUp(0.45)}
-              className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1"
+              className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[72px]"
             >
               What the money doesn't cover
             </motion.p>
 
-            {UNPRICED_POINTS.map((pt, i) => {
-              const Icon = pt.icon;
-              return (
-                <motion.div
-                  key={pt.title}
-                  initial={{ opacity: 0, x: 36, scale: 0.94 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: pt.delay,
-                    ease: [0.16, 1, 0.3, 1], // Keynote-grade snappy ease-out
-                  }}
-                  className="group relative p-6 rounded-2xl bg-[#0e0e12]/85 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl flex items-start gap-5 overflow-hidden"
-                >
-                  {/* Subtle arrival glow pulse on reveal */}
-                  <motion.div
-                    initial={{ opacity: 0.6 }}
-                    animate={{ opacity: 0 }}
-                    transition={{ duration: 0.9, delay: pt.delay }}
-                    className="absolute inset-0 bg-pres-accent/10 pointer-events-none"
-                  />
+            <div className="relative flex flex-col gap-5">
+              {/* Vertical timeline spine connecting the icon nodes */}
+              <div className="absolute left-[26px] top-[26px] bottom-[26px] w-[2px] bg-gradient-to-b from-pres-accent/50 via-pres-accent/25 to-pres-accent/10 pointer-events-none" />
 
-                  <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 flex items-center justify-center text-pres-accent shrink-0 group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(255,173,1,0.15)]">
-                    <Icon className="w-6 h-6" />
+              {UNPRICED_POINTS.map((pt, i) => {
+                const Icon = pt.icon;
+                return (
+                  <div key={pt.title} className="relative flex items-center gap-5">
+                    {/* Glowing circular timeline node */}
+                    <motion.div
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: pt.delay,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="relative z-10 w-[54px] h-[54px] rounded-full bg-[#12131a] border border-pres-accent/50 flex items-center justify-center text-pres-accent shrink-0 shadow-[0_0_20px_rgba(255,173,1,0.3)] group-hover:border-pres-accent transition-colors"
+                    >
+                      <Icon className="w-6 h-6" />
+                    </motion.div>
+
+                    {/* Folder card expanding/unfolding smoothly from the left icon outward */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -28, scaleX: 0.92 }}
+                      animate={{ opacity: 1, x: 0, scaleX: 1 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: pt.delay + 0.12,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      style={{ transformOrigin: "left center" }}
+                      className="group relative flex-1 p-5 rounded-2xl bg-[#0e0e14]/90 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
+                    >
+                      {/* Arrival shimmer sweep */}
+                      <motion.div
+                        initial={{ opacity: 0.5 }}
+                        animate={{ opacity: 0 }}
+                        transition={{ duration: 0.8, delay: pt.delay + 0.15 }}
+                        className="absolute inset-0 bg-gradient-to-r from-pres-accent/15 via-transparent to-transparent pointer-events-none"
+                      />
+
+                      <div>
+                        <h3 className="text-[25px] font-bold font-heading text-white leading-tight mb-1 flex items-center gap-2">
+                          {pt.title}
+                        </h3>
+                        <p className="text-[17px] text-pres-text-muted leading-relaxed">
+                          {pt.desc}
+                        </p>
+                      </div>
+                    </motion.div>
                   </div>
-                  <div>
-                    <h3 className="text-[26px] font-bold font-heading text-white leading-tight mb-1.5 flex items-center gap-2">
-                      {pt.title}
-                    </h3>
-                    <p className="text-[17px] text-pres-text-muted leading-relaxed">
-                      {pt.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
 
