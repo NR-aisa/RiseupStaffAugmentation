@@ -186,24 +186,16 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                             <Sparkles className="w-4 h-4" /> {tier.experience} Experience
                           </p>
 
-                          {/* Glowing Gold Shimmer Price */}
+                          {/* Clean, Elegant Pure White Price Amount */}
                           <div className="flex items-baseline gap-1.5 my-2">
                             <span
-                              className={`font-heading font-black leading-none tracking-tight ${
+                              className={`font-heading font-black leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] ${
                                 tier.price.length > 8 ? "text-[38px]" : "text-[54px]"
                               }`}
-                              style={{
-                                background: tier.highlight
-                                  ? "linear-gradient(135deg, #FFFFFF 15%, #FFE082 45%, #FFB300 80%, #FF8F00 100%)"
-                                  : "linear-gradient(135deg, #FFFFFF 40%, #FFE082 85%, #FFC107 100%)",
-                                WebkitBackgroundClip: "text",
-                                WebkitTextFillColor: "transparent",
-                                filter: "drop-shadow(0 4px 18px rgba(255,173,1,0.40))",
-                              }}
                             >
                               {tier.price}
                             </span>
-                            <span className="text-[22px] text-white/60 font-semibold">
+                            <span className="text-[22px] text-white/70 font-semibold">
                               {tier.priceSuffix}
                             </span>
                           </div>
@@ -238,7 +230,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                                 <div className="mt-1 w-6 h-6 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0">
                                   <CheckCircle2 className="h-4 w-4 text-pres-accent" />
                                 </div>
-                                <span className="text-[20px] font-medium text-white leading-snug">
+                                <span className="text-[21px] font-bold text-white leading-snug tracking-wide">
                                   {f}
                                 </span>
                               </li>
