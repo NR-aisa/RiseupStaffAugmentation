@@ -15,6 +15,7 @@ import { PricingCTASlide } from "@/slides/PricingCTASlide";
 import "@/types/navigation";
 import { preloadSlideImages } from "@/lib/preloadImages";
 import { nextCoverOnReturn } from "@/lib/coverRotation";
+import { presentationSound } from "@/lib/presentationSound";
 
 preloadSlideImages();
 
@@ -174,6 +175,7 @@ const Index = () => {
         }
       }
       if (newIndex >= 0 && newIndex < totalSlides) {
+        presentationSound.play("transition");
         // Returning to slide 1 from any other slide shows the other cover.
         if (newIndex === 0) setCoverVariant((prev) => nextCoverOnReturn(prev));
         setDirection(newIndex > currentIndex ? 1 : -1);

@@ -45,6 +45,49 @@ const tone = (frequency: number, duration: number, volume: number, delay = 0) =>
   oscillator.stop(start + duration + 0.02);
 };
 
+/**
+ * Satisfying, tactile, modern mechanical slide transition click:
+ * Consists of an ultra-crisp high-frequency attack impulse (1900Hz -> 900Hz)
+ * paired with a warm, clean acoustic resonant body pop (520Hz) and subtle micro-snap.
+ */
+const playSatisfyingTransitionClick = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // 1. Sharp mechanical transient impulse (high-frequency snap)
+  const osc1 = ctx.createOscillator();
+  const gain1 = ctx.createGain();
+  osc1.type = "triangle";
+  osc1.frequency.setValueAtTime(2100, now);
+  osc1.frequency.exponentialRampToValueAtTime(850, now + 0.018);
+
+  gain1.gain.setValueAtTime(0.0001, now);
+  gain1.gain.exponentialRampToValueAtTime(0.075, now + 0.003);
+  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+
+  osc1.connect(gain1);
+  gain1.connect(ctx.destination);
+  osc1.start(now);
+  osc1.stop(now + 0.025);
+
+  // 2. Warm acoustic body resonance pop (clean, satisfying thud)
+  const osc2 = ctx.createOscillator();
+  const gain2 = ctx.createGain();
+  osc2.type = "sine";
+  osc2.frequency.setValueAtTime(540, now + 0.002);
+  osc2.frequency.exponentialRampToValueAtTime(220, now + 0.048);
+
+  gain2.gain.setValueAtTime(0.0001, now + 0.002);
+  gain2.gain.exponentialRampToValueAtTime(0.08, now + 0.008);
+  gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+  osc2.connect(gain2);
+  gain2.connect(ctx.destination);
+  osc2.start(now + 0.002);
+  osc2.stop(now + 0.055);
+};
+
 /** Synthesize an authentic acoustic rocket pre-ignition rumble + blast-off whoosh sound */
 const playRocketFlightSound = () => {
   const ctx = getContext();
@@ -52,7 +95,6 @@ const playRocketFlightSound = () => {
   const now = ctx.currentTime;
   const duration = 3.4;
 
-  // 1. Noise buffer for rocket engine jet combustion
   const bufferSize = Math.floor(ctx.sampleRate * duration);
   const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const output = noiseBuffer.getChannelData(0);
@@ -63,23 +105,18 @@ const playRocketFlightSound = () => {
   const whiteNoise = ctx.createBufferSource();
   whiteNoise.buffer = noiseBuffer;
 
-  // Bandpass filter to sculpt the jet roar (idling rumble initially, then accelerating high whoosh)
   const bandpass = ctx.createBiquadFilter();
   bandpass.type = "bandpass";
   bandpass.frequency.setValueAtTime(110, now);
-  // Pre-ignition low rumble phase (0 to 1.3s)
   bandpass.frequency.linearRampToValueAtTime(140, now + 1.2);
-  // Full throttle blast off (1.2 to 2.4s)
   bandpass.frequency.exponentialRampToValueAtTime(640, now + 2.3);
   bandpass.frequency.exponentialRampToValueAtTime(260, now + duration);
   bandpass.Q.setValueAtTime(1.8, now);
 
   const noiseGain = ctx.createGain();
   noiseGain.gain.setValueAtTime(0.0001, now);
-  // Low idle rumble
   noiseGain.gain.exponentialRampToValueAtTime(0.025, now + 0.3);
   noiseGain.gain.linearRampToValueAtTime(0.035, now + 1.2);
-  // Hypersonic launch peak
   noiseGain.gain.exponentialRampToValueAtTime(0.08, now + 2.1);
   noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
@@ -90,7 +127,6 @@ const playRocketFlightSound = () => {
   whiteNoise.start(now);
   whiteNoise.stop(now + duration);
 
-  // 2. Sub-bass engine rumble
   const subOsc = ctx.createOscillator();
   const subGain = ctx.createGain();
   subOsc.type = "triangle";
@@ -137,8 +173,7 @@ export const presentationSound = {
     if (muted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (kind === "click") tone(420, 0.07, 0.025);
     if (kind === "transition") {
-      tone(260, 0.17, 0.035);
-      tone(390, 0.2, 0.025, 0.045);
+      playSatisfyingTransitionClick();
     }
     if (kind === "reveal") {
       tone(440, 0.12, 0.03);
