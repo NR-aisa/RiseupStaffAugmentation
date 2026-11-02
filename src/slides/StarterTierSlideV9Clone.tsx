@@ -33,50 +33,10 @@ interface StarterTierSlideV9CloneProps {
 export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = () => {
   const [showAlimUpsell, setShowAlimUpsell] = useState(false);
   const [rocketActive, setRocketActive] = useState(false);
-  const [gateStep, setGateStep] = useState<number>(0);
 
-  // Batch 74: t1 URL offer for the Starter card (see src/lib/urlOffers.ts)
   const starterOffer = getUrlOffer("starter");
   const starterDiscounted = isDiscounted("starter");
-
-  // FB-30 gate, Batch 72: the logo brand beat is REMOVED (owner: no
-  // Next press should bring the Riseup Asia logo). Two beats remain:
-  // Step 0 -> Step 1: Reveal Alim box (block slide advance)
-  // Step 1 -> Step 2: Trigger rocket animation (block slide advance)
-  // Step 2 -> advance: Unblock advance
-  useEffect(() => {
-    const tooltipText =
-      gateStep === 0
-        ? "Reveal bonus (1 of 2)"
-        : gateStep === 1
-        ? "Growth booster (2 of 2)"
-        : "Continue";
-
-    window.__slideNavigationGate = {
-      trigger: () => {
-        if (gateStep === 0) {
-          presentationSound.play("reveal");
-          setShowAlimUpsell(true);
-          setGateStep(1);
-          return true; // handled / blocked advance
-        }
-        if (gateStep === 1) {
-          presentationSound.play("launch");
-          setRocketActive(true);
-          setGateStep(2);
-          return true; // handled / blocked advance
-        }
-        return false; // let presentation advance
-      },
-      tooltip: tooltipText,
-      step: gateStep,
-      totalSteps: 2,
-    };
-
-    return () => {
-      window.__slideNavigationGate = undefined;
-    };
-  }, [gateStep]);
+  
 
 
   const results = [
@@ -269,7 +229,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                         onClick={() => setShowAlimUpsell(true)}
                         className="p-2.5 rounded-xl bg-white/5 border border-dashed border-white/15 text-center text-[18px] text-pres-text-dim hover:text-pres-accent hover:border-pres-accent/30 cursor-pointer transition-colors"
                       >
-                        Click or press Next to reveal Chief Architect Bonus
+                        Click to view Chief Architect Bonus
                       </div>
                     )}
                   </div>
