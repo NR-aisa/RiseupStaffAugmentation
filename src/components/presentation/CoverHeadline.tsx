@@ -161,7 +161,7 @@ export const CoverHeadline: React.FC<{
                 percent={fillPercent}
                 delay={delay + 0.15}
                 duration={1.1}
-                className="mx-[0.22em]"
+                className="ml-[0.38em] mr-[0.2em]"
               >
                 <motion.span
                   initial={{ opacity: 0, y: 14, color: "#ffffff" }}

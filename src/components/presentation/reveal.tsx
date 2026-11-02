@@ -49,7 +49,7 @@ export const WaterFill: React.FC<{
   duration = 1.1,
   className = "",
 }) => (
-  <span className={`relative inline-block align-bottom ${className}`}>
+  <span className={`relative inline-block align-bottom px-[0.24em] ${className}`}>
     <span className="absolute left-[-0.13em] right-[-0.13em] top-[0.07em] bottom-[0.07em] overflow-hidden rounded-[0.2em]">
       <motion.span
         aria-hidden
@@ -79,7 +79,7 @@ export const LabelDrop: React.FC<{
   <span className={`relative inline-block align-bottom ${className}`}>
     <motion.span
       aria-hidden
-      className={`absolute inset-[0.07em_-0.13em] rounded-[0.2em] ${
+      className={`absolute inset-[0.07em_0em] rounded-[0.2em] ${
         tone === "white" ? "bg-white" : "bg-pres-accent"
       }`}
       initial={{ y: "-130%", opacity: 0 }}
