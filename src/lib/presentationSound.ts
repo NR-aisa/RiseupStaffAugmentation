@@ -46,46 +46,79 @@ const tone = (frequency: number, duration: number, volume: number, delay = 0) =>
 };
 
 /**
- * Satisfying, tactile, modern mechanical slide transition click:
- * Consists of an ultra-crisp high-frequency attack impulse (1900Hz -> 900Hz)
- * paired with a warm, clean acoustic resonant body pop (520Hz) and subtle micro-snap.
+ * Premium slide-sliding transition sound:
+ * Combines an initial crisp tactile click trigger with a smooth, luxurious
+ * aerodynamic sliding air-whoosh (filtered noise sweep) + soft resonant tone
+ * that plays as the new slide glides in.
  */
-const playSatisfyingTransitionClick = () => {
+const playSlideSlidingTransitionSound = () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
+  const slideDuration = 0.32; // Matches slide transition duration
 
-  // 1. Sharp mechanical transient impulse (high-frequency snap)
+  // 1. Initial crisp mechanical click trigger (attack)
   const osc1 = ctx.createOscillator();
   const gain1 = ctx.createGain();
   osc1.type = "triangle";
-  osc1.frequency.setValueAtTime(2100, now);
-  osc1.frequency.exponentialRampToValueAtTime(850, now + 0.018);
+  osc1.frequency.setValueAtTime(1900, now);
+  osc1.frequency.exponentialRampToValueAtTime(750, now + 0.016);
 
   gain1.gain.setValueAtTime(0.0001, now);
-  gain1.gain.exponentialRampToValueAtTime(0.075, now + 0.003);
-  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+  gain1.gain.exponentialRampToValueAtTime(0.065, now + 0.003);
+  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
 
   osc1.connect(gain1);
   gain1.connect(ctx.destination);
   osc1.start(now);
-  osc1.stop(now + 0.025);
+  osc1.stop(now + 0.024);
 
-  // 2. Warm acoustic body resonance pop (clean, satisfying thud)
-  const osc2 = ctx.createOscillator();
-  const gain2 = ctx.createGain();
-  osc2.type = "sine";
-  osc2.frequency.setValueAtTime(540, now + 0.002);
-  osc2.frequency.exponentialRampToValueAtTime(220, now + 0.048);
+  // 2. Smooth aerodynamic slide whoosh (white noise bandpass sweep across the screen)
+  const bufferSize = Math.floor(ctx.sampleRate * slideDuration);
+  const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
 
-  gain2.gain.setValueAtTime(0.0001, now + 0.002);
-  gain2.gain.exponentialRampToValueAtTime(0.08, now + 0.008);
-  gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuffer;
 
-  osc2.connect(gain2);
-  gain2.connect(ctx.destination);
-  osc2.start(now + 0.002);
-  osc2.stop(now + 0.055);
+  const bandpass = ctx.createBiquadFilter();
+  bandpass.type = "bandpass";
+  bandpass.frequency.setValueAtTime(320, now);
+  bandpass.frequency.exponentialRampToValueAtTime(1100, now + 0.12);
+  bandpass.frequency.exponentialRampToValueAtTime(280, now + slideDuration);
+  bandpass.Q.setValueAtTime(1.4, now);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.0001, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + slideDuration);
+
+  noise.connect(bandpass);
+  bandpass.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now + slideDuration);
+
+  // 3. Gentle harmonic motion tone (subtle aerodynamic whoosh body)
+  const oscWhoosh = ctx.createOscillator();
+  const gainWhoosh = ctx.createGain();
+  oscWhoosh.type = "sine";
+  oscWhoosh.frequency.setValueAtTime(280, now);
+  oscWhoosh.frequency.exponentialRampToValueAtTime(420, now + 0.1);
+  oscWhoosh.frequency.exponentialRampToValueAtTime(180, now + slideDuration);
+
+  gainWhoosh.gain.setValueAtTime(0.0001, now);
+  gainWhoosh.gain.exponentialRampToValueAtTime(0.035, now + 0.06);
+  gainWhoosh.gain.exponentialRampToValueAtTime(0.0001, now + slideDuration);
+
+  oscWhoosh.connect(gainWhoosh);
+  gainWhoosh.connect(ctx.destination);
+  oscWhoosh.start(now);
+  oscWhoosh.stop(now + slideDuration + 0.02);
 };
 
 /** Synthesize an authentic acoustic rocket pre-ignition rumble + blast-off whoosh sound */
@@ -173,7 +206,7 @@ export const presentationSound = {
     if (muted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (kind === "click") tone(420, 0.07, 0.025);
     if (kind === "transition") {
-      playSatisfyingTransitionClick();
+      playSlideSlidingTransitionSound();
     }
     if (kind === "reveal") {
       tone(440, 0.12, 0.03);
