@@ -106,21 +106,21 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => (
         {/* Top Section: Alim Card (Left) + 3 Valuation Metric Cards (Right) */}
         <div className="flex gap-7 mb-6 items-stretch">
           
-          {/* Alim Ul Karim Profile Card - Prominent, larger photo matching screenshot */}
+          {/* Alim Ul Karim Profile Card - Prominent, extra-large portrait photo */}
           <motion.div
             {...fadeUp(0.16)}
-            className="w-[560px] shrink-0 p-6 rounded-3xl bg-pres-surface/90 border border-white/10 shadow-2xl flex items-center gap-6 hover:border-pres-accent/40 transition-colors"
+            className="w-[620px] shrink-0 p-6 rounded-3xl bg-pres-surface/90 border border-white/10 shadow-2xl flex items-center gap-7 hover:border-pres-accent/40 transition-colors"
           >
-            <div className="w-[190px] h-[220px] rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-black/60 shadow-md">
-              <img src={alimImg} alt="Alim Ul Karim" className="w-full h-full object-cover object-top" />
+            <div className="w-[235px] h-[265px] rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-black/60 shadow-lg">
+              <img src={alimImg} alt="Alim Ul Karim" className="w-full h-full object-cover object-top scale-105" />
             </div>
             <div className="flex flex-col justify-center">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[12px] font-bold uppercase tracking-wider mb-2 w-fit">
-                <Sparkles className="w-3.5 h-3.5 text-pres-accent" /> Included Chief Architect
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[13px] font-bold uppercase tracking-wider mb-2.5 w-fit">
+                <Sparkles className="w-4 h-4 text-pres-accent" /> Included Chief Architect
               </div>
-              <h2 className="font-heading text-[30px] font-bold text-white leading-tight">Alim Ul Karim</h2>
-              <p className="text-[17px] font-semibold text-pres-accent mb-3">Chief Software Engineer · 20+ Yrs</p>
-              <ul className="space-y-1.5 text-[15px] text-white/85">
+              <h2 className="font-heading text-[32px] font-bold text-white leading-tight mb-0.5">Alim Ul Karim</h2>
+              <p className="text-[18px] font-semibold text-pres-accent mb-3.5">Chief Software Engineer · 20+ Yrs</p>
+              <ul className="space-y-2 text-[16px] text-white/85">
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-pres-accent shrink-0" />
                   <span>Architect for 10M+ user platforms</span>
