@@ -46,79 +46,88 @@ const tone = (frequency: number, duration: number, volume: number, delay = 0) =>
 };
 
 /**
- * Premium slide-sliding transition sound:
- * Combines an initial crisp tactile click trigger with a smooth, luxurious
- * aerodynamic sliding air-whoosh (filtered noise sweep) + soft resonant tone
- * that plays as the new slide glides in.
+ * Ultra-crisp, tight, high-end mechanical slide click with silky airy whoosh:
+ * - High-speed tactile keycap snap (3200Hz -> 1400Hz over 8ms) - zero muddiness/fatness.
+ * - Glassy micro-tick transient.
+ * - Whispering airy slide whoosh through high-shelf filtering (700Hz to 2800Hz) for clean elegance.
  */
 const playSlideSlidingTransitionSound = () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const slideDuration = 0.32; // Matches slide transition duration
+  const slideDuration = 0.22;
 
-  // 1. Initial crisp mechanical click trigger (attack)
-  const osc1 = ctx.createOscillator();
-  const gain1 = ctx.createGain();
-  osc1.type = "triangle";
-  osc1.frequency.setValueAtTime(1900, now);
-  osc1.frequency.exponentialRampToValueAtTime(750, now + 0.016);
+  // 1. Ultra-sharp mechanical micro-click (tight, crisp, snappy)
+  const oscClick = ctx.createOscillator();
+  const gainClick = ctx.createGain();
+  oscClick.type = "sine";
+  oscClick.frequency.setValueAtTime(3200, now);
+  oscClick.frequency.exponentialRampToValueAtTime(1200, now + 0.009);
 
-  gain1.gain.setValueAtTime(0.0001, now);
-  gain1.gain.exponentialRampToValueAtTime(0.065, now + 0.003);
-  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+  gainClick.gain.setValueAtTime(0.0001, now);
+  gainClick.gain.exponentialRampToValueAtTime(0.08, now + 0.0015);
+  gainClick.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
 
-  osc1.connect(gain1);
-  gain1.connect(ctx.destination);
-  osc1.start(now);
-  osc1.stop(now + 0.024);
+  oscClick.connect(gainClick);
+  gainClick.connect(ctx.destination);
+  oscClick.start(now);
+  oscClick.stop(now + 0.015);
 
-  // 2. Smooth aerodynamic slide whoosh (white noise bandpass sweep across the screen)
-  const bufferSize = Math.floor(ctx.sampleRate * slideDuration);
-  const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = Math.random() * 2 - 1;
+  // 2. High-frequency tactile friction snap (the crisp "clack" texture)
+  const snapBufferSize = Math.floor(ctx.sampleRate * 0.018);
+  const snapBuffer = ctx.createBuffer(1, snapBufferSize, ctx.sampleRate);
+  const snapData = snapBuffer.getChannelData(0);
+  for (let i = 0; i < snapBufferSize; i++) {
+    snapData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (snapBufferSize * 0.25));
   }
 
-  const noise = ctx.createBufferSource();
-  noise.buffer = noiseBuffer;
+  const snapSource = ctx.createBufferSource();
+  snapSource.buffer = snapBuffer;
 
-  const bandpass = ctx.createBiquadFilter();
-  bandpass.type = "bandpass";
-  bandpass.frequency.setValueAtTime(320, now);
-  bandpass.frequency.exponentialRampToValueAtTime(1100, now + 0.12);
-  bandpass.frequency.exponentialRampToValueAtTime(280, now + slideDuration);
-  bandpass.Q.setValueAtTime(1.4, now);
+  const snapFilter = ctx.createBiquadFilter();
+  snapFilter.type = "highpass";
+  snapFilter.frequency.setValueAtTime(2400, now);
 
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.0001, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + slideDuration);
+  const snapGain = ctx.createGain();
+  snapGain.gain.setValueAtTime(0.0001, now);
+  snapGain.gain.exponentialRampToValueAtTime(0.06, now + 0.001);
+  snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
 
-  noise.connect(bandpass);
-  bandpass.connect(noiseGain);
-  noiseGain.connect(ctx.destination);
+  snapSource.connect(snapFilter);
+  snapFilter.connect(snapGain);
+  snapGain.connect(ctx.destination);
+  snapSource.start(now);
+  snapSource.stop(now + 0.02);
 
-  noise.start(now);
-  noise.stop(now + slideDuration);
+  // 3. Silky, airy slide whoosh (light high-passed air breeze, no boomy low-end)
+  const whooshBufferSize = Math.floor(ctx.sampleRate * slideDuration);
+  const whooshBuffer = ctx.createBuffer(1, whooshBufferSize, ctx.sampleRate);
+  const whooshData = whooshBuffer.getChannelData(0);
+  for (let i = 0; i < whooshBufferSize; i++) {
+    whooshData[i] = Math.random() * 2 - 1;
+  }
 
-  // 3. Gentle harmonic motion tone (subtle aerodynamic whoosh body)
-  const oscWhoosh = ctx.createOscillator();
-  const gainWhoosh = ctx.createGain();
-  oscWhoosh.type = "sine";
-  oscWhoosh.frequency.setValueAtTime(280, now);
-  oscWhoosh.frequency.exponentialRampToValueAtTime(420, now + 0.1);
-  oscWhoosh.frequency.exponentialRampToValueAtTime(180, now + slideDuration);
+  const whooshSource = ctx.createBufferSource();
+  whooshSource.buffer = whooshBuffer;
 
-  gainWhoosh.gain.setValueAtTime(0.0001, now);
-  gainWhoosh.gain.exponentialRampToValueAtTime(0.035, now + 0.06);
-  gainWhoosh.gain.exponentialRampToValueAtTime(0.0001, now + slideDuration);
+  const whooshFilter = ctx.createBiquadFilter();
+  whooshFilter.type = "bandpass";
+  whooshFilter.frequency.setValueAtTime(800, now);
+  whooshFilter.frequency.exponentialRampToValueAtTime(2200, now + 0.08);
+  whooshFilter.frequency.exponentialRampToValueAtTime(650, now + slideDuration);
+  whooshFilter.Q.setValueAtTime(1.8, now);
 
-  oscWhoosh.connect(gainWhoosh);
-  gainWhoosh.connect(ctx.destination);
-  oscWhoosh.start(now);
-  oscWhoosh.stop(now + slideDuration + 0.02);
+  const whooshGain = ctx.createGain();
+  whooshGain.gain.setValueAtTime(0.0001, now);
+  whooshGain.gain.exponentialRampToValueAtTime(0.038, now + 0.05);
+  whooshGain.gain.exponentialRampToValueAtTime(0.0001, now + slideDuration);
+
+  whooshSource.connect(whooshFilter);
+  whooshFilter.connect(whooshGain);
+  whooshGain.connect(ctx.destination);
+
+  whooshSource.start(now);
+  whooshSource.stop(now + slideDuration);
 };
 
 /** Synthesize an authentic acoustic rocket pre-ignition rumble + blast-off whoosh sound */
