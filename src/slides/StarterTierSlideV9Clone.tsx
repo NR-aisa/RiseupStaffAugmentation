@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Shield,
@@ -9,7 +9,9 @@ import {
 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
-import { fadeUp, staggerDelay } from "@/lib/presentationMotion";
+import { RocketAnimation } from "@/components/presentation/RocketAnimation";
+import { presentationSound } from "@/lib/presentationSound";
+import { fadeUp, scaleIn, staggerDelay } from "@/lib/presentationMotion";
 import { UsdNote } from "@/components/presentation/UsdNote";
 import {
   getUrlOffer,
@@ -30,42 +32,48 @@ interface StarterTierSlideV9CloneProps {
 
 export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = () => {
   const [showAlimUpsell, setShowAlimUpsell] = useState(false);
+  const [rocketActive, setRocketActive] = useState(false);
 
   const starterOffer = getUrlOffer("starter");
   const starterDiscounted = isDiscounted("starter");
+  
 
-  // Keep original metrics copy from this slide
+
   const results = [
     {
       metric: "80%",
       label: "Hiring effort saved",
       tooltip: "Save 80% hiring effort, skip 3 month recruiting cycles, start in 20 minutes",
+      flat: false,
     },
     {
       metric: "160 hrs",
       label: "Pure dev time/M",
       tooltip: "160 dedicated hours per month fixing fragile vibe code and shipping roadmap features",
+      flat: false,
     },
     {
       metric: "$2,500/M",
       label: "Chief Architect Bonus",
       tooltip: "Your Tier 1 architect bonus is worth $2,500/M, up to $10,000/M on higher tiers",
+      flat: true,
     },
   ];
 
-  // Keep original guarantees copy from this slide
   const guarantees = [
     {
       icon: BadgeCheck,
       title: "1+ Year Industry Experience",
       desc: "A full year shipping in production.",
-      tooltip: "One full year building real products with production teams. A real engineer, not a trainee.",
+      tooltip:
+        "One full year building real products with production teams. A real engineer, not a trainee.",
     },
     {
       icon: Clock,
       title: "Startup Benefit",
       desc: "Senior output at a startup price.",
-      tooltip: "80% less hiring effort. Matched and shipping fast, no recruiting cycle.",
+      tooltip:
+        "80% less hiring effort. Matched and shipping fast, no recruiting cycle.",
     },
     {
       icon: Shield,
@@ -75,65 +83,65 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
     },
   ];
 
-  // Keep original Tier 1 checklist copy
-  const tierChecklist = [
-    "Fixes fragile vibe & AI code",
-    "Starts in 20 minutes",
-    "Works in your timezone & stack",
-    "Slack, GitHub & Jira access",
-  ];
-
   return (
     <TooltipProvider>
       <ScaledSlide>
         <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
+          <RocketAnimation
+            active={rocketActive}
+            flyingLabel="Growth booster"
+            onComplete={() => setRocketActive(false)}
+          />
           <SlideHeader />
 
-          {/* Ambient subtle glow */}
-          <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] rounded-full bg-pres-accent/[0.03] blur-[180px] pointer-events-none" />
+          {/* Ambient center glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] rounded-full bg-pres-accent/5 blur-[160px] pointer-events-none" />
 
-          {/* Main Content Container */}
-          <div className="relative z-10 w-full px-[100px] flex flex-col justify-center">
-            
-            {/* Header row with original text: Startup Offer */}
-            <div className="mb-8">
+          {/* Flexbox Centered Main Content Wrapper */}
+          <div className="relative z-10 w-full max-w-[1760px] px-[80px] flex flex-col justify-center">
+            {/* Header row */}
+            <div className="mb-10">
               <motion.h1
                 {...fadeUp(0)}
-                className="font-heading text-[58px] font-bold tracking-tight text-white leading-none mb-3"
+                className="pres-title font-bold font-heading tracking-tight text-white whitespace-nowrap"
               >
                 <span className="text-pres-accent">Startup</span> Offer
               </motion.h1>
+
             </div>
 
-            {/* 2-Column Main Layout: styled with the reference UI's crisp cards */}
-            <div className="flex gap-8 w-full items-stretch">
-              
-              {/* Left Column: Pricing Card with Gold Border & STARTER Flag (Reference UI structure) */}
+            {/* Batch 104 (owner: coloring + alignment): amber discipline, contrast lift, unified right-column surfaces, equal-height columns */}
+            {/* Batch 105 (owner approved: de-boxed stats, single amber focus on price, left-aligned stats, more air, hero gradient) */}
+            {/* Batch 106 (owner approved: price flat, Startup highlighted, premium quiet chrome, even gaps) */}
+            {/* Main 2-Column Content */}
+            <div className="flex gap-10 w-full items-stretch">
+              {/* Left Column: Pricing Card (w: 600px) */}
               <motion.div
-                {...fadeUp(0.16)}
-                className="w-[520px] shrink-0"
+                {...fadeUp(0.18)}
+                className="w-[600px] flex-shrink-0"
               >
-                <div className="relative h-full p-8 rounded-3xl bg-[#0e0f14]/95 border-2 border-pres-accent/80 shadow-[0_0_35px_rgba(255,173,1,0.12)] flex flex-col justify-between">
-                  
-                  {/* Top Corner Flag: STARTER */}
-                  <div className="absolute top-0 right-0 px-4 py-1.5 rounded-bl-2xl rounded-tr-3xl bg-pres-accent text-pres-bg pres-dark-safe-accent text-[13px] font-black tracking-wider uppercase shadow-md">
-                    STARTER
-                  </div>
+                <div className="h-full w-full">
+                  <div className="relative p-10 rounded-3xl bg-gradient-to-b from-pres-accent/10 to-pres-surface border border-white/15 shadow-2xl backdrop-blur-md overflow-hidden h-full">
+                    {/* Batch 106: single amber signature bar on the hero card */}
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80px] h-[4px] rounded-full bg-pres-accent" />
 
-                  <div>
-                    {/* Eyebrow */}
-                    <span className="text-[14px] font-bold tracking-widest text-pres-text-dim uppercase mb-1 block">
-                      TIER 1
-                    </span>
+                    {/* Card Header */}
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[20px] font-bold tracking-wider text-pres-text-dim uppercase">
+                        Tier 1
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/85 text-[18px] font-bold font-heading">
+                        STARTER
+                      </span>
+                    </div>
 
-                    {/* Experience Subtitle - Original Content */}
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <div className="mb-4 cursor-pointer">
-                          <h3 className="text-[19px] font-bold text-pres-accent">
+                        <div className="mb-5 rounded-2xl bg-white/5 px-5 py-4 cursor-pointer">
+                          <p className="text-[26px] font-bold font-heading text-white leading-tight">
                             1+ Year Industry Experience
-                          </h3>
-                          <p className="text-[14px] text-white/60 mt-0.5">
+                          </p>
+                          <p className="text-[20px] text-white/75 mt-1">
                             3+ years coding · 1+ year in industry
                           </p>
                         </div>
@@ -147,137 +155,128 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                       </TooltipContent>
                     </Tooltip>
 
-                    {/* Discounted price banner if present */}
                     {(starterDiscounted || starterOffer?.featured) && (
-                      <div className="flex items-center gap-2.5 mb-2">
+                      <div className="flex items-center gap-3 mb-2">
                         {starterDiscounted && (
-                          <span className="text-[20px] text-pres-text-muted line-through">$1,900/mo</span>
+                          <span className="text-[20px] text-pres-text-muted line-through">$1,900/M</span>
                         )}
-                        <span className="rounded-full bg-pres-accent px-2.5 py-0.5 text-[13px] font-bold text-pres-bg pres-dark-safe-accent">
+                        <span className="rounded-full bg-pres-accent px-3 py-1 text-[15px] font-bold text-pres-bg pres-dark-safe-accent">
                           {offerBadgeText("starter")}
                         </span>
                       </div>
                     )}
-
-                    {/* Clean Price Amount */}
-                    <div className="flex items-baseline gap-1.5 mb-4">
-                      <span className="font-heading text-[58px] font-black leading-none text-white tracking-tight">
+                    <div className="flex items-baseline gap-2 mb-1">
+                      <span
+                        className="text-[56px] font-bold font-heading leading-none text-white"
+                      >
                         {starterDiscounted ? formatOfferPrice(starterOffer!.amount!) : "$1,900"}
                       </span>
-                      <span className="text-[22px] text-white/60 font-semibold">/mo</span>
+                      <span className="text-[26px] text-white/70 font-medium">/M</span>
                     </div>
 
-                    {/* Badges: 160 hrs/month + deposit */}
-                    <div className="flex items-center gap-3 mb-6">
-                      <span className="px-3 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/35 text-pres-accent font-mono text-[14px] font-bold">
-                        160 hrs/M
-                      </span>
-                      <span className="text-[14px] text-white/50 font-medium">
-                        + $2K onboarding deposit
-                      </span>
+                    <div className="flex items-center gap-3 text-[18px] text-white/70 mt-4 mb-5 font-medium">
+                      <span className="px-3 py-1 rounded-lg border border-white/20 text-white/80 text-[20px] font-semibold">160 hrs/M</span>
+                      <span>+ $2K onboarding deposit</span>
                     </div>
 
-                    {/* Feature Checklist - Original Content */}
-                    <ul className="space-y-3.5 mb-6">
-                      {tierChecklist.map((item) => (
-                        <li key={item} className="flex items-center gap-3">
-                          <CheckCircle className="w-5 h-5 text-pres-accent shrink-0" />
-                          <span className="text-[17px] font-medium text-white/90">
-                            {item}
-                          </span>
+                    <div className="w-full h-[1px] bg-white/10 mb-5" />
+
+                    {/* Batch 71: Tier 1 feature checklist restored (was on the
+                        slide in the review video; dropped in the FB-29 rewrite) */}
+                    <ul className="mb-5 space-y-2.5">
+                      {[
+                        "Fixes fragile vibe & AI code",
+                        "Starts in 20 minutes",
+                        "Works in your timezone & stack",
+                        "Slack, GitHub & Jira access",
+                      ].map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-center gap-2.5 text-[20px] text-white/85"
+                        >
+                          <CheckCircle className="w-5 h-5 shrink-0 text-pres-accent/80" />
+                          {feature}
                         </li>
                       ))}
                     </ul>
 
-                    {/* Alim Upsell Card (Interactive Click-Only Reveal) */}
-                    {showAlimUpsell ? (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.35 }}
-                        className="p-4 rounded-2xl bg-white/[0.04] border border-pres-accent/30 backdrop-blur-md"
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[15px] font-bold text-white uppercase tracking-wider">
-                            Chief Architect Bonus Included
-                          </span>
-                          <Sparkles className="w-3.5 h-3.5 text-pres-accent" />
-                        </div>
-                        <p className="text-[16px] font-bold text-white mb-0.5">
-                          Alim Ul Karim · 20+ Yr Enterprise Veteran
-                        </p>
-                        <p className="text-[14px] text-white/75 mb-2">
-                          Kickoff audit included · <span className="text-white font-semibold">$2,500/M</span> value FREE
-                        </p>
-                        <div className="text-[13px] font-semibold text-white/70 bg-white/5 px-2 py-1 rounded-lg text-center">
-                          Upgrade to Tier 2 or 3 for ongoing weekly architecture hours
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <div
-                        onClick={() => setShowAlimUpsell(true)}
-                        className="p-3 rounded-xl bg-white/[0.03] border border-dashed border-white/20 text-center text-[15px] text-white/60 hover:text-pres-accent hover:border-pres-accent/40 cursor-pointer transition-colors"
-                      >
-                        Click to view Chief Architect Bonus
+                    {/* Chief Architect Bonus Included: Always smoothly rendered with stable, elegant padding */}
+                    <motion.div
+                      {...fadeUp(0.28)}
+                      className="mt-4 p-4 rounded-2xl bg-white/[0.04] border border-pres-accent/30 backdrop-blur-md shadow-inner"
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-[17px] font-bold text-white uppercase tracking-wider">
+                          Chief Architect Bonus Included
+                        </span>
+                        <Sparkles className="w-4 h-4 text-pres-accent" />
                       </div>
-                    )}
+                      <p className="text-[18px] font-bold text-white mb-0.5">
+                        Alim Ul Karim · 20+ Yr Enterprise Veteran
+                      </p>
+                      <p className="text-[16px] text-white/75 mb-2.5">
+                        Kickoff audit included · <span className="text-white font-semibold">$2,500/M</span> value FREE
+                      </p>
+                      <div className="text-[14px] font-semibold text-white/70 bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-lg text-center">
+                        Upgrade to Tier 2 or 3 for ongoing weekly architecture hours
+                      </div>
+                    </motion.div>
                   </div>
                 </div>
               </motion.div>
 
-              {/* Right Column: 3 Stat Cards + 3 Feature Rows + Bottom Guarantee (Reference UI layout applied to original content) */}
-              <div className="flex-1 flex flex-col justify-between gap-5">
-                
-                {/* Top 3 Stat Cards in reference box layout */}
-                <div className="grid grid-cols-3 gap-5">
-                  {results.map((m, idx) => (
-                    <Tooltip key={m.label}>
+              {/* Right Column: Metrics, Guarantees, Urgency */}
+              <div className="flex-1 flex flex-col justify-between gap-6">
+                {/* 3 Result Metrics with Tooltips */}
+                <div className="grid grid-cols-3">
+                  {results.map((res, idx) => (
+                    <Tooltip key={idx}>
                       <TooltipTrigger asChild>
                         <motion.div
-                          {...fadeUp(staggerDelay(idx, 0.22, 0.06))}
-                          className="p-6 rounded-2xl bg-[#0f1015]/80 border border-white/10 flex flex-col items-center justify-center text-center shadow-lg cursor-pointer hover:border-pres-accent/30 transition-colors"
+                          {...scaleIn(staggerDelay(idx, 0.22, 0.07))}
+                          className={`py-2 px-6 text-left cursor-pointer${idx > 0 ? " border-l border-white/10" : ""}`}
                         >
-                          <div className="font-heading text-[44px] font-black leading-none text-pres-accent mb-2">
-                            {m.metric}
+                          <div className="text-[56px] font-heading leading-none mb-3 font-medium text-white">
+                            {res.metric}
                           </div>
-                          <div className="text-[15px] font-medium text-white/70">
-                            {m.label}
+                          <div className="text-[20px] font-medium text-white/80">
+                            {res.label}
                           </div>
                         </motion.div>
                       </TooltipTrigger>
-                      <TooltipContent side="top" className="max-w-[320px] p-3 text-center text-[15px]">
-                        {m.tooltip}
+                      <TooltipContent side="top" className="max-w-[320px] p-3 text-center text-[16px]">
+                        {res.tooltip}
                       </TooltipContent>
                     </Tooltip>
                   ))}
                 </div>
 
-                {/* 3 Horizontal Benefit Rows in reference style */}
-                <div className="space-y-3.5">
+                {/* 3 Guarantees */}
+                <div className="space-y-5">
                   {guarantees.map((item, idx) => {
                     const Icon = item.icon;
                     return (
-                      <Tooltip key={item.title}>
+                      <Tooltip key={idx}>
                         <TooltipTrigger asChild>
                           <motion.div
-                            {...fadeUp(staggerDelay(idx, 0.38, 0.06))}
-                            className="px-6 py-4 rounded-2xl bg-[#0f1015]/80 border border-white/10 flex items-center gap-4 hover:border-pres-accent/30 transition-colors shadow-sm cursor-pointer"
+                            initial={{ opacity: 0, x: 16 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.4, delay: staggerDelay(idx, 0.4, 0.07) }}
+                            className="px-6 py-5 rounded-2xl bg-pres-surface/80 border border-white/10 hover:border-white/20 flex items-center gap-3.5 backdrop-blur-md cursor-pointer transition-colors"
                           >
-                            <div className="w-10 h-10 rounded-xl bg-pres-accent/10 border border-pres-accent/25 flex items-center justify-center text-pres-accent shrink-0">
-                              <Icon className="w-5 h-5" />
-                            </div>
+                            <Icon className="w-6 h-6 shrink-0 text-pres-accent/80" />
                             <div>
-                              <h4 className="text-[19px] font-bold font-heading text-white leading-tight">
+                              <h4 className="text-[30px] font-bold font-heading text-white">
                                 {item.title}
                               </h4>
-                              <p className="text-[15px] text-white/70 mt-0.5">
+                              <p className="text-[22px] text-white/75 mt-1">
                                 {item.desc}
                               </p>
                             </div>
                           </motion.div>
                         </TooltipTrigger>
                         <TooltipContent side="top" className="max-w-[340px] p-4 text-left">
-                          <div className="text-[15px] text-pres-text-muted">
+                          <div className="text-[16px] text-pres-text-muted">
                             {item.tooltip}
                           </div>
                         </TooltipContent>
@@ -287,25 +286,21 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                 </div>
 
                 {/* Bottom Guarantee Banner */}
-                <motion.div
-                  {...fadeUp(0.52)}
-                  className="px-6 py-4 rounded-2xl bg-[#0f1015]/60 border border-white/10 flex items-center justify-between text-[16px] text-white/70"
-                >
+                <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-[18px] text-white/70">
                   <span>Backed by RISE ASIA LLC 14 Day Money Back Guarantee</span>
                   <span className="text-white/80 font-semibold">100% Risk Free</span>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
 
           <UsdNote />
 
-          {/* Bottom subtle accent hairline */}
+
+        {/* Bottom subtle accent line */}
           <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
         </div>
       </ScaledSlide>
     </TooltipProvider>
   );
 };
-
-export default StarterTierSlideV9Clone;
