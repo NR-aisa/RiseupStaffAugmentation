@@ -133,8 +133,8 @@ export const BadHireConsolidatedSlide: React.FC = () => {
             </motion.p>
 
             <div className="relative flex flex-col gap-5">
-              {/* Vertical timeline spine connecting the icon nodes */}
-              <div className="absolute left-[26px] top-[26px] bottom-[26px] w-[2px] bg-gradient-to-b from-pres-accent/50 via-pres-accent/25 to-pres-accent/10 pointer-events-none" />
+              {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
+              <div className="absolute left-[26px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none" />
 
               {UNPRICED_POINTS.map((pt, i) => {
                 const Icon = pt.icon;
