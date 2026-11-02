@@ -79,13 +79,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
         <div className="relative z-10 h-full flex items-center px-[100px] pt-[40px]">
           {/* Left Column: The Quantifiable $35,000 Sunk Capital */}
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
-            <motion.div
-              {...fadeUp(0)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pres-accent/10 border border-pres-accent/30 text-pres-accent text-[16px] font-semibold tracking-wider uppercase mb-6"
-            >
-              <AlertTriangle className="w-4 h-4" />
-              The True Cost of a Cheap Hire
-            </motion.div>
+
 
             {/* Glowing gold shimmer number */}
             <motion.div

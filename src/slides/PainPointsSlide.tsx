@@ -178,6 +178,7 @@ const problems: Problem[] = [
       {
         text: "explain what",
         selectWords: ["explain"],
+        fillWords: ["explain"],
         sizePx: 118,
         fontFamily: "'Ubuntu', sans-serif",
         fontWeight: 800,
@@ -185,6 +186,7 @@ const problems: Problem[] = [
       },
       {
         text: "the AI wrote.",
+        selectWords: ["AI"],
         sizePx: 118,
         fontFamily: "'Ubuntu', sans-serif",
         fontWeight: 800,

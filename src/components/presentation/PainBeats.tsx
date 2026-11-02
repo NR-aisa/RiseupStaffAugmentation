@@ -45,6 +45,8 @@ export interface PainBeat {
   /** Batch 62: words wrapped in a design-tool selection box
    * (amber outline, corner handles, mouse arrow) instead of a pill. */
   selectWords?: string[];
+  /** Words inside selectWords that receive the animated golden fill */
+  fillWords?: string[];
   /** Batch 82: per-word text colours for wordAnim lines, keyed by the
    * word without punctuation (slide 2 hook: production amber, is
    * white, down red). Inline colour beats the line-level hook class. */
@@ -475,7 +477,7 @@ export const PainBeats: React.FC<{
               return (
                 <React.Fragment key={wi}>
                   {isSelect ? (
-                    <SelectWord delay={delay}>{w}</SelectWord>
+                    <SelectWord delay={delay} fill={beat.fillWords ? beat.fillWords.includes(clean) : true}>{w}</SelectWord>
                   ) : (
                     w
                   )}
@@ -546,7 +548,7 @@ export const PainBeats: React.FC<{
               }}
             >
               {isSelect ? (
-                <SelectWord delay={enterDelay + 0.6}>{word}</SelectWord>
+                <SelectWord delay={enterDelay + 0.6} fill={beat.fillWords ? beat.fillWords.includes(clean) : true}>{word}</SelectWord>
               ) : (
                 word
               )}
