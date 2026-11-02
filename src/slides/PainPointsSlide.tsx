@@ -185,7 +185,6 @@ const problems: Problem[] = [
       },
       {
         text: "the AI wrote.",
-        selectWords: ["AI"],
         sizePx: 118,
         fontFamily: "'Ubuntu', sans-serif",
         fontWeight: 800,

@@ -185,9 +185,11 @@ function PillWord({
 function SelectWord({
   children,
   delay,
+  fill = true,
 }: {
   children: string;
   delay: number;
+  fill?: boolean;
 }) {
   const handle = (pos: React.CSSProperties) => (
     <span
@@ -197,17 +199,57 @@ function SelectWord({
         height: "0.085em",
         background: "#ffffff",
         border: "0.018em solid #ffad01",
-        zIndex: 2,
+        zIndex: 4,
         ...pos,
       }}
     />
   );
+
+  // Timing:
+  // 1. Outline sweep starts at delay + 0.35s (duration 0.5s)
+  // 2. Cursor arrives at delay + 0.95s
+  // 3. Yellow box fills and text inverts right after box settles at delay + 1.15s
+  const fillDelay = delay + 1.15;
+
   return (
     <span
       className="relative inline-block"
-      style={{ lineHeight: 1, padding: "0.05em 0.14em", margin: "0 0.04em" }}
+      style={{
+        lineHeight: 1,
+        padding: "0.08em 0.18em",
+        margin: "0 0.08em",
+        verticalAlign: "baseline",
+      }}
     >
-      {children}
+      {/* Text layer with animated color inversion to dark obsidian */}
+      <motion.span
+        className="relative z-10 inline-block"
+        initial={{ color: "#ffffff" }}
+        animate={{ color: fill ? "#181208" : "#ffffff" }}
+        transition={{ delay: fillDelay, duration: 0.32, ease: presentationEase }}
+      >
+        {children}
+      </motion.span>
+
+      {/* Solid Rich Yellow / Golden Gradient Fill */}
+      {fill && (
+        <motion.span
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: "0.03em 0.03em",
+            borderRadius: "0.15em",
+            background: "linear-gradient(180deg, #ffe066 0%, #ffcc00 45%, #e6a800 100%)",
+            boxShadow: "0 4px 18px rgba(255, 173, 1, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6)",
+            zIndex: 1,
+          }}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: fillDelay, duration: 0.35, ease: presentationEase }}
+        />
+      )}
+
+      {/* Selection outline frame with clip-path sweep */}
       <motion.span
         aria-hidden
         style={{
@@ -216,7 +258,7 @@ function SelectWord({
           left: "-0.055em",
           right: "-0.055em",
           bottom: "-0.055em",
-          zIndex: 1,
+          zIndex: 2,
         }}
         initial={{ clipPath: "inset(0% 100% 100% 0%)" }}
         animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
@@ -230,6 +272,7 @@ function SelectWord({
             right: "0.055em",
             bottom: "0.055em",
             border: "0.025em solid #ffad01",
+            borderRadius: "0.18em",
           }}
         />
         {handle({ top: "0.0125em", left: "0.0125em" })}
@@ -237,16 +280,18 @@ function SelectWord({
         {handle({ bottom: "0.0125em", left: "0.0125em" })}
         {handle({ bottom: "0.0125em", right: "0.0125em" })}
       </motion.span>
+
+      {/* Selection Arrow Cursor */}
       <motion.svg
         aria-hidden
         viewBox="0 0 24 24"
         style={{
           position: "absolute",
-          width: "0.3em",
-          height: "0.3em",
-          right: "-0.19em",
-          bottom: "-0.22em",
-          zIndex: 3,
+          width: "0.32em",
+          height: "0.32em",
+          right: "-0.22em",
+          bottom: "-0.25em",
+          zIndex: 5,
           filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))",
         }}
         initial={{ opacity: 0, x: 10, y: 10 }}
