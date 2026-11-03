@@ -12,6 +12,8 @@ import {
   GitBranch,
   ShieldAlert,
   ArrowRight,
+  ShieldCheck,
+  CheckCircle,
 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
@@ -41,20 +43,27 @@ const AUDIENCE = [
   "For companies that need CTO-level oversight, a managed team, and delivery assurance.",
 ];
 
+export interface CloudTag {
+  text: string;
+  weight: "hero" | "primary" | "ambient";
+}
+
 export interface MindMapBranch {
   id: string;
   side: "left" | "right";
-  label: string;
+  headline: string;
   tag: string;
   color: string;
   icon: React.ComponentType<{ className?: string }>;
-  leaves: string[];
+  cloudTags: CloudTag[];
 }
 
 interface TierMindMapConfig {
   role: string;
   scopeBadge: string;
-  centerTitle: string;
+  whoIsThisFor: string;
+  painSolved: string;
+  centerTransformation: string;
   centerSubtitle: string;
   icon: React.ComponentType<{ className?: string }>;
   valuePitch: string;
@@ -64,146 +73,212 @@ interface TierMindMapConfig {
 
 const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
   {
-    role: "Dedicated Full-Stack Developer",
-    scopeBadge: "DIRECT EXECUTION",
-    centerTitle: "Full-Stack System Developer",
-    centerSubtitle: "Dedicated Sprint & Feature Execution",
+    role: "Sprint Velocity & Backlog Engine",
+    scopeBadge: "AUTONOMOUS BACKLOG SHIPPER",
+    whoIsThisFor: "Funded startups drowning under backlog with zero time to babysit junior hires.",
+    painSolved: "Saves 15+ hrs/week of founder/CTO time; eliminates tickets without meeting drag.",
+    centerTransformation: "Backlog Clearance Engine",
+    centerSubtitle: "Continuous Autonomous Shipping",
     icon: Code2,
     valuePitch:
-      "Avoid overworked H-1B burnout. Get an autonomous, king-level engineer 100% focused on shipping your backlog.",
+      "Avoid overworked H-1B burnout and recruiter gambles. Secure a dedicated, King-Level Execution Engine 100% focused on shipping your backlog.",
     teamDiagram: "Developer ➔ Directly in your Slack & Sprints ➔ Daily PRs",
     branches: [
       {
         id: "b1",
         side: "left",
-        label: "Velocity & Delivery",
-        tag: "AUTONOMOUS",
+        headline: "DAILY PRODUCTION PRs",
+        tag: "VELOCITY",
         color: "#38BDF8", // Cyan
         icon: GitBranch,
-        leaves: ["Autonomous Sprint PRs", "Zero Micro-Management"],
+        cloudTags: [
+          { text: "DAILY PRs", weight: "hero" },
+          { text: "Zero Babysitting", weight: "primary" },
+          { text: "React / Next.js", weight: "hero" },
+          { text: "TypeScript", weight: "ambient" },
+        ],
       },
       {
         id: "b2",
         side: "left",
-        label: "Code Base Health",
-        tag: "CLEAN CODE",
+        headline: "KILLS TECH DEBT DRAG",
+        tag: "CODE HEALTH",
         color: "#A78BFA", // Violet
         icon: Terminal,
-        leaves: ["Backlog Debt Elimination", "Reliable Production Refactoring"],
+        cloudTags: [
+          { text: "CLEAN REFACTOR", weight: "hero" },
+          { text: "Node / APIs", weight: "primary" },
+          { text: "PostgreSQL", weight: "primary" },
+          { text: "Zero Regressions", weight: "ambient" },
+        ],
       },
       {
         id: "b3",
         side: "right",
-        label: "Zero Mentor Overhead",
-        tag: "EFFICIENCY",
+        headline: "SAVES 15+ HRS/WEEK",
+        tag: "CTO LEVERAGE",
         color: "#34D399", // Emerald
         icon: Zap,
-        leaves: ["Senior Engineering Time Saved", "Self-Directed Architecture"],
+        cloudTags: [
+          { text: "ZERO MENTOR DRAG", weight: "hero" },
+          { text: "Autonomous Scope", weight: "primary" },
+          { text: "100% Focus", weight: "hero" },
+          { text: "No Equity Loss", weight: "ambient" },
+        ],
       },
       {
         id: "b4",
         side: "right",
-        label: "Team Integration",
-        tag: "WORKFLOW",
+        headline: "IN SLACK IN 20 MINS",
+        tag: "INSTANT IMPACT",
         color: "#FBBF24", // Amber
         icon: Users,
-        leaves: ["Daily Standups in Slack", "Async Review Turnarounds"],
+        cloudTags: [
+          { text: "DAY-1 SLACK SYNC", weight: "hero" },
+          { text: "Daily Standups", weight: "primary" },
+          { text: "Async Reviews", weight: "primary" },
+          { text: "Zero Tax Overhead", weight: "ambient" },
+        ],
       },
     ],
   },
   {
-    role: "Senior Engineering Anchor",
+    role: "Enterprise Architect & Multiplier",
     scopeBadge: "MENTORSHIP & ARCHITECTURE",
-    centerTitle: "Senior System Architect",
-    centerSubtitle: "System Scalability & Lead Mentorship",
+    whoIsThisFor: "Products scaling fast or struggling with brittle AI logic and database crashes.",
+    painSolved: "Hardens code architecture, unblocks team PRs, and multiplies junior throughput.",
+    centerTransformation: "Enterprise Architect Anchor",
+    centerSubtitle: "Multiplies 3–5 Devs & Fixes Fragile AI Logic",
     icon: Cpu,
     valuePitch:
-      "For the cost of an exhausted US hire, secure an energized King-Level System Architect who commands your code quality and fixes fragile AI logic.",
+      "For the cost of an exhausted US hire, secure an energized King-Level System Architect who commands your code quality and guarantees 99.9% uptime.",
     teamDiagram: "Senior Architect ➔ Mentors 3–5 Devs ➔ Chief Architect Review",
     branches: [
       {
         id: "b1",
         side: "left",
-        label: "System Design",
-        tag: "CORE PILLAR",
-        color: "#FFAD01", // Gold
-        icon: Layers,
-        leaves: ["High-Scale API & DB Design", "Zero Single Points of Failure"],
+        headline: "FIXES FRAGILE AI LOGIC",
+        tag: "SECURITY & RESILIENCE",
+        color: "#F43F5E", // Rose
+        icon: ShieldAlert,
+        cloudTags: [
+          { text: "AI CODE AUDIT", weight: "hero" },
+          { text: "Hardened Security", weight: "primary" },
+          { text: "Python / LLMs", weight: "hero" },
+          { text: "Zero Hallucination Bugs", weight: "ambient" },
+        ],
       },
       {
         id: "b2",
         side: "left",
-        label: "Reliability & AI Fixes",
-        tag: "SECURITY",
-        color: "#F43F5E", // Rose
-        icon: ShieldAlert,
-        leaves: ["Audits Fragile AI Logic", "Enterprise Architecture Hardening"],
+        headline: "ZERO-FAIL ARCHITECTURE",
+        tag: "SYSTEM CORE",
+        color: "#FFAD01", // Gold
+        icon: Layers,
+        cloudTags: [
+          { text: "SCALE DESIGN", weight: "hero" },
+          { text: "High-Load DBs", weight: "primary" },
+          { text: "Microservices", weight: "primary" },
+          { text: "Zero Outages", weight: "ambient" },
+        ],
       },
       {
         id: "b3",
         side: "right",
-        label: "Team Multiplier",
-        tag: "LEADERSHIP",
+        headline: "MULTIPLIES 3 TO 5 DEVS",
+        tag: "TEAM MULTIPLIER",
         color: "#34D399", // Emerald
         icon: Users,
-        leaves: ["Mentors 3 to 5 Developers", "Unblocks Junior & Mid PRs"],
+        cloudTags: [
+          { text: "3X THROUGHPUT", weight: "hero" },
+          { text: "Unblocks Junior PRs", weight: "primary" },
+          { text: "Mentorship", weight: "hero" },
+          { text: "Code Quality Gates", weight: "ambient" },
+        ],
       },
       {
         id: "b4",
         side: "right",
-        label: "Cloud & DevOps",
-        tag: "PIPELINES",
+        headline: "ZERO-DOWNTIME CI/CD",
+        tag: "INFRASTRUCTURE",
         color: "#38BDF8", // Cyan
         icon: Server,
-        leaves: ["Zero-Downtime Deployments", "AWS / GCP Optimization"],
+        cloudTags: [
+          { text: "AWS / GCP PIPELINES", weight: "hero" },
+          { text: "Docker / K8s", weight: "primary" },
+          { text: "Auto-Failover", weight: "primary" },
+          { text: "Chief Architect Sync", weight: "ambient" },
+        ],
       },
     ],
   },
   {
-    role: "Technical Lead & Delivery Lead",
+    role: "Fractional CTO & Delivery Engine",
     scopeBadge: "FRACTIONAL CTO STRATEGY",
-    centerTitle: "Fractional CTO & Lead",
-    centerSubtitle: "Multi-Team Strategy & Technical Roadmapping",
+    whoIsThisFor: "Growth-stage tech companies needing executive technical governance without a $350k US salary.",
+    painSolved: "Direct command of up to 15 engineers with 2 QA Automation Engineers included.",
+    centerTransformation: "Fractional CTO & Governance",
+    centerSubtitle: "Commands 15 Engineers + 2 Included QAs",
     icon: Users,
     valuePitch:
-      "Enterprise leadership on tap. Direct management of up to 15 engineers with dedicated delivery assurance and technical roadmapping.",
+      "Enterprise technical governance on tap. Complete management of your roadmap and up to 15 engineers with dedicated delivery assurance.",
     teamDiagram: "Tech Lead + 2 QA Engineers ➔ Manages 15 Devs ➔ Priority Support",
     branches: [
       {
         id: "b1",
         side: "left",
-        label: "Strategic Oversight",
-        tag: "EXECUTIVE",
+        headline: "EXECUTIVE TECH ROADMAP",
+        tag: "C-LEVEL STRATEGY",
         color: "#FFAD01", // Gold
         icon: Award,
-        leaves: ["Translates Business Milestones", "Exec Architecture Roadmap"],
+        cloudTags: [
+          { text: "CTO GOVERNANCE", weight: "hero" },
+          { text: "Board Milestones", weight: "primary" },
+          { text: "Investor Due Diligence", weight: "hero" },
+          { text: "Zero Technical Drift", weight: "ambient" },
+        ],
       },
       {
         id: "b2",
         side: "left",
-        label: "Dedicated QA Team",
-        tag: "ASSURANCE",
+        headline: "2 QA ENGINEERS INCLUDED",
+        tag: "ZERO BUG ESCAPES",
         color: "#34D399", // Emerald
         icon: Zap,
-        leaves: ["Two QA Engineers Embedded", "Zero Regressions or Bug Escapes"],
+        cloudTags: [
+          { text: "DUAL QA EMBEDDED", weight: "hero" },
+          { text: "Automated E2E Tests", weight: "primary" },
+          { text: "Cypress / Playwright", weight: "primary" },
+          { text: "Zero Extra Payroll", weight: "ambient" },
+        ],
       },
       {
         id: "b3",
         side: "right",
-        label: "Team Management",
-        tag: "GOVERNANCE",
+        headline: "COMMANDS UP TO 15 DEVS",
+        tag: "ENGINEERING MANAGEMENT",
         color: "#A78BFA", // Violet
         icon: Users,
-        leaves: ["Manages Up to 15 Engineers", "Strict Sprint Delivery Gates"],
+        cloudTags: [
+          { text: "15 DEV SPRINT GATES", weight: "hero" },
+          { text: "Daily Sync & Standups", weight: "primary" },
+          { text: "Strict Deadlines", weight: "hero" },
+          { text: "Velocity Accountability", weight: "ambient" },
+        ],
       },
       {
         id: "b4",
         side: "right",
-        label: "Priority Response SLA",
-        tag: "URGENCY",
+        headline: "DIRECT CTO ESCALATION",
+        tag: "PRIORITY ASSURANCE",
         color: "#38BDF8", // Cyan
         icon: Server,
-        leaves: ["Direct Escalation to Architects", "Rapid Incident Response"],
+        cloudTags: [
+          { text: "HOT-LINE ACCESS", weight: "hero" },
+          { text: "Immediate Escalation", weight: "primary" },
+          { text: "Rapid Bug Response", weight: "primary" },
+          { text: "Chief Architect Backup", weight: "ambient" },
+        ],
       },
     ],
   },
@@ -225,7 +300,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const leftBranches = data.branches.filter((b) => b.side === "left");
   const rightBranches = data.branches.filter((b) => b.side === "right");
 
-  // Trigger sequential shuup sounds as branches emerge
+  // Trigger sequential user "shuup" sounds as branches emerge
   React.useEffect(() => {
     const timers: number[] = [];
     data.branches.forEach((_, bIdx) => {
@@ -251,24 +326,24 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         <div className="pointer-events-none absolute left-[80px] bottom-[120px] h-[450px] w-[550px] rounded-full bg-pres-accent/[0.03] blur-[160px]" />
 
         {/* Main Two-Column Layout */}
-        <div className="absolute left-[70px] right-[70px] top-[110px] bottom-[90px] flex gap-8 items-stretch">
+        <div className="absolute left-[70px] right-[70px] top-[105px] bottom-[85px] flex gap-8 items-stretch">
           
-          {/* LEFT COLUMN: Executive Role Identity & Value Proposition */}
+          {/* LEFT COLUMN: Psychological Problem-Solution Persona */}
           <motion.div
             key={`left-${index}`}
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[540px] shrink-0 p-8 rounded-3xl bg-[#0c0d14]/96 border border-white/10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between"
+            className="w-[530px] shrink-0 p-8 rounded-3xl bg-[#0c0d14]/96 border border-white/10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between"
           >
             <div>
               {/* Prominent BEST VALUE or Role Scope Badge */}
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-3">
                 {tier.badge ? (
                   <motion.span
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-extrabold text-[14px] uppercase tracking-wider shadow-[0_0_25px_rgba(255,173,1,0.5)] border border-yellow-200"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_25px_rgba(255,173,1,0.5)] border border-yellow-200"
                   >
                     <Award className="w-4 h-4 fill-black" /> {tier.badge}
                   </motion.span>
@@ -280,55 +355,68 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </div>
 
               {/* Tier Name */}
-              <h1 className="font-heading text-[48px] font-bold leading-tight text-white tracking-tight mb-3">
+              <h1 className="font-heading text-[46px] font-bold leading-tight text-white tracking-tight mb-2">
                 {tier.name}
               </h1>
 
-              {/* Bold Hero Experience Badge (No Sparkle AI Icon) */}
-              <div className="inline-flex items-center px-4 py-2 rounded-xl bg-pres-accent/15 border border-pres-accent/50 shadow-sm mb-5">
-                <span className="text-[20px] font-extrabold text-white tracking-wide">
+              {/* Experience Badge (Clean, No AI icon) */}
+              <div className="inline-flex items-center px-4 py-1.5 rounded-xl bg-pres-accent/15 border border-pres-accent/50 shadow-sm mb-4">
+                <span className="text-[18px] font-extrabold text-white tracking-wide">
                   {tier.experience} Experience
                 </span>
               </div>
 
-              {/* Strategic Value Narrative ("King's Life" Value Proposition) */}
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 mb-6">
-                <p className="text-[17px] font-medium leading-relaxed text-white/90">
-                  {data.valuePitch}
-                </p>
+              {/* 3 Primal Reptilian Questions (Who is this for / Problem Solved) */}
+              <div className="space-y-2.5 mb-5">
+                <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div className="text-[11px] font-bold tracking-wider uppercase text-pres-accent mb-0.5">
+                    WHO IS THIS FOR
+                  </div>
+                  <p className="text-[14px] text-white/90 font-medium leading-snug">
+                    {data.whoIsThisFor}
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/20">
+                  <div className="text-[11px] font-bold tracking-wider uppercase text-emerald-400 mb-0.5">
+                    CORE PAIN ELIMINATED
+                  </div>
+                  <p className="text-[14px] text-white/95 font-semibold leading-snug">
+                    {data.painSolved}
+                  </p>
+                </div>
               </div>
 
               {/* Pricing Presentation */}
-              <div className="pt-2">
-                <div className="text-[14px] uppercase tracking-wider font-semibold text-white/50 mb-1">
+              <div className="pt-1">
+                <div className="text-[13px] uppercase tracking-wider font-semibold text-white/50 mb-0.5">
                   Monthly Engineering Investment
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-heading text-[46px] font-semibold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
+                  <span className="font-heading text-[44px] font-semibold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
                     {tier.price}
                   </span>
-                  <span className="text-[20px] text-white/70 font-normal">
+                  <span className="text-[19px] text-white/70 font-normal">
                     {tier.priceSuffix}
                   </span>
                 </div>
               </div>
 
               {/* 160 hrs Commitment Pill */}
-              <div className="mt-3 inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 bg-black/60 border border-white/10">
+              <div className="mt-2.5 inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 bg-black/60 border border-white/10">
                 <span className="h-2 w-2 rounded-full bg-pres-accent animate-pulse" />
-                <span className="font-mono text-[14px] font-semibold text-white/90">
+                <span className="font-mono text-[13px] font-semibold text-white/90">
                   160 HRS / MONTH · FULL TIME DEDICATED
                 </span>
               </div>
             </div>
 
             {/* Workflow Diagram */}
-            <div className="p-4 rounded-xl bg-black/50 border border-white/15 text-[15px] font-mono text-white/90">
-              <span className="text-pres-accent font-bold text-[16px]">Workflow:</span> {data.teamDiagram}
+            <div className="p-3.5 rounded-xl bg-black/50 border border-white/15 text-[14px] font-mono text-white/90">
+              <span className="text-pres-accent font-bold text-[15px]">Workflow:</span> {data.teamDiagram}
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: Authentic XMind-Style Mind Map Tree UI */}
+          {/* RIGHT COLUMN: Authentic XMind Tree + amCharts Tech Cloud */}
           <motion.div
             key={`right-${index}`}
             initial={{ opacity: 0, scale: 0.97 }}
@@ -349,19 +437,19 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             <div className="relative z-10 flex items-center justify-between mb-2">
               <div>
                 <span className="text-[13px] font-bold tracking-[0.25em] text-pres-accent uppercase">
-                  Value Deliverables & Capabilities
+                  Institutional Engineering Matrix
                 </span>
                 <h2 className="text-[26px] font-bold text-white tracking-tight mt-0.5">
-                  Mind Map Architecture
+                  Mind Map & Capability Cloud
                 </h2>
               </div>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[12px] font-mono text-white/70">
-                XMIND TREE VIEW
-              </span>
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[12px] font-mono text-white/70">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> ZOOM-OUT AUTHORITY
+              </div>
             </div>
 
             {/* TRUE MIND MAP TREE CANVAS */}
-            <div className="relative z-10 flex-1 flex items-center justify-between px-2 min-h-[490px]">
+            <div className="relative z-10 flex-1 flex items-center justify-between px-2 min-h-[500px]">
               
               {/* Dynamic SVG Organic Bezier Splines Connecting Center to Branches */}
               <svg
@@ -369,9 +457,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 preserveAspectRatio="none"
                 className="absolute inset-0 w-full h-full pointer-events-none z-0"
               >
-                {/* Center to Left Branch 1 (Velocity & Delivery) */}
+                {/* Center to Left Branch 1 */}
                 <motion.path
-                  d="M 430 358 C 400 358, 395 250, 368 250"
+                  d="M 430 358 C 400 358, 395 240, 368 240"
                   stroke="#38BDF8"
                   strokeWidth="4"
                   strokeLinecap="round"
@@ -380,31 +468,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   animate={{ pathLength: 1, opacity: 0.9 }}
                   transition={{ duration: 0.5, delay: 0.45, ease: "easeOut" }}
                 />
-                {/* Left Branch 1 to Sub-leaves */}
+                {/* Center to Left Branch 2 */}
                 <motion.path
-                  d="M 128 250 C 70 250, 50 149, 18 149"
-                  stroke="#38BDF8"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 0.7 }}
-                />
-                <motion.path
-                  d="M 128 250 C 70 250, 50 193, 18 193"
-                  stroke="#38BDF8"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 0.8 }}
-                />
-
-                {/* Center to Left Branch 2 (Code Base Health) */}
-                <motion.path
-                  d="M 430 358 C 400 358, 395 554, 368 554"
+                  d="M 430 358 C 400 358, 395 560, 368 560"
                   stroke="#A78BFA"
                   strokeWidth="4"
                   strokeLinecap="round"
@@ -413,31 +479,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   animate={{ pathLength: 1, opacity: 0.9 }}
                   transition={{ duration: 0.5, delay: 0.9, ease: "easeOut" }}
                 />
-                {/* Left Branch 2 to Sub-leaves */}
-                <motion.path
-                  d="M 128 554 C 70 554, 50 452, 18 452"
-                  stroke="#A78BFA"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 1.15 }}
-                />
-                <motion.path
-                  d="M 128 554 C 70 554, 50 496, 18 496"
-                  stroke="#A78BFA"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 1.25 }}
-                />
 
-                {/* Center to Right Branch 1 (Zero Mentor Overhead) */}
+                {/* Center to Right Branch 1 */}
                 <motion.path
-                  d="M 720 358 C 750 358, 755 161, 782 161"
+                  d="M 720 358 C 750 358, 755 160, 782 160"
                   stroke="#34D399"
                   strokeWidth="4"
                   strokeLinecap="round"
@@ -446,31 +491,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   animate={{ pathLength: 1, opacity: 0.9 }}
                   transition={{ duration: 0.5, delay: 1.35, ease: "easeOut" }}
                 />
-                {/* Right Branch 1 to Sub-leaves */}
+                {/* Center to Right Branch 2 */}
                 <motion.path
-                  d="M 1022 161 C 1070 161, 1090 219, 1135 219"
-                  stroke="#34D399"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 1.6 }}
-                />
-                <motion.path
-                  d="M 1022 161 C 1070 161, 1090 262, 1135 262"
-                  stroke="#34D399"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 1.7 }}
-                />
-
-                {/* Center to Right Branch 2 (Team Integration) */}
-                <motion.path
-                  d="M 720 358 C 750 358, 755 465, 782 465"
+                  d="M 720 358 C 750 358, 755 480, 782 480"
                   stroke="#FBBF24"
                   strokeWidth="4"
                   strokeLinecap="round"
@@ -479,59 +502,56 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   animate={{ pathLength: 1, opacity: 0.9 }}
                   transition={{ duration: 0.5, delay: 1.8, ease: "easeOut" }}
                 />
-                {/* Right Branch 2 to Sub-leaves */}
-                <motion.path
-                  d="M 1022 465 C 1070 465, 1090 522, 1135 522"
-                  stroke="#FBBF24"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 2.05 }}
-                />
-                <motion.path
-                  d="M 1022 465 C 1070 465, 1090 566, 1135 566"
-                  stroke="#FBBF24"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.4, delay: 2.15 }}
-                />
               </svg>
 
-              {/* LEFT BRANCHES COLUMN */}
-              <div className="w-[360px] flex flex-col justify-between h-[450px] z-10">
+              {/* LEFT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
+              <div className="w-[370px] flex flex-col justify-between h-[470px] z-10">
                 {leftBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
                   const delay = 0.55 + bIdx * 0.45;
                   return (
-                    <div key={branch.id} className="relative flex flex-col gap-2">
-                      {/* Sub-Leaves extending further left */}
-                      <div className="flex flex-col gap-2.5 mb-1">
-                        {branch.leaves.map((leaf, lIdx) => (
-                          <motion.div
-                            key={leaf}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{
-                              delay: delay + 0.15 + lIdx * 0.1,
-                              duration: 0.4,
-                              type: "spring",
-                              stiffness: 220,
-                            }}
-                            whileHover={{ scale: 1.03, x: -3 }}
-                            className="self-start px-3.5 py-1.5 rounded-lg bg-black/60 border border-white/10 text-[13px] font-medium text-white/90 shadow-sm backdrop-blur-md cursor-pointer hover:border-white/30 transition-all"
-                            style={{ borderLeft: `3px solid ${branch.color}` }}
-                          >
-                            {leaf}
-                          </motion.div>
-                        ))}
+                    <div key={branch.id} className="relative flex flex-col gap-2.5">
+                      {/* amCharts Tag Cloud Clusters: Weighted typography */}
+                      <div className="flex flex-wrap items-center gap-2 max-w-[340px]">
+                        {branch.cloudTags.map((tag, tIdx) => {
+                          const isHero = tag.weight === "hero";
+                          const isPrimary = tag.weight === "primary";
+                          return (
+                            <motion.span
+                              key={tag.text}
+                              initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                              animate={{ opacity: 1, scale: 1, y: 0 }}
+                              transition={{
+                                delay: delay + 0.12 + tIdx * 0.08,
+                                duration: 0.4,
+                                type: "spring",
+                              }}
+                              whileHover={{ scale: 1.08 }}
+                              className={`cursor-pointer transition-all duration-200 select-none ${
+                                isHero
+                                  ? "px-3.5 py-1.5 rounded-xl font-heading text-[18px] font-black text-white shadow-md border"
+                                  : isPrimary
+                                  ? "px-3 py-1 rounded-lg text-[13px] font-bold text-white/90 border border-white/10 bg-white/[0.05]"
+                                  : "px-2.5 py-0.5 rounded-md text-[11px] font-mono text-white/60 bg-black/40 border border-white/5"
+                              }`}
+                              style={
+                                isHero
+                                  ? {
+                                      backgroundColor: `${branch.color}25`,
+                                      borderColor: `${branch.color}80`,
+                                      color: "#ffffff",
+                                      boxShadow: `0 0 15px ${branch.color}35`,
+                                    }
+                                  : {}
+                              }
+                            >
+                              {tag.text}
+                            </motion.span>
+                          );
+                        })}
                       </div>
 
-                      {/* Main Branch Capsule */}
+                      {/* Main Branch Pillar Capsule */}
                       <motion.div
                         initial={{ opacity: 0, scale: 0.8, x: 30 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -543,13 +563,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           damping: 18,
                         }}
                         whileHover={{
-                          scale: 1.04,
+                          scale: 1.03,
                           boxShadow: `0 0 25px ${branch.color}50`,
                         }}
-                        className="group relative self-end w-[240px] px-4 py-2.5 rounded-2xl bg-[#0e1019] border-2 cursor-pointer transition-all duration-300 shadow-md"
+                        className="group relative self-end w-[260px] px-4 py-2.5 rounded-2xl bg-[#0e1019] border-2 cursor-pointer transition-all duration-300 shadow-md"
                         style={{ borderColor: branch.color }}
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <div
                             className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
                             style={{ backgroundColor: `${branch.color}25`, color: branch.color }}
@@ -563,8 +583,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                             >
                               {branch.tag}
                             </div>
-                            <div className="text-[15px] font-bold text-white leading-tight">
-                              {branch.label}
+                            <div className="text-[15px] font-black text-white leading-tight">
+                              {branch.headline}
                             </div>
                           </div>
                         </div>
@@ -574,7 +594,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 })}
               </div>
 
-              {/* CENTER CORE CAPSULE (Solid Gold Root Node) */}
+              {/* CENTER CORE CAPSULE: Solid Gold Business Transformation Hub */}
               <motion.div
                 initial={{ scale: 0.75, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -586,24 +606,24 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   <HubIcon className="w-7 h-7 stroke-[2.5]" />
                 </div>
                 <div className="text-[11px] font-black tracking-widest text-black/80 uppercase mb-0.5">
-                  CORE HUB
+                  CORE OUTCOME
                 </div>
                 <h3 className="text-[21px] font-black text-black leading-tight">
-                  {data.centerTitle}
+                  {data.centerTransformation}
                 </h3>
-                <p className="text-[12px] text-black/85 mt-1 font-bold">
+                <p className="text-[12px] text-black/85 mt-1 font-extrabold">
                   {data.centerSubtitle}
                 </p>
               </motion.div>
 
-              {/* RIGHT BRANCHES COLUMN */}
-              <div className="w-[360px] flex flex-col justify-between h-[450px] z-10">
+              {/* RIGHT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
+              <div className="w-[370px] flex flex-col justify-between h-[470px] z-10">
                 {rightBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
                   const delay = 1.35 + bIdx * 0.45;
                   return (
-                    <div key={branch.id} className="relative flex flex-col gap-2">
-                      {/* Main Branch Capsule */}
+                    <div key={branch.id} className="relative flex flex-col gap-2.5">
+                      {/* Main Branch Pillar Capsule */}
                       <motion.div
                         initial={{ opacity: 0, scale: 0.8, x: -30 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -615,13 +635,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           damping: 18,
                         }}
                         whileHover={{
-                          scale: 1.04,
+                          scale: 1.03,
                           boxShadow: `0 0 25px ${branch.color}50`,
                         }}
-                        className="group relative self-start w-[240px] px-4 py-2.5 rounded-2xl bg-[#0e1019] border-2 cursor-pointer transition-all duration-300 shadow-md"
+                        className="group relative self-start w-[260px] px-4 py-2.5 rounded-2xl bg-[#0e1019] border-2 cursor-pointer transition-all duration-300 shadow-md"
                         style={{ borderColor: branch.color }}
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <div
                             className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
                             style={{ backgroundColor: `${branch.color}25`, color: branch.color }}
@@ -635,33 +655,51 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                             >
                               {branch.tag}
                             </div>
-                            <div className="text-[15px] font-bold text-white leading-tight">
-                              {branch.label}
+                            <div className="text-[15px] font-black text-white leading-tight">
+                              {branch.headline}
                             </div>
                           </div>
                         </div>
                       </motion.div>
 
-                      {/* Sub-Leaves extending further right */}
-                      <div className="flex flex-col gap-2.5 mt-1">
-                        {branch.leaves.map((leaf, lIdx) => (
-                          <motion.div
-                            key={leaf}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{
-                              delay: delay + 0.15 + lIdx * 0.1,
-                              duration: 0.4,
-                              type: "spring",
-                              stiffness: 220,
-                            }}
-                            whileHover={{ scale: 1.03, x: 3 }}
-                            className="self-end px-3.5 py-1.5 rounded-lg bg-black/60 border border-white/10 text-[13px] font-medium text-white/90 shadow-sm backdrop-blur-md cursor-pointer hover:border-white/30 transition-all"
-                            style={{ borderRight: `3px solid ${branch.color}` }}
-                          >
-                            {leaf}
-                          </motion.div>
-                        ))}
+                      {/* amCharts Tag Cloud Clusters: Weighted typography */}
+                      <div className="flex flex-wrap items-center gap-2 max-w-[340px] justify-end self-end">
+                        {branch.cloudTags.map((tag, tIdx) => {
+                          const isHero = tag.weight === "hero";
+                          const isPrimary = tag.weight === "primary";
+                          return (
+                            <motion.span
+                              key={tag.text}
+                              initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                              animate={{ opacity: 1, scale: 1, y: 0 }}
+                              transition={{
+                                delay: delay + 0.12 + tIdx * 0.08,
+                                duration: 0.4,
+                                type: "spring",
+                              }}
+                              whileHover={{ scale: 1.08 }}
+                              className={`cursor-pointer transition-all duration-200 select-none ${
+                                isHero
+                                  ? "px-3.5 py-1.5 rounded-xl font-heading text-[18px] font-black text-white shadow-md border"
+                                  : isPrimary
+                                  ? "px-3 py-1 rounded-lg text-[13px] font-bold text-white/90 border border-white/10 bg-white/[0.05]"
+                                  : "px-2.5 py-0.5 rounded-md text-[11px] font-mono text-white/60 bg-black/40 border border-white/5"
+                              }`}
+                              style={
+                                isHero
+                                  ? {
+                                      backgroundColor: `${branch.color}25`,
+                                      borderColor: `${branch.color}80`,
+                                      color: "#ffffff",
+                                      boxShadow: `0 0 15px ${branch.color}35`,
+                                    }
+                                  : {}
+                              }
+                            >
+                              {tag.text}
+                            </motion.span>
+                          );
+                        })}
                       </div>
                     </div>
                   );
