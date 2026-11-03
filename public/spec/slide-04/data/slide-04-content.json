@@ -18,7 +18,7 @@
     {"label":"Project management","group":"Team & Leadership","growth":false,"skilled":false,"leadership":true},
     {"label":"CTO-level oversight","group":"Team & Leadership","growth":false,"skilled":false,"leadership":true},
     {"label":"QA Engineers","group":"Team & Leadership","growth":false,"skilled":false,"leadership":"2"},
-    {"label":"Priority Slack · 24/7 SLA","group":"Support & Assurance","growth":"Slack only","skilled":true,"leadership":"Versatile"},
+    {"label":"Priority Slack & Support","group":"Support & Assurance","growth":"Slack only","skilled":true,"leadership":"Versatile"},
     {"label":"Alim Expert Oversight","group":"Support & Assurance","growth":"2 hrs/wk","skilled":"3 hrs/wk","leadership":"4 hrs/wk"},
     {"label":"Min. Developer Experience","group":"Support & Assurance","growth":"4+ yrs","skilled":"6+ yrs","leadership":"8+ yrs"},
     {"label":"Onboarding Deposit","group":"Support & Assurance","growth":"$2K","skilled":"$2K","leadership":"$2K"}

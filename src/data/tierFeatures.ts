@@ -29,7 +29,7 @@ export const TIER_FEATURE_GROUPS: Array<{ label: string; rows: FeatureRow[] }> =
   {
     label: "Support & Assurance",
     rows: [
-      { feature: "Priority Slack · 24/7 SLA", growth: "Slack only", skilled: true, leadership: "24/7 priority SLA" },
+      { feature: "Priority Slack & Support", growth: "Slack only", skilled: true, leadership: "Priority support" },
       { feature: "Chief Architect Oversight", growth: "2 hrs/wk", skilled: "3 hrs/wk", leadership: "4 hrs/wk" },
       { feature: "Min. Developer Experience", growth: "4+ yrs", skilled: "6+ yrs", leadership: "8+ yrs" },
       { feature: "Onboarding Deposit", growth: "$2K", skilled: "$2K", leadership: "$2K" },
@@ -65,6 +65,6 @@ export const TIER_DIFFERENTIATORS: Record<TierKey, TierDifferentiator[]> = {
   leadership: [
     { text: "Manages up to 15 engineers", highlight: "up to 15" },
     { text: "CTO-level architecture oversight" },
-    { text: "24/7 priority SLA" },
+    { text: "Priority support response" },
   ],
 };

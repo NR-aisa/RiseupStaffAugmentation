@@ -47,7 +47,7 @@ const SCOPE_CONFIG = [
     role: "Technical Lead & Delivery Lead",
     scopeBadge: "FRACTIONAL CTO STRATEGY",
     icon: Users,
-    teamDiagram: "Tech Lead + 2 QA Engineers ➔ Manages 15 Devs ➔ 24/7 SLA",
+    teamDiagram: "Tech Lead + 2 QA Engineers ➔ Manages 15 Devs ➔ Priority Support",
   },
 ];
 

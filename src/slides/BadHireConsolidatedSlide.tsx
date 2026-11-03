@@ -4,7 +4,7 @@ import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { fadeUp, fadeIn, presentationEase } from "@/lib/presentationMotion";
 import { slide5CostImage } from "@/assets/slide5CostImageData";
-import { AlertTriangle, Clock, RefreshCw, Moon } from "lucide-react";
+import { Clock, RefreshCw, Moon, Banknote, SearchCheck, RotateCcw } from "lucide-react";
 import { presentationSound } from "@/lib/presentationSound";
 
 const UNPRICED_POINTS = [
@@ -28,33 +28,45 @@ const UNPRICED_POINTS = [
   },
 ];
 
+// Sequential Icon-to-Text expansion chips:
+// Appear AFTER the entire slide's other animations have fully settled (Right cards land by ~3.8s, punchline at 4.4s).
+// Timeline begins at 5.0s with clear, comfortable time gaps between each item.
 const BREAKDOWN_BUBBLES = [
   {
+    icon: Banknote,
     label: "3 mo sunk salary",
     amount: "~$24k",
-    strokeColor: "#FFFFFF",
-    glowColor: "rgba(255, 255, 255, 0.45)",
+    borderColor: "#FFFFFF",
+    glowColor: "rgba(255, 255, 255, 0.35)",
+    iconBg: "bg-white/10",
+    iconColor: "text-white",
     dotColor: "#FFFFFF",
-    textDelay: 2.1,
-    circleDelay: 2.35,
+    iconDelay: 5.0,
+    textDelay: 5.38,
   },
   {
+    icon: SearchCheck,
     label: "Recruiting & vetting",
     amount: "~$5k",
-    strokeColor: "#FFAD01",
-    glowColor: "rgba(255, 173, 1, 0.45)",
+    borderColor: "#FFAD01",
+    glowColor: "rgba(255, 173, 1, 0.40)",
+    iconBg: "bg-[#FFAD01]/15",
+    iconColor: "text-[#FFAD01]",
     dotColor: "#FFAD01",
-    textDelay: 2.85,
-    circleDelay: 3.1,
+    iconDelay: 6.1,
+    textDelay: 6.48,
   },
   {
+    icon: RotateCcw,
     label: "Severance & restart",
     amount: "~$6k",
-    strokeColor: "#94A3B8",
-    glowColor: "rgba(148, 163, 184, 0.40)",
+    borderColor: "#94A3B8",
+    glowColor: "rgba(148, 163, 184, 0.35)",
+    iconBg: "bg-slate-400/15",
+    iconColor: "text-slate-300",
     dotColor: "#CBD5E1",
-    textDelay: 3.6,
-    circleDelay: 3.85,
+    iconDelay: 7.2,
+    textDelay: 7.58,
   },
 ];
 
@@ -149,63 +161,70 @@ export const BadHireConsolidatedSlide: React.FC = () => {
         <div className="relative z-10 h-full flex items-center px-[100px] pt-[40px]">
           {/* Left Column: The Quantifiable $35,000 Sunk Capital */}
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
-            {/* Staggered breakdown items: text appears, then dynamic colored circle/outline draws around it */}
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              {BREAKDOWN_BUBBLES.map((bubble) => (
-                <div key={bubble.label} className="relative py-1">
-                  {/* Bubble card content */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: bubble.textDelay,
-                      duration: 0.45,
-                      ease: "easeOut",
-                    }}
-                    className="relative z-10 flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#0e0e14]/90 backdrop-blur-md text-white shadow-lg"
-                  >
-                    <motion.span
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: bubble.circleDelay, duration: 0.3 }}
-                      className="w-3 h-3 rounded-full shadow-sm shrink-0"
-                      style={{ backgroundColor: bubble.dotColor }}
-                    />
-                    <span className="text-[19px] font-medium tracking-tight text-white/90">
-                      {bubble.label}
-                    </span>
-                    <span className="text-[20px] font-bold font-mono text-white ml-0.5">
-                      {bubble.amount}
-                    </span>
-                  </motion.div>
-
-                  {/* Animated drawing circle/outline surrounding the item in its distinctive color */}
-                  <svg
-                    className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"
-                    style={{ filter: `drop-shadow(0 0 8px ${bubble.glowColor})` }}
-                  >
-                    <motion.rect
-                      x="1"
-                      y="1"
-                      width="calc(100% - 2px)"
-                      height="calc(100% - 2px)"
-                      rx="16"
-                      ry="16"
-                      fill="none"
-                      stroke={bubble.strokeColor}
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
+            {/* Sequential Icon -> Text Unfolding Chips: appear after rest of slide completes */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-6 min-h-[56px]">
+              {BREAKDOWN_BUBBLES.map((bubble) => {
+                const ChipIcon = bubble.icon;
+                return (
+                  <div key={bubble.label} className="relative flex items-center py-1">
+                    {/* The Unfolding Container: pill container that expands horizontally from the icon */}
+                    <motion.div
+                      initial={{ width: 0, opacity: 0 }}
+                      animate={{ width: "auto", opacity: 1 }}
                       transition={{
-                        delay: bubble.circleDelay,
+                        delay: bubble.iconDelay,
                         duration: 0.65,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                    />
-                  </svg>
-                </div>
-              ))}
+                      className="flex items-center overflow-hidden rounded-full border shadow-xl backdrop-blur-xl bg-[#0b0c14]/94"
+                      style={{
+                        borderColor: bubble.borderColor,
+                        boxShadow: `0 0 16px ${bubble.glowColor}, 0 8px 24px rgba(0,0,0,0.5)`,
+                      }}
+                    >
+                      {/* 1. Graphic Icon: pops in first */}
+                      <motion.div
+                        initial={{ scale: 0, rotate: -30, opacity: 0 }}
+                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                        transition={{
+                          delay: bubble.iconDelay,
+                          duration: 0.4,
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 18,
+                        }}
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${bubble.iconBg} ${bubble.iconColor} ml-1.5 my-1`}
+                      >
+                        <ChipIcon className="w-5 h-5" />
+                      </motion.div>
+
+                      {/* 2. Text Content: slides out smoothly from behind the icon */}
+                      <motion.div
+                        initial={{ opacity: 0, x: -24, filter: "blur(4px)" }}
+                        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                        transition={{
+                          delay: bubble.textDelay,
+                          duration: 0.55,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="flex items-center gap-2.5 pl-2.5 pr-5 py-2 whitespace-nowrap"
+                      >
+                        {/* Status bullet matching the border tone */}
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
+                          style={{ backgroundColor: bubble.dotColor }}
+                        />
+                        <span className="text-[19px] font-medium tracking-tight text-white/95">
+                          {bubble.label}
+                        </span>
+                        <span className="text-[20px] font-bold font-mono text-white ml-0.5">
+                          {bubble.amount}
+                        </span>
+                      </motion.div>
+                    </motion.div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Clean white counter number with subtle neutral glow: anchors immediately on slide entrance */}

@@ -19,7 +19,7 @@ export const StarterTierDetailSlide: React.FC<StarterTierDetailSlideProps> = () 
     { feature: "Architecture decisions", status: false },
     { feature: "Project management", status: false },
     { feature: "CTO-level oversight", status: false },
-    { feature: "Priority Slack · 24/7 SLA", status: false },
+    { feature: "Priority Slack & Support", status: false },
     { feature: "QA Engineers", status: false },
     { feature: "Alim Expert Oversight", status: "2 hrs/wk*" },
     { feature: "Min. Developer Experience", status: "2+ yrs" },

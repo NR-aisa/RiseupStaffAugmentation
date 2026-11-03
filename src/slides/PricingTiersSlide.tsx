@@ -100,7 +100,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
         "Project management focus",
         "Manages up to 15 developers",
         "CTO-level strategic oversight",
-        "24/7 SLA & priority support",
+        "Priority support & fast response",
       ],
     },
   ];
