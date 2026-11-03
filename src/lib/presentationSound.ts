@@ -172,49 +172,66 @@ const playHoverNodeSound = (pitchIndex = 0) => {
 };
 
 /**
- * Deep satisfying crystal bloom chime played when each mind map sub-node appears.
- * Features an organic acoustic ping with an ascending harmonic bloom and soft decay.
+ * Sleek, modern "shuup" aerodynamic whoosh/swoosh cue when each mind map sub-node appears.
+ * Produces an energetic, smooth filtered noise sweep with an airy resonant tail ("shuup").
  */
 const playNodeRevealSound = (nodeIndex = 0) => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
+  const duration = 0.22;
 
-  // Rich chordal pentatonic root notes for ascending reveal sequence: F4, A4, C5, E5
-  const notes = [349.23, 440.0, 523.25, 659.25];
-  const fundamental = notes[Math.abs(Math.round(nodeIndex)) % notes.length];
+  // 1. Aerodynamic "Shuup" filtered noise whoosh
+  const bufferSize = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    // Pinkish smooth noise
+    data[i] = Math.random() * 2 - 1;
+  }
 
-  // 1. Warm sine fundamental with quick attack and resonant decay
-  const osc1 = ctx.createOscillator();
-  const gain1 = ctx.createGain();
-  osc1.type = "sine";
-  osc1.frequency.setValueAtTime(fundamental, now);
-  // Slight warm upward pitch bend
-  osc1.frequency.exponentialRampToValueAtTime(fundamental * 1.015, now + 0.12);
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
 
-  gain1.gain.setValueAtTime(0.0001, now);
-  gain1.gain.exponentialRampToValueAtTime(0.045, now + 0.006);
-  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+  // Bandpass filter sweeping upward then settling: the signature "shuup" envelope
+  const sweepFilter = ctx.createBiquadFilter();
+  sweepFilter.type = "bandpass";
+  // Pitch rises slightly per node: node 0: 600->1800, node 1: 700->2100, etc.
+  const baseFreq = 550 + (nodeIndex % 4) * 120;
+  sweepFilter.frequency.setValueAtTime(baseFreq, now);
+  sweepFilter.frequency.exponentialRampToValueAtTime(baseFreq * 2.8, now + 0.08);
+  sweepFilter.frequency.exponentialRampToValueAtTime(baseFreq * 1.2, now + duration);
+  sweepFilter.Q.setValueAtTime(3.2, now);
 
-  osc1.connect(gain1);
-  gain1.connect(ctx.destination);
-  osc1.start(now);
-  osc1.stop(now + 0.36);
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.0001, now);
+  // Fast swell in 20ms
+  noiseGain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-  // 2. Bright crystal overtone shimmer (2x octave + fifth)
-  const osc2 = ctx.createOscillator();
-  const gain2 = ctx.createGain();
-  osc2.type = "sine";
-  osc2.frequency.setValueAtTime(fundamental * 3, now);
+  noise.connect(sweepFilter);
+  sweepFilter.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+  noise.start(now);
+  noise.stop(now + duration);
 
-  gain2.gain.setValueAtTime(0.0001, now);
-  gain2.gain.exponentialRampToValueAtTime(0.02, now + 0.008);
-  gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+  // 2. Subtle low-frequency breath/body swoosh (sine sweep underneath)
+  const osc = ctx.createOscillator();
+  const oscGain = ctx.createGain();
+  osc.type = "sine";
+  const startPitch = 180 + (nodeIndex % 4) * 30;
+  osc.frequency.setValueAtTime(startPitch, now);
+  osc.frequency.exponentialRampToValueAtTime(startPitch * 2.2, now + 0.07);
+  osc.frequency.exponentialRampToValueAtTime(startPitch * 0.9, now + 0.18);
 
-  osc2.connect(gain2);
-  gain2.connect(ctx.destination);
-  osc2.start(now);
-  osc2.stop(now + 0.23);
+  oscGain.gain.setValueAtTime(0.0001, now);
+  oscGain.gain.exponentialRampToValueAtTime(0.05, now + 0.035);
+  oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+  osc.connect(oscGain);
+  oscGain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.19);
 };
 
 /**
