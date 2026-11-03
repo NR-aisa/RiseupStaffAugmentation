@@ -44,6 +44,8 @@ type Problem = {
   imageFlip?: boolean;
   imageClassName?: string;
   overlayClassName?: string;
+  /** Staged dynamic overlay fade: clear on entrance, softly blends as text emerges */
+  stagedOverlay?: boolean;
 };
 
 const problems: Problem[] = [
@@ -165,6 +167,7 @@ const problems: Problem[] = [
     imageFlip: false,
     imageClassName: "object-right object-cover",
     overlayClassName: "problem-story-overlay-slide2-clarity",
+    stagedOverlay: true,
   },
   {
     eyebrow: "Problem 02 · Technical Debt",
@@ -278,7 +281,14 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
           className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
           style={problem.imageFlip ? { transform: "scaleX(-1)" } : undefined}
         />
-        <div
+        <motion.div
+          initial={problem.stagedOverlay ? { opacity: 0.12 } : { opacity: 1 }}
+          animate={{ opacity: 1 }}
+          transition={
+            problem.stagedOverlay
+              ? { delay: 0.6, duration: 1.2, ease: "easeOut" }
+              : { duration: 0.3 }
+          }
           className={`absolute inset-0 ${problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")}`}
         />
         <SlideHeader />
