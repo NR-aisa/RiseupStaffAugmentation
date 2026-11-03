@@ -440,11 +440,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   Institutional Engineering Matrix
                 </span>
                 <h2 className="text-[26px] font-bold text-white tracking-tight mt-0.5">
-                  Mind Map & Capability Cloud
+                  Execution Architecture & Capabilities
                 </h2>
               </div>
               <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[12px] font-mono text-white/70">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> ZOOM-OUT AUTHORITY
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> INSTITUTIONAL OVERSIGHT
               </div>
             </div>
 

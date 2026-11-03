@@ -234,10 +234,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                           </ul>
                         </div>
 
-                        {/* Interactive Card Action Pill */}
-                        <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-pres-accent font-semibold text-[15px] group-hover:text-white transition-colors">
-                          <span>View Role Details & Vetting</span>
-                          <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform" />
+                        {/* High-Impact Interactive Card Action Pill */}
+                        <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-pres-accent group-hover:text-white transition-colors">
+                          <span className="text-[17px] font-bold tracking-wide">Explore Execution Matrix</span>
+                          <span className="flex items-center justify-center w-8 h-8 rounded-full bg-pres-accent/15 border border-pres-accent/30 group-hover:bg-pres-accent group-hover:text-pres-bg transition-all">
+                            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+                          </span>
                         </div>
                       </motion.div>
                     </TooltipTrigger>
