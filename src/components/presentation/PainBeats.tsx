@@ -223,17 +223,17 @@ function SelectWord({
         verticalAlign: "baseline",
       }}
     >
-      {/* Text layer with animated color inversion to dark obsidian */}
+      {/* Text layer: crisp white text with strong readability against dark background */}
       <motion.span
-        className="relative z-10 inline-block"
-        initial={{ color: "#ffffff" }}
-        animate={{ color: fill ? "#181208" : "#ffffff" }}
+        className="relative z-10 inline-block text-white"
+        initial={{ opacity: 0.9 }}
+        animate={{ opacity: 1 }}
         transition={{ delay: fillDelay, duration: 0.32, ease: presentationEase }}
       >
         {children}
       </motion.span>
 
-      {/* Solid Rich Yellow / Golden Gradient Fill */}
+      {/* Elegant design-tool accent fill: subtle, no muddy text inversion or heavy glow */}
       {fill && (
         <motion.span
           aria-hidden
@@ -241,8 +241,8 @@ function SelectWord({
             position: "absolute",
             inset: "0.03em 0.03em",
             borderRadius: "0.15em",
-            background: "linear-gradient(180deg, #ffe066 0%, #ffcc00 45%, #e6a800 100%)",
-            boxShadow: "0 4px 18px rgba(255, 173, 1, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6)",
+            background: "linear-gradient(180deg, rgba(255, 173, 1, 0.28) 0%, rgba(255, 173, 1, 0.18) 100%)",
+            border: "0.02em solid rgba(255, 173, 1, 0.65)",
             zIndex: 1,
           }}
           initial={{ opacity: 0, scale: 0.96 }}
