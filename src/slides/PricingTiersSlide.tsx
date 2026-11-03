@@ -308,12 +308,13 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
               type="button"
               autoFocus
               onClick={() => setCompareOpen(false)}
-              whileHover={{ y: -4, scale: 1.02 }}
-              transition={{ duration: 0.35, ease: presentationEase }}
-              className="fixed right-8 top-8 z-[210] inline-flex items-center gap-2 rounded-full border border-pres-accent/60 bg-pres-surface/95 px-6 py-3 font-heading text-[17px] font-semibold text-pres-accent hover:bg-pres-accent hover:text-pres-bg hover:shadow-[0_0_30px_rgba(255,173,1,0.35)]"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.25, ease: presentationEase }}
+              className="fixed right-8 top-8 z-[210] inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0e0e14]/90 backdrop-blur-md px-5 py-2 font-heading text-[15px] font-medium text-white/80 hover:text-white hover:border-pres-accent/60 hover:bg-pres-accent/15 transition-all shadow-md"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Back to pricing
+              <ArrowLeft className="h-4 w-4 text-pres-accent" />
+              <span>Back to Plans</span>
             </motion.button>
           </div>,
           document.body
