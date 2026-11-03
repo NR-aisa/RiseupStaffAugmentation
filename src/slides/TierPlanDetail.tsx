@@ -17,6 +17,7 @@ import {
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { presentationEase } from "@/lib/presentationMotion";
+import { presentationSound } from "@/lib/presentationSound";
 import {
   Tooltip,
   TooltipContent,
@@ -64,8 +65,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#38BDF8", // Cyan
         borderClass: "border-[#38BDF8]/60 shadow-[0_0_20px_rgba(56,189,248,0.25)]",
         icon: GitBranch,
-        pos: { x: "18%", y: "14%" },
-        line: { x1: "42%", y1: "42%", x2: "26%", y2: "24%" },
+        pos: { x: "4%", y: "8%" },
+        line: { x1: "42%", y1: "44%", x2: "20%", y2: "22%" },
       },
       {
         id: "n2",
@@ -75,8 +76,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#34D399", // Emerald
         borderClass: "border-[#34D399]/60 shadow-[0_0_20px_rgba(52,211,153,0.25)]",
         icon: Zap,
-        pos: { x: "68%", y: "14%" },
-        line: { x1: "58%", y1: "42%", x2: "74%", y2: "24%" },
+        pos: { x: "68%", y: "8%" },
+        line: { x1: "58%", y1: "44%", x2: "80%", y2: "22%" },
       },
       {
         id: "n3",
@@ -86,8 +87,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#FBBF24", // Amber
         borderClass: "border-[#FBBF24]/60 shadow-[0_0_20px_rgba(251,191,36,0.25)]",
         icon: Users,
-        pos: { x: "12%", y: "68%" },
-        line: { x1: "40%", y1: "58%", x2: "22%", y2: "72%" },
+        pos: { x: "4%", y: "68%" },
+        line: { x1: "42%", y1: "56%", x2: "20%", y2: "74%" },
       },
       {
         id: "n4",
@@ -97,8 +98,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#A78BFA", // Violet
         borderClass: "border-[#A78BFA]/60 shadow-[0_0_20px_rgba(167,139,250,0.25)]",
         icon: Terminal,
-        pos: { x: "66%", y: "68%" },
-        line: { x1: "60%", y1: "58%", x2: "72%", y2: "72%" },
+        pos: { x: "68%", y: "68%" },
+        line: { x1: "58%", y1: "56%", x2: "80%", y2: "74%" },
       },
     ],
   },
@@ -123,8 +124,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#FFAD01", // Gold
         borderClass: "border-[#FFAD01]/80 shadow-[0_0_25px_rgba(255,173,1,0.35)]",
         icon: Layers,
-        pos: { x: "18%", y: "14%" },
-        line: { x1: "42%", y1: "42%", x2: "26%", y2: "24%" },
+        pos: { x: "4%", y: "8%" },
+        line: { x1: "42%", y1: "44%", x2: "20%", y2: "22%" },
       },
       {
         id: "n2",
@@ -134,8 +135,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#38BDF8", // Cyan
         borderClass: "border-[#38BDF8]/65 shadow-[0_0_20px_rgba(56,189,248,0.25)]",
         icon: Server,
-        pos: { x: "68%", y: "14%" },
-        line: { x1: "58%", y1: "42%", x2: "74%", y2: "24%" },
+        pos: { x: "68%", y: "8%" },
+        line: { x1: "58%", y1: "44%", x2: "80%", y2: "22%" },
       },
       {
         id: "n3",
@@ -145,8 +146,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#34D399", // Emerald
         borderClass: "border-[#34D399]/65 shadow-[0_0_20px_rgba(52,211,153,0.25)]",
         icon: Users,
-        pos: { x: "12%", y: "68%" },
-        line: { x1: "40%", y1: "58%", x2: "22%", y2: "72%" },
+        pos: { x: "4%", y: "68%" },
+        line: { x1: "42%", y1: "56%", x2: "20%", y2: "74%" },
       },
       {
         id: "n4",
@@ -156,8 +157,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#F43F5E", // Rose
         borderClass: "border-[#F43F5E]/65 shadow-[0_0_20px_rgba(244,63,94,0.25)]",
         icon: ShieldAlert,
-        pos: { x: "66%", y: "68%" },
-        line: { x1: "60%", y1: "58%", x2: "72%", y2: "72%" },
+        pos: { x: "68%", y: "68%" },
+        line: { x1: "58%", y1: "56%", x2: "80%", y2: "74%" },
       },
     ],
   },
@@ -171,7 +172,7 @@ const TIER_MINDMAP_DATA = [
       accentColor: "#FFAD01",
     },
     valuePitch:
-      "Enterprise leadership on tap. Direct management of up to 15 engineers with 24/7 delivery assurance and technical roadmapping.",
+      "Enterprise leadership on tap. Direct management of up to 15 engineers with dedicated delivery assurance and technical roadmapping.",
     teamDiagram: "Tech Lead + 2 QA Engineers ➔ Manages 15 Devs ➔ Priority Support",
     nodes: [
       {
@@ -182,8 +183,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#FFAD01", // Gold
         borderClass: "border-[#FFAD01]/80 shadow-[0_0_25px_rgba(255,173,1,0.35)]",
         icon: Award,
-        pos: { x: "18%", y: "14%" },
-        line: { x1: "42%", y1: "42%", x2: "26%", y2: "24%" },
+        pos: { x: "4%", y: "8%" },
+        line: { x1: "42%", y1: "44%", x2: "20%", y2: "22%" },
       },
       {
         id: "n2",
@@ -193,8 +194,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#A78BFA", // Violet
         borderClass: "border-[#A78BFA]/65 shadow-[0_0_20px_rgba(167,139,250,0.25)]",
         icon: Users,
-        pos: { x: "68%", y: "14%" },
-        line: { x1: "58%", y1: "42%", x2: "74%", y2: "24%" },
+        pos: { x: "68%", y: "8%" },
+        line: { x1: "58%", y1: "44%", x2: "80%", y2: "22%" },
       },
       {
         id: "n3",
@@ -204,8 +205,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#34D399", // Emerald
         borderClass: "border-[#34D399]/65 shadow-[0_0_20px_rgba(52,211,153,0.25)]",
         icon: Zap,
-        pos: { x: "12%", y: "68%" },
-        line: { x1: "40%", y1: "58%", x2: "22%", y2: "72%" },
+        pos: { x: "4%", y: "68%" },
+        line: { x1: "42%", y1: "56%", x2: "20%", y2: "74%" },
       },
       {
         id: "n4",
@@ -215,8 +216,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#38BDF8", // Cyan
         borderClass: "border-[#38BDF8]/65 shadow-[0_0_20px_rgba(56,189,248,0.25)]",
         icon: Server,
-        pos: { x: "66%", y: "68%" },
-        line: { x1: "60%", y1: "58%", x2: "72%", y2: "72%" },
+        pos: { x: "68%", y: "68%" },
+        line: { x1: "58%", y1: "56%", x2: "80%", y2: "74%" },
       },
     ],
   },
@@ -317,8 +318,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             </div>
 
             {/* Workflow Diagram */}
-            <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 text-[13px] font-mono text-white/80">
-              <span className="text-pres-accent font-bold">Integration:</span> {data.teamDiagram}
+            <div className="p-4 rounded-xl bg-black/50 border border-white/15 text-[15px] font-mono text-white/90">
+              <span className="text-pres-accent font-bold text-[16px]">Workflow:</span> {data.teamDiagram}
             </div>
           </motion.div>
 
@@ -359,7 +360,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               
               {/* Dynamic Connecting SVG Lines from Center to Satellites */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-                {data.nodes.map((node) => (
+                {data.nodes.map((node, nIdx) => (
                   <motion.line
                     key={`line-${node.id}`}
                     x1={node.line.x1}
@@ -367,11 +368,15 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                     x2={node.line.x2}
                     y2={node.line.y2}
                     stroke={node.accent}
-                    strokeWidth="2"
-                    strokeDasharray="4 4"
+                    strokeWidth="2.5"
+                    strokeDasharray="5 5"
                     initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.6 }}
-                    transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+                    animate={{ pathLength: 1, opacity: 0.65 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.7 + nIdx * 0.6,
+                      ease: "easeOut",
+                    }}
                   />
                 ))}
               </svg>
@@ -381,7 +386,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2, type: "spring", stiffness: 220 }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[360px] p-6 rounded-3xl bg-[#13141f] border-2 border-pres-accent shadow-[0_0_40px_rgba(255,173,1,0.35)] text-center"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[350px] p-6 rounded-3xl bg-[#13141f] border-2 border-pres-accent shadow-[0_0_40px_rgba(255,173,1,0.35)] text-center pointer-events-none select-none"
               >
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center text-pres-accent mb-3 shadow-inner">
                   <HubIcon className="w-8 h-8" />
@@ -389,7 +394,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 <div className="text-[12px] font-bold tracking-widest text-pres-accent uppercase mb-1">
                   CORE SPECIALIZATION
                 </div>
-                <h3 className="text-[24px] font-extrabold text-white leading-snug">
+                <h3 className="text-[23px] font-extrabold text-white leading-snug">
                   {data.centerHub.title}
                 </h3>
                 <p className="text-[14px] text-white/70 mt-1 font-medium">
@@ -397,48 +402,57 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </p>
               </motion.div>
 
-              {/* SATELLITE MIND MAP NODES (High-Impact Cloud Tags) */}
+              {/* SATELLITE MIND MAP NODES (Sequenced Branching with Crystal Hover Chimes) */}
               {data.nodes.map((node, nIdx) => {
                 const NodeIcon = node.icon;
+                const nodeDelay = 0.8 + nIdx * 0.6;
                 return (
                   <motion.div
                     key={node.id}
-                    initial={{ opacity: 0, scale: 0.7, y: 15 }}
+                    initial={{ opacity: 0, scale: 0.65, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{
-                      delay: 0.45 + nIdx * 0.15,
+                      delay: nodeDelay,
                       duration: 0.55,
                       type: "spring",
-                      stiffness: 240,
+                      stiffness: 220,
                       damping: 18,
                     }}
+                    onAnimationStart={() => {
+                      // Satisfying subtle tone on node emergence
+                      presentationSound.play("counterTick", nIdx);
+                    }}
+                    onMouseEnter={() => {
+                      // Glass droplet / crystal ping sound on hover
+                      presentationSound.play("hoverNode", nIdx);
+                    }}
                     style={{ left: node.pos.x, top: node.pos.y }}
-                    className={`absolute z-10 w-[310px] p-4 rounded-2xl bg-[#0f1018]/95 backdrop-blur-xl border ${node.borderClass} hover:scale-105 transition-all duration-300`}
+                    className={`absolute z-10 w-[310px] p-4 rounded-2xl bg-[#0f1018]/95 backdrop-blur-xl border ${node.borderClass} hover:scale-105 transition-all duration-300 cursor-pointer shadow-lg`}
                   >
-                    <div className="flex items-center gap-2.5 mb-1.5">
+                    <div className="flex items-center gap-2.5 mb-2">
                       <div
-                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                         style={{
                           backgroundColor: `${node.accent}20`,
                           color: node.accent,
                         }}
                       >
-                        <NodeIcon className="w-4 h-4" />
+                        <NodeIcon className="w-4.5 h-4.5" />
                       </div>
                       <span
-                        className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md"
+                        className="text-[12px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md"
                         style={{
-                          backgroundColor: `${node.accent}15`,
+                          backgroundColor: `${node.accent}20`,
                           color: node.accent,
                         }}
                       >
                         {node.tag}
                       </span>
                     </div>
-                    <h4 className="text-[18px] font-bold text-white leading-snug mb-1">
+                    <h4 className="text-[19px] font-extrabold text-white leading-snug mb-1 tracking-tight">
                       {node.label}
                     </h4>
-                    <p className="text-[13px] text-white/75 leading-relaxed font-normal">
+                    <p className="text-[14px] text-white/80 leading-relaxed font-medium">
                       {node.desc}
                     </p>
                   </motion.div>
