@@ -235,6 +235,22 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const data = TIER_MINDMAP_DATA[index];
   const HubIcon = data.centerHub.icon;
 
+  // Trigger sequential sound cues as each branching sub-topic emerges
+  React.useEffect(() => {
+    const timers: number[] = [];
+    data.nodes.forEach((_, nIdx) => {
+      const delayMs = (0.8 + nIdx * 0.6) * 1000;
+      const t = window.setTimeout(() => {
+        presentationSound.play("nodeReveal", nIdx);
+      }, delayMs);
+      timers.push(t);
+    });
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [index, data.nodes]);
+
   return (
     <ScaledSlide>
       <section className="slide-dark-bg relative h-[1080px] w-[1920px] overflow-hidden font-sans text-pres-text select-none">
@@ -422,18 +438,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       stiffness: 220,
                       damping: 18,
                     }}
-                    onAnimationStart={() => {
-                      // Deep, satisfying crystal bloom sound as each sub-topic branches out
-                      presentationSound.play("nodeReveal", nIdx);
-                    }}
                     whileHover={{
                       scale: 1.05,
                       y: -4,
                       boxShadow: `0 0 35px ${node.accent}66, 0 0 15px ${node.accent}40`,
-                    }}
-                    onMouseEnter={() => {
-                      // Glass droplet crystal ping sound on hover
-                      presentationSound.play("hoverNode", nIdx);
                     }}
                     style={node.pos}
                     className={`group absolute z-10 w-[310px] p-4 rounded-2xl bg-[#0f1018]/95 backdrop-blur-xl border ${node.borderClass} transition-all duration-300 cursor-pointer shadow-lg overflow-hidden`}
