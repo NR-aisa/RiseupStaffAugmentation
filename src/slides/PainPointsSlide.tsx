@@ -163,7 +163,7 @@ const problems: Problem[] = [
     align: "left",
     bare: true,
     imageFlip: false,
-    imageClassName: "brightness-[1.1] contrast-[1.04] scale-[0.92] origin-right translate-x-[60px]",
+    imageClassName: "object-right object-cover",
     overlayClassName: "problem-story-overlay-slide2-clarity",
   },
   {

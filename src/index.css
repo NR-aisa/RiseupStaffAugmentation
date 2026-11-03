@@ -177,15 +177,24 @@
   );
 }
 
-/* Slide 2 clarity overlay: natural soft left vignette for text without crushing the room and engineers */
+/* Slide 2 clarity overlay: natural soft left vignette and all-edge perimeter blend */
 .problem-story-overlay-slide2-clarity {
-  background: linear-gradient(
-    90deg,
-    hsl(var(--pres-bg) / 0.75) 0%,
-    hsl(var(--pres-bg) / 0.50) 35%,
-    hsl(var(--pres-bg) / 0.15) 60%,
-    hsl(var(--pres-bg) / 0.00) 80%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      hsl(var(--pres-bg)) 0%,
+      hsl(var(--pres-bg) / 0.94) 28%,
+      hsl(var(--pres-bg) / 0.55) 48%,
+      hsl(var(--pres-bg) / 0.10) 70%,
+      hsl(var(--pres-bg) / 0.35) 100%
+    ),
+    linear-gradient(
+      180deg,
+      hsl(var(--pres-bg)) 0%,
+      transparent 12%,
+      transparent 86%,
+      hsl(var(--pres-bg)) 100%
+    );
 }
 
 /* Slide 3 clarity overlay: reduced dark vignette opacity across the team and monitors */
