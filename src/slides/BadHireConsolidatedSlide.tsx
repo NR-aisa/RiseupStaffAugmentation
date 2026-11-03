@@ -200,7 +200,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
               {...fadeUp(1.6, 16)}
-              className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[82px]"
+              className="text-[19px] uppercase tracking-[0.22em] font-bold text-white/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] mb-1 ml-[82px]"
             >
               What the money doesn't cover
             </motion.p>
@@ -254,7 +254,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                       </motion.div>
                     </div>
 
-                    {/* Folder card: unfolds/emerges outward from the icon right after landing */}
+                    {/* Folder card: solid high-contrast dark card preventing background bleed */}
                     <motion.div
                       initial={{ opacity: 0, x: -28, scaleX: 0.85 }}
                       animate={{ opacity: 1, x: 0, scaleX: 1 }}
@@ -264,7 +264,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "left center" }}
-                      className="group relative flex-1 px-6 py-5 rounded-2xl bg-[#0e0e14]/92 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
+                      className="group relative flex-1 px-7 py-5 rounded-2xl bg-[#0b0c12]/96 border border-white/15 hover:border-pres-accent/60 backdrop-blur-xl transition-all duration-300 shadow-[0_12px_40px_rgba(0,0,0,0.65)] overflow-hidden"
                     >
                       {/* Emergence light sweep */}
                       <motion.div
@@ -279,10 +279,10 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                       />
 
                       <div className="py-1">
-                        <h3 className="text-[28px] font-bold font-heading text-white leading-snug mb-1.5 flex items-center gap-2">
+                        <h3 className="text-[28px] font-bold font-heading text-white leading-snug mb-1.5 flex items-center gap-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
                           {pt.title}
                         </h3>
-                        <p className="text-[19px] text-pres-text-muted leading-relaxed font-normal">
+                        <p className="text-[19px] text-white/85 leading-relaxed font-normal drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
                           {pt.desc}
                         </p>
                       </div>
