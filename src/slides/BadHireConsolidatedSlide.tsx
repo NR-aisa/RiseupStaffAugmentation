@@ -18,13 +18,13 @@ const UNPRICED_POINTS = [
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
-    dropDelay: 1.35, // 2nd (middle)
+    dropDelay: 1.65, // 2nd (middle)
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
-    dropDelay: 0.6, // 1st (first to drop all the way to the bottom)
+    dropDelay: 1.2, // 1st (first to drop all the way to the bottom)
   },
 ];
 
@@ -36,7 +36,7 @@ const BREAKDOWN_CHIPS = [
 
 // Rolling counter from 0 to 35,000 with satisfying ascending Liquid Marimba drops
 const CounterNumber = ({ target }: { target: number }) => {
-  const spring = useSpring(0, { stiffness: 45, damping: 20 });
+  const spring = useSpring(0, { stiffness: 35, damping: 22 });
   const [displayValue, setDisplayValue] = useState("$0");
   const lastTickThreshold = useRef(0);
   const swellPlayed = useRef(false);
@@ -45,7 +45,7 @@ const CounterNumber = ({ target }: { target: number }) => {
     // Short 250ms delay to let the slide and ambient audio settle before counting
     const timer = setTimeout(() => {
       spring.set(target);
-    }, 280);
+    }, 380);
 
     const unsubscribe = spring.on("change", (latest) => {
       setDisplayValue(`$${Math.round(latest).toLocaleString("en-US")}`);
@@ -108,14 +108,14 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             {/* Clean white counter number with subtle neutral glow */}
             <motion.div
-              {...fadeUp(0.12)}
+              {...fadeUp(0.2, 24)}
               className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
               <CounterNumber target={35000} />
             </motion.div>
 
             <motion.p
-              {...fadeUp(0.22)}
+              {...fadeUp(0.38, 20)}
               className="text-[28px] font-semibold text-white/90 mb-6"
             >
               lost in direct capital on one bad hire
@@ -123,7 +123,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             {/* Micro-cost breakdown pills */}
             <motion.div
-              {...fadeUp(0.3)}
+              {...fadeUp(0.55, 16)}
               className="flex flex-wrap gap-2.5 mb-8"
             >
               {BREAKDOWN_CHIPS.map((chip) => (
@@ -138,7 +138,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             {/* Punchline */}
             <motion.div
-              {...fadeUp(0.4)}
+              {...fadeUp(2.7, 16)}
               className="px-5 py-3 rounded-xl bg-pres-surface/80 border border-white/10 text-[22px] font-heading font-medium text-white/80"
             >
               <span className="text-pres-accent font-bold">And that is only</span> what you can count on a spreadsheet.
@@ -146,12 +146,12 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           </div>
 
           {/* Elegant vertical hairline divider */}
-          <div className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
+          <motion.div {...fadeIn(0.7)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
 
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
-              {...fadeUp(0.45)}
+              {...fadeUp(0.85, 16)}
               className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[72px]"
             >
               What the money doesn't cover

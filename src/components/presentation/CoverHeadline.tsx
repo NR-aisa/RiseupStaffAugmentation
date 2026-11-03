@@ -189,7 +189,7 @@ export const CoverHeadline: React.FC<{
               <LabelDrop
                 tone={labelTone}
                 delay={Math.max(delay, 1.6)}
-                className="ml-[0.45em] mr-[0.1em]"
+                className="ml-[0.35em] mr-[0.1em]"
               >
                 {word}
               </LabelDrop>
