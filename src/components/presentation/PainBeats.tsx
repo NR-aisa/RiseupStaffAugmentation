@@ -318,6 +318,7 @@ function SelectWord({
 // Batch 58 (owner): the tile acts like the reference's — oversized
 // (0.92em) with negative margins so it overlaps its neighbours and
 // sits centred on the cap-height band; hourglass enlarged.
+// Batch 57/82 refined: Event Horizon & Luxury Frosted Amber Tile
 function TileLetter({
   delay,
   symbol,
@@ -329,25 +330,40 @@ function TileLetter({
 }) {
   return (
     <motion.span
-      className="inline-flex items-center justify-center"
+      className="relative inline-flex items-center justify-center overflow-hidden"
       style={{
-        width: "0.92em",
-        height: "0.92em",
-        borderRadius: "0.15em",
+        width: "0.96em",
+        height: "0.96em",
+        borderRadius: "0.18em",
         background:
-          "linear-gradient(135deg, #ffd97a 0%, #ffad01 55%, #dd8f00 100%)",
+          "linear-gradient(135deg, rgba(255, 220, 130, 0.98) 0%, rgba(255, 173, 1, 0.98) 50%, rgba(200, 115, 0, 0.98) 100%)",
+        border: "1.5px solid rgba(255, 240, 180, 0.8)",
         verticalAlign: "-0.1em",
-        margin: "0 -0.05em",
-        boxShadow: "0 14px 32px rgba(0,0,0,0.55)",
+        margin: "0 -0.04em",
+        boxShadow:
+          "0 16px 36px rgba(0,0,0,0.6), 0 0 25px rgba(255, 173, 1, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8)",
       }}
-      initial={{ opacity: 0, scale: 0.7, rotate: -16 }}
-      animate={{ opacity: 1, scale: 1, rotate: -6 }}
-      transition={{ duration: 0.5, delay: delay + 0.35, ease: presentationEase }}
+      initial={{ opacity: 0, scale: 0.6, rotate: -16 }}
+      animate={{ opacity: 1, scale: 1, rotate: -5 }}
+      transition={{ duration: 0.55, delay: delay + 0.35, ease: presentationEase }}
     >
+      {/* Subtle specular glass sheen sweep */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%)",
+        }}
+        initial={{ x: "-100%" }}
+        animate={{ x: "200%" }}
+        transition={{ delay: delay + 0.85, duration: 1.1, ease: "easeInOut" }}
+      />
+
       {symbol === "hourglass" ? (
         <svg
           viewBox="0 0 64 64"
           aria-hidden
+          className="relative z-10"
           style={{ height: "0.56em", width: "0.56em" }}
         >
           <path
@@ -356,12 +372,11 @@ function TileLetter({
           />
         </svg>
       ) : symbol === "person" ? (
-        // Batch 82 (owner: the hourglass tile does not read as hiring):
-        // a person silhouette — head + shoulders — the hire itself.
         <svg
           viewBox="0 0 64 64"
           aria-hidden
-          style={{ height: "0.56em", width: "0.56em" }}
+          className="relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+          style={{ height: "0.58em", width: "0.58em" }}
         >
           <circle cx="32" cy="20" r="11" fill="#1a1206" />
           <path
@@ -371,6 +386,7 @@ function TileLetter({
         </svg>
       ) : (
         <span
+          className="relative z-10"
           style={{
             color: "#1a1206",
             fontWeight: 700,
@@ -385,38 +401,64 @@ function TileLetter({
   );
 }
 
-// Batch 57: object-letter device (same reference) — a letter is
-// replaced by an object that means the word.
-// Batch 58 (owner): the object is a REAL photograph, like the rocket
-// in the reference (first the EHT M87 image; Batch 60: the owner's
-// own black hole image with a transparent background, kept inside
-// its letter space so it never overlaps the h or the l).
+// Event Horizon gravitational singularity in place of the "o" in Sinkhole
 function BlackHoleLetter({ delay }: { delay: number }) {
   return (
     <motion.span
-      className="inline-block"
+      className="relative inline-flex items-center justify-center align-middle"
       style={{
-        // Batch 60 (owner): his own black hole image, pre-cut with a
-        // transparent background, sized to sit INSIDE its letter
-        // space. Batch 61 (owner-approved growth): box 0.86em, ring
-        // ~0.68em; the asset's bright extent (0.409 of box) reaches
-        // 0.352em from centre vs the measured 0.370em to the h/l ink
-        // — still no touch.
-        width: "0.86em",
-        height: "0.86em",
+        width: "0.94em",
+        height: "0.94em",
         verticalAlign: "-0.16em",
-        margin: "0 -0.14em",
+        margin: "0 -0.12em",
       }}
-      initial={{ opacity: 0, scale: 0.6 }}
+      initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.55, delay: delay + 0.35, ease: presentationEase }}
+      transition={{ duration: 0.6, delay: delay + 0.35, ease: presentationEase }}
     >
+      {/* Outer ambient gravitational lensing aura */}
+      <motion.div
+        className="absolute inset-[-12%] rounded-full pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255, 173, 1, 0.40) 0%, rgba(255, 100, 0, 0.20) 45%, transparent 75%)",
+          filter: "blur(6px)",
+        }}
+        animate={{
+          scale: [0.92, 1.14, 0.92],
+          opacity: [0.65, 0.95, 0.65],
+        }}
+        transition={{
+          duration: 3.2,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Luminous spinning accretion disk ring */}
+      <motion.div
+        className="absolute inset-[2%] rounded-full pointer-events-none border border-amber-400/50"
+        style={{
+          boxShadow:
+            "0 0 20px rgba(255, 173, 1, 0.65), inset 0 0 14px rgba(255, 120, 0, 0.55)",
+        }}
+        animate={{
+          rotate: 360,
+        }}
+        transition={{
+          duration: 18,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      />
+
+      {/* Core black hole asset with deep shadow */}
       <img
         src={blackHoleImage}
         alt=""
         aria-hidden
         draggable={false}
-        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        className="relative z-10 w-full h-full object-contain drop-shadow-[0_0_18px_rgba(255,173,1,0.55)]"
       />
     </motion.span>
   );
