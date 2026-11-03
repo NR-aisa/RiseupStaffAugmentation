@@ -7,7 +7,8 @@ export type PresentationSound =
   | "counterTick"
   | "counterSwell"
   | "marimbaDrop"
-  | "hoverNode";
+  | "hoverNode"
+  | "nodeReveal";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -168,6 +169,52 @@ const playHoverNodeSound = (pitchIndex = 0) => {
   gain2.connect(ctx.destination);
   osc2.start(now);
   osc2.stop(now + 0.05);
+};
+
+/**
+ * Deep satisfying crystal bloom chime played when each mind map sub-node appears.
+ * Features an organic acoustic ping with an ascending harmonic bloom and soft decay.
+ */
+const playNodeRevealSound = (nodeIndex = 0) => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // Rich chordal pentatonic root notes for ascending reveal sequence: F4, A4, C5, E5
+  const notes = [349.23, 440.0, 523.25, 659.25];
+  const fundamental = notes[Math.abs(Math.round(nodeIndex)) % notes.length];
+
+  // 1. Warm sine fundamental with quick attack and resonant decay
+  const osc1 = ctx.createOscillator();
+  const gain1 = ctx.createGain();
+  osc1.type = "sine";
+  osc1.frequency.setValueAtTime(fundamental, now);
+  // Slight warm upward pitch bend
+  osc1.frequency.exponentialRampToValueAtTime(fundamental * 1.015, now + 0.12);
+
+  gain1.gain.setValueAtTime(0.0001, now);
+  gain1.gain.exponentialRampToValueAtTime(0.045, now + 0.006);
+  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+  osc1.connect(gain1);
+  gain1.connect(ctx.destination);
+  osc1.start(now);
+  osc1.stop(now + 0.36);
+
+  // 2. Bright crystal overtone shimmer (2x octave + fifth)
+  const osc2 = ctx.createOscillator();
+  const gain2 = ctx.createGain();
+  osc2.type = "sine";
+  osc2.frequency.setValueAtTime(fundamental * 3, now);
+
+  gain2.gain.setValueAtTime(0.0001, now);
+  gain2.gain.exponentialRampToValueAtTime(0.02, now + 0.008);
+  gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+  osc2.connect(gain2);
+  gain2.connect(ctx.destination);
+  osc2.start(now);
+  osc2.stop(now + 0.23);
 };
 
 /**
@@ -382,6 +429,9 @@ export const presentationSound = {
     }
     if (kind === "hoverNode") {
       playHoverNodeSound(param ?? 0);
+    }
+    if (kind === "nodeReveal") {
+      playNodeRevealSound(param ?? 0);
     }
     if (kind === "rocket") {
       playRocketFlightSound();

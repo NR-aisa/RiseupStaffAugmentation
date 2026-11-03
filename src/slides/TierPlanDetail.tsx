@@ -406,7 +406,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </p>
               </motion.div>
 
-              {/* SATELLITE MIND MAP NODES (Sequenced Branching with Crystal Hover Chimes) */}
+              {/* SATELLITE MIND MAP NODES (Sequenced Branching with Crystal Hover Chimes & Ambient Glow) */}
               {data.nodes.map((node, nIdx) => {
                 const NodeIcon = node.icon;
                 const nodeDelay = 0.8 + nIdx * 0.6;
@@ -423,19 +423,31 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       damping: 18,
                     }}
                     onAnimationStart={() => {
-                      // Satisfying subtle tone on node emergence
-                      presentationSound.play("counterTick", nIdx);
+                      // Deep, satisfying crystal bloom sound as each sub-topic branches out
+                      presentationSound.play("nodeReveal", nIdx);
+                    }}
+                    whileHover={{
+                      scale: 1.05,
+                      y: -4,
+                      boxShadow: `0 0 35px ${node.accent}66, 0 0 15px ${node.accent}40`,
                     }}
                     onMouseEnter={() => {
-                      // Glass droplet / crystal ping sound on hover
+                      // Glass droplet crystal ping sound on hover
                       presentationSound.play("hoverNode", nIdx);
                     }}
                     style={node.pos}
-                    className={`absolute z-10 w-[310px] p-4 rounded-2xl bg-[#0f1018]/95 backdrop-blur-xl border ${node.borderClass} hover:scale-105 transition-all duration-300 cursor-pointer shadow-lg`}
+                    className={`group absolute z-10 w-[310px] p-4 rounded-2xl bg-[#0f1018]/95 backdrop-blur-xl border ${node.borderClass} transition-all duration-300 cursor-pointer shadow-lg overflow-hidden`}
                   >
-                    <div className="flex items-center gap-2.5 mb-2">
+                    {/* Ambient Radial Hover Lighting Highlight */}
+                    <div
+                      className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      style={{
+                        background: `radial-gradient(300px circle at top center, ${node.accent}30, transparent 70%)`,
+                      }}
+                    />
+                    <div className="relative z-10 flex items-center gap-2.5 mb-2">
                       <div
-                        className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
                         style={{
                           backgroundColor: `${node.accent}20`,
                           color: node.accent,
@@ -453,10 +465,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         {node.tag}
                       </span>
                     </div>
-                    <h4 className="text-[19px] font-extrabold text-white leading-snug mb-1 tracking-tight">
+                    <h4 className="relative z-10 text-[19px] font-extrabold text-white leading-snug mb-1 tracking-tight group-hover:text-white">
                       {node.label}
                     </h4>
-                    <p className="text-[14px] text-white/80 leading-relaxed font-medium">
+                    <p className="relative z-10 text-[14px] text-white/80 leading-relaxed font-medium">
                       {node.desc}
                     </p>
                   </motion.div>
