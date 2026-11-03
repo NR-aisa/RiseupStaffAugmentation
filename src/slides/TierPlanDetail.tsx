@@ -300,11 +300,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const leftBranches = data.branches.filter((b) => b.side === "left");
   const rightBranches = data.branches.filter((b) => b.side === "right");
 
-  // Trigger sequential user "shuup" sounds as branches emerge
+  // Trigger sequential user "shuup" sounds as branches emerge (calm pacing)
   React.useEffect(() => {
     const timers: number[] = [];
     data.branches.forEach((_, bIdx) => {
-      const delayMs = (0.7 + bIdx * 0.45) * 1000;
+      const delayMs = (0.9 + bIdx * 0.75) * 1000;
       const t = window.setTimeout(() => {
         presentationSound.play("nodeReveal", bIdx);
       }, delayMs);
@@ -466,7 +466,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 0.45, ease: "easeOut" }}
+                  transition={{ duration: 0.65, delay: 0.65, ease: "easeOut" }}
                 />
                 {/* Center to Left Branch 2 */}
                 <motion.path
@@ -477,7 +477,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 0.9, ease: "easeOut" }}
+                  transition={{ duration: 0.65, delay: 1.4, ease: "easeOut" }}
                 />
 
                 {/* Center to Right Branch 1 */}
@@ -489,7 +489,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 1.35, ease: "easeOut" }}
+                  transition={{ duration: 0.65, delay: 2.15, ease: "easeOut" }}
                 />
                 {/* Center to Right Branch 2 */}
                 <motion.path
@@ -500,7 +500,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 1.8, ease: "easeOut" }}
+                  transition={{ duration: 0.65, delay: 2.9, ease: "easeOut" }}
                 />
               </svg>
 
@@ -508,7 +508,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
                 {leftBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
-                  const delay = 0.55 + bIdx * 0.45;
+                  // Sequential pacing: Branch 0 at 0.8s, Branch 1 at 1.55s
+                  const delay = 0.8 + bIdx * 0.75;
                   return (
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* amCharts Tag Cloud Clusters: Weighted typography */}
@@ -522,9 +523,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{
-                                delay: delay + 0.12 + tIdx * 0.08,
-                                duration: 0.4,
+                                delay: delay + 0.18 + tIdx * 0.1,
+                                duration: 0.5,
                                 type: "spring",
+                                stiffness: 200,
                               }}
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
@@ -557,10 +559,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         transition={{
                           delay,
-                          duration: 0.5,
+                          duration: 0.65,
                           type: "spring",
-                          stiffness: 240,
-                          damping: 18,
+                          stiffness: 180,
+                          damping: 20,
                         }}
                         whileHover={{
                           scale: 1.04,
@@ -601,7 +603,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <motion.div
                 initial={{ scale: 0.75, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.15, type: "spring", stiffness: 240 }}
+                transition={{ duration: 0.65, delay: 0.2, type: "spring", stiffness: 200 }}
                 whileHover={{ scale: 1.03 }}
                 className="z-20 w-[305px] py-7 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none"
               >
@@ -623,7 +625,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
                 {rightBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
-                  const delay = 1.35 + bIdx * 0.45;
+                  // Sequential pacing: Branch 2 at 2.3s, Branch 3 at 3.05s
+                  const delay = 2.3 + bIdx * 0.75;
                   return (
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
@@ -632,10 +635,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         transition={{
                           delay,
-                          duration: 0.5,
+                          duration: 0.65,
                           type: "spring",
-                          stiffness: 240,
-                          damping: 18,
+                          stiffness: 180,
+                          damping: 20,
                         }}
                         whileHover={{
                           scale: 1.04,
@@ -679,9 +682,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{
-                                delay: delay + 0.12 + tIdx * 0.08,
-                                duration: 0.4,
+                                delay: delay + 0.18 + tIdx * 0.1,
+                                duration: 0.5,
                                 type: "spring",
+                                stiffness: 200,
                               }}
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
