@@ -29,8 +29,11 @@ const UNPRICED_POINTS = [
 ];
 
 // Sequential Icon-to-Text expansion chips:
-// Appear AFTER the entire slide's other animations have fully settled (Right cards land by ~3.8s, punchline at 4.4s).
-// Timeline begins at 5.0s with clear, comfortable time gaps between each item.
+// Choreography:
+// 1. Icon appears first with smooth spring pop
+// 2. Clear deliberate time gap
+// 3. Text & capsule unfold gracefully from behind the icon
+// Fixed container height (min-h-[120px]) ensures ZERO pushing/shifting of the $35,000 counter.
 const BREAKDOWN_BUBBLES = [
   {
     icon: Banknote,
@@ -41,8 +44,9 @@ const BREAKDOWN_BUBBLES = [
     iconBg: "bg-white/10",
     iconColor: "text-white",
     dotColor: "#FFFFFF",
-    iconDelay: 5.0,
-    textDelay: 5.38,
+    iconDelay: 4.8,
+    unfoldDelay: 5.4, // 600ms gap after icon appears
+    textDelay: 5.65,
   },
   {
     icon: SearchCheck,
@@ -53,8 +57,9 @@ const BREAKDOWN_BUBBLES = [
     iconBg: "bg-[#FFAD01]/15",
     iconColor: "text-[#FFAD01]",
     dotColor: "#FFAD01",
-    iconDelay: 6.1,
-    textDelay: 6.48,
+    iconDelay: 6.5,
+    unfoldDelay: 7.1, // 600ms gap after icon appears
+    textDelay: 7.35,
   },
   {
     icon: RotateCcw,
@@ -65,8 +70,9 @@ const BREAKDOWN_BUBBLES = [
     iconBg: "bg-slate-400/15",
     iconColor: "text-slate-300",
     dotColor: "#CBD5E1",
-    iconDelay: 7.2,
-    textDelay: 7.58,
+    iconDelay: 8.2,
+    unfoldDelay: 8.8, // 600ms gap after icon appears
+    textDelay: 9.05,
   },
 ];
 
@@ -161,53 +167,45 @@ export const BadHireConsolidatedSlide: React.FC = () => {
         <div className="relative z-10 h-full flex items-center px-[100px] pt-[40px]">
           {/* Left Column: The Quantifiable $35,000 Sunk Capital */}
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
-            {/* Sequential Icon -> Text Unfolding Chips: appear after rest of slide completes */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-6 min-h-[56px]">
+            {/* Sequential Icon -> Time Gap -> Text Unfolding Chips:
+                Fixed 2-row layout with min-h-[124px] prevents ANY downward pushing on $35,000 */}
+            <div className="flex flex-wrap content-start items-center gap-x-3.5 gap-y-3 mb-6 h-[124px] w-full">
               {BREAKDOWN_BUBBLES.map((bubble) => {
                 const ChipIcon = bubble.icon;
                 return (
-                  <div key={bubble.label} className="relative flex items-center py-1">
-                    {/* The Unfolding Container: pill container that expands horizontally from the icon */}
+                  <div key={bubble.label} className="relative flex items-center h-[52px]">
+                    {/* The Unfolding Container: pill container holding icon and sliding text */}
                     <motion.div
-                      initial={{ width: 0, opacity: 0 }}
-                      animate={{ width: "auto", opacity: 1 }}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
                       transition={{
                         delay: bubble.iconDelay,
-                        duration: 0.65,
-                        ease: [0.16, 1, 0.3, 1],
+                        duration: 0.45,
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 18,
                       }}
-                      className="flex items-center overflow-hidden rounded-full border shadow-xl backdrop-blur-xl bg-[#0b0c14]/94"
+                      className="flex items-center overflow-hidden rounded-full border shadow-xl backdrop-blur-xl bg-[#0b0c14]/94 h-[50px]"
                       style={{
                         borderColor: bubble.borderColor,
                         boxShadow: `0 0 16px ${bubble.glowColor}, 0 8px 24px rgba(0,0,0,0.5)`,
                       }}
                     >
-                      {/* 1. Graphic Icon: pops in first */}
-                      <motion.div
-                        initial={{ scale: 0, rotate: -30, opacity: 0 }}
-                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                        transition={{
-                          delay: bubble.iconDelay,
-                          duration: 0.4,
-                          type: "spring",
-                          stiffness: 260,
-                          damping: 18,
-                        }}
-                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${bubble.iconBg} ${bubble.iconColor} ml-1.5 my-1`}
-                      >
+                      {/* 1. Graphic Icon: presents first */}
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${bubble.iconBg} ${bubble.iconColor} ml-1 my-1`}>
                         <ChipIcon className="w-5 h-5" />
-                      </motion.div>
+                      </div>
 
-                      {/* 2. Text Content: slides out smoothly from behind the icon */}
+                      {/* 2. Text Content: unfolds smoothly from behind the icon after a deliberate time gap */}
                       <motion.div
-                        initial={{ opacity: 0, x: -24, filter: "blur(4px)" }}
-                        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                        initial={{ maxWidth: 0, opacity: 0, x: -16, filter: "blur(4px)" }}
+                        animate={{ maxWidth: "320px", opacity: 1, x: 0, filter: "blur(0px)" }}
                         transition={{
-                          delay: bubble.textDelay,
-                          duration: 0.55,
+                          delay: bubble.unfoldDelay,
+                          duration: 0.65,
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="flex items-center gap-2.5 pl-2.5 pr-5 py-2 whitespace-nowrap"
+                        className="flex items-center gap-2.5 pl-2 pr-5 py-2 whitespace-nowrap overflow-hidden"
                       >
                         {/* Status bullet matching the border tone */}
                         <span
@@ -227,7 +225,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
               })}
             </div>
 
-            {/* Clean white counter number with subtle neutral glow: anchors immediately on slide entrance */}
+            {/* Clean white counter number with subtle neutral glow: position is permanently locked and stable */}
             <motion.div
               {...fadeUp(0.2, 24)}
               className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
