@@ -242,7 +242,7 @@ function SelectWord({
             inset: "0.03em 0.03em",
             borderRadius: "0.15em",
             background: "linear-gradient(180deg, #ffe066 0%, #ffcc00 45%, #e6a800 100%)",
-            boxShadow: "0 4px 18px rgba(255, 173, 1, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6)",
+            boxShadow: "0 2px 8px rgba(255, 173, 1, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.5)",
             zIndex: 1,
           }}
           initial={{ opacity: 0, scale: 0.96 }}
