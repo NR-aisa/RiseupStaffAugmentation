@@ -183,16 +183,16 @@
     linear-gradient(
       90deg,
       hsl(var(--pres-bg)) 0%,
-      hsl(var(--pres-bg) / 0.94) 28%,
-      hsl(var(--pres-bg) / 0.55) 48%,
-      hsl(var(--pres-bg) / 0.10) 70%,
-      hsl(var(--pres-bg) / 0.35) 100%
+      hsl(var(--pres-bg) / 0.95) 28%,
+      hsl(var(--pres-bg) / 0.60) 48%,
+      hsl(var(--pres-bg) / 0.15) 70%,
+      hsl(var(--pres-bg) / 0.25) 100%
     ),
     linear-gradient(
       180deg,
       hsl(var(--pres-bg)) 0%,
-      transparent 12%,
-      transparent 86%,
+      transparent 8%,
+      transparent 90%,
       hsl(var(--pres-bg)) 100%
     );
 }
