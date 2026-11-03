@@ -12,19 +12,19 @@ const UNPRICED_POINTS = [
     icon: Clock,
     title: "Customers who stop waiting.",
     desc: "Lost pipeline, missed ship dates, and early churn you can't reverse.",
-    dropDelay: 2.7, // 3rd (last to drop, fills top)
+    dropDelay: 3.4, // 3rd (last to drop, fills top)
   },
   {
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
-    dropDelay: 2.25, // 2nd (middle)
+    dropDelay: 2.65, // 2nd (middle)
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
-    dropDelay: 1.8, // 1st (first to drop all the way to the bottom)
+    dropDelay: 1.9, // 1st (first to drop all the way to the bottom)
   },
 ];
 
@@ -138,7 +138,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             {/* Punchline */}
             <motion.div
-              {...fadeUp(3.3, 16)}
+              {...fadeUp(4.2, 16)}
               className="px-5 py-3 rounded-xl bg-pres-surface/80 border border-white/10 text-[22px] font-heading font-medium text-white/80"
             >
               <span className="text-pres-accent font-bold">And that is only</span> what you can count on a spreadsheet.
@@ -146,12 +146,12 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           </div>
 
           {/* Elegant vertical hairline divider */}
-          <motion.div {...fadeIn(1.5)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
+          <motion.div {...fadeIn(1.6)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
 
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
-              {...fadeUp(1.6, 16)}
+              {...fadeUp(1.7, 16)}
               className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[72px]"
             >
               What the money doesn't cover
@@ -160,13 +160,13 @@ export const BadHireConsolidatedSlide: React.FC = () => {
             <div className="relative flex flex-col gap-5">
               {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
               <motion.div
-                {...fadeIn(1.6)}
+                {...fadeIn(1.7)}
                 className="absolute left-[26px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
               />
 
               {UNPRICED_POINTS.map((pt, i) => {
                 const Icon = pt.icon;
-                const landTime = pt.dropDelay + 0.42; // Moment icon finishes dropping onto its station
+                const landTime = pt.dropDelay + 0.55; // Moment icon finishes dropping onto its station
                 // Distance to drop along the line (drops from the top of the timeline downwards)
                 const dropDistance = -80 - i * 45;
 
@@ -179,7 +179,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: [0, 0.8, 0], scale: [0.6, 1.4, 1.8] }}
                         transition={{
-                          duration: 0.65,
+                          duration: 0.75,
                           delay: landTime,
                           ease: "easeOut",
                         }}
@@ -193,12 +193,12 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         transition={{
                           y: {
                             type: "spring",
-                            stiffness: 260,
-                            damping: 18,
+                            stiffness: 170,
+                            damping: 20,
                             delay: pt.dropDelay,
                           },
-                          opacity: { duration: 0.2, delay: pt.dropDelay },
-                          scale: { duration: 0.35, delay: pt.dropDelay },
+                          opacity: { duration: 0.28, delay: pt.dropDelay },
+                          scale: { duration: 0.45, delay: pt.dropDelay },
                         }}
                         className="w-full h-full rounded-full bg-[#12131a] border border-pres-accent/60 flex items-center justify-center text-pres-accent shadow-[0_0_24px_rgba(255,173,1,0.35)]"
                       >
@@ -208,11 +208,11 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
                     {/* Folder card: unfolds/emerges outward from the icon right after landing */}
                     <motion.div
-                      initial={{ opacity: 0, x: -32, scaleX: 0.82 }}
+                      initial={{ opacity: 0, x: -28, scaleX: 0.85 }}
                       animate={{ opacity: 1, x: 0, scaleX: 1 }}
                       transition={{
-                        duration: 0.5,
-                        delay: landTime + 0.05,
+                        duration: 0.65,
+                        delay: landTime + 0.08,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "left center" }}
@@ -223,8 +223,8 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         initial={{ x: "-100%", opacity: 0.6 }}
                         animate={{ x: "100%", opacity: 0 }}
                         transition={{
-                          duration: 0.7,
-                          delay: landTime + 0.1,
+                          duration: 0.85,
+                          delay: landTime + 0.12,
                           ease: "easeOut",
                         }}
                         className="absolute inset-0 bg-gradient-to-r from-transparent via-pres-accent/20 to-transparent pointer-events-none"
