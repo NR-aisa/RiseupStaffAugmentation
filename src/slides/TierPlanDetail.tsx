@@ -459,60 +459,60 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               >
                 {/* Center to Left Branch 1 */}
                 <motion.path
-                  d="M 430 358 C 400 358, 395 240, 368 240"
+                  d="M 410 358 C 385 358, 380 230, 360 230"
                   stroke="#38BDF8"
-                  strokeWidth="4"
+                  strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.9 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
                   transition={{ duration: 0.5, delay: 0.45, ease: "easeOut" }}
                 />
                 {/* Center to Left Branch 2 */}
                 <motion.path
-                  d="M 430 358 C 400 358, 395 560, 368 560"
+                  d="M 410 358 C 385 358, 380 570, 360 570"
                   stroke="#A78BFA"
-                  strokeWidth="4"
+                  strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.9 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
                   transition={{ duration: 0.5, delay: 0.9, ease: "easeOut" }}
                 />
 
                 {/* Center to Right Branch 1 */}
                 <motion.path
-                  d="M 720 358 C 750 358, 755 160, 782 160"
+                  d="M 740 358 C 765 358, 770 150, 790 150"
                   stroke="#34D399"
-                  strokeWidth="4"
+                  strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.9 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
                   transition={{ duration: 0.5, delay: 1.35, ease: "easeOut" }}
                 />
                 {/* Center to Right Branch 2 */}
                 <motion.path
-                  d="M 720 358 C 750 358, 755 480, 782 480"
+                  d="M 740 358 C 765 358, 770 490, 790 490"
                   stroke="#FBBF24"
-                  strokeWidth="4"
+                  strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.9 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
                   transition={{ duration: 0.5, delay: 1.8, ease: "easeOut" }}
                 />
               </svg>
 
               {/* LEFT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
-              <div className="w-[370px] flex flex-col justify-between h-[470px] z-10">
+              <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
                 {leftBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
                   const delay = 0.55 + bIdx * 0.45;
                   return (
-                    <div key={branch.id} className="relative flex flex-col gap-2.5">
+                    <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* amCharts Tag Cloud Clusters: Weighted typography */}
-                      <div className="flex flex-wrap items-center gap-2 max-w-[340px]">
+                      <div className="flex flex-wrap items-center gap-2 max-w-[360px]">
                         {branch.cloudTags.map((tag, tIdx) => {
                           const isHero = tag.weight === "hero";
                           const isPrimary = tag.weight === "primary";
@@ -529,18 +529,18 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
-                                  ? "px-3.5 py-1.5 rounded-xl font-heading text-[18px] font-black text-white shadow-md border"
+                                  ? "px-4 py-1.5 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3 py-1 rounded-lg text-[13px] font-bold text-white/90 border border-white/10 bg-white/[0.05]"
-                                  : "px-2.5 py-0.5 rounded-md text-[11px] font-mono text-white/60 bg-black/40 border border-white/5"
+                                  ? "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/95 border border-white/15 bg-white/[0.08]"
+                                  : "px-3 py-1 rounded-lg text-[12px] font-mono font-medium text-white/70 bg-black/50 border border-white/10"
                               }`}
                               style={
                                 isHero
                                   ? {
-                                      backgroundColor: `${branch.color}25`,
-                                      borderColor: `${branch.color}80`,
+                                      backgroundColor: `${branch.color}30`,
+                                      borderColor: `${branch.color}90`,
                                       color: "#ffffff",
-                                      boxShadow: `0 0 15px ${branch.color}35`,
+                                      boxShadow: `0 0 18px ${branch.color}45`,
                                     }
                                   : {}
                               }
@@ -551,7 +551,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         })}
                       </div>
 
-                      {/* Main Branch Pillar Capsule */}
+                      {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
                         initial={{ opacity: 0, scale: 0.8, x: 30 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -563,27 +563,30 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           damping: 18,
                         }}
                         whileHover={{
-                          scale: 1.03,
-                          boxShadow: `0 0 25px ${branch.color}50`,
+                          scale: 1.04,
+                          boxShadow: `0 0 35px ${branch.color}60`,
                         }}
-                        className="group relative self-end w-[260px] px-4 py-2.5 rounded-2xl bg-[#0e1019] border-2 cursor-pointer transition-all duration-300 shadow-md"
-                        style={{ borderColor: branch.color }}
+                        className="group relative self-end w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
+                        style={{
+                          borderColor: branch.color,
+                          boxShadow: `0 0 20px ${branch.color}25`,
+                        }}
                       >
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-3.5">
                           <div
-                            className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: `${branch.color}25`, color: branch.color }}
+                            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-md"
+                            style={{ backgroundColor: `${branch.color}25`, color: branch.color, border: `1px solid ${branch.color}50` }}
                           >
-                            <BranchIcon className="w-4 h-4" />
+                            <BranchIcon className="w-5 h-5 stroke-[2.2]" />
                           </div>
                           <div>
                             <div
-                              className="text-[10px] font-black uppercase tracking-wider"
+                              className="text-[11px] font-black uppercase tracking-wider mb-0.5"
                               style={{ color: branch.color }}
                             >
                               {branch.tag}
                             </div>
-                            <div className="text-[15px] font-black text-white leading-tight">
+                            <div className="text-[17px] font-black text-white leading-tight tracking-tight">
                               {branch.headline}
                             </div>
                           </div>
@@ -600,30 +603,30 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.55, delay: 0.15, type: "spring", stiffness: 240 }}
                 whileHover={{ scale: 1.03 }}
-                className="z-20 w-[290px] py-6 px-5 rounded-[28px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_45px_rgba(255,173,1,0.45)] border-2 border-yellow-200 cursor-pointer select-none"
+                className="z-20 w-[305px] py-7 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none"
               >
-                <div className="w-12 h-12 mx-auto rounded-2xl bg-black/15 flex items-center justify-center text-black mb-2 shadow-inner">
-                  <HubIcon className="w-7 h-7 stroke-[2.5]" />
+                <div className="w-13 h-13 mx-auto rounded-2xl bg-black/15 flex items-center justify-center text-black mb-2.5 shadow-inner">
+                  <HubIcon className="w-8 h-8 stroke-[2.5]" />
                 </div>
                 <div className="text-[11px] font-black tracking-widest text-black/80 uppercase mb-0.5">
                   CORE OUTCOME
                 </div>
-                <h3 className="text-[21px] font-black text-black leading-tight">
+                <h3 className="text-[22px] font-black text-black leading-tight">
                   {data.centerTransformation}
                 </h3>
-                <p className="text-[12px] text-black/85 mt-1 font-extrabold">
+                <p className="text-[13px] text-black/90 mt-1.5 font-black">
                   {data.centerSubtitle}
                 </p>
               </motion.div>
 
               {/* RIGHT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
-              <div className="w-[370px] flex flex-col justify-between h-[470px] z-10">
+              <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
                 {rightBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
                   const delay = 1.35 + bIdx * 0.45;
                   return (
-                    <div key={branch.id} className="relative flex flex-col gap-2.5">
-                      {/* Main Branch Pillar Capsule */}
+                    <div key={branch.id} className="relative flex flex-col gap-3">
+                      {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
                         initial={{ opacity: 0, scale: 0.8, x: -30 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -635,27 +638,30 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           damping: 18,
                         }}
                         whileHover={{
-                          scale: 1.03,
-                          boxShadow: `0 0 25px ${branch.color}50`,
+                          scale: 1.04,
+                          boxShadow: `0 0 35px ${branch.color}60`,
                         }}
-                        className="group relative self-start w-[260px] px-4 py-2.5 rounded-2xl bg-[#0e1019] border-2 cursor-pointer transition-all duration-300 shadow-md"
-                        style={{ borderColor: branch.color }}
+                        className="group relative self-start w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
+                        style={{
+                          borderColor: branch.color,
+                          boxShadow: `0 0 20px ${branch.color}25`,
+                        }}
                       >
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-3.5">
                           <div
-                            className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: `${branch.color}25`, color: branch.color }}
+                            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-md"
+                            style={{ backgroundColor: `${branch.color}25`, color: branch.color, border: `1px solid ${branch.color}50` }}
                           >
-                            <BranchIcon className="w-4 h-4" />
+                            <BranchIcon className="w-5 h-5 stroke-[2.2]" />
                           </div>
                           <div>
                             <div
-                              className="text-[10px] font-black uppercase tracking-wider"
+                              className="text-[11px] font-black uppercase tracking-wider mb-0.5"
                               style={{ color: branch.color }}
                             >
                               {branch.tag}
                             </div>
-                            <div className="text-[15px] font-black text-white leading-tight">
+                            <div className="text-[17px] font-black text-white leading-tight tracking-tight">
                               {branch.headline}
                             </div>
                           </div>
@@ -663,7 +669,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       </motion.div>
 
                       {/* amCharts Tag Cloud Clusters: Weighted typography */}
-                      <div className="flex flex-wrap items-center gap-2 max-w-[340px] justify-end self-end">
+                      <div className="flex flex-wrap items-center gap-2 max-w-[360px] justify-end self-end">
                         {branch.cloudTags.map((tag, tIdx) => {
                           const isHero = tag.weight === "hero";
                           const isPrimary = tag.weight === "primary";
@@ -680,18 +686,18 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
-                                  ? "px-3.5 py-1.5 rounded-xl font-heading text-[18px] font-black text-white shadow-md border"
+                                  ? "px-4 py-1.5 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3 py-1 rounded-lg text-[13px] font-bold text-white/90 border border-white/10 bg-white/[0.05]"
-                                  : "px-2.5 py-0.5 rounded-md text-[11px] font-mono text-white/60 bg-black/40 border border-white/5"
+                                  ? "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/95 border border-white/15 bg-white/[0.08]"
+                                  : "px-3 py-1 rounded-lg text-[12px] font-mono font-medium text-white/70 bg-black/50 border border-white/10"
                               }`}
                               style={
                                 isHero
                                   ? {
-                                      backgroundColor: `${branch.color}25`,
-                                      borderColor: `${branch.color}80`,
+                                      backgroundColor: `${branch.color}30`,
+                                      borderColor: `${branch.color}90`,
                                       color: "#ffffff",
-                                      boxShadow: `0 0 15px ${branch.color}35`,
+                                      boxShadow: `0 0 18px ${branch.color}45`,
                                     }
                                   : {}
                               }
