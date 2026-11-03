@@ -234,6 +234,27 @@
 }
 
 /* FB-15: subtle dot texture for tier cards (DesignModo reference) */
+
+/* Slide 5 atmospheric blend overlay: seamless perimeter fade matching design reference */
+.problem-story-overlay-slide5-blend {
+  background:
+    linear-gradient(
+      90deg,
+      hsl(var(--pres-bg) / 0.95) 0%,
+      hsl(var(--pres-bg) / 0.88) 32%,
+      hsl(var(--pres-bg) / 0.60) 55%,
+      hsl(var(--pres-bg) / 0.35) 75%,
+      hsl(var(--pres-bg) / 0.70) 100%
+    ),
+    linear-gradient(
+      180deg,
+      hsl(var(--pres-bg) / 0.92) 0%,
+      transparent 12%,
+      transparent 82%,
+      hsl(var(--pres-bg) / 0.95) 100%
+    );
+}
+
 .tier-card-dots {
   background-image: radial-gradient(hsl(var(--pres-text) / 0.08) 1.2px, transparent 1.3px);
   background-size: 22px 22px;

@@ -80,17 +80,30 @@ export const BadHireConsolidatedSlide: React.FC = () => {
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
         {/* Background photo & balanced cinematic layering */}
         <motion.img
-          {...fadeIn(0)}
+          initial={{ opacity: 0.85, scale: 1.02 }}
+          animate={{ opacity: 0.38, scale: 1 }}
+          transition={{ duration: 1.8, ease: "easeOut" }}
           src={slide5CostImage}
-          alt="Exhausted founder surrounded by financial invoices and calculator at night"
+          alt="Late-night office desk with cash, calculator, and dual monitors"
           width={1920}
           height={1088}
           loading="eager"
-          className="absolute inset-0 w-full h-full object-cover opacity-65"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        {/* Soft edge fade: keep left dark for metrics while letting the founder and desk documents show naturally */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />
+
+        {/* Seamless blend overlay (darkening + edge vignette) */}
+        <div className="absolute inset-0 problem-story-overlay-slide5-blend pointer-events-none" />
+
+        {/* Reference UI micro-dot mesh texture across the slide canvas */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(rgba(255, 173, 1, 0.12) 1.2px, transparent 1.6px)",
+            backgroundSize: "16px 16px",
+            WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 50%, black 35%, transparent 85%)",
+            maskImage: "radial-gradient(ellipse 90% 80% at 50% 50%, black 35%, transparent 85%)",
+          }}
+        />
         <SlideHeader />
 
         {/* Ambient neutral radial glow behind the money metric */}
@@ -152,7 +165,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
               {...fadeUp(1.7, 16)}
-              className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[72px]"
+              className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[82px]"
             >
               What the money doesn't cover
             </motion.p>
@@ -161,7 +174,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
               {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
               <motion.div
                 {...fadeIn(1.7)}
-                className="absolute left-[26px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
+                className="absolute left-[30px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
               />
 
               {UNPRICED_POINTS.map((pt, i) => {
@@ -173,7 +186,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                 return (
                   <div key={pt.title} className="relative flex items-center gap-5">
                     {/* Icon container: drops down along the line track */}
-                    <div className="relative z-10 w-[54px] h-[54px] shrink-0">
+                    <div className="relative z-10 w-[62px] h-[62px] shrink-0">
                       {/* Landing shockwave pulse */}
                       <motion.div
                         initial={{ opacity: 0, scale: 0.5 }}
@@ -202,7 +215,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         }}
                         className="w-full h-full rounded-full bg-[#12131a] border border-pres-accent/60 flex items-center justify-center text-pres-accent shadow-[0_0_24px_rgba(255,173,1,0.35)]"
                       >
-                        <Icon className="w-6 h-6" />
+                        <Icon className="w-7 h-7" />
                       </motion.div>
                     </div>
 
@@ -216,7 +229,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "left center" }}
-                      className="group relative flex-1 p-5 rounded-2xl bg-[#0e0e14]/90 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
+                      className="group relative flex-1 px-6 py-5 rounded-2xl bg-[#0e0e14]/92 border border-white/10 hover:border-pres-accent/50 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
                     >
                       {/* Emergence light sweep */}
                       <motion.div
@@ -230,11 +243,11 @@ export const BadHireConsolidatedSlide: React.FC = () => {
                         className="absolute inset-0 bg-gradient-to-r from-transparent via-pres-accent/20 to-transparent pointer-events-none"
                       />
 
-                      <div>
-                        <h3 className="text-[25px] font-bold font-heading text-white leading-tight mb-1 flex items-center gap-2">
+                      <div className="py-1">
+                        <h3 className="text-[28px] font-bold font-heading text-white leading-snug mb-1.5 flex items-center gap-2">
                           {pt.title}
                         </h3>
-                        <p className="text-[17px] text-pres-text-muted leading-relaxed">
+                        <p className="text-[19px] text-pres-text-muted leading-relaxed font-normal">
                           {pt.desc}
                         </p>
                       </div>
