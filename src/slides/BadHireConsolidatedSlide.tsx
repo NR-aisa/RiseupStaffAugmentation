@@ -32,23 +32,29 @@ const BREAKDOWN_BUBBLES = [
   {
     label: "3 mo sunk salary",
     amount: "~$24k",
-    ringClass: "border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.22)]",
-    dotClass: "bg-white",
-    delay: 2.0, // Appears after $35,000 finishes counting
+    strokeColor: "#FFFFFF",
+    glowColor: "rgba(255, 255, 255, 0.45)",
+    dotColor: "#FFFFFF",
+    textDelay: 2.1,
+    circleDelay: 2.35,
   },
   {
     label: "Recruiting & vetting",
     amount: "~$5k",
-    ringClass: "border-[#FFAD01]/75 shadow-[0_0_20px_rgba(255,173,1,0.25)]",
-    dotClass: "bg-[#FFAD01]",
-    delay: 2.7, // Appears next with distinct yellow effect
+    strokeColor: "#FFAD01",
+    glowColor: "rgba(255, 173, 1, 0.45)",
+    dotColor: "#FFAD01",
+    textDelay: 2.85,
+    circleDelay: 3.1,
   },
   {
     label: "Severance & restart",
     amount: "~$6k",
-    ringClass: "border-slate-300/50 shadow-[0_0_20px_rgba(203,213,225,0.20)]",
-    dotClass: "bg-slate-300",
-    delay: 3.4, // Appears next with light grey/slate effect
+    strokeColor: "#94A3B8",
+    glowColor: "rgba(148, 163, 184, 0.40)",
+    dotColor: "#CBD5E1",
+    textDelay: 3.6,
+    circleDelay: 3.85,
   },
 ];
 
@@ -143,29 +149,62 @@ export const BadHireConsolidatedSlide: React.FC = () => {
         <div className="relative z-10 h-full flex items-center px-[100px] pt-[40px]">
           {/* Left Column: The Quantifiable $35,000 Sunk Capital */}
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
-            {/* Bold pop-up bubbles above the money metric, appearing sequentially with colored accents and physical bubble spring */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-6">
+            {/* Staggered breakdown items: text appears, then dynamic colored circle/outline draws around it */}
+            <div className="flex flex-wrap items-center gap-4 mb-6">
               {BREAKDOWN_BUBBLES.map((bubble) => (
-                <motion.div
-                  key={bubble.label}
-                  initial={{ opacity: 0, scale: 0.5, y: -16 }}
-                  animate={{ opacity: 1, scale: [0.5, 1.08, 1], y: 0 }}
-                  transition={{
-                    delay: bubble.delay,
-                    duration: 0.65,
-                    times: [0, 0.7, 1],
-                    ease: [0.175, 0.885, 0.32, 1.275],
-                  }}
-                  className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#0e0e14]/90 backdrop-blur-md border ${bubble.ringClass} text-white`}
-                >
-                  <span className={`w-3 h-3 rounded-full ${bubble.dotClass} shadow-sm shrink-0`} />
-                  <span className="text-[19px] font-medium tracking-tight text-white/90">
-                    {bubble.label}
-                  </span>
-                  <span className="text-[20px] font-bold font-mono text-white ml-0.5">
-                    {bubble.amount}
-                  </span>
-                </motion.div>
+                <div key={bubble.label} className="relative py-1">
+                  {/* Bubble card content */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: bubble.textDelay,
+                      duration: 0.45,
+                      ease: "easeOut",
+                    }}
+                    className="relative z-10 flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#0e0e14]/90 backdrop-blur-md text-white shadow-lg"
+                  >
+                    <motion.span
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: bubble.circleDelay, duration: 0.3 }}
+                      className="w-3 h-3 rounded-full shadow-sm shrink-0"
+                      style={{ backgroundColor: bubble.dotColor }}
+                    />
+                    <span className="text-[19px] font-medium tracking-tight text-white/90">
+                      {bubble.label}
+                    </span>
+                    <span className="text-[20px] font-bold font-mono text-white ml-0.5">
+                      {bubble.amount}
+                    </span>
+                  </motion.div>
+
+                  {/* Animated drawing circle/outline surrounding the item in its distinctive color */}
+                  <svg
+                    className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"
+                    style={{ filter: `drop-shadow(0 0 8px ${bubble.glowColor})` }}
+                  >
+                    <motion.rect
+                      x="1"
+                      y="1"
+                      width="calc(100% - 2px)"
+                      height="calc(100% - 2px)"
+                      rx="16"
+                      ry="16"
+                      fill="none"
+                      stroke={bubble.strokeColor}
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{
+                        delay: bubble.circleDelay,
+                        duration: 0.65,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                    />
+                  </svg>
+                </div>
               ))}
             </div>
 
