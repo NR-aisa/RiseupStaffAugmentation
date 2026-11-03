@@ -156,7 +156,7 @@ const problems: Problem[] = [
     metricLabel: "Outage & Churn Bleed",
     resolution: "Every hour down loses customers you paid to win.",
     image: slide2OutageImage,
-    imageAlt: "A developer working on code in an IDE on desktop monitor and laptop at desk",
+    imageAlt: "Two developers discussing programming code on a large monitor",
     highlight: "red",
     highlightStyle: "marker",
     highlightIndex: -1,
