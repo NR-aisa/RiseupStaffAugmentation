@@ -208,6 +208,26 @@
   );
 }
 
+/* Slide 4 clarity overlay: soft perimeter blend without harsh half-dark masking */
+.problem-story-overlay-slide4-clarity {
+  background:
+    linear-gradient(
+      90deg,
+      hsl(var(--pres-bg) / 0.96) 0%,
+      hsl(var(--pres-bg) / 0.88) 25%,
+      hsl(var(--pres-bg) / 0.50) 48%,
+      hsl(var(--pres-bg) / 0.10) 70%,
+      hsl(var(--pres-bg) / 0.20) 100%
+    ),
+    linear-gradient(
+      180deg,
+      hsl(var(--pres-bg) / 0.90) 0%,
+      transparent 10%,
+      transparent 88%,
+      hsl(var(--pres-bg)) 100%
+    );
+}
+
 /* FB-20: Red Hat Display for price numerals */
 .font-price {
   font-family: 'Red Hat Display', 'Poppins', sans-serif;

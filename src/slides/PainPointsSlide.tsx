@@ -243,13 +243,15 @@ const problems: Problem[] = [
     metricLabel: "Recruiting Time Saved",
     resolution: "Every empty seat pushes the roadmap back.",
     image: slide4HiringImage,
-    imageAlt: "A businessman writing on documents at a desk in a storage office",
+    imageAlt: "A recruiter or founder looking exhausted while reviewing a candidate resume at a desk surrounded by paper stacks",
     highlight: "yellow",
     highlightStyle: "drag",
     highlightIndex: -1,
     align: "left",
     bare: true,
-    imageClassName: "brightness-[1.25] contrast-[1.08]",
+    imageFlip: true,
+    imageClassName: "object-right object-cover",
+    overlayClassName: "problem-story-overlay-slide4-clarity",
     // Batch 57 (owner): letter-object title, heading only — the "i" of
     // Hiring becomes an amber hourglass tile, the "o" of Sinkhole an
     // object letter (plan: letter-object-title-slide4-plan.md).
