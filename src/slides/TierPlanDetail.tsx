@@ -65,8 +65,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#38BDF8", // Cyan
         borderClass: "border-[#38BDF8]/60 shadow-[0_0_20px_rgba(56,189,248,0.25)]",
         icon: GitBranch,
-        pos: { x: "4%", y: "8%" },
-        line: { x1: "42%", y1: "44%", x2: "20%", y2: "22%" },
+        pos: { left: "20px", top: "15px" },
+        line: { x1: "38%", y1: "36%", x2: "28%", y2: "22%" },
       },
       {
         id: "n2",
@@ -76,8 +76,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#34D399", // Emerald
         borderClass: "border-[#34D399]/60 shadow-[0_0_20px_rgba(52,211,153,0.25)]",
         icon: Zap,
-        pos: { x: "68%", y: "8%" },
-        line: { x1: "58%", y1: "44%", x2: "80%", y2: "22%" },
+        pos: { right: "20px", top: "15px" },
+        line: { x1: "62%", y1: "36%", x2: "72%", y2: "22%" },
       },
       {
         id: "n3",
@@ -87,8 +87,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#FBBF24", // Amber
         borderClass: "border-[#FBBF24]/60 shadow-[0_0_20px_rgba(251,191,36,0.25)]",
         icon: Users,
-        pos: { x: "4%", y: "68%" },
-        line: { x1: "42%", y1: "56%", x2: "20%", y2: "74%" },
+        pos: { left: "20px", bottom: "15px" },
+        line: { x1: "38%", y1: "64%", x2: "28%", y2: "78%" },
       },
       {
         id: "n4",
@@ -98,8 +98,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#A78BFA", // Violet
         borderClass: "border-[#A78BFA]/60 shadow-[0_0_20px_rgba(167,139,250,0.25)]",
         icon: Terminal,
-        pos: { x: "68%", y: "68%" },
-        line: { x1: "58%", y1: "56%", x2: "80%", y2: "74%" },
+        pos: { right: "20px", bottom: "15px" },
+        line: { x1: "62%", y1: "64%", x2: "72%", y2: "78%" },
       },
     ],
   },
@@ -124,8 +124,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#FFAD01", // Gold
         borderClass: "border-[#FFAD01]/80 shadow-[0_0_25px_rgba(255,173,1,0.35)]",
         icon: Layers,
-        pos: { x: "4%", y: "8%" },
-        line: { x1: "42%", y1: "44%", x2: "20%", y2: "22%" },
+        pos: { left: "20px", top: "15px" },
+        line: { x1: "38%", y1: "36%", x2: "28%", y2: "22%" },
       },
       {
         id: "n2",
@@ -135,8 +135,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#38BDF8", // Cyan
         borderClass: "border-[#38BDF8]/65 shadow-[0_0_20px_rgba(56,189,248,0.25)]",
         icon: Server,
-        pos: { x: "68%", y: "8%" },
-        line: { x1: "58%", y1: "44%", x2: "80%", y2: "22%" },
+        pos: { right: "20px", top: "15px" },
+        line: { x1: "62%", y1: "36%", x2: "72%", y2: "22%" },
       },
       {
         id: "n3",
@@ -146,8 +146,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#34D399", // Emerald
         borderClass: "border-[#34D399]/65 shadow-[0_0_20px_rgba(52,211,153,0.25)]",
         icon: Users,
-        pos: { x: "4%", y: "68%" },
-        line: { x1: "42%", y1: "56%", x2: "20%", y2: "74%" },
+        pos: { left: "20px", bottom: "15px" },
+        line: { x1: "38%", y1: "64%", x2: "28%", y2: "78%" },
       },
       {
         id: "n4",
@@ -157,8 +157,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#F43F5E", // Rose
         borderClass: "border-[#F43F5E]/65 shadow-[0_0_20px_rgba(244,63,94,0.25)]",
         icon: ShieldAlert,
-        pos: { x: "68%", y: "68%" },
-        line: { x1: "58%", y1: "56%", x2: "80%", y2: "74%" },
+        pos: { right: "20px", bottom: "15px" },
+        line: { x1: "62%", y1: "64%", x2: "72%", y2: "78%" },
       },
     ],
   },
@@ -183,8 +183,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#FFAD01", // Gold
         borderClass: "border-[#FFAD01]/80 shadow-[0_0_25px_rgba(255,173,1,0.35)]",
         icon: Award,
-        pos: { x: "4%", y: "8%" },
-        line: { x1: "42%", y1: "44%", x2: "20%", y2: "22%" },
+        pos: { left: "20px", top: "15px" },
+        line: { x1: "38%", y1: "36%", x2: "28%", y2: "22%" },
       },
       {
         id: "n2",
@@ -194,8 +194,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#A78BFA", // Violet
         borderClass: "border-[#A78BFA]/65 shadow-[0_0_20px_rgba(167,139,250,0.25)]",
         icon: Users,
-        pos: { x: "68%", y: "8%" },
-        line: { x1: "58%", y1: "44%", x2: "80%", y2: "22%" },
+        pos: { right: "20px", top: "15px" },
+        line: { x1: "62%", y1: "36%", x2: "72%", y2: "22%" },
       },
       {
         id: "n3",
@@ -205,8 +205,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#34D399", // Emerald
         borderClass: "border-[#34D399]/65 shadow-[0_0_20px_rgba(52,211,153,0.25)]",
         icon: Zap,
-        pos: { x: "4%", y: "68%" },
-        line: { x1: "42%", y1: "56%", x2: "20%", y2: "74%" },
+        pos: { left: "20px", bottom: "15px" },
+        line: { x1: "38%", y1: "64%", x2: "28%", y2: "78%" },
       },
       {
         id: "n4",
@@ -216,8 +216,8 @@ const TIER_MINDMAP_DATA = [
         accent: "#38BDF8", // Cyan
         borderClass: "border-[#38BDF8]/65 shadow-[0_0_20px_rgba(56,189,248,0.25)]",
         icon: Server,
-        pos: { x: "68%", y: "68%" },
-        line: { x1: "58%", y1: "56%", x2: "80%", y2: "74%" },
+        pos: { right: "20px", bottom: "15px" },
+        line: { x1: "62%", y1: "64%", x2: "72%", y2: "78%" },
       },
     ],
   },
@@ -386,7 +386,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2, type: "spring", stiffness: 220 }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[350px] p-6 rounded-3xl bg-[#13141f] border-2 border-pres-accent shadow-[0_0_40px_rgba(255,173,1,0.35)] text-center pointer-events-none select-none"
+                style={{
+                  left: "calc(50% - 170px)",
+                  top: "calc(50% - 110px)",
+                }}
+                className="absolute z-20 w-[340px] p-6 rounded-3xl bg-[#13141f] border-2 border-pres-accent shadow-[0_0_40px_rgba(255,173,1,0.35)] text-center pointer-events-none select-none"
               >
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center text-pres-accent mb-3 shadow-inner">
                   <HubIcon className="w-8 h-8" />
@@ -426,7 +430,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       // Glass droplet / crystal ping sound on hover
                       presentationSound.play("hoverNode", nIdx);
                     }}
-                    style={{ left: node.pos.x, top: node.pos.y }}
+                    style={node.pos}
                     className={`absolute z-10 w-[310px] p-4 rounded-2xl bg-[#0f1018]/95 backdrop-blur-xl border ${node.borderClass} hover:scale-105 transition-all duration-300 cursor-pointer shadow-lg`}
                   >
                     <div className="flex items-center gap-2.5 mb-2">
