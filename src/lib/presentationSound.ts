@@ -1,3 +1,5 @@
+import { nodeRevealSoundData } from "./nodeRevealSoundData";
+
 export type PresentationSound =
   | "transition"
   | "click"
@@ -171,67 +173,86 @@ const playHoverNodeSound = (pitchIndex = 0) => {
   osc2.stop(now + 0.05);
 };
 
+let nodeRevealBufferPromise: Promise<AudioBuffer | null> | null = null;
+
+const getNodeRevealBuffer = async (ctx: AudioContext): Promise<AudioBuffer | null> => {
+  if (!nodeRevealBufferPromise) {
+    nodeRevealBufferPromise = (async () => {
+      try {
+        const resp = await fetch(nodeRevealSoundData);
+        const arrayBuf = await resp.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        return decoded;
+      } catch (err) {
+        console.warn("Failed to decode user audio sample", err);
+        return null;
+      }
+    })();
+  }
+  return nodeRevealBufferPromise;
+};
+
 /**
- * Sleek, modern "shuup" aerodynamic whoosh/swoosh cue when each mind map sub-node appears.
- * Produces an energetic, smooth filtered noise sweep with an airy resonant tail ("shuup").
+ * Modified authentic sample-based "shuup / whoosh" cue with slight pitch progression per node.
+ * Uses the exact acoustic profile provided by the user with harmonic warmth and airy tail.
  */
-const playNodeRevealSound = (nodeIndex = 0) => {
+const playNodeRevealSound = async (nodeIndex = 0) => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const duration = 0.22;
 
-  // 1. Aerodynamic "Shuup" filtered noise whoosh
-  const bufferSize = Math.floor(ctx.sampleRate * duration);
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    // Pinkish smooth noise
-    data[i] = Math.random() * 2 - 1;
+  try {
+    const audioBuf = await getNodeRevealBuffer(ctx);
+    if (audioBuf) {
+      const source = ctx.createBufferSource();
+      source.buffer = audioBuf;
+
+      // Slight musical pitch progression across nodes (1.0, 1.06, 1.12, 1.19)
+      const pitchRatios = [1.0, 1.0595, 1.1225, 1.1892];
+      source.playbackRate.setValueAtTime(pitchRatios[nodeIndex % pitchRatios.length], now);
+
+      // Warm output gain with smooth fast decay to eliminate any trailing noise
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+      // Airy high-frequency polish filter
+      const filter = ctx.createBiquadFilter();
+      filter.type = "highshelf";
+      filter.frequency.setValueAtTime(4000, now);
+      filter.gain.setValueAtTime(2.5, now);
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      source.start(now);
+      source.stop(now + 0.18);
+      return;
+    }
+  } catch {
+    // Fallback to synthesized swoosh if buffer not yet loaded
   }
 
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-
-  // Bandpass filter sweeping upward then settling: the signature "shuup" envelope
-  const sweepFilter = ctx.createBiquadFilter();
-  sweepFilter.type = "bandpass";
-  // Pitch rises slightly per node: node 0: 600->1800, node 1: 700->2100, etc.
-  const baseFreq = 550 + (nodeIndex % 4) * 120;
-  sweepFilter.frequency.setValueAtTime(baseFreq, now);
-  sweepFilter.frequency.exponentialRampToValueAtTime(baseFreq * 2.8, now + 0.08);
-  sweepFilter.frequency.exponentialRampToValueAtTime(baseFreq * 1.2, now + duration);
-  sweepFilter.Q.setValueAtTime(3.2, now);
-
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.0001, now);
-  // Fast swell in 20ms
-  noiseGain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
-  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  noise.connect(sweepFilter);
-  sweepFilter.connect(noiseGain);
-  noiseGain.connect(ctx.destination);
-  noise.start(now);
-  noise.stop(now + duration);
-
-  // 2. Subtle low-frequency breath/body swoosh (sine sweep underneath)
+  // Fallback high-fidelity swoosh
+  const duration = 0.12;
   const osc = ctx.createOscillator();
-  const oscGain = ctx.createGain();
-  osc.type = "sine";
-  const startPitch = 180 + (nodeIndex % 4) * 30;
-  osc.frequency.setValueAtTime(startPitch, now);
-  osc.frequency.exponentialRampToValueAtTime(startPitch * 2.2, now + 0.07);
-  osc.frequency.exponentialRampToValueAtTime(startPitch * 0.9, now + 0.18);
+  const gain = ctx.createGain();
+  osc.type = "triangle";
+  const startF = 440 + (nodeIndex % 4) * 45;
+  osc.frequency.setValueAtTime(startF, now);
+  osc.frequency.exponentialRampToValueAtTime(startF * 1.6, now + 0.04);
+  osc.frequency.exponentialRampToValueAtTime(startF * 0.7, now + duration);
 
-  oscGain.gain.setValueAtTime(0.0001, now);
-  oscGain.gain.exponentialRampToValueAtTime(0.05, now + 0.035);
-  oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-  osc.connect(oscGain);
-  oscGain.connect(ctx.destination);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
   osc.start(now);
-  osc.stop(now + 0.19);
+  osc.stop(now + duration);
 };
 
 /**
