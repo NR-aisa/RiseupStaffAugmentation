@@ -28,10 +28,28 @@ const UNPRICED_POINTS = [
   },
 ];
 
-const BREAKDOWN_CHIPS = [
-  "3 mo sunk salary ~$24k",
-  "Recruiting & vetting ~$5k",
-  "Severance & restart ~$6k",
+const BREAKDOWN_BUBBLES = [
+  {
+    label: "3 mo sunk salary",
+    amount: "~$24k",
+    ringClass: "border-white/50 shadow-[0_0_15px_rgba(255,255,255,0.25)]",
+    dotClass: "bg-white",
+    delay: 0.25,
+  },
+  {
+    label: "Recruiting & vetting",
+    amount: "~$5k",
+    ringClass: "border-[#FFAD01]/70 shadow-[0_0_15px_rgba(255,173,1,0.25)]",
+    dotClass: "bg-[#FFAD01]",
+    delay: 0.55,
+  },
+  {
+    label: "Severance & restart",
+    amount: "~$6k",
+    ringClass: "border-slate-300/50 shadow-[0_0_15px_rgba(203,213,225,0.20)]",
+    dotClass: "bg-slate-300",
+    delay: 0.85,
+  },
 ];
 
 // Rolling counter from 0 to 35,000 with satisfying ascending Liquid Marimba drops
@@ -78,11 +96,11 @@ export const BadHireConsolidatedSlide: React.FC = () => {
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
-        {/* Background photo & balanced cinematic layering */}
+        {/* Background photo: starts bright & vivid, fades softly as writing appears */}
         <motion.img
-          initial={{ opacity: 0.85, scale: 1.02 }}
-          animate={{ opacity: 0.38, scale: 1 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
+          initial={{ opacity: 1, scale: 1.02 }}
+          animate={{ opacity: 0.55, scale: 1 }}
+          transition={{ delay: 1.0, duration: 2.2, ease: "easeInOut" }}
           src={slide5CostImage}
           alt="Late-night office desk with cash, calculator, and dual monitors"
           width={1920}
@@ -117,37 +135,45 @@ export const BadHireConsolidatedSlide: React.FC = () => {
         <div className="relative z-10 h-full flex items-center px-[100px] pt-[40px]">
           {/* Left Column: The Quantifiable $35,000 Sunk Capital */}
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
-
+            {/* Bold pop-up bubbles above the money metric, appearing sequentially with colored accents */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-6">
+              {BREAKDOWN_BUBBLES.map((bubble) => (
+                <motion.div
+                  key={bubble.label}
+                  initial={{ opacity: 0, scale: 0.8, y: -12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{
+                    delay: bubble.delay,
+                    duration: 0.6,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border ${bubble.ringClass} text-white`}
+                >
+                  <span className={`w-3 h-3 rounded-full ${bubble.dotClass} shadow-sm shrink-0`} />
+                  <span className="text-[19px] font-medium tracking-tight text-white/90">
+                    {bubble.label}
+                  </span>
+                  <span className="text-[20px] font-bold font-mono text-white ml-0.5">
+                    {bubble.amount}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
 
             {/* Clean white counter number with subtle neutral glow */}
             <motion.div
-              {...fadeUp(0.2, 24)}
+              {...fadeUp(0.65, 24)}
               className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
               <CounterNumber target={35000} />
             </motion.div>
 
             <motion.p
-              {...fadeUp(0.38, 20)}
-              className="text-[28px] font-semibold text-white/90 mb-6"
+              {...fadeUp(0.85, 20)}
+              className="text-[28px] font-semibold text-white/90 mb-8"
             >
               lost in direct capital on one bad hire
             </motion.p>
-
-            {/* Micro-cost breakdown pills */}
-            <motion.div
-              {...fadeUp(0.55, 16)}
-              className="flex flex-wrap gap-2.5 mb-8"
-            >
-              {BREAKDOWN_CHIPS.map((chip) => (
-                <span
-                  key={chip}
-                  className="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/70 text-[15px] font-mono tracking-tight"
-                >
-                  {chip}
-                </span>
-              ))}
-            </motion.div>
 
             {/* Punchline */}
             <motion.div

@@ -282,11 +282,11 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
           style={problem.imageFlip ? { transform: "scaleX(-1)" } : undefined}
         />
         <motion.div
-          initial={problem.stagedOverlay ? { opacity: 0.12 } : { opacity: 1 }}
+          initial={problem.stagedOverlay ? { opacity: 0.05 } : { opacity: 1 }}
           animate={{ opacity: 1 }}
           transition={
             problem.stagedOverlay
-              ? { delay: 0.6, duration: 1.2, ease: "easeOut" }
+              ? { delay: 1.5, duration: 2.4, ease: [0.22, 1, 0.36, 1] }
               : { duration: 0.3 }
           }
           className={`absolute inset-0 ${problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")}`}
