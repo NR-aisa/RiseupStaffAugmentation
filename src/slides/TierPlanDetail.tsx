@@ -12,7 +12,6 @@ import {
   GitBranch,
   ShieldAlert,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
@@ -295,8 +294,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </h1>
 
               {/* Bold Hero Experience Badge — NO microscopic text! */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-pres-accent/15 border border-pres-accent/50 shadow-sm mb-5">
-                <Sparkles className="w-5 h-5 text-pres-accent shrink-0" />
+              <div className="inline-flex items-center px-4 py-2 rounded-xl bg-pres-accent/15 border border-pres-accent/50 shadow-sm mb-5">
                 <span className="text-[20px] font-extrabold text-white tracking-wide">
                   {tier.experience} Experience
                 </span>
