@@ -12,19 +12,19 @@ const UNPRICED_POINTS = [
     icon: Clock,
     title: "Customers who stop waiting.",
     desc: "Lost pipeline, missed ship dates, and early churn you can't reverse.",
-    dropDelay: 2.1, // 3rd (last to drop, fills top)
+    dropDelay: 2.7, // 3rd (last to drop, fills top)
   },
   {
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
-    dropDelay: 1.65, // 2nd (middle)
+    dropDelay: 2.25, // 2nd (middle)
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
-    dropDelay: 1.2, // 1st (first to drop all the way to the bottom)
+    dropDelay: 1.8, // 1st (first to drop all the way to the bottom)
   },
 ];
 
@@ -138,7 +138,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             {/* Punchline */}
             <motion.div
-              {...fadeUp(2.7, 16)}
+              {...fadeUp(3.3, 16)}
               className="px-5 py-3 rounded-xl bg-pres-surface/80 border border-white/10 text-[22px] font-heading font-medium text-white/80"
             >
               <span className="text-pres-accent font-bold">And that is only</span> what you can count on a spreadsheet.
@@ -146,12 +146,12 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           </div>
 
           {/* Elegant vertical hairline divider */}
-          <motion.div {...fadeIn(0.7)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
+          <motion.div {...fadeIn(1.5)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
 
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
-              {...fadeUp(0.85, 16)}
+              {...fadeUp(1.6, 16)}
               className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[72px]"
             >
               What the money doesn't cover
@@ -159,7 +159,10 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             <div className="relative flex flex-col gap-5">
               {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
-              <div className="absolute left-[26px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none" />
+              <motion.div
+                {...fadeIn(1.6)}
+                className="absolute left-[26px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
+              />
 
               {UNPRICED_POINTS.map((pt, i) => {
                 const Icon = pt.icon;
