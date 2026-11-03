@@ -12,19 +12,19 @@ const UNPRICED_POINTS = [
     icon: Clock,
     title: "Customers who stop waiting.",
     desc: "Lost pipeline, missed ship dates, and early churn you can't reverse.",
-    dropDelay: 4.8, // 3rd (last to drop, fills top)
+    dropDelay: 3.2, // 3rd (last to drop, fills top)
   },
   {
     icon: RefreshCw,
     title: "A team stuck rewriting.",
     desc: "Senior engineering capacity burned fixing fragile spaghetti code.",
-    dropDelay: 4.1, // 2nd (middle)
+    dropDelay: 2.5, // 2nd (middle)
   },
   {
     icon: Moon,
     title: "Nights you never get back.",
     desc: "Midnight outages, founder stress, and lost momentum for months.",
-    dropDelay: 3.4, // 1st (first to drop all the way to the bottom)
+    dropDelay: 1.8, // 1st (first to drop all the way to the bottom)
   },
 ];
 
@@ -34,21 +34,21 @@ const BREAKDOWN_BUBBLES = [
     amount: "~$24k",
     ringClass: "border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.22)]",
     dotClass: "bg-white",
-    delay: 0.35,
+    delay: 2.0, // Appears after $35,000 finishes counting
   },
   {
     label: "Recruiting & vetting",
     amount: "~$5k",
     ringClass: "border-[#FFAD01]/75 shadow-[0_0_20px_rgba(255,173,1,0.25)]",
     dotClass: "bg-[#FFAD01]",
-    delay: 0.95,
+    delay: 2.7, // Appears next with distinct yellow effect
   },
   {
     label: "Severance & restart",
     amount: "~$6k",
     ringClass: "border-slate-300/50 shadow-[0_0_20px_rgba(203,213,225,0.20)]",
     dotClass: "bg-slate-300",
-    delay: 1.55,
+    delay: 3.4, // Appears next with light grey/slate effect
   },
 ];
 
@@ -60,10 +60,10 @@ const CounterNumber = ({ target }: { target: number }) => {
   const swellPlayed = useRef(false);
 
   useEffect(() => {
-    // Start counter after the 3 breakdown bubbles have settled into place (~2.1s)
+    // Start counter right away as the primary anchor on slide entrance
     const timer = setTimeout(() => {
       spring.set(target);
-    }, 2100);
+    }, 380);
 
     const unsubscribe = spring.on("change", (latest) => {
       setDisplayValue(`$${Math.round(latest).toLocaleString("en-US")}`);
@@ -169,16 +169,16 @@ export const BadHireConsolidatedSlide: React.FC = () => {
               ))}
             </div>
 
-            {/* Clean white counter number with subtle neutral glow */}
+            {/* Clean white counter number with subtle neutral glow: anchors immediately on slide entrance */}
             <motion.div
-              {...fadeUp(2.0, 24)}
+              {...fadeUp(0.2, 24)}
               className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
               <CounterNumber target={35000} />
             </motion.div>
 
             <motion.p
-              {...fadeUp(2.2, 20)}
+              {...fadeUp(0.38, 20)}
               className="text-[28px] font-semibold text-white/90 mb-8"
             >
               lost in direct capital on one bad hire
@@ -186,7 +186,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
 
             {/* Punchline */}
             <motion.div
-              {...fadeUp(5.8, 16)}
+              {...fadeUp(4.4, 16)}
               className="px-5 py-3 rounded-xl bg-pres-surface/80 border border-white/10 text-[22px] font-heading font-medium text-white/80"
             >
               <span className="text-pres-accent font-bold">And that is only</span> what you can count on a spreadsheet.
@@ -194,12 +194,12 @@ export const BadHireConsolidatedSlide: React.FC = () => {
           </div>
 
           {/* Elegant vertical hairline divider */}
-          <motion.div {...fadeIn(3.0)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
+          <motion.div {...fadeIn(1.5)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
 
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
-              {...fadeUp(3.1, 16)}
+              {...fadeUp(1.6, 16)}
               className="text-[18px] uppercase tracking-[0.2em] font-semibold text-pres-text-muted mb-1 ml-[82px]"
             >
               What the money doesn't cover
@@ -208,7 +208,7 @@ export const BadHireConsolidatedSlide: React.FC = () => {
             <div className="relative flex flex-col gap-5">
               {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
               <motion.div
-                {...fadeIn(3.1)}
+                {...fadeIn(1.6)}
                 className="absolute left-[30px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
               />
 
