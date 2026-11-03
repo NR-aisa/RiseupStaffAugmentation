@@ -182,20 +182,16 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                           </div>
 
                           {/* Experience Subtitle */}
-                          <p className="text-[17px] font-semibold text-pres-accent mb-4 flex items-center gap-1.5">
-                            <Sparkles className="w-4 h-4" /> {tier.experience} Experience
+                          <p className="text-[16px] font-medium text-pres-accent mb-4">
+                            {tier.experience} Experience
                           </p>
 
                           {/* Clean, Elegant Pure White Price Amount */}
                           <div className="flex items-baseline gap-1.5 my-2">
-                            <span
-                              className={`font-heading font-black leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] ${
-                                tier.price.length > 8 ? "text-[38px]" : "text-[54px]"
-                              }`}
-                            >
+                            <span className="font-heading font-medium leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] text-[38px]">
                               {tier.price}
                             </span>
-                            <span className="text-[22px] text-white/70 font-semibold">
+                            <span className="text-[20px] text-white/70 font-normal">
                               {tier.priceSuffix}
                             </span>
                           </div>
