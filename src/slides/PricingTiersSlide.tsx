@@ -22,6 +22,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { UsdNote } from "@/components/presentation/UsdNote";
+import {
+  getDiagnosticAnswers,
+  subscribeDiagnostic,
+  getRecommendedTierKey,
+} from "@/lib/diagnosticStore";
 
 interface PricingTiersSlideProps {
   onNavigate?: (index: number) => void;
@@ -29,9 +34,29 @@ interface PricingTiersSlideProps {
 
 export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
   const [overlay, setOverlay] = useState<null | "compare" | number>(null);
-  const [activeDiagnosis, setActiveDiagnosis] = useState<"all" | "architecture" | "velocity" | "leadership">("all");
+  const [diagnosticAnswers, setDiagnosticAnswers] = useState(getDiagnosticAnswers());
   const compareOpen = overlay !== null;
   const setCompareOpen = (open: boolean) => setOverlay(open ? "compare" : null);
+
+  useEffect(() => {
+    return subscribeDiagnostic(() => {
+      setDiagnosticAnswers(getDiagnosticAnswers());
+    });
+  }, []);
+
+  const prescribedTier = getRecommendedTierKey();
+  const [activeDiagnosis, setActiveDiagnosis] = useState<"all" | "architecture" | "velocity" | "leadership">(() => {
+    if (prescribedTier === "skilled") return "architecture";
+    if (prescribedTier === "growth") return "velocity";
+    if (prescribedTier === "leadership") return "leadership";
+    return "all";
+  });
+
+  useEffect(() => {
+    if (prescribedTier === "skilled") setActiveDiagnosis("architecture");
+    else if (prescribedTier === "growth") setActiveDiagnosis("velocity");
+    else if (prescribedTier === "leadership") setActiveDiagnosis("leadership");
+  }, [prescribedTier]);
 
   useEffect(() => {
     window.__comparisonOpen = compareOpen;
@@ -155,44 +180,57 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
               </p>
             </div>
 
-            {/* Sprint Focus Tabs */}
-            <div className="flex items-center gap-2 bg-[#0d0e15]/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md shadow-xl">
-              <span className="px-3 text-[12px] font-mono uppercase tracking-wider text-pres-accent font-bold">
-                FOCUS:
-              </span>
-              <button
-                type="button"
-                onClick={() => setActiveDiagnosis(activeDiagnosis === "architecture" ? "all" : "architecture")}
-                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
-                  activeDiagnosis === "architecture"
-                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
-                    : "text-white/80 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                Architecture & System
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveDiagnosis(activeDiagnosis === "velocity" ? "all" : "velocity")}
-                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
-                  activeDiagnosis === "velocity"
-                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
-                    : "text-white/80 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                Sprint Velocity
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveDiagnosis(activeDiagnosis === "leadership" ? "all" : "leadership")}
-                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
-                  activeDiagnosis === "leadership"
-                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
-                    : "text-white/80 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                10+ Dev Leadership
-              </button>
+            {/* Sprint Focus Tabs & Prescribed Solution Indicator */}
+            <div className="flex items-center gap-3">
+              {prescribedTier && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[12px] font-bold shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>PRESCRIBED FROM YOUR SPRINT DIAGNOSIS</span>
+                </motion.div>
+              )}
+
+              <div className="flex items-center gap-2 bg-[#0d0e15]/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md shadow-xl">
+                <span className="px-3 text-[12px] font-mono uppercase tracking-wider text-pres-accent font-bold">
+                  FOCUS:
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveDiagnosis(activeDiagnosis === "architecture" ? "all" : "architecture")}
+                  className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                    activeDiagnosis === "architecture"
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                      : "text-white/80 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  Architecture & System
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveDiagnosis(activeDiagnosis === "velocity" ? "all" : "velocity")}
+                  className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                    activeDiagnosis === "velocity"
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                      : "text-white/80 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  Sprint Velocity
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveDiagnosis(activeDiagnosis === "leadership" ? "all" : "leadership")}
+                  className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                    activeDiagnosis === "leadership"
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                      : "text-white/80 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  10+ Dev Leadership
+                </button>
+              </div>
             </div>
           </motion.div>
 

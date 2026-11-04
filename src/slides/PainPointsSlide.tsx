@@ -1,8 +1,16 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
-import { fadeIn, fadeUp } from "@/lib/presentationMotion";
+import { fadeIn, fadeUp, presentationEase } from "@/lib/presentationMotion";
+import { presentationSound } from "@/lib/presentationSound";
+import { Check, X, Sparkles } from "lucide-react";
+import {
+  setDiagnosticAnswer,
+  getDiagnosticAnswers,
+  subscribeDiagnostic,
+  DiagnosticBottleneck,
+} from "@/lib/diagnosticStore";
 import {
   PainBeats,
   PainBeat,
@@ -18,6 +26,9 @@ interface ProblemSlideProps {
 }
 
 type Problem = {
+  id: DiagnosticBottleneck;
+  questionText: string;
+  subText: string;
   eyebrow: string;
   /** FB-06: plain human copywriting (owner direction Oct 19: write it, confirm on review).
    *  Beats are the staging structure — headline fragments below stay as-is. */
@@ -50,6 +61,9 @@ type Problem = {
 
 const problems: Problem[] = [
   {
+    id: "outage",
+    questionText: "Have you ever faced midnight production outages while customers were waiting?",
+    subText: "$18,500/mo bleed in churn & founder sleepless nights.",
     eyebrow: "Problem 01 · Production Risk",
     // Split-hook title design (Batches 39–42, owner direction Oct 20):
     // no marker highlight in this design, so highlightIndex is -1.
@@ -170,6 +184,9 @@ const problems: Problem[] = [
     stagedOverlay: true,
   },
   {
+    id: "architecture",
+    questionText: "Is your team struggling to explain, audit, or scale fragile AI-generated code?",
+    subText: "Velocity drops 3x. Architectural debt chokes your roadmap.",
     eyebrow: "Problem 02 · Technical Debt",
     beats: [
       {
@@ -219,6 +236,9 @@ const problems: Problem[] = [
     overlayClassName: "problem-story-overlay-slide3-clarity",
   },
   {
+    id: "hiring",
+    questionText: "Have you burned 3+ months trying to hire local engineers who couldn't deliver?",
+    subText: "Sunk salary, wasted recruiting fees, zero delivery guarantee.",
     eyebrow: "Problem 03 · Hiring Drag",
     beats: [
       {
@@ -268,6 +288,22 @@ const problems: Problem[] = [
 const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
   const mirrored = problem.align === "right";
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
+
+  const [answers, setAnswers] = useState(getDiagnosticAnswers());
+
+  useEffect(() => {
+    return subscribeDiagnostic(() => {
+      setAnswers(getDiagnosticAnswers());
+    });
+  }, []);
+
+  const currentAnswer = answers[problem.id];
+
+  const handleAnswer = (ans: boolean) => {
+    presentationSound.play("reveal");
+    setDiagnosticAnswer(problem.id, ans);
+  };
+
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
@@ -293,6 +329,7 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
         />
         <SlideHeader />
 
+        {/* Cinematic Problem Text */}
         <div
           className={`relative z-10 h-full flex flex-col justify-center pt-[40px] ${
             mirrored
@@ -349,6 +386,66 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
             </motion.div>
           )}
         </div>
+
+        {/* Interactive Diagnostic Self-Persuasion Question Bar (Bottom Center/Anchor) */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.8, duration: 0.6, ease: presentationEase }}
+          className={`absolute bottom-[45px] z-20 ${
+            mirrored ? "left-[100px]" : "right-[100px]"
+          } max-w-[620px] p-5 rounded-3xl bg-[#090a12]/92 border border-white/15 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col gap-3.5`}
+        >
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-pres-accent animate-ping" />
+            <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-pres-accent">
+              DIAGNOSTIC SPRINT CHECK
+            </span>
+          </div>
+
+          <p className="text-[17px] font-semibold text-white leading-snug">
+            "{problem.questionText}"
+          </p>
+
+          <div className="flex items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => handleAnswer(true)}
+              className={`flex-1 py-2.5 px-4 rounded-xl text-[14px] font-extrabold flex items-center justify-center gap-2 transition-all ${
+                currentAnswer === true
+                  ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_20px_rgba(255,173,1,0.6)] border-2 border-yellow-200"
+                  : "bg-white/10 hover:bg-white/20 text-white border border-white/15"
+              }`}
+            >
+              <Check className="w-4 h-4 stroke-[3]" />
+              <span>YES — I'VE FACED THIS</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleAnswer(false)}
+              className={`py-2.5 px-4 rounded-xl text-[14px] font-bold flex items-center justify-center gap-1.5 transition-all ${
+                currentAnswer === false
+                  ? "bg-white/30 text-white border border-white/40"
+                  : "bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border border-white/10"
+              }`}
+            >
+              <X className="w-4 h-4" />
+              <span>NO</span>
+            </button>
+          </div>
+
+          {currentAnswer === true && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              className="text-[12px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1.5 rounded-lg flex items-center gap-1.5"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span>Bottleneck recorded · Tailoring your plan in Slide 7</span>
+            </motion.div>
+          )}
+        </motion.div>
 
         <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
       </div>
