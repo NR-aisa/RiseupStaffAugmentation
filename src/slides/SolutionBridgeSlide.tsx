@@ -6,6 +6,7 @@ import { presentationEase } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
 import { MarkerHighlight } from "@/components/presentation/reveal";
 import { PyramidVisual } from "@/components/presentation/PyramidVisual";
+import { MousePointer, Globe, Lock, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 
 interface SolutionBridgeSlideProps {
   onNavigate?: (index: number) => void;
@@ -190,32 +191,97 @@ export const SolutionBridgeSlide: React.FC<SolutionBridgeSlideProps> = () => {
           </motion.h1>
         </div>
 
-        {/* Pyramid + phrases rise on the right — near-3D entrance */}
+        {/* Option 1: 3D Desktop Studio Mockup with Engineer Browsing & Pyramid Reveal */}
         {split && (
           <motion.div
             className="absolute z-10"
-            style={{ right: 80, top: 140, width: 1180, transformPerspective: 1400 }}
-            initial={{ opacity: 0, x: 160, scale: 0.92, rotateY: 14 }}
+            style={{ right: 40, top: 85, width: 1260, transformPerspective: 1600 }}
+            initial={{ opacity: 0, x: 180, scale: 0.90, rotateY: 14 }}
             animate={{ opacity: 1, x: 0, scale: 1, rotateY: 0 }}
-            transition={{ duration: 0.9, ease: presentationEase }}
+            transition={{ duration: 1.0, ease: presentationEase }}
           >
-            <h2 className="font-heading text-[44px] font-bold text-white">
-              How We Find the Top 5%
-            </h2>
-            <div className="mt-8 flex items-start gap-14">
-              <PyramidVisual className="w-[560px] shrink-0" litCount={litCount} />
-              {/* Fixed slots: each text keeps its final position from the
-                  start and appears when its pyramid level lights — bottom to
-                  top: Initial Sign-Up (1), Training & Assessment (2),
-                  Save Time Hiring (3), Avoid Missing Deadlines (4),
-                  Find Top 5% Talent (5). */}
-              <div className="flex flex-col justify-center gap-10 pt-16">
-                <div className="h-[52px]">{litCount >= 5 && <Phrase index={0} />}</div>
-                <div className="h-[52px]">{litCount >= 4 && <Phrase index={1} />}</div>
-                <div className="h-[52px]">{litCount >= 3 && <Phrase index={2} />}</div>
-                <div className="h-[52px]">{litCount >= 2 && <StageLine index={1} />}</div>
-                <div className="h-[52px]">{litCount >= 1 && <StageLine index={0} />}</div>
+            {/* The Ultra-Realistic 3D Desktop Studio Display Monitor */}
+            <div className="relative w-full rounded-[28px] p-4 bg-[#14151f] border-2 border-white/20 shadow-[0_30px_90px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
+              {/* Monitor Bezel Gloss & Lighting Highlights */}
+              <div className="pointer-events-none absolute inset-0 rounded-[26px] bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.08]" />
+
+              {/* Monitor Inner Screen: Browser Chrome UI */}
+              <div className="relative rounded-2xl bg-[#08090e] border border-white/10 overflow-hidden shadow-2xl">
+                {/* Browser Top Navigation Bar */}
+                <div className="h-11 bg-[#10121a] border-b border-white/10 px-4 flex items-center justify-between select-none">
+                  {/* Traffic Light Window Controls */}
+                  <div className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e]" />
+                    <span className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123]" />
+                    <span className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29]" />
+                  </div>
+
+                  {/* Browser URL Search Bar */}
+                  <div className="flex items-center gap-2 px-4 py-1 rounded-lg bg-[#08090e] border border-white/10 text-[12px] font-mono text-white/70 w-[440px] justify-center shadow-inner">
+                    <Lock className="w-3 h-3 text-emerald-400" />
+                    <span className="text-white/40">https://</span>
+                    <span className="text-white font-semibold">riseup.asia</span>
+                    <span className="text-pres-accent">/vetting/top-5-percent</span>
+                  </div>
+
+                  {/* Engineer Session Status */}
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-white/50">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>ENGINEER SESSION LIVE</span>
+                  </div>
+                </div>
+
+                {/* Browser Page Viewport: Active Engineer Workspace */}
+                <div className="relative p-7 min-h-[580px] flex items-center justify-between overflow-hidden">
+                  {/* Ambient Workspace Radial Glow */}
+                  <div className="pointer-events-none absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-pres-accent/[0.08] blur-[120px]" />
+
+                  {/* Simulated Engineer Browsing Cursor Animation */}
+                  <motion.div
+                    className="pointer-events-none absolute z-30 flex items-center gap-1.5"
+                    animate={{
+                      x: [100, 260, 220, 290, 240],
+                      y: [340, 200, 150, 80, 40],
+                    }}
+                    transition={{
+                      duration: 8,
+                      repeat: Infinity,
+                      repeatType: "mirror",
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <MousePointer className="w-5 h-5 text-pres-accent fill-pres-accent drop-shadow-[0_2px_8px_rgba(255,173,1,0.8)]" />
+                    <span className="px-2 py-0.5 rounded-md bg-black/85 border border-pres-accent/40 text-[10px] font-mono text-pres-accent font-bold shadow-md">
+                      Senior Architect Review
+                    </span>
+                  </motion.div>
+
+                  {/* Left Column: Heading & Live Pyramid Visual */}
+                  <div className="flex flex-col items-center shrink-0">
+                    <div className="flex items-center gap-2 mb-3">
+                      <h2 className="font-heading text-[30px] font-bold text-white tracking-tight">
+                        How We Find the Top 5%
+                      </h2>
+                      <span className="px-2.5 py-0.5 rounded-full bg-pres-accent/15 border border-pres-accent/40 text-[11px] font-mono font-bold text-pres-accent">
+                        STRICT VETTING
+                      </span>
+                    </div>
+                    <PyramidVisual className="w-[480px] shrink-0" litCount={litCount} />
+                  </div>
+
+                  {/* Right Column: Dynamic Stage Reveals */}
+                  <div className="flex flex-col justify-center gap-6 pl-6 w-[560px]">
+                    <div className="h-[48px]">{litCount >= 5 && <Phrase index={0} />}</div>
+                    <div className="h-[48px]">{litCount >= 4 && <Phrase index={1} />}</div>
+                    <div className="h-[48px]">{litCount >= 3 && <Phrase index={2} />}</div>
+                    <div className="h-[48px]">{litCount >= 2 && <StageLine index={1} />}</div>
+                    <div className="h-[48px]">{litCount >= 1 && <StageLine index={0} />}</div>
+                  </div>
+                </div>
               </div>
+
+              {/* Monitor Stand Base with Desk Shadow */}
+              <div className="w-44 h-3.5 mx-auto mt-2 rounded-full bg-[#0a0b10] border border-white/10 shadow-lg" />
             </div>
           </motion.div>
         )}
