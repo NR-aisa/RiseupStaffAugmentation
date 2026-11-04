@@ -1,4 +1,4 @@
-import engineerWorkstation3d from "@/assets/engineer_workstation_3d.jpg";
+import engineerWorkstationClean from "@/assets/engineer_workstation_clean.jpg";
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
@@ -192,82 +192,78 @@ export const SolutionBridgeSlide: React.FC<SolutionBridgeSlideProps> = () => {
           </motion.h1>
         </div>
 
-        {/* Option B: 3D Graphical Cartoon Over-The-Shoulder Engineer Workstation */}
+        {/* 3D Graphical Cartoon Over-The-Shoulder Engineer Workstation: Screen-Embedded Content */}
         {split && (
           <motion.div
             className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, ease: presentationEase }}
           >
-            {/* The 3D Graphical Cartoon Engineer Background Scene */}
+            {/* The 3D Graphical Cartoon Scene with Blank Screen */}
             <div className="absolute inset-0 z-0">
               <img
-                src={engineerWorkstation3d}
+                src={engineerWorkstationClean}
                 alt="3D Cartoon Engineer at Workstation"
-                className="w-full h-full object-cover brightness-[0.70] contrast-[1.12]"
+                className="w-full h-full object-cover brightness-[0.72] contrast-[1.10]"
               />
-              {/* Radial gradient vignette to blend edges cleanly with dark presentation deck */}
-              <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#08090f]/60 to-[#08090f] pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08090f] via-transparent to-[#08090f]/80 pointer-events-none" />
+              {/* Subtle edge vignette */}
+              <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#08090f]/50 to-[#08090f] pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08090f] via-transparent to-[#08090f]/70 pointer-events-none" />
             </div>
 
-            {/* Content Layer: Integrated on the Engineer's Ultrawide Display Viewport */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.8, ease: presentationEase }}
-              className="relative z-10 w-[1480px] h-[720px] rounded-[32px] bg-[#07080e]/85 border-2 border-white/20 backdrop-blur-md shadow-[0_0_80px_rgba(0,0,0,0.95)] p-8 flex flex-col justify-between -mt-8"
-            >
-              {/* Screen Top Header: Browser Chrome + Vetting Session Meta */}
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 select-none">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#ff5f56] border border-[#e0443e]" />
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#ffbd2e] border border-[#dea123]" />
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#27c93f] border border-[#1aab29]" />
-                  <span className="ml-3 text-[13px] font-mono font-bold text-white/50 tracking-wider uppercase">
-                    SENIOR ARCHITECT WORKSTATION · VETTING ENGINE
+            {/* Exactly mapped INSIDE the physical ultrawide curved monitor screen */}
+            {/* The monitor screen spans roughly top: 215px, left: 350px, width: 1360px, height: 425px */}
+            <div className="absolute top-[215px] left-[350px] w-[1360px] h-[425px] overflow-hidden rounded-[20px] flex flex-col justify-between p-4 z-10 select-none">
+              {/* Screen Top Header: Browser Chrome */}
+              <div className="flex items-center justify-between pb-2 border-b border-white/10 select-none">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                  <span className="ml-2 text-[11px] font-mono font-bold text-white/50 tracking-wider uppercase">
+                    SENIOR ARCHITECT REVIEW · VETTING ENGINE
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-black/60 border border-white/15 text-[13px] font-mono text-white/80 shadow-inner">
-                  <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/60 border border-white/10 text-[11px] font-mono text-white/80">
+                  <Lock className="w-3 h-3 text-emerald-400" />
                   <span className="text-white/40">https://</span>
                   <span className="text-white font-bold">riseup.asia</span>
                   <span className="text-pres-accent">/vetting/top-5-percent</span>
                 </div>
 
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[12px] font-mono font-bold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>TOP 1% ACTIVE EVALUATION</span>
+                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[11px] font-mono font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>TOP 1% EVALUATION</span>
                 </div>
               </div>
 
-              {/* Main Content: Pyramid Visual on Left & Live Stage Revelations on Right */}
-              <div className="flex items-center justify-between gap-12 flex-1 px-6 pt-4">
+              {/* Main Inside-the-Screen Content: Pyramid on Left, Vetting Phrases on Right */}
+              <div className="flex items-center justify-between gap-8 flex-1 px-4 pt-1">
                 {/* Left: Heading & Interactive Pyramid */}
                 <div className="flex flex-col items-center shrink-0">
-                  <div className="flex items-center gap-3 mb-4">
-                    <h2 className="font-heading text-[34px] font-extrabold text-white tracking-tight drop-shadow-md">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <h2 className="font-heading text-[26px] font-extrabold text-white tracking-tight drop-shadow-md">
                       How We Find the Top 5%
                     </h2>
-                    <span className="px-3 py-1 rounded-full bg-pres-accent/20 border border-pres-accent/50 text-pres-accent text-[12px] font-mono font-bold tracking-wider">
+                    <span className="px-2.5 py-0.5 rounded-full bg-pres-accent/20 border border-pres-accent/50 text-pres-accent text-[11px] font-mono font-bold">
                       5-STAGE VETTING
                     </span>
                   </div>
-                  <PyramidVisual className="w-[520px] shrink-0" litCount={litCount} />
+                  <PyramidVisual className="w-[420px] shrink-0" litCount={litCount} />
                 </div>
 
                 {/* Right: Dynamic Stage Phrases */}
-                <div className="flex flex-col justify-center gap-8 pl-8 flex-1 max-w-[620px]">
-                  <div className="h-[52px]">{litCount >= 5 && <Phrase index={0} />}</div>
-                  <div className="h-[52px]">{litCount >= 4 && <Phrase index={1} />}</div>
-                  <div className="h-[52px]">{litCount >= 3 && <Phrase index={2} />}</div>
-                  <div className="h-[52px]">{litCount >= 2 && <StageLine index={1} />}</div>
-                  <div className="h-[52px]">{litCount >= 1 && <StageLine index={0} />}</div>
+                <div className="flex flex-col justify-center gap-5 pl-4 flex-1 max-w-[580px]">
+                  <div className="h-[44px]">{litCount >= 5 && <Phrase index={0} />}</div>
+                  <div className="h-[44px]">{litCount >= 4 && <Phrase index={1} />}</div>
+                  <div className="h-[44px]">{litCount >= 3 && <Phrase index={2} />}</div>
+                  <div className="h-[44px]">{litCount >= 2 && <StageLine index={1} />}</div>
+                  <div className="h-[44px]">{litCount >= 1 && <StageLine index={0} />}</div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
 
