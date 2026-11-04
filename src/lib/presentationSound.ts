@@ -174,67 +174,70 @@ const playHoverNodeSound = (pitchIndex = 0) => {
   osc2.stop(now + 0.05);
 };
 
+let nodeRevealBufferPromise: Promise<AudioBuffer | null> | null = null;
+
+const getNodeRevealBuffer = async (ctx: AudioContext): Promise<AudioBuffer | null> => {
+  if (!nodeRevealBufferPromise) {
+    nodeRevealBufferPromise = (async () => {
+      try {
+        const resp = await fetch(nodeRevealSoundData);
+        const arrayBuf = await resp.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        return decoded;
+      } catch (err) {
+        console.warn("Failed to decode reference audio sample", err);
+        return null;
+      }
+    })();
+  }
+  return nodeRevealBufferPromise;
+};
+
 /**
- * Option C: Sleek aerodynamic "shuup" whoosh cue when each mind map node appears.
- * Produces an energetic, smooth filtered noise sweep with an airy resonant tail.
+ * Authentic high-definition acoustic whoosh/reveal cue based on user reference audio.
+ * Plays the crisp sample with subtle musical pitch steps and warm harmonic polish.
  */
-const playNodeRevealSound = (nodeIndex = 0) => {
+const playNodeRevealSound = async (nodeIndex = 0) => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const duration = 0.22;
 
-  // 1. Aerodynamic "Shuup" filtered noise whoosh
-  const bufferSize = Math.floor(ctx.sampleRate * duration);
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    // Pinkish smooth noise
-    data[i] = Math.random() * 2 - 1;
+  try {
+    const audioBuf = await getNodeRevealBuffer(ctx);
+    if (audioBuf) {
+      const source = ctx.createBufferSource();
+      source.buffer = audioBuf;
+
+      // Subtle upward musical pitch progression across the 4 nodes
+      const pitchRatios = [1.0, 1.0595, 1.1225, 1.1892];
+      source.playbackRate.setValueAtTime(pitchRatios[nodeIndex % pitchRatios.length], now);
+
+      // Warm output gain with clean quick envelope to avoid any clipping
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.35, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(audioBuf.duration, 0.45));
+
+      // Crisp acoustic presence filter
+      const presenceFilter = ctx.createBiquadFilter();
+      presenceFilter.type = "highshelf";
+      presenceFilter.frequency.setValueAtTime(3200, now);
+      presenceFilter.gain.setValueAtTime(3.0, now);
+
+      source.connect(presenceFilter);
+      presenceFilter.connect(gain);
+      gain.connect(ctx.destination);
+
+      source.start(now);
+      source.stop(now + 0.48);
+      return;
+    }
+  } catch {
+    // Fallback if audio buffer fails to load
   }
 
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-
-  // Bandpass filter sweeping upward then settling: the signature "shuup" envelope
-  const sweepFilter = ctx.createBiquadFilter();
-  sweepFilter.type = "bandpass";
-  // Pitch rises slightly per node: node 0: 600->1800, node 1: 720->2160, etc.
-  const baseFreq = 580 + (nodeIndex % 4) * 120;
-  sweepFilter.frequency.setValueAtTime(baseFreq, now);
-  sweepFilter.frequency.exponentialRampToValueAtTime(baseFreq * 2.8, now + 0.08);
-  sweepFilter.frequency.exponentialRampToValueAtTime(baseFreq * 1.2, now + duration);
-  sweepFilter.Q.setValueAtTime(3.2, now);
-
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.0001, now);
-  // Fast energetic swell
-  noiseGain.gain.exponentialRampToValueAtTime(0.16, now + 0.04);
-  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  noise.connect(sweepFilter);
-  sweepFilter.connect(noiseGain);
-  noiseGain.connect(ctx.destination);
-  noise.start(now);
-  noise.stop(now + duration);
-
-  // 2. Subtle low-frequency breath/body swoosh (sine sweep underneath)
-  const osc = ctx.createOscillator();
-  const oscGain = ctx.createGain();
-  osc.type = "sine";
-  const startPitch = 180 + (nodeIndex % 4) * 30;
-  osc.frequency.setValueAtTime(startPitch, now);
-  osc.frequency.exponentialRampToValueAtTime(startPitch * 2.2, now + 0.07);
-  osc.frequency.exponentialRampToValueAtTime(startPitch * 0.9, now + 0.18);
-
-  oscGain.gain.setValueAtTime(0.0001, now);
-  oscGain.gain.exponentialRampToValueAtTime(0.09, now + 0.035);
-  oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-  osc.connect(oscGain);
-  oscGain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.19);
+  // Fallback tone
+  tone(480 + (nodeIndex % 4) * 50, 0.12, 0.08);
 };
 
 /**
