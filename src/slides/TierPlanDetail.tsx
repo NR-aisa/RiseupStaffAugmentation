@@ -553,18 +553,18 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
-                                  ? "px-4 py-1.5 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
+                                  ? "px-4 py-2 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/95 border border-white/15 bg-white/[0.08]"
-                                  : "px-3 py-1 rounded-lg text-[12px] font-mono font-medium text-white/70 bg-black/50 border border-white/10"
+                                  ? "px-3.5 py-1.5 rounded-xl text-[15px] font-bold text-white border border-white/25 bg-white/[0.12]"
+                                  : "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
                               }`}
                               style={
                                 isHero
                                   ? {
-                                      backgroundColor: `${branch.color}30`,
-                                      borderColor: `${branch.color}90`,
+                                      backgroundColor: `${branch.color}35`,
+                                      borderColor: `${branch.color}95`,
                                       color: "#ffffff",
-                                      boxShadow: `0 0 18px ${branch.color}45`,
+                                      boxShadow: `0 0 20px ${branch.color}50`,
                                     }
                                   : {}
                               }
@@ -587,8 +587,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           damping: 20,
                         }}
                         whileHover={{
-                          scale: 1.04,
-                          boxShadow: `0 0 35px ${branch.color}60`,
+                          boxShadow: `0 0 35px ${branch.color}90, inset 0 0 20px ${branch.color}30`,
+                          borderColor: "#ffffff",
                         }}
                         className="group relative self-end w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
                         style={{
@@ -626,8 +626,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 initial={{ scale: 0.75, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.2, type: "spring", stiffness: 200 }}
-                whileHover={{ scale: 1.03 }}
-                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none"
+                whileHover={{
+                  boxShadow: "0 0 75px rgba(255, 173, 1, 0.85), inset 0 0 25px rgba(255, 255, 255, 0.4)",
+                  borderColor: "#ffffff",
+                }}
+                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none transition-all duration-300"
               >
                 <div className="text-[12px] font-black tracking-widest text-black/80 uppercase mb-1">
                   CORE OUTCOME
@@ -662,8 +665,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           damping: 20,
                         }}
                         whileHover={{
-                          scale: 1.04,
-                          boxShadow: `0 0 35px ${branch.color}60`,
+                          boxShadow: `0 0 35px ${branch.color}90, inset 0 0 20px ${branch.color}30`,
+                          borderColor: "#ffffff",
                         }}
                         className="group relative self-start w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
                         style={{
@@ -711,18 +714,18 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
-                                  ? "px-4 py-1.5 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
+                                  ? "px-4 py-2 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/95 border border-white/15 bg-white/[0.08]"
-                                  : "px-3 py-1 rounded-lg text-[12px] font-mono font-medium text-white/70 bg-black/50 border border-white/10"
+                                  ? "px-3.5 py-1.5 rounded-xl text-[15px] font-bold text-white border border-white/25 bg-white/[0.12]"
+                                  : "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
                               }`}
                               style={
                                 isHero
                                   ? {
-                                      backgroundColor: `${branch.color}30`,
-                                      borderColor: `${branch.color}90`,
+                                      backgroundColor: `${branch.color}35`,
+                                      borderColor: `${branch.color}95`,
                                       color: "#ffffff",
-                                      boxShadow: `0 0 18px ${branch.color}45`,
+                                      boxShadow: `0 0 20px ${branch.color}50`,
                                     }
                                   : {}
                               }
