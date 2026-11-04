@@ -236,26 +236,6 @@ export const SolutionBridgeSlide: React.FC<SolutionBridgeSlideProps> = () => {
                   {/* Ambient Workspace Radial Glow */}
                   <div className="pointer-events-none absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-pres-accent/[0.08] blur-[120px]" />
 
-                  {/* Simulated Engineer Browsing Cursor Animation */}
-                  <motion.div
-                    className="pointer-events-none absolute z-30 flex items-center gap-1.5"
-                    animate={{
-                      x: [100, 260, 220, 290, 240],
-                      y: [340, 200, 150, 80, 40],
-                    }}
-                    transition={{
-                      duration: 8,
-                      repeat: Infinity,
-                      repeatType: "mirror",
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <MousePointer className="w-5 h-5 text-pres-accent fill-pres-accent drop-shadow-[0_2px_8px_rgba(255,173,1,0.8)]" />
-                    <span className="px-2 py-0.5 rounded-md bg-black/85 border border-pres-accent/40 text-[10px] font-mono text-pres-accent font-bold shadow-md">
-                      Senior Architect Review
-                    </span>
-                  </motion.div>
-
                   {/* Left Column: Heading & Live Pyramid Visual */}
                   <div className="flex flex-col items-center shrink-0">
                     <div className="flex items-center gap-2 mb-3">
