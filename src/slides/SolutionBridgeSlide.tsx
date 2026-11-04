@@ -1,3 +1,4 @@
+import engineerWorkstation3d from "@/assets/engineer_workstation_3d.jpg";
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
@@ -191,78 +192,82 @@ export const SolutionBridgeSlide: React.FC<SolutionBridgeSlideProps> = () => {
           </motion.h1>
         </div>
 
-        {/* Option 1: 3D Desktop Studio Mockup with Engineer Browsing & Pyramid Reveal */}
+        {/* Option B: 3D Graphical Cartoon Over-The-Shoulder Engineer Workstation */}
         {split && (
           <motion.div
-            className="absolute z-10"
-            style={{ right: 40, top: 85, width: 1260, transformPerspective: 1600 }}
-            initial={{ opacity: 0, x: 180, scale: 0.90, rotateY: 14 }}
-            animate={{ opacity: 1, x: 0, scale: 1, rotateY: 0 }}
-            transition={{ duration: 1.0, ease: presentationEase }}
+            className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: presentationEase }}
           >
-            {/* The Ultra-Realistic 3D Desktop Studio Display Monitor */}
-            <div className="relative w-full rounded-[28px] p-4 bg-[#14151f] border-2 border-white/20 shadow-[0_30px_90px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
-              {/* Monitor Bezel Gloss & Lighting Highlights */}
-              <div className="pointer-events-none absolute inset-0 rounded-[26px] bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.08]" />
+            {/* The 3D Graphical Cartoon Engineer Background Scene */}
+            <div className="absolute inset-0 z-0">
+              <img
+                src={engineerWorkstation3d}
+                alt="3D Cartoon Engineer at Workstation"
+                className="w-full h-full object-cover brightness-[0.70] contrast-[1.12]"
+              />
+              {/* Radial gradient vignette to blend edges cleanly with dark presentation deck */}
+              <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#08090f]/60 to-[#08090f] pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08090f] via-transparent to-[#08090f]/80 pointer-events-none" />
+            </div>
 
-              {/* Monitor Inner Screen: Browser Chrome UI */}
-              <div className="relative rounded-2xl bg-[#08090e] border border-white/10 overflow-hidden shadow-2xl">
-                {/* Browser Top Navigation Bar */}
-                <div className="h-11 bg-[#10121a] border-b border-white/10 px-4 flex items-center justify-between select-none">
-                  {/* Traffic Light Window Controls */}
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e]" />
-                    <span className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123]" />
-                    <span className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29]" />
-                  </div>
-
-                  {/* Browser URL Search Bar */}
-                  <div className="flex items-center gap-2 px-4 py-1 rounded-lg bg-[#08090e] border border-white/10 text-[12px] font-mono text-white/70 w-[440px] justify-center shadow-inner">
-                    <Lock className="w-3 h-3 text-emerald-400" />
-                    <span className="text-white/40">https://</span>
-                    <span className="text-white font-semibold">riseup.asia</span>
-                    <span className="text-pres-accent">/vetting/top-5-percent</span>
-                  </div>
-
-                  {/* Engineer Session Status */}
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-white/50">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>ENGINEER SESSION LIVE</span>
-                  </div>
+            {/* Content Layer: Integrated on the Engineer's Ultrawide Display Viewport */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.8, ease: presentationEase }}
+              className="relative z-10 w-[1480px] h-[720px] rounded-[32px] bg-[#07080e]/85 border-2 border-white/20 backdrop-blur-md shadow-[0_0_80px_rgba(0,0,0,0.95)] p-8 flex flex-col justify-between -mt-8"
+            >
+              {/* Screen Top Header: Browser Chrome + Vetting Session Meta */}
+              <div className="flex items-center justify-between pb-4 border-b border-white/10 select-none">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#ff5f56] border border-[#e0443e]" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#ffbd2e] border border-[#dea123]" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#27c93f] border border-[#1aab29]" />
+                  <span className="ml-3 text-[13px] font-mono font-bold text-white/50 tracking-wider uppercase">
+                    SENIOR ARCHITECT WORKSTATION · VETTING ENGINE
+                  </span>
                 </div>
 
-                {/* Browser Page Viewport: Active Engineer Workspace */}
-                <div className="relative p-7 min-h-[580px] flex items-center justify-between overflow-hidden">
-                  {/* Ambient Workspace Radial Glow */}
-                  <div className="pointer-events-none absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-pres-accent/[0.08] blur-[120px]" />
+                <div className="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-black/60 border border-white/15 text-[13px] font-mono text-white/80 shadow-inner">
+                  <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-white/40">https://</span>
+                  <span className="text-white font-bold">riseup.asia</span>
+                  <span className="text-pres-accent">/vetting/top-5-percent</span>
+                </div>
 
-                  {/* Left Column: Heading & Live Pyramid Visual */}
-                  <div className="flex flex-col items-center shrink-0">
-                    <div className="flex items-center gap-2 mb-3">
-                      <h2 className="font-heading text-[30px] font-bold text-white tracking-tight">
-                        How We Find the Top 5%
-                      </h2>
-                      <span className="px-2.5 py-0.5 rounded-full bg-pres-accent/15 border border-pres-accent/40 text-[11px] font-mono font-bold text-pres-accent">
-                        STRICT VETTING
-                      </span>
-                    </div>
-                    <PyramidVisual className="w-[480px] shrink-0" litCount={litCount} />
-                  </div>
-
-                  {/* Right Column: Dynamic Stage Reveals */}
-                  <div className="flex flex-col justify-center gap-6 pl-6 w-[560px]">
-                    <div className="h-[48px]">{litCount >= 5 && <Phrase index={0} />}</div>
-                    <div className="h-[48px]">{litCount >= 4 && <Phrase index={1} />}</div>
-                    <div className="h-[48px]">{litCount >= 3 && <Phrase index={2} />}</div>
-                    <div className="h-[48px]">{litCount >= 2 && <StageLine index={1} />}</div>
-                    <div className="h-[48px]">{litCount >= 1 && <StageLine index={0} />}</div>
-                  </div>
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[12px] font-mono font-bold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>TOP 1% ACTIVE EVALUATION</span>
                 </div>
               </div>
 
-              {/* Monitor Stand Base with Desk Shadow */}
-              <div className="w-44 h-3.5 mx-auto mt-2 rounded-full bg-[#0a0b10] border border-white/10 shadow-lg" />
-            </div>
+              {/* Main Content: Pyramid Visual on Left & Live Stage Revelations on Right */}
+              <div className="flex items-center justify-between gap-12 flex-1 px-6 pt-4">
+                {/* Left: Heading & Interactive Pyramid */}
+                <div className="flex flex-col items-center shrink-0">
+                  <div className="flex items-center gap-3 mb-4">
+                    <h2 className="font-heading text-[34px] font-extrabold text-white tracking-tight drop-shadow-md">
+                      How We Find the Top 5%
+                    </h2>
+                    <span className="px-3 py-1 rounded-full bg-pres-accent/20 border border-pres-accent/50 text-pres-accent text-[12px] font-mono font-bold tracking-wider">
+                      5-STAGE VETTING
+                    </span>
+                  </div>
+                  <PyramidVisual className="w-[520px] shrink-0" litCount={litCount} />
+                </div>
+
+                {/* Right: Dynamic Stage Phrases */}
+                <div className="flex flex-col justify-center gap-8 pl-8 flex-1 max-w-[620px]">
+                  <div className="h-[52px]">{litCount >= 5 && <Phrase index={0} />}</div>
+                  <div className="h-[52px]">{litCount >= 4 && <Phrase index={1} />}</div>
+                  <div className="h-[52px]">{litCount >= 3 && <Phrase index={2} />}</div>
+                  <div className="h-[52px]">{litCount >= 2 && <StageLine index={1} />}</div>
+                  <div className="h-[52px]">{litCount >= 1 && <StageLine index={0} />}</div>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         )}
 
