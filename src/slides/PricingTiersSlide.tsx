@@ -235,149 +235,113 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           </motion.div>
 
           {/* 3-Column Tier Cards Grid */}
-          <TooltipProvider>
-            <div className="absolute left-[80px] right-[80px] top-[195px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
-              {effectiveTiers.map((tier, idx) => (
-                <div key={idx} className="flex flex-col h-full">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <motion.div
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`View ${tier.name} details`}
-                        onClick={(e) => { e.stopPropagation(); setOverlay(idx); }}
-                        initial={{ opacity: 0, y: 28 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-xl ${
-                          tier.highlight
-                            ? "bg-gradient-to-b from-[#16130d] via-pres-surface to-[#0d0d10] border-pres-accent/35 shadow-[0_0_24px_rgba(255,173,1,0.10)] hover:border-pres-accent/60 hover:shadow-[0_0_32px_rgba(255,173,1,0.16)]"
-                            : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(255,173,1,0.08)]"
-                        }`}
-                      >
-                        {/* Top Corner Badge for Best Value - Highly Illuminated & Prominent */}
-                        {tier.badge && (
-                          <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-pres-bg pres-dark-safe-accent text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_30px_rgba(255,173,1,0.7)] border-2 border-white/60">
-                            <Award className="w-4 h-4 fill-current stroke-[2.5]" />
-                            <span>{tier.badge}</span>
+          <div className="absolute left-[80px] right-[80px] top-[195px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
+            {effectiveTiers.map((tier, idx) => (
+              <div key={idx} className="flex flex-col h-full">
+                <motion.div
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${tier.name} details`}
+                  onClick={(e) => { e.stopPropagation(); setOverlay(idx); }}
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-xl ${
+                    tier.highlight
+                      ? "bg-gradient-to-b from-[#16130d] via-pres-surface to-[#0d0d10] border-pres-accent/35 shadow-[0_0_24px_rgba(255,173,1,0.10)] hover:border-pres-accent/60 hover:shadow-[0_0_32px_rgba(255,173,1,0.16)]"
+                      : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(255,173,1,0.08)]"
+                  }`}
+                >
+                  {/* Top Corner Badge for Best Value - Highly Illuminated & Prominent */}
+                  {tier.badge && (
+                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-pres-bg pres-dark-safe-accent text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_30px_rgba(255,173,1,0.7)] border-2 border-white/60">
+                      <Award className="w-4 h-4 fill-current stroke-[2.5]" />
+                      <span>{tier.badge}</span>
+                    </div>
+                  )}
+
+                  <div>
+                    {/* Tier Title */}
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="text-[18px] font-black uppercase tracking-[0.14em] text-white">
+                        {tier.name}
+                      </h3>
+                    </div>
+
+                    {/* Role Specific Title */}
+                    <div className="text-[15px] font-bold text-pres-accent mb-3">
+                      {tier.roleTitle}
+                    </div>
+
+                    {/* Experience Subtitle - BOLD & HIGH CONTRAST */}
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/40 mb-3 shadow-sm">
+                      <span className="text-[16px] font-black text-amber-300">
+                        {tier.experience}
+                      </span>
+                      <span className="text-[12px] font-mono text-white/70 uppercase">
+                        · {tier.expHighlight}
+                      </span>
+                    </div>
+
+                    {/* Clean, Elegant Pure White Price Amount */}
+                    <div className="flex items-baseline gap-1.5 my-2">
+                      <span className="font-heading font-medium leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] text-[38px]">
+                        {tier.price}
+                      </span>
+                      <span className="text-[20px] text-white/70 font-normal">
+                        {tier.priceSuffix}
+                      </span>
+                    </div>
+
+                    {/* Struck Price when discounted */}
+                    {tier.wasPrice && (
+                      <div className="mb-2 flex items-center gap-3">
+                        <span className="text-[20px] text-pres-text-muted line-through font-mono">
+                          {tier.wasPrice}{tier.priceSuffix}
+                        </span>
+                        <span className="rounded-full bg-pres-accent px-2.5 py-0.5 text-[14px] font-bold text-pres-bg pres-dark-safe-accent">
+                          {tier.offerBadge}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* High-Definition 160 hrs Commitment Badge */}
+                    <div className="mt-4 mb-6 inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-black/60 border border-pres-accent/40 shadow-inner">
+                      <span className="h-2 w-2 rounded-full bg-pres-accent animate-pulse" />
+                      <span className="font-mono text-[16px] font-bold tracking-wide text-white">
+                        {tier.hours.toUpperCase()}
+                      </span>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="h-px w-full bg-white/10 mb-5" />
+
+                    {/* Features List with crisp contrast and glowing checks */}
+                    <ul className="space-y-4">
+                      {tier.features.map((f, fIdx) => (
+                        <li key={fIdx} className="flex items-start gap-3.5">
+                          <div className="mt-1 w-6 h-6 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0">
+                            <CheckCircle2 className="h-4 w-4 text-pres-accent" />
                           </div>
-                        )}
-
-                        <div>
-                          {/* Tier Title */}
-                          <div className="flex items-center justify-between mb-1">
-                            <h3 className="text-[18px] font-black uppercase tracking-[0.14em] text-white">
-                              {tier.name}
-                            </h3>
-                          </div>
-
-                          {/* Role Specific Title */}
-                          <div className="text-[15px] font-bold text-pres-accent mb-3">
-                            {tier.roleTitle}
-                          </div>
-
-                          {/* Experience Subtitle - BOLD & HIGH CONTRAST */}
-                          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/40 mb-3 shadow-sm">
-                            <span className="text-[16px] font-black text-amber-300">
-                              {tier.experience}
-                            </span>
-                            <span className="text-[12px] font-mono text-white/70 uppercase">
-                              · {tier.expHighlight}
-                            </span>
-                          </div>
-
-                          {/* Clean, Elegant Pure White Price Amount */}
-                          <div className="flex items-baseline gap-1.5 my-2">
-                            <span className="font-heading font-medium leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] text-[38px]">
-                              {tier.price}
-                            </span>
-                            <span className="text-[20px] text-white/70 font-normal">
-                              {tier.priceSuffix}
-                            </span>
-                          </div>
-
-                          {/* Struck Price when discounted */}
-                          {tier.wasPrice && (
-                            <div className="mb-2 flex items-center gap-3">
-                              <span className="text-[20px] text-pres-text-muted line-through font-mono">
-                                {tier.wasPrice}{tier.priceSuffix}
-                              </span>
-                              <span className="rounded-full bg-pres-accent px-2.5 py-0.5 text-[14px] font-bold text-pres-bg pres-dark-safe-accent">
-                                {tier.offerBadge}
-                              </span>
-                            </div>
-                          )}
-
-                          {/* High-Definition 160 hrs Commitment Badge */}
-                          <div className="mt-4 mb-6 inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-black/60 border border-pres-accent/40 shadow-inner">
-                            <span className="h-2 w-2 rounded-full bg-pres-accent animate-pulse" />
-                            <span className="font-mono text-[16px] font-bold tracking-wide text-white">
-                              {tier.hours.toUpperCase()}
-                            </span>
-                          </div>
-
-                          {/* Divider */}
-                          <div className="h-px w-full bg-white/10 mb-5" />
-
-                          {/* Features List with crisp contrast and glowing checks */}
-                          <ul className="space-y-4">
-                            {tier.features.map((f, fIdx) => (
-                              <li key={fIdx} className="flex items-start gap-3.5">
-                                <div className="mt-1 w-6 h-6 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0">
-                                  <CheckCircle2 className="h-4 w-4 text-pres-accent" />
-                                </div>
-                                <span className="text-[21px] font-bold text-white leading-snug tracking-wide">
-                                  {f}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* High-Impact Interactive Card Action Pill */}
-                        <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-pres-accent group-hover:text-white transition-colors">
-                          <span className="text-[17px] font-bold tracking-wide">Explore Execution Matrix</span>
-                          <span className="flex items-center justify-center w-8 h-8 rounded-full bg-pres-accent/15 border border-pres-accent/30 group-hover:bg-pres-accent group-hover:text-pres-bg transition-all">
-                            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+                          <span className="text-[21px] font-bold text-white leading-snug tracking-wide">
+                            {f}
                           </span>
-                        </div>
-                      </motion.div>
-                    </TooltipTrigger>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                    {/* Luxurious Floating Preview Box on Card Hover: side="top", solid obsidian, no overlap with neighbors */}
-                    <TooltipContent
-                      side="top"
-                      sideOffset={14}
-                      className="w-[360px] p-5 text-left rounded-2xl bg-[#090a10] border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.98)] z-[300]"
-                    >
-                      <div className="flex items-center justify-between gap-3 mb-1.5">
-                        <span className="font-heading text-[19px] font-bold text-white tracking-tight">
-                          {tier.name}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white/90 font-mono text-[12px] font-semibold">
-                          {tier.experience}
-                        </span>
-                      </div>
-                      <p className="text-[14px] leading-relaxed text-white/80 font-medium mb-3">
-                        {tier.meaning}
-                      </p>
-                      <div className="flex items-baseline gap-2 pt-2.5 border-t border-white/10">
-                        <span className="font-heading text-[22px] font-extrabold text-white">
-                          {tier.price}
-                        </span>
-                        <span className="text-[14px] text-white/60 font-semibold">
-                          {tier.priceSuffix}
-                        </span>
-                        <span className="ml-auto text-[12px] text-white/60 font-mono font-medium">
-                          {tier.hours}
-                        </span>
-                      </div>
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-              ))}
-            </div>
-          </TooltipProvider>
+                  {/* High-Impact Interactive Card Action Pill */}
+                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-pres-accent group-hover:text-white transition-colors">
+                    <span className="text-[17px] font-bold tracking-wide">Explore Execution Matrix</span>
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-pres-accent/15 border border-pres-accent/30 group-hover:bg-pres-accent group-hover:text-pres-bg transition-all">
+                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </motion.div>
+              </div>
+            ))}
+          </div>
 
           <UsdNote />
 
