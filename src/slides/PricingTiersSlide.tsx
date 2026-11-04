@@ -27,51 +27,9 @@ interface PricingTiersSlideProps {
   onNavigate?: (index: number) => void;
 }
 
-interface DiagnosticQuestion {
-  id: "architecture" | "velocity" | "leadership";
-  question: string;
-  sub: string;
-  targetTierIndex: number;
-  tierKey: "skilled" | "growth" | "leadership";
-  tierName: string;
-  tierPrice: string;
-}
-
-const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
-  {
-    id: "architecture",
-    question: "Is brittle AI logic or database crashes threatening your releases?",
-    sub: "You need a System Architect & Designer to harden schema & mentor junior devs.",
-    targetTierIndex: 1, // Tier 3.A
-    tierKey: "skilled",
-    tierName: "Tier 3.A — System Architect",
-    tierPrice: "$6,800/mo",
-  },
-  {
-    id: "velocity",
-    question: "Is your backlog piling up with nobody to clear daily sprint PRs?",
-    sub: "You need an Autonomous Feature Developer who breaks down tasks 2x faster.",
-    targetTierIndex: 0, // Tier 2
-    tierKey: "growth",
-    tierName: "Tier 2 — Autonomous Growth",
-    tierPrice: "$4,299/mo",
-  },
-  {
-    id: "leadership",
-    question: "Are you managing 10+ devs with no CTO or architectural governance?",
-    sub: "You need a Fractional CTO & Director with 2 included automated QA engineers.",
-    targetTierIndex: 2, // Tier 3.B
-    tierKey: "leadership",
-    tierName: "Tier 3.B — Fractional CTO",
-    tierPrice: "$7,500/mo",
-  },
-];
-
 export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
   const [overlay, setOverlay] = useState<null | "compare" | number>(null);
   const [activeDiagnosis, setActiveDiagnosis] = useState<"all" | "architecture" | "velocity" | "leadership">("all");
-  const [questionModalOpen, setQuestionModalOpen] = useState(false);
-  const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
   const compareOpen = overlay !== null;
   const setCompareOpen = (open: boolean) => setOverlay(open ? "compare" : null);
 
@@ -197,58 +155,44 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
               </p>
             </div>
 
-            {/* Interactive Self-Persuasion Diagnostic Selector */}
-            <div className="flex items-center gap-3">
+            {/* Sprint Focus Tabs */}
+            <div className="flex items-center gap-2 bg-[#0d0e15]/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md shadow-xl">
+              <span className="px-3 text-[12px] font-mono uppercase tracking-wider text-pres-accent font-bold">
+                FOCUS:
+              </span>
               <button
                 type="button"
-                onClick={() => {
-                  setQuestionModalOpen(true);
-                  setCurrentQuestionIdx(0);
-                }}
-                className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-black font-extrabold text-[14px] shadow-[0_0_25px_rgba(255,173,1,0.45)] hover:scale-105 transition-all border border-yellow-200"
+                onClick={() => setActiveDiagnosis(activeDiagnosis === "architecture" ? "all" : "architecture")}
+                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                  activeDiagnosis === "architecture"
+                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                }`}
               >
-                <Sparkles className="w-4 h-4 fill-black" />
-                <span>Find Your Exact Plan</span>
+                Architecture & System
               </button>
-
-              <div className="flex items-center gap-2 bg-[#0d0e15]/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md shadow-xl">
-                <span className="px-3 text-[12px] font-mono uppercase tracking-wider text-pres-accent font-bold">
-                  DIAGNOSE:
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveDiagnosis(activeDiagnosis === "architecture" ? "all" : "architecture")}
-                  className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
-                    activeDiagnosis === "architecture"
-                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
-                      : "text-white/80 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  Brittle Architecture
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveDiagnosis(activeDiagnosis === "velocity" ? "all" : "velocity")}
-                  className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
-                    activeDiagnosis === "velocity"
-                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
-                      : "text-white/80 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  Heavy Backlog
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveDiagnosis(activeDiagnosis === "leadership" ? "all" : "leadership")}
-                  className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
-                    activeDiagnosis === "leadership"
-                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
-                      : "text-white/80 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  10+ Dev Leadership
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setActiveDiagnosis(activeDiagnosis === "velocity" ? "all" : "velocity")}
+                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                  activeDiagnosis === "velocity"
+                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                Sprint Velocity
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveDiagnosis(activeDiagnosis === "leadership" ? "all" : "leadership")}
+                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                  activeDiagnosis === "leadership"
+                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                10+ Dev Leadership
+              </button>
             </div>
           </motion.div>
 
@@ -403,106 +347,6 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
         </div>
       </ScaledSlide>
-
-      {/* Interactive Self-Persuasion Diagnostic Question Modal */}
-      {questionModalOpen &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Sprint Bottleneck Diagnostic"
-            className="fixed inset-0 z-[250] bg-black/85 backdrop-blur-xl flex items-center justify-center p-8 select-none"
-            onClick={(e) => {
-              e.stopPropagation();
-              setQuestionModalOpen(false);
-            }}
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-[780px] rounded-3xl bg-[#0c0d16] border-2 border-pres-accent/40 shadow-[0_20px_80px_rgba(0,0,0,0.95)] p-10 text-white overflow-hidden"
-            >
-              {/* Golden Ambient Accent */}
-              <div className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full bg-pres-accent/10 blur-[100px]" />
-
-              <div className="flex items-center justify-between mb-6">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pres-accent/15 border border-pres-accent/30 text-pres-accent text-[12px] font-bold tracking-widest uppercase">
-                  <Sparkles className="w-4 h-4" /> SPRINT DIAGNOSTIC · STEP {currentQuestionIdx + 1} OF {DIAGNOSTIC_QUESTIONS.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuestionModalOpen(false)}
-                  className="text-white/50 hover:text-white text-[14px] font-mono px-3 py-1 rounded-lg hover:bg-white/10 transition-colors"
-                >
-                  ESC / CLOSE
-                </button>
-              </div>
-
-              {/* The Diagnostic Question */}
-              <div className="mb-8">
-                <h2 className="text-[28px] font-bold text-white tracking-tight leading-snug mb-3">
-                  "{DIAGNOSTIC_QUESTIONS[currentQuestionIdx].question}"
-                </h2>
-                <p className="text-[16px] text-white/70">
-                  {DIAGNOSTIC_QUESTIONS[currentQuestionIdx].sub}
-                </p>
-              </div>
-
-              {/* Yes / No Interactive Action Buttons */}
-              <div className="flex items-center gap-4 pt-4 border-t border-white/10">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const q = DIAGNOSTIC_QUESTIONS[currentQuestionIdx];
-                    setActiveDiagnosis(q.id);
-                    setQuestionModalOpen(false);
-                    setOverlay(q.targetTierIndex);
-                  }}
-                  className="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-extrabold text-[18px] tracking-wide shadow-[0_0_30px_rgba(255,173,1,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 border border-yellow-200"
-                >
-                  <CheckCircle2 className="w-5 h-5 fill-black" />
-                  <span>YES — MATCH MY PLAN ({DIAGNOSTIC_QUESTIONS[currentQuestionIdx].tierPrice})</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (currentQuestionIdx < DIAGNOSTIC_QUESTIONS.length - 1) {
-                      setCurrentQuestionIdx((i) => i + 1);
-                    } else {
-                      // Cycle back to beginning or explore Tier 2
-                      setActiveDiagnosis("velocity");
-                      setQuestionModalOpen(false);
-                    }
-                  }}
-                  className="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white/80 hover:text-white font-bold text-[16px] transition-all"
-                >
-                  NO, NEXT QUESTION →
-                </button>
-              </div>
-
-              {/* Step indicator dots */}
-              <div className="flex items-center justify-center gap-2 mt-6">
-                {DIAGNOSTIC_QUESTIONS.map((_, dotIdx) => (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    onClick={() => setCurrentQuestionIdx(dotIdx)}
-                    className={`h-2 rounded-full transition-all ${
-                      dotIdx === currentQuestionIdx
-                        ? "w-8 bg-pres-accent"
-                        : "w-2 bg-white/20 hover:bg-white/40"
-                    }`}
-                  />
-                ))}
-              </div>
-            </motion.div>
-          </div>,
-          document.body
-        )}
 
       {/* Detail Overlay Portal */}
       {compareOpen &&
