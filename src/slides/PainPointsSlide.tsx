@@ -285,7 +285,7 @@ const problems: Problem[] = [
   },
 ];
 
-const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
+const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: number) => void; slideIndex?: number }> = ({ problem, onNavigate, slideIndex }) => {
   const mirrored = problem.align === "right";
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
@@ -302,6 +302,11 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
   const handleAnswer = (ans: boolean) => {
     presentationSound.play("reveal");
     setDiagnosticAnswer(problem.id, ans);
+    if (ans && onNavigate && typeof slideIndex === "number") {
+      setTimeout(() => {
+        onNavigate(slideIndex + 1);
+      }, 350);
+    }
   };
 
   return (
@@ -439,10 +444,9 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
-              className="text-[12px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1.5 rounded-lg flex items-center gap-1.5"
+              className="text-[12px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1.5 rounded-lg"
             >
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Bottleneck recorded · Tailoring your plan in Slide 7</span>
+              Bottleneck recorded · Navigating to next slide...
             </motion.div>
           )}
         </motion.div>
@@ -453,14 +457,14 @@ const ProblemStorySlide: React.FC<{ problem: Problem }> = ({ problem }) => {
   );
 };
 
-export const OutagePanicSlide: React.FC<ProblemSlideProps> = () => (
-  <ProblemStorySlide problem={problems[0]} />
+export const OutagePanicSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
+  <ProblemStorySlide problem={problems[0]} onNavigate={onNavigate} slideIndex={1} />
 );
-export const FragileCodeSlide: React.FC<ProblemSlideProps> = () => (
-  <ProblemStorySlide problem={problems[1]} />
+export const FragileCodeSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
+  <ProblemStorySlide problem={problems[1]} onNavigate={onNavigate} slideIndex={2} />
 );
-export const HiringSinkholeSlide: React.FC<ProblemSlideProps> = () => (
-  <ProblemStorySlide problem={problems[2]} />
+export const HiringSinkholeSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
+  <ProblemStorySlide problem={problems[2]} onNavigate={onNavigate} slideIndex={3} />
 );
 
 // Kept as the first problem export for compatibility with existing imports.
