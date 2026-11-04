@@ -212,24 +212,24 @@ const playNodeRevealSound = async (nodeIndex = 0) => {
       const pitchRatios = [1.0, 1.0595, 1.1225, 1.1892];
       source.playbackRate.setValueAtTime(pitchRatios[nodeIndex % pitchRatios.length], now);
 
-      // Warm output gain with smooth fast decay to eliminate any trailing noise
+      // Warm output gain with smooth fast decay to eliminate any trailing noise (boosted volume)
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
 
       // Airy high-frequency polish filter
       const filter = ctx.createBiquadFilter();
       filter.type = "highshelf";
-      filter.frequency.setValueAtTime(4000, now);
-      filter.gain.setValueAtTime(2.5, now);
+      filter.frequency.setValueAtTime(3800, now);
+      filter.gain.setValueAtTime(3.5, now);
 
       source.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
 
       source.start(now);
-      source.stop(now + 0.18);
+      source.stop(now + 0.20);
       return;
     }
   } catch {
@@ -237,7 +237,7 @@ const playNodeRevealSound = async (nodeIndex = 0) => {
   }
 
   // Fallback high-fidelity swoosh
-  const duration = 0.12;
+  const duration = 0.15;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = "triangle";
@@ -247,7 +247,7 @@ const playNodeRevealSound = async (nodeIndex = 0) => {
   osc.frequency.exponentialRampToValueAtTime(startF * 0.7, now + duration);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.015);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   osc.connect(gain);
@@ -446,13 +446,13 @@ const playTagPopSound = (tagIndex = 0) => {
   osc.frequency.exponentialRampToValueAtTime(fundamental * 0.55, now + 0.035);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.022, now + 0.002);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+  gain.gain.exponentialRampToValueAtTime(0.038, now + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
 
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
-  osc.stop(now + 0.04);
+  osc.stop(now + 0.048);
 };
 
 export const presentationSound = {
