@@ -632,10 +632,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 }}
                 className="z-20 w-[305px] py-10 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none transition-all duration-300 flex flex-col justify-center items-center"
               >
-                <div className="text-[12px] font-black tracking-widest text-black/80 uppercase mb-2">
-                  CORE OUTCOME
-                </div>
-                <h3 className="text-[26px] font-black text-black leading-tight tracking-tight">
+                <h3 className="text-[28px] font-black text-black leading-tight tracking-tight">
                   {data.centerTransformation}
                 </h3>
               </motion.div>
