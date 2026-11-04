@@ -300,15 +300,34 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const leftBranches = data.branches.filter((b) => b.side === "left");
   const rightBranches = data.branches.filter((b) => b.side === "right");
 
-  // Trigger sequential user "shuup" sounds as branches emerge (calm pacing)
+  // Trigger sequential user "shuup" sounds for ALL 4 branches + pop sounds for child tags
   React.useEffect(() => {
     const timers: number[] = [];
-    data.branches.forEach((_, bIdx) => {
-      const delayMs = (0.9 + bIdx * 0.75) * 1000;
-      const t = window.setTimeout(() => {
+
+    // All 4 branch reveals:
+    // Branch 0 (left 0): 0.8s
+    // Branch 1 (left 1): 1.55s
+    // Branch 2 (right 0): 2.30s
+    // Branch 3 (right 1): 3.05s
+    const branchDelays = [0.8, 1.55, 2.3, 3.05];
+
+    data.branches.forEach((branch, bIdx) => {
+      const bDelay = branchDelays[bIdx] || (0.8 + bIdx * 0.75);
+
+      // Main branch pillar "shuup" sound
+      const tb = window.setTimeout(() => {
         presentationSound.play("nodeReveal", bIdx);
-      }, delayMs);
-      timers.push(t);
+      }, bDelay * 1000);
+      timers.push(tb);
+
+      // Independent child tags "pup / pop" bubble sounds
+      branch.cloudTags.forEach((_, tIdx) => {
+        const tagDelay = (bDelay + 0.18 + tIdx * 0.1) * 1000;
+        const tt = window.setTimeout(() => {
+          presentationSound.play("tagPop", bIdx * 4 + tIdx);
+        }, tagDelay);
+        timers.push(tt);
+      });
     });
 
     return () => {

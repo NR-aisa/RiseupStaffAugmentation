@@ -10,7 +10,8 @@ export type PresentationSound =
   | "counterSwell"
   | "marimbaDrop"
   | "hoverNode"
-  | "nodeReveal";
+  | "nodeReveal"
+  | "tagPop";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -424,6 +425,36 @@ const playRocketFlightSound = () => {
   subOsc.stop(now + duration);
 };
 
+/**
+ * Crisp, subtle "pop / tap" bubble acoustic for independent child tags
+ * as they unfold into the mind map clusters.
+ */
+const playTagPopSound = (tagIndex = 0) => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // Gentle ascending bubble frequencies (G5 to E6)
+  const freqs = [783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51];
+  const fundamental = freqs[Math.abs(Math.round(tagIndex)) % freqs.length];
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(fundamental, now);
+  // Fast downward chirp gives authentic bubble "pup / pop" quality
+  osc.frequency.exponentialRampToValueAtTime(fundamental * 0.55, now + 0.035);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.022, now + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.04);
+};
+
 export const presentationSound = {
   isMuted: () => muted,
   subscribe(listener: (nextMuted: boolean) => void) {
@@ -470,6 +501,9 @@ export const presentationSound = {
     }
     if (kind === "nodeReveal") {
       playNodeRevealSound(param ?? 0);
+    }
+    if (kind === "tagPop") {
+      playTagPopSound(param ?? 0);
     }
     if (kind === "rocket") {
       playRocketFlightSound();
