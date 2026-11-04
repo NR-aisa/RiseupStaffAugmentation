@@ -300,24 +300,24 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const leftBranches = data.branches.filter((b) => b.side === "left");
   const rightBranches = data.branches.filter((b) => b.side === "right");
 
-  // Trigger sequential user "shuup" sounds for ALL 4 branches + pop sounds for child tags
-  // Deliberate, relaxed executive pacing: 1.4s between branches, sound synchronized with visual expansion
+  // Trigger sequential sounds for ALL 4 branches + pop sounds for child tags
+  // Deliberate, relaxed executive pacing: 1.4s between branches, sound fires with 0ms delay at spring start
   React.useEffect(() => {
     const timers: number[] = [];
 
     // All 4 branch reveals:
-    // Branch 0 (left 0):  anim starts at 1.0s  -> sound plays at 1.22s
-    // Branch 1 (left 1):  anim starts at 2.4s  -> sound plays at 2.62s
-    // Branch 2 (right 0): anim starts at 3.8s  -> sound plays at 4.02s
-    // Branch 3 (right 1): anim starts at 5.2s  -> sound plays at 5.42s
+    // Branch 0 (left 0):  anim starts at 1.0s  -> sound plays at 1.0s
+    // Branch 1 (left 1):  anim starts at 2.4s  -> sound plays at 2.4s
+    // Branch 2 (right 0): anim starts at 3.8s  -> sound plays at 3.8s
+    // Branch 3 (right 1): anim starts at 5.2s  -> sound plays at 5.2s
     const branchAnimDelays = [1.0, 2.4, 3.8, 5.2];
 
     data.branches.forEach((branch, bIdx) => {
       const bAnimDelay = branchAnimDelays[bIdx] ?? (1.0 + bIdx * 1.4);
-      // Play sound ~220ms into the spring animation so sound peaks exactly as node scales into view
-      const bSoundTime = Math.round((bAnimDelay + 0.22) * 1000);
+      // Play sound right at the exact instant the spring animation starts
+      const bSoundTime = Math.round(bAnimDelay * 1000);
 
-      // Main branch pillar "shuup" sound (ensures all 4 branches trigger their sound)
+      // Main branch pillar acoustic crystal bloom sound
       const tb = window.setTimeout(() => {
         presentationSound.play("nodeReveal", bIdx);
       }, bSoundTime);
@@ -325,7 +325,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
       // Independent child tags "pup / pop" bubble sounds
       branch.cloudTags.forEach((_, tIdx) => {
-        const tagTime = Math.round((bAnimDelay + 0.40 + tIdx * 0.16) * 1000);
+        const tagTime = Math.round((bAnimDelay + 0.28 + tIdx * 0.15) * 1000);
         const tt = window.setTimeout(() => {
           presentationSound.play("tagPop", bIdx * 4 + tIdx);
         }, tagTime);

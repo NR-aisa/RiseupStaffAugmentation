@@ -174,86 +174,50 @@ const playHoverNodeSound = (pitchIndex = 0) => {
   osc2.stop(now + 0.05);
 };
 
-let nodeRevealBufferPromise: Promise<AudioBuffer | null> | null = null;
-
-const getNodeRevealBuffer = async (ctx: AudioContext): Promise<AudioBuffer | null> => {
-  if (!nodeRevealBufferPromise) {
-    nodeRevealBufferPromise = (async () => {
-      try {
-        const resp = await fetch(nodeRevealSoundData);
-        const arrayBuf = await resp.arrayBuffer();
-        const decoded = await ctx.decodeAudioData(arrayBuf);
-        return decoded;
-      } catch (err) {
-        console.warn("Failed to decode user audio sample", err);
-        return null;
-      }
-    })();
-  }
-  return nodeRevealBufferPromise;
-};
-
 /**
- * Modified authentic sample-based "shuup / whoosh" cue with slight pitch progression per node.
- * Uses the exact acoustic profile provided by the user with harmonic warmth and airy tail.
+ * Deep satisfying crystal bloom chime played when each mind map sub-node appears (1st original sound).
+ * Features an organic acoustic ping with an ascending harmonic bloom, warm body, and soft crystal decay.
  */
-const playNodeRevealSound = async (nodeIndex = 0) => {
+const playNodeRevealSound = (nodeIndex = 0) => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  try {
-    const audioBuf = await getNodeRevealBuffer(ctx);
-    if (audioBuf) {
-      const source = ctx.createBufferSource();
-      source.buffer = audioBuf;
+  // Rich chordal pentatonic root notes for ascending reveal sequence: F4, A4, C5, E5
+  const notes = [349.23, 440.0, 523.25, 659.25];
+  const fundamental = notes[Math.abs(Math.round(nodeIndex)) % notes.length];
 
-      // Slight musical pitch progression across nodes (1.0, 1.06, 1.12, 1.19)
-      const pitchRatios = [1.0, 1.0595, 1.1225, 1.1892];
-      source.playbackRate.setValueAtTime(pitchRatios[nodeIndex % pitchRatios.length], now);
+  // 1. Warm sine fundamental with quick attack and resonant decay (generous, clear volume)
+  const osc1 = ctx.createOscillator();
+  const gain1 = ctx.createGain();
+  osc1.type = "sine";
+  osc1.frequency.setValueAtTime(fundamental, now);
+  // Slight warm upward pitch bend
+  osc1.frequency.exponentialRampToValueAtTime(fundamental * 1.015, now + 0.12);
 
-      // Warm output gain with smooth fast decay to eliminate any trailing noise (boosted volume)
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+  gain1.gain.setValueAtTime(0.0001, now);
+  gain1.gain.exponentialRampToValueAtTime(0.075, now + 0.006);
+  gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
 
-      // Airy high-frequency polish filter
-      const filter = ctx.createBiquadFilter();
-      filter.type = "highshelf";
-      filter.frequency.setValueAtTime(3800, now);
-      filter.gain.setValueAtTime(3.5, now);
+  osc1.connect(gain1);
+  gain1.connect(ctx.destination);
+  osc1.start(now);
+  osc1.stop(now + 0.39);
 
-      source.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
+  // 2. Bright crystal overtone shimmer (2x octave + fifth)
+  const osc2 = ctx.createOscillator();
+  const gain2 = ctx.createGain();
+  osc2.type = "sine";
+  osc2.frequency.setValueAtTime(fundamental * 3, now);
 
-      source.start(now);
-      source.stop(now + 0.20);
-      return;
-    }
-  } catch {
-    // Fallback to synthesized swoosh if buffer not yet loaded
-  }
+  gain2.gain.setValueAtTime(0.0001, now);
+  gain2.gain.exponentialRampToValueAtTime(0.035, now + 0.008);
+  gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
 
-  // Fallback high-fidelity swoosh
-  const duration = 0.15;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = "triangle";
-  const startF = 440 + (nodeIndex % 4) * 45;
-  osc.frequency.setValueAtTime(startF, now);
-  osc.frequency.exponentialRampToValueAtTime(startF * 1.6, now + 0.04);
-  osc.frequency.exponentialRampToValueAtTime(startF * 0.7, now + duration);
-
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + duration);
+  osc2.connect(gain2);
+  gain2.connect(ctx.destination);
+  osc2.start(now);
+  osc2.stop(now + 0.26);
 };
 
 /**
