@@ -78,7 +78,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
     whoIsThisFor: "Funded startups drowning under backlog with zero time to babysit junior hires.",
     painSolved: "Saves 15+ hrs/week of founder/CTO time; eliminates tickets without meeting drag.",
     centerTransformation: "Backlog Clearance Engine",
-    centerSubtitle: "Continuous Autonomous Shipping",
+    centerSubtitle: "",
     icon: Code2,
     valuePitch:
       "Avoid overworked H-1B burnout and recruiter gambles. Secure a dedicated, King-Level Execution Engine 100% focused on shipping your backlog.",
@@ -359,28 +359,28 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 {tier.name}
               </h1>
 
-              {/* Experience Badge (Clean, No AI icon) */}
-              <div className="inline-flex items-center px-4 py-1.5 rounded-xl bg-pres-accent/15 border border-pres-accent/50 shadow-sm mb-4">
-                <span className="text-[18px] font-extrabold text-white tracking-wide">
-                  {tier.experience} Experience
+              {/* Experience Badge (Clean, No AI icon) - High Contrast & Sized */}
+              <div className="inline-flex items-center px-5 py-2 rounded-xl bg-pres-accent/20 border-2 border-pres-accent/60 shadow-md mb-5">
+                <span className="text-[20px] font-black text-amber-300 tracking-wide">
+                  {tier.experience}
                 </span>
               </div>
 
-              {/* 3 Primal Reptilian Questions (Who is this for / Problem Solved) */}
-              <div className="space-y-2.5 mb-5">
-                <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="text-[11px] font-bold tracking-wider uppercase text-pres-accent mb-0.5">
+              {/* 3 Primal Reptilian Questions (Who is this for / Problem Solved) - Bigger & High Contrast */}
+              <div className="space-y-3.5 mb-6">
+                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/15">
+                  <div className="text-[13px] font-black tracking-wider uppercase text-pres-accent mb-1">
                     WHO IS THIS FOR
                   </div>
-                  <p className="text-[14px] text-white/90 font-medium leading-snug">
+                  <p className="text-[17px] text-white font-medium leading-relaxed">
                     {data.whoIsThisFor}
                   </p>
                 </div>
-                <div className="p-3.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/20">
-                  <div className="text-[11px] font-bold tracking-wider uppercase text-emerald-400 mb-0.5">
+                <div className="p-4 rounded-2xl bg-emerald-500/[0.10] border border-emerald-500/30">
+                  <div className="text-[13px] font-black tracking-wider uppercase text-emerald-400 mb-1">
                     CORE PAIN ELIMINATED
                   </div>
-                  <p className="text-[14px] text-white/95 font-semibold leading-snug">
+                  <p className="text-[17px] text-white font-semibold leading-relaxed">
                     {data.painSolved}
                   </p>
                 </div>
@@ -388,31 +388,31 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
               {/* Pricing Presentation */}
               <div className="pt-1">
-                <div className="text-[13px] uppercase tracking-wider font-semibold text-white/50 mb-0.5">
+                <div className="text-[14px] uppercase tracking-wider font-bold text-white/60 mb-1">
                   Monthly Engineering Investment
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-heading text-[44px] font-semibold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
+                  <span className="font-heading text-[48px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)]">
                     {tier.price}
                   </span>
-                  <span className="text-[19px] text-white/70 font-normal">
+                  <span className="text-[22px] text-white/80 font-normal">
                     {tier.priceSuffix}
                   </span>
                 </div>
               </div>
 
               {/* 160 hrs Commitment Pill */}
-              <div className="mt-2.5 inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 bg-black/60 border border-white/10">
-                <span className="h-2 w-2 rounded-full bg-pres-accent animate-pulse" />
-                <span className="font-mono text-[13px] font-semibold text-white/90">
+              <div className="mt-3.5 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 bg-black/70 border border-white/15">
+                <span className="h-2.5 w-2.5 rounded-full bg-pres-accent animate-pulse" />
+                <span className="font-mono text-[15px] font-bold text-white">
                   160 HRS / MONTH · FULL TIME DEDICATED
                 </span>
               </div>
             </div>
 
             {/* Workflow Diagram */}
-            <div className="p-3.5 rounded-xl bg-black/50 border border-white/15 text-[14px] font-mono text-white/90">
-              <span className="text-pres-accent font-bold text-[15px]">Workflow:</span> {data.teamDiagram}
+            <div className="p-4 rounded-2xl bg-black/60 border border-white/15 text-[16px] font-mono text-white/95">
+              <span className="text-pres-accent font-bold text-[17px]">Workflow:</span> {data.teamDiagram}
             </div>
           </motion.div>
 
@@ -610,12 +610,14 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 <div className="text-[12px] font-black tracking-widest text-black/80 uppercase mb-1">
                   CORE OUTCOME
                 </div>
-                <h3 className="text-[23px] font-black text-black leading-tight">
+                <h3 className="text-[24px] font-black text-black leading-tight">
                   {data.centerTransformation}
                 </h3>
-                <p className="text-[14px] text-black/90 mt-2 font-black">
-                  {data.centerSubtitle}
-                </p>
+                {data.centerSubtitle && (
+                  <p className="text-[14px] text-black/90 mt-2 font-black">
+                    {data.centerSubtitle}
+                  </p>
+                )}
               </motion.div>
 
               {/* RIGHT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
