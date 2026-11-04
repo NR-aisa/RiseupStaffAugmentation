@@ -143,12 +143,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
     ],
   },
   {
-    role: "Enterprise Architect & Multiplier",
-    scopeBadge: "MENTORSHIP & ARCHITECTURE",
+    role: "System Architect & Designer",
+    scopeBadge: "SYSTEM DESIGN & ARCHITECTURE",
     whoIsThisFor: "Products scaling fast or struggling with brittle AI logic and database crashes.",
     painSolved: "Hardens code architecture, unblocks team PRs, and multiplies junior throughput.",
-    centerTransformation: "Enterprise Architect Anchor",
-    centerSubtitle: "Multiplies 3–5 Devs & Fixes Fragile AI Logic",
+    centerTransformation: "System Architect & Designer",
+    centerSubtitle: "Commands Architecture & Mentors 3–5 Devs",
     icon: Cpu,
     valuePitch:
       "For the cost of an exhausted US hire, secure an energized King-Level System Architect who commands your code quality and guarantees 99.9% uptime.",
@@ -157,51 +157,51 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b1",
         side: "left",
-        headline: "FIXES FRAGILE AI LOGIC",
-        tag: "SECURITY & RESILIENCE",
-        color: "#F43F5E", // Rose
-        icon: ShieldAlert,
+        headline: "SYSTEM DESIGN & DB SCALING",
+        tag: "ARCHITECTURE CORE",
+        color: "#38BDF8", // Sky Blue
+        icon: Layers,
         cloudTags: [
-          { text: "AI CODE AUDIT", weight: "hero" },
-          { text: "Hardened Security", weight: "primary" },
-          { text: "Python / LLMs", weight: "hero" },
-          { text: "Zero Hallucination Bugs", weight: "ambient" },
+          { text: "HIGH-LOAD DBs", weight: "hero" },
+          { text: "Schema Hardening", weight: "primary" },
+          { text: "Microservices", weight: "primary" },
+          { text: "Zero Regressions", weight: "ambient" },
         ],
       },
       {
         id: "b2",
         side: "left",
-        headline: "ZERO-FAIL ARCHITECTURE",
-        tag: "SYSTEM CORE",
-        color: "#FFAD01", // Gold
-        icon: Layers,
+        headline: "AUDITS FRAGILE AI LOGIC",
+        tag: "SECURITY & RESILIENCE",
+        color: "#F43F5E", // Rose
+        icon: ShieldAlert,
         cloudTags: [
-          { text: "SCALE DESIGN", weight: "hero" },
-          { text: "High-Load DBs", weight: "primary" },
-          { text: "Microservices", weight: "primary" },
-          { text: "Zero Outages", weight: "ambient" },
+          { text: "AI CODE AUDIT", weight: "hero" },
+          { text: "LLM Pipeline Stability", weight: "primary" },
+          { text: "Python / Vector DBs", weight: "hero" },
+          { text: "Zero Hallucination Bugs", weight: "ambient" },
         ],
       },
       {
         id: "b3",
         side: "right",
-        headline: "MULTIPLIES 3 TO 5 DEVS",
+        headline: "MENTORS 3 TO 5 DEVS",
         tag: "TEAM MULTIPLIER",
-        color: "#34D399", // Emerald
+        color: "#A78BFA", // Purple
         icon: Users,
         cloudTags: [
-          { text: "3X THROUGHPUT", weight: "hero" },
+          { text: "PR REVIEW GATES", weight: "hero" },
           { text: "Unblocks Junior PRs", weight: "primary" },
-          { text: "Mentorship", weight: "hero" },
+          { text: "Sprint Mentorship", weight: "hero" },
           { text: "Code Quality Gates", weight: "ambient" },
         ],
       },
       {
         id: "b4",
         side: "right",
-        headline: "ZERO-DOWNTIME CI/CD",
+        headline: "DEVOPS & ZERO-DOWNTIME",
         tag: "INFRASTRUCTURE",
-        color: "#38BDF8", // Cyan
+        color: "#34D399", // Emerald
         icon: Server,
         cloudTags: [
           { text: "AWS / GCP PIPELINES", weight: "hero" },

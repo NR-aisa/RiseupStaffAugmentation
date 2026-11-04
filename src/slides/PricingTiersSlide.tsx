@@ -29,6 +29,7 @@ interface PricingTiersSlideProps {
 
 export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
   const [overlay, setOverlay] = useState<null | "compare" | number>(null);
+  const [activeDiagnosis, setActiveDiagnosis] = useState<"all" | "architecture" | "velocity" | "leadership">("all");
   const compareOpen = overlay !== null;
   const setCompareOpen = (open: boolean) => setOverlay(open ? "compare" : null);
 
@@ -50,57 +51,66 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
 
   const tiers = [
     {
-      name: "Tier 2 — Growth",
+      name: "Tier 2 — Growth Engine",
+      roleTitle: "Autonomous Feature Developer",
       key: "growth" as TierKey,
-      meaning: "A full time developer who clears your backlog.",
-      experience: "2-3+ Years",
+      meaning: "2x faster execution. Breaks down tasks and mentors 2 junior devs.",
+      experience: "2–3+ Years Experience",
+      expHighlight: "Industrial Experience",
       price: "$4,299",
       priceSuffix: "/mo",
       hours: "160 hrs/month",
       badge: null,
-      highlight: false,
+      highlight: activeDiagnosis === "velocity",
+      diagnosisCategory: "velocity",
       position: "left" as const,
       features: [
-        "Fluent, autonomous coder",
-        "Breaks down & delegates tasks",
-        "Full sprint participation",
-        "Daily standups & Slack access",
+        "2x faster than junior coders",
+        "Autonomous task breakdown",
+        "Mentors up to 2 developers",
+        "Full sprint velocity & daily standups",
       ],
     },
     {
-      name: "Tier 3.A — Skilled",
+      name: "Tier 3.A — Skilled Architect",
+      roleTitle: "System Architect & Designer",
       key: "skilled" as TierKey,
-      meaning: "A mentor level developer with architecture oversight.",
-      experience: "7-15+ Years",
+      meaning: "System Architect who commands architecture & mentors 3–5 engineers.",
+      experience: "7–15+ Years Experience",
+      expHighlight: "10+ Years Coding Mastery",
       price: "$6,800–$8,000",
       priceSuffix: "/mo",
       hours: "160 hrs/month",
       badge: "BEST VALUE",
-      highlight: true,
+      highlight: activeDiagnosis === "all" || activeDiagnosis === "architecture",
+      diagnosisCategory: "architecture",
       position: "center" as const,
       features: [
-        "Best-in-class developer",
-        "Deep expertise in their stack",
-        "Manages 3-5 team members",
-        "Architecture & code quality",
+        "System Architecture & DB Scaling",
+        "Mentors & manages 3–5 engineers",
+        "Audits & fixes fragile AI logic",
+        "King-Level focus · Zero burnout",
       ],
     },
     {
-      name: "Tier 3.B — Leadership",
+      name: "Tier 3.B — Leadership / CTO",
+      roleTitle: "Chief Architect & Director",
       key: "leadership" as TierKey,
-      meaning: "A tech lead managing up to 15 engineers.",
-      experience: "7-15+ Years",
+      meaning: "Fractional CTO managing up to 15 developers with included QA.",
+      experience: "7–15+ Years Leadership",
+      expHighlight: "Enterprise Governance",
       price: "$7,500–$10,000",
       priceSuffix: "/mo",
       hours: "160 hrs/month",
       badge: null,
-      highlight: false,
+      highlight: activeDiagnosis === "leadership",
+      diagnosisCategory: "leadership",
       position: "right" as const,
       features: [
-        "Project management focus",
         "Manages up to 15 developers",
-        "CTO-level strategic oversight",
-        "Priority support & fast response",
+        "Fractional CTO strategic oversight",
+        "2 Embedded QA automation engineers",
+        "High-reliability institutional SLA",
       ],
     },
   ];
@@ -129,24 +139,66 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           {/* Ambient subtle lighting - toned down for calm luxury */}
           <div className="pointer-events-none absolute left-1/2 top-[180px] -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-pres-accent/[0.04] blur-[180px]" />
 
-          {/* Header */}
-          <motion.div {...fadeUp(0)} className="absolute left-[80px] top-[80px] z-10 flex flex-col">
-            <div className="flex items-center gap-4 mb-2">
-              <h1 className="font-heading text-[52px] font-bold text-white tracking-tight">
-                Choose Your <span className="text-pres-accent">Plan</span>
-              </h1>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pres-accent/15 border border-pres-accent/30 text-pres-accent text-[13px] font-bold tracking-widest uppercase">
-                <ShieldCheck className="w-4 h-4" /> 14-Day Risk-Free Trial
-              </span>
+          {/* Header & Diagnostic Mirror */}
+          <motion.div {...fadeUp(0)} className="absolute left-[80px] right-[80px] top-[60px] z-20 flex items-end justify-between">
+            <div className="flex flex-col">
+              <div className="flex items-center gap-4 mb-1">
+                <h1 className="font-heading text-[46px] font-bold text-white tracking-tight">
+                  Choose Your <span className="text-pres-accent">Engineering Plan</span>
+                </h1>
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pres-accent/15 border border-pres-accent/30 text-pres-accent text-[13px] font-bold tracking-widest uppercase">
+                  <ShieldCheck className="w-4 h-4" /> 14-Day Risk-Free Trial
+                </span>
+              </div>
+              <p className="text-[17px] text-pres-text-muted">
+                Zero US overhead. Dedicated top 1% engineering talent living a King-Level life in Asia with 100% focused energy.
+              </p>
             </div>
-            <p className="text-[19px] text-pres-text-muted">
-              All plans include 160 dedicated hours/month. Scale up or pause anytime.
-            </p>
+
+            {/* Interactive Self-Persuasion Diagnostic Selector */}
+            <div className="flex items-center gap-2 bg-[#0d0e15]/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md shadow-xl">
+              <span className="px-3 text-[12px] font-mono uppercase tracking-wider text-pres-accent font-bold">
+                DIAGNOSE SPRINT:
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveDiagnosis(activeDiagnosis === "architecture" ? "all" : "architecture")}
+                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                  activeDiagnosis === "architecture"
+                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                Brittle Architecture
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveDiagnosis(activeDiagnosis === "velocity" ? "all" : "velocity")}
+                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                  activeDiagnosis === "velocity"
+                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                Heavy Backlog
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveDiagnosis(activeDiagnosis === "leadership" ? "all" : "leadership")}
+                className={`px-3.5 py-1.5 rounded-xl text-[13px] font-bold transition-all ${
+                  activeDiagnosis === "leadership"
+                    ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_15px_rgba(255,173,1,0.5)]"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                10+ Dev Leadership
+              </button>
+            </div>
           </motion.div>
 
           {/* 3-Column Tier Cards Grid */}
           <TooltipProvider>
-            <div className="absolute left-[80px] right-[80px] top-[215px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
+            <div className="absolute left-[80px] right-[80px] top-[195px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
               {effectiveTiers.map((tier, idx) => (
                 <div key={idx} className="flex flex-col h-full">
                   <Tooltip>
@@ -165,10 +217,10 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                             : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(255,173,1,0.08)]"
                         }`}
                       >
-                        {/* Top Corner Badge for Best Value */}
+                        {/* Top Corner Badge for Best Value - Highly Illuminated & Prominent */}
                         {tier.badge && (
-                          <div className="absolute top-0 right-0 px-4 py-1.5 rounded-bl-2xl rounded-tr-3xl bg-gradient-to-r from-amber-500 to-pres-accent text-pres-bg pres-dark-safe-accent text-[13px] font-black tracking-wider uppercase flex items-center gap-1.5 shadow-md">
-                            <Award className="w-4 h-4 fill-current" />
+                          <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-pres-bg pres-dark-safe-accent text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_30px_rgba(255,173,1,0.7)] border-2 border-white/60">
+                            <Award className="w-4 h-4 fill-current stroke-[2.5]" />
                             <span>{tier.badge}</span>
                           </div>
                         )}
@@ -176,15 +228,25 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                         <div>
                           {/* Tier Title */}
                           <div className="flex items-center justify-between mb-1">
-                            <h3 className="text-[17px] font-bold uppercase tracking-[0.14em] text-white/70">
+                            <h3 className="text-[18px] font-black uppercase tracking-[0.14em] text-white">
                               {tier.name}
                             </h3>
                           </div>
 
-                          {/* Experience Subtitle */}
-                          <p className="text-[16px] font-medium text-pres-accent mb-4">
-                            {tier.experience} Experience
-                          </p>
+                          {/* Role Specific Title */}
+                          <div className="text-[15px] font-bold text-pres-accent mb-3">
+                            {tier.roleTitle}
+                          </div>
+
+                          {/* Experience Subtitle - BOLD & HIGH CONTRAST */}
+                          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/40 mb-3 shadow-sm">
+                            <span className="text-[16px] font-black text-amber-300">
+                              {tier.experience}
+                            </span>
+                            <span className="text-[12px] font-mono text-white/70 uppercase">
+                              · {tier.expHighlight}
+                            </span>
+                          </div>
 
                           {/* Clean, Elegant Pure White Price Amount */}
                           <div className="flex items-baseline gap-1.5 my-2">
