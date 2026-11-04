@@ -605,18 +605,15 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.2, type: "spring", stiffness: 200 }}
                 whileHover={{ scale: 1.03 }}
-                className="z-20 w-[305px] py-7 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none"
+                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none"
               >
-                <div className="w-13 h-13 mx-auto rounded-2xl bg-black/15 flex items-center justify-center text-black mb-2.5 shadow-inner">
-                  <HubIcon className="w-8 h-8 stroke-[2.5]" />
-                </div>
-                <div className="text-[11px] font-black tracking-widest text-black/80 uppercase mb-0.5">
+                <div className="text-[12px] font-black tracking-widest text-black/80 uppercase mb-1">
                   CORE OUTCOME
                 </div>
-                <h3 className="text-[22px] font-black text-black leading-tight">
+                <h3 className="text-[23px] font-black text-black leading-tight">
                   {data.centerTransformation}
                 </h3>
-                <p className="text-[13px] text-black/90 mt-1.5 font-black">
+                <p className="text-[14px] text-black/90 mt-2 font-black">
                   {data.centerSubtitle}
                 </p>
               </motion.div>
