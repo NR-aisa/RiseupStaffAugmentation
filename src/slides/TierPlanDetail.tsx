@@ -485,7 +485,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               >
                 {/* Center to Left Branch 1 (anim delay: 0.6s, draws ahead of node at 1.0s) */}
                 <motion.path
-                  d="M 425 358 C 390 358, 360 215, 335 215"
+                  d="M 422 358 C 392 358, 385 175, 368 175"
                   stroke="#38BDF8"
                   strokeWidth="4.5"
                   strokeLinecap="round"
@@ -496,7 +496,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 />
                 {/* Center to Left Branch 2 (anim delay: 1.7s, draws ahead of node at 2.1s) */}
                 <motion.path
-                  d="M 425 358 C 390 358, 360 550, 335 550"
+                  d="M 422 358 C 392 358, 385 540, 368 540"
                   stroke="#A78BFA"
                   strokeWidth="4.5"
                   strokeLinecap="round"
@@ -508,7 +508,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
                 {/* Center to Right Branch 1 (anim delay: 2.8s, draws ahead of node at 3.2s) */}
                 <motion.path
-                  d="M 725 358 C 760 358, 790 165, 815 165"
+                  d="M 728 358 C 758 358, 765 175, 782 175"
                   stroke="#34D399"
                   strokeWidth="4.5"
                   strokeLinecap="round"
@@ -519,7 +519,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 />
                 {/* Center to Right Branch 2 (anim delay: 3.9s, draws ahead of node at 4.3s) */}
                 <motion.path
-                  d="M 725 358 C 760 358, 790 500, 815 500"
+                  d="M 728 358 C 758 358, 765 540, 782 540"
                   stroke="#FBBF24"
                   strokeWidth="4.5"
                   strokeLinecap="round"
