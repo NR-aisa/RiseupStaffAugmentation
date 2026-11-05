@@ -477,64 +477,58 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             {/* TRUE MIND MAP TREE CANVAS */}
             <div className="relative z-10 flex-1 flex items-center justify-between px-2 min-h-[500px]">
               
-              {/* True Mind Map Connecting Bracket: Organic SVG that anchors cleanly behind center hub */}
-              <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-between">
-                {/* Left Branch Splines */}
-                <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="absolute left-[340px] right-[50%] top-0 bottom-0 w-[80px] h-full"
-                >
-                  <motion.path
-                    d="M 80 50 C 40 50, 45 28, 5 28"
-                    stroke="#FFAD01"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.9 }}
-                    transition={{ duration: 0.5, delay: 0.5, ease: "easeOut" }}
-                  />
-                  <motion.path
-                    d="M 80 50 C 40 50, 45 74, 5 74"
-                    stroke="#34D399"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.9 }}
-                    transition={{ duration: 0.5, delay: 1.6, ease: "easeOut" }}
-                  />
-                </svg>
+              {/* Dynamic SVG Organic Bezier Splines Connecting Center to Branches */}
+              <svg
+                viewBox="0 0 1150 715"
+                preserveAspectRatio="none"
+                className="absolute inset-0 w-full h-full pointer-events-none z-0"
+              >
+                {/* Center to Left Branch 1 (anim delay: 0.6s, draws ahead of node at 1.0s) */}
+                <motion.path
+                  d="M 410 358 C 385 358, 380 230, 360 230"
+                  stroke="#38BDF8"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
+                  transition={{ duration: 0.55, delay: 0.6, ease: "easeOut" }}
+                />
+                {/* Center to Left Branch 2 (anim delay: 1.7s, draws ahead of node at 2.1s) */}
+                <motion.path
+                  d="M 410 358 C 385 358, 380 570, 360 570"
+                  stroke="#A78BFA"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
+                  transition={{ duration: 0.55, delay: 1.7, ease: "easeOut" }}
+                />
 
-                {/* Right Branch Splines */}
-                <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="absolute left-[50%] right-[340px] top-0 bottom-0 w-[80px] h-full"
-                >
-                  <motion.path
-                    d="M 20 50 C 60 50, 55 28, 95 28"
-                    stroke="#38BDF8"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.9 }}
-                    transition={{ duration: 0.5, delay: 2.7, ease: "easeOut" }}
-                  />
-                  <motion.path
-                    d="M 20 50 C 60 50, 55 74, 95 74"
-                    stroke="#FBBF24"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.9 }}
-                    transition={{ duration: 0.5, delay: 3.8, ease: "easeOut" }}
-                  />
-                </svg>
-              </div>
+                {/* Center to Right Branch 1 (anim delay: 2.8s, draws ahead of node at 3.2s) */}
+                <motion.path
+                  d="M 740 358 C 765 358, 770 150, 790 150"
+                  stroke="#34D399"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
+                  transition={{ duration: 0.55, delay: 2.8, ease: "easeOut" }}
+                />
+                {/* Center to Right Branch 2 (anim delay: 3.9s, draws ahead of node at 4.3s) */}
+                <motion.path
+                  d="M 740 358 C 765 358, 770 490, 790 490"
+                  stroke="#FBBF24"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.95 }}
+                  transition={{ duration: 0.55, delay: 3.9, ease: "easeOut" }}
+                />
+              </svg>
 
               {/* LEFT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
               <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
