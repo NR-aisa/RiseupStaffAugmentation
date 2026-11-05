@@ -1,4 +1,5 @@
 import { nodeRevealSoundData } from "./nodeRevealSoundData";
+import { slashCutSoundData } from "./slashCutSoundData";
 
 export type PresentationSound =
   | "transition"
@@ -444,59 +445,22 @@ const playTagPopSound = (tagIndex = 0) => {
 /**
  * Sharp, visceral sword-slash / whip-cut sound for strikethrough rate cancellation.
  */
+let slashAudio: HTMLAudioElement | null = null;
 const playSlashCutSound = (index = 0) => {
-  const ctx = getContext();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-
-  // 1. Air displacement noise swipe
-  const bufferSize = Math.floor(ctx.sampleRate * 0.12);
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.035));
+  if (typeof window === "undefined") return;
+  try {
+    if (!slashAudio) {
+      slashAudio = new Audio(slashCutSoundData);
+    }
+    const soundClone = slashAudio.cloneNode() as HTMLAudioElement;
+    soundClone.volume = 0.85;
+    soundClone.currentTime = 0;
+    soundClone.play().catch(() => undefined);
+  } catch {
+    // ignore
   }
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-
-  const bpf = ctx.createBiquadFilter();
-  bpf.type = "bandpass";
-  const startFreq = 3400 + (index % 4) * 200;
-  bpf.frequency.setValueAtTime(startFreq, now);
-  bpf.frequency.exponentialRampToValueAtTime(700, now + 0.1);
-  bpf.Q.setValueAtTime(4.5, now);
-
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.0001, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.055, now + 0.005);
-  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-
-  noise.connect(bpf);
-  bpf.connect(noiseGain);
-  noiseGain.connect(ctx.destination);
-  noise.start(now);
-
-  // 2. Metallic bite slash blade transient
-  const osc = ctx.createOscillator();
-  const oscGain = ctx.createGain();
-  osc.type = "sawtooth";
-  const bladeFreq = 1600 + (index % 4) * 120;
-  osc.frequency.setValueAtTime(bladeFreq, now);
-  osc.frequency.exponentialRampToValueAtTime(220, now + 0.08);
-
-  oscGain.gain.setValueAtTime(0.0001, now);
-  oscGain.gain.exponentialRampToValueAtTime(0.035, now + 0.003);
-  oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
-
-  osc.connect(oscGain);
-  oscGain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.09);
 };
 
-/**
- * Fast directional whoosh for sliding in savings badges from right to left.
- */
 const playFastWhooshSound = () => {
   const ctx = getContext();
   if (!ctx) return;

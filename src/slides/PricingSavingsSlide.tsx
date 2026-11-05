@@ -14,23 +14,36 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
   const [savingsCount, setSavingsCount] = useState(0);
   const [effortCount, setEffortCount] = useState(0);
 
-  // 1. Dynamic Counter Increment for 76% and 80% with smooth easing
+  // 1. Slower, measured Dynamic Counter Increment with satisfying liquid marimba acoustic ticks
   useEffect(() => {
     let animFrame: number;
     const startTime = performance.now();
-    const duration = 1200; // 1.2s smooth count up
+    const duration = 2100; // 2.1s slower, measured count-up
+    let lastPlayedPct = -1;
 
     const updateCounters = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(1, Math.max(0, (elapsed - 200) / duration));
-      // Ease out quartic for sleek deceleration
-      const ease = 1 - Math.pow(1 - progress, 4);
+      // Ease out quartic for sleek, deliberate deceleration
+      const ease = 1 - Math.pow(1 - progress, 3.5);
 
-      setSavingsCount(Math.round(ease * 76));
-      setEffortCount(Math.round(ease * 80));
+      const curSavings = Math.round(ease * 76);
+      const curEffort = Math.round(ease * 80);
+
+      setSavingsCount(curSavings);
+      setEffortCount(curEffort);
+
+      // Play subtle liquid marimba tick every 4% increment for tactile auditory feedback
+      if (curSavings !== lastPlayedPct && curSavings % 4 === 0 && curSavings > 0) {
+        lastPlayedPct = curSavings;
+        presentationSound.play("marimbaDrop", curSavings / 76);
+      }
 
       if (progress < 1) {
         animFrame = requestAnimationFrame(updateCounters);
+      } else {
+        // Grand completion acoustic chime when reaching 76% & 80%
+        presentationSound.play("counterSwell");
       }
     };
 
@@ -38,29 +51,27 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
     return () => cancelAnimationFrame(animFrame);
   }, []);
 
-  // 2. Audio orchestration: Slash on drop & strike + Whoosh on right savings badge entrance
+  // 2. Right Side Animation: Begins strictly AFTER the left side completes (starting at 2.4s)
+  // US rate is visible first (clean, uncut), then cuts with the user's authentic slash sound, followed by whoosh badge!
   useEffect(() => {
     const timers: number[] = [];
+    const rightSideStart = 2.4; // Begins strictly after left finishes
 
-    // Card 0 (Starter): Drop & Cut at 0.7s, Whoosh badge at 1.08s
-    // Card 1 (Mid): Drop & Cut at 1.4s, Whoosh badge at 1.78s
-    // Card 2 (Skilled): Drop & Cut at 2.1s, Whoosh badge at 2.48s
-    // Card 3 (Leadership): Drop & Cut at 2.8s, Whoosh badge at 3.18s
     [0, 1, 2, 3].forEach((idx) => {
-      const baseDelay = 0.7 + idx * 0.7;
+      const baseDelay = rightSideStart + idx * 0.95;
 
-      // Drop slash cut sound
+      // Cutting money slash animation sound using the user's uploaded authentic mp3
       timers.push(
         window.setTimeout(() => {
           presentationSound.play("slashCut", idx);
-        }, Math.round((baseDelay + 0.16) * 1000))
+        }, Math.round((baseDelay + 0.55) * 1000))
       );
 
-      // Whoosh badge sound
+      // Golden savings badge whoosh sound
       timers.push(
         window.setTimeout(() => {
           presentationSound.play("whooshFast");
-        }, Math.round((baseDelay + 0.38) * 1000))
+        }, Math.round((baseDelay + 0.82) * 1000))
       );
     });
 
@@ -68,7 +79,6 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
       timers.forEach((t) => window.clearTimeout(t));
     };
   }, []);
-
   const comparisons = [
     {
       role: "Starter Developer",
@@ -153,15 +163,19 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
           {/* Right Column: 4 Tier Cards with Zoom-out Drop Slash Cut + Whoosh Badge */}
           <div className="flex-1 max-w-[960px] flex flex-col justify-center gap-5">
             {comparisons.map((item, idx) => {
-              const baseDelay = 0.7 + idx * 0.7;
-              const usDropDelay = baseDelay;
-              const slashLineDelay = baseDelay + 0.16;
-              const badgeWhooshDelay = baseDelay + 0.38;
+              // Right side starts strictly after left side finishes (2.4s)
+              const cardBaseDelay = 2.4 + idx * 0.95;
+              // 1. First US rate is shown clean/uncut (at cardBaseDelay)
+              const usShowDelay = cardBaseDelay;
+              // 2. Then the strikethrough slash cut animates across (at +0.55s) with slash sound
+              const slashLineDelay = cardBaseDelay + 0.55;
+              // 3. Then the savings badge whooshes in from the right (at +0.82s)
+              const badgeWhooshDelay = cardBaseDelay + 0.82;
 
               return (
                 <motion.div
                   key={idx}
-                  {...fadeUp(staggerDelay(idx, 0.18, 0.07), 14)}
+                  {...fadeUp(cardBaseDelay, 14)}
                   className="px-8 py-5 rounded-2xl bg-pres-surface/80 border border-white/10 hover:border-pres-accent/30 backdrop-blur-md shadow-xl overflow-hidden relative"
                 >
                   {/* Top Row: Role + Tier on Left, Sliding Whoosh Badge on Right */}
@@ -201,10 +215,10 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
                     {/* US Rate: Zoom-out drop from screen foreground into card + knife slash cut */}
                     <div className="relative inline-flex items-center">
                       <motion.div
-                        initial={{ opacity: 0, scale: 2.2, y: -30, filter: "blur(6px)" }}
-                        animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          delay: usDropDelay,
+                          delay: usShowDelay,
                           duration: 0.42,
                           type: "spring",
                           stiffness: 300,
