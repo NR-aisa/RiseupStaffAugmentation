@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Gift, Clock, DollarSign, Sparkles, CheckCircle2 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import alimImg from "@/assets/alim-updated.webp";
 import { fadeUp, staggerDelay } from "@/lib/presentationMotion";
+import { presentationSound } from "@/lib/presentationSound";
 
 interface PremiumExpertSlideV2Props {
   onNavigate?: (index: number) => void;
@@ -69,7 +70,25 @@ const TIER_BONUSES = [
   },
 ];
 
-export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => (
+export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
+  // Sequentially pop up the 4 bonus tier rows from bottom to top with nice sound effects
+  useEffect(() => {
+    const timers: number[] = [];
+    // 4 rows: from bottom to top (Tier 3.B at 0.5s, Tier 3.A at 0.72s, Tier 2 at 0.94s, Tier 1 at 1.16s)
+    [0, 1, 2, 3].forEach((invertedStep, stepIdx) => {
+      const delayMs = Math.round((0.5 + stepIdx * 0.22) * 1000);
+      const timer = window.setTimeout(() => {
+        presentationSound.play("tagPop", stepIdx);
+      }, delayMs);
+      timers.push(timer);
+    });
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+
+  return (
   <ScaledSlide>
     <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
       <SlideHeader />
@@ -200,58 +219,71 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => (
             </span>
           </div>
 
-          {/* Rows */}
+          {/* Rows - Graphically pop up one after another from bottom to top with sound */}
           <div className="space-y-2.5">
-            {TIER_BONUSES.map((tb, idx) => (
-              <motion.div
-                key={tb.tier}
-                {...fadeUp(0.42 + idx * 0.06)}
-                className={`flex items-center justify-between px-6 py-3.5 rounded-2xl border transition-all ${
-                  tb.highlight
-                    ? "bg-pres-accent/[0.08] border-pres-accent/40 shadow-sm"
-                    : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04]"
-                }`}
-              >
-                {/* Tier Name */}
-                <div className="w-[260px] font-heading text-[19px] font-bold text-white tracking-tight">
-                  {tb.tier}
-                </div>
+            {TIER_BONUSES.map((tb, idx) => {
+              // Pop up from bottom to top: Tier 3.B (idx 3) pops first at 0.5s, up to Tier 1 (idx 0) at 1.16s
+              const invertedIndex = (TIER_BONUSES.length - 1) - idx;
+              const delay = 0.5 + invertedIndex * 0.22;
+              return (
+                <motion.div
+                  key={tb.tier}
+                  initial={{ opacity: 0, y: 35, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    delay,
+                    duration: 0.55,
+                    type: "spring",
+                    stiffness: 220,
+                    damping: 18,
+                  }}
+                  className={`flex items-center justify-between px-6 py-3.5 rounded-2xl border transition-all ${
+                    tb.highlight
+                      ? "bg-pres-accent/[0.08] border-pres-accent/40 shadow-sm"
+                      : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04]"
+                  }`}
+                >
+                  {/* Tier Name */}
+                  <div className="w-[260px] font-heading text-[19px] font-bold text-white tracking-tight">
+                    {tb.tier}
+                  </div>
 
-                {/* You Pay */}
-                <div className="flex items-center gap-2 w-[240px]">
-                  <span className="text-[14px] text-pres-text-muted font-medium">You pay</span>
-                  <span className="font-heading text-[20px] font-bold text-white">{tb.pay}</span>
-                </div>
+                  {/* You Pay */}
+                  <div className="flex items-center gap-2 w-[240px]">
+                    <span className="text-[14px] text-pres-text-muted font-medium">You pay</span>
+                    <span className="font-heading text-[20px] font-bold text-white">{tb.pay}</span>
+                  </div>
 
-                {/* Arrow */}
-                <div className="text-pres-accent/60 font-bold text-[18px]">→</div>
+                  {/* Arrow */}
+                  <div className="text-pres-accent/60 font-bold text-[18px]">→</div>
 
-                {/* You Get Bonus Chip */}
-                <div className="w-[280px] flex items-center">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[16px] font-bold tracking-tight shadow-sm">
-                    🎁 {tb.bonus}
-                  </span>
-                </div>
-
-                {/* Hours dedicated */}
-                <div className="w-[140px] text-right font-mono text-[15px] font-bold text-white/90">
-                  {tb.hours}
-                </div>
-
-                {/* Tag or Included indicator */}
-                <div className="w-[150px] text-right">
-                  {tb.tag ? (
-                    <span className="inline-block px-3 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[12px] font-bold uppercase tracking-wider">
-                      {tb.tag}
+                  {/* You Get Bonus Chip */}
+                  <div className="w-[280px] flex items-center">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[16px] font-bold tracking-tight shadow-sm">
+                      🎁 {tb.bonus}
                     </span>
-                  ) : (
-                    <span className="text-[13px] font-semibold text-white/60">
-                      Standard
-                    </span>
-                  )}
-                </div>
-              </motion.div>
-            ))}
+                  </div>
+
+                  {/* Hours dedicated */}
+                  <div className="w-[140px] text-right font-mono text-[15px] font-bold text-white/90">
+                    {tb.hours}
+                  </div>
+
+                  {/* Tag or Included indicator */}
+                  <div className="w-[150px] text-right">
+                    {tb.tag ? (
+                      <span className="inline-block px-3 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[12px] font-bold uppercase tracking-wider">
+                        {tb.tag}
+                      </span>
+                    ) : (
+                      <span className="text-[13px] font-semibold text-white/60">
+                        Standard
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </div>
@@ -260,6 +292,7 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => (
       <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
     </div>
   </ScaledSlide>
-);
+  );
+};
 
 export default PremiumExpertSlideV2;

@@ -301,31 +301,34 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const rightBranches = data.branches.filter((b) => b.side === "right");
 
   // Trigger sequential sounds for ALL 4 branches + pop sounds for child tags
-  // Deliberate, relaxed executive pacing: 1.4s between branches, sound fires with 0ms delay at spring start
+  // Sequence:
+  // Step 1: All 4 main branch pillar capsules emerge one by one (1.0s, 2.1s, 3.2s, 4.3s) with the whoosh sound
+  // Step 2: ONLY AFTER all 4 main sub-nodes are completely visible and settled, the independent child tag clusters appear sequentially starting at 5.5s with their satisfying pop sounds
   React.useEffect(() => {
     const timers: number[] = [];
 
     // All 4 branch reveals:
     // Branch 0 (left 0):  anim starts at 1.0s  -> sound plays at 1.0s
-    // Branch 1 (left 1):  anim starts at 2.4s  -> sound plays at 2.4s
-    // Branch 2 (right 0): anim starts at 3.8s  -> sound plays at 3.8s
-    // Branch 3 (right 1): anim starts at 5.2s  -> sound plays at 5.2s
-    const branchAnimDelays = [1.0, 2.4, 3.8, 5.2];
+    // Branch 1 (left 1):  anim starts at 2.1s  -> sound plays at 2.1s
+    // Branch 2 (right 0): anim starts at 3.2s  -> sound plays at 3.2s
+    // Branch 3 (right 1): anim starts at 4.3s  -> sound plays at 4.3s
+    const branchAnimDelays = [1.0, 2.1, 3.2, 4.3];
 
     data.branches.forEach((branch, bIdx) => {
-      const bAnimDelay = branchAnimDelays[bIdx] ?? (1.0 + bIdx * 1.4);
+      const bAnimDelay = branchAnimDelays[bIdx] ?? (1.0 + bIdx * 1.1);
       // Play sound right at the exact instant the spring animation starts
       const bSoundTime = Math.round(bAnimDelay * 1000);
 
-      // Main branch pillar acoustic crystal bloom sound
+      // Main branch pillar reveal sound
       const tb = window.setTimeout(() => {
         presentationSound.play("nodeReveal", bIdx);
       }, bSoundTime);
       timers.push(tb);
 
-      // Independent child tags "pup / pop" bubble sounds
+      // Independent child tags appear ONLY AFTER all 4 branches are done appearing (starting at 5.5s)
+      const tagsStartDelay = 5.5 + bIdx * 0.45;
       branch.cloudTags.forEach((_, tIdx) => {
-        const tagTime = Math.round((bAnimDelay + 0.28 + tIdx * 0.15) * 1000);
+        const tagTime = Math.round((tagsStartDelay + tIdx * 0.12) * 1000);
         const tt = window.setTimeout(() => {
           presentationSound.play("tagPop", bIdx * 4 + tIdx);
         }, tagTime);
@@ -432,9 +435,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </div>
             </div>
 
-            {/* Workflow Diagram */}
-            <div className="p-4 rounded-2xl bg-black/60 border border-white/15 text-[16px] font-mono text-white/95">
-              <span className="text-pres-accent font-bold text-[17px]">Workflow:</span> {data.teamDiagram}
+            {/* Workflow Diagram with gentle interactive flow pulses */}
+            <div className="relative overflow-hidden p-4 rounded-2xl bg-black/60 border border-white/15 text-[16px] font-mono text-white/95 shadow-inner">
+              <div className="flex items-center gap-2">
+                <span className="text-pres-accent font-bold text-[17px]">Workflow:</span>
+                <span className="flex-1 font-mono">{data.teamDiagram}</span>
+                <span className="w-2 h-2 rounded-full bg-pres-accent animate-ping opacity-75 shrink-0" />
+              </div>
             </div>
           </motion.div>
 
@@ -465,9 +472,6 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   Execution Architecture & Capabilities
                 </h2>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[12px] font-mono text-white/70">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> INSTITUTIONAL OVERSIGHT
-              </div>
             </div>
 
             {/* TRUE MIND MAP TREE CANVAS */}
@@ -488,9 +492,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.65, delay: 0.6, ease: "easeOut" }}
+                  transition={{ duration: 0.55, delay: 0.6, ease: "easeOut" }}
                 />
-                {/* Center to Left Branch 2 (anim delay: 2.0s, draws ahead of node at 2.4s) */}
+                {/* Center to Left Branch 2 (anim delay: 1.7s, draws ahead of node at 2.1s) */}
                 <motion.path
                   d="M 410 358 C 385 358, 380 570, 360 570"
                   stroke="#A78BFA"
@@ -499,10 +503,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.65, delay: 2.0, ease: "easeOut" }}
+                  transition={{ duration: 0.55, delay: 1.7, ease: "easeOut" }}
                 />
 
-                {/* Center to Right Branch 1 (anim delay: 3.4s, draws ahead of node at 3.8s) */}
+                {/* Center to Right Branch 1 (anim delay: 2.8s, draws ahead of node at 3.2s) */}
                 <motion.path
                   d="M 740 358 C 765 358, 770 150, 790 150"
                   stroke="#34D399"
@@ -511,9 +515,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.65, delay: 3.4, ease: "easeOut" }}
+                  transition={{ duration: 0.55, delay: 2.8, ease: "easeOut" }}
                 />
-                {/* Center to Right Branch 2 (anim delay: 4.8s, draws ahead of node at 5.2s) */}
+                {/* Center to Right Branch 2 (anim delay: 3.9s, draws ahead of node at 4.3s) */}
                 <motion.path
                   d="M 740 358 C 765 358, 770 490, 790 490"
                   stroke="#FBBF24"
@@ -522,7 +526,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.65, delay: 4.8, ease: "easeOut" }}
+                  transition={{ duration: 0.55, delay: 3.9, ease: "easeOut" }}
                 />
               </svg>
 
@@ -530,8 +534,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
                 {leftBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
-                  // Sequential pacing: Branch 0 at 1.0s, Branch 1 at 2.4s
-                  const delay = 1.0 + bIdx * 1.4;
+                  // Sequential pacing: Branch 0 at 1.0s, Branch 1 at 2.1s
+                  const delay = 1.0 + bIdx * 1.1;
+                  // Child tags appear only after all 4 branches are finished appearing (from 5.5s)
+                  const tagBaseDelay = 5.5 + bIdx * 0.45;
                   return (
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* amCharts Tag Cloud Clusters: Weighted typography */}
@@ -545,8 +551,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{
-                                delay: delay + 0.38 + tIdx * 0.16,
-                                duration: 0.5,
+                                delay: tagBaseDelay + tIdx * 0.12,
+                                duration: 0.45,
                                 type: "spring",
                                 stiffness: 200,
                               }}
@@ -641,8 +647,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <div className="w-[380px] flex flex-col justify-between h-[490px] z-10">
                 {rightBranches.map((branch, bIdx) => {
                   const BranchIcon = branch.icon;
-                  // Sequential pacing: Branch 2 at 3.8s, Branch 3 at 5.2s
-                  const delay = 3.8 + bIdx * 1.4;
+                  // Sequential pacing: Branch 2 at 3.2s, Branch 3 at 4.3s
+                  const delay = 3.2 + bIdx * 1.1;
+                  // Child tags appear only after all 4 branches are finished appearing (from 6.4s)
+                  const tagBaseDelay = 5.5 + (bIdx + 2) * 0.45;
                   return (
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
@@ -698,8 +706,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{
-                                delay: delay + 0.38 + tIdx * 0.16,
-                                duration: 0.5,
+                                delay: tagBaseDelay + tIdx * 0.12,
+                                duration: 0.45,
                                 type: "spring",
                                 stiffness: 200,
                               }}
@@ -734,25 +742,22 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
             </div>
 
-            {/* Bottom Assurance Bar */}
-            <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between text-[14px] text-white/70">
-              <div className="flex items-center gap-6">
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            {/* Bottom Assurance Bar - Clean, Legible, High Contrast */}
+            <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between">
+              <div className="flex items-center gap-7">
+                <span className="flex items-center gap-2.5 text-[15px] font-bold text-white/95">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
                   Top 1% Asian Elite Talent
                 </span>
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                <span className="flex items-center gap-2.5 text-[15px] font-bold text-white/95">
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
                   Direct CTO Escalation
                 </span>
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                <span className="flex items-center gap-2.5 text-[15px] font-bold text-white/95">
+                  <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
                   Immediate Replacement Guarantee
                 </span>
               </div>
-              <span className="text-white/50 text-[12px] font-mono">
-                ZERO TAX / PAYROLL OVERHEAD
-              </span>
             </div>
           </motion.div>
         </div>
