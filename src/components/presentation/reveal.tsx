@@ -76,7 +76,7 @@ export const LabelDrop: React.FC<{
   delay?: number;
   className?: string;
 }> = ({ children, tone = "amber", delay = 0, className = "" }) => (
-  <span className={`relative inline-block ${className}`} style={{ verticalAlign: "unset", padding: "14px 8px" }}>
+  <span className={`relative inline-block align-bottom ${className}`}>
     <motion.span
       aria-hidden
       className={`absolute inset-[0.06em_-0.20em_0.06em_-0.20em] rounded-[0.22em] ${

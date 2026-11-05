@@ -290,6 +290,7 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
+  const [pulsePrompt, setPulsePrompt] = useState(false);
 
   useEffect(() => {
     return subscribeDiagnostic(() => {
@@ -299,13 +300,37 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
 
   const currentAnswer = answers[problem.id];
 
+  // Navigation Gate for Problem Slides (Slide 2, 3, 4):
+  // User cannot advance via keyboard next arrow until selecting YES or NOT OUR ISSUE
+  useEffect(() => {
+    window.__slideNavigationGate = {
+      trigger: () => {
+        const latest = getDiagnosticAnswers()[problem.id];
+        if (latest === undefined || latest === null) {
+          // Block navigation and pulse-focus the question box
+          presentationSound.play("tagPop");
+          setPulsePrompt(true);
+          setTimeout(() => setPulsePrompt(false), 900);
+          return true; // gate intercepts and blocks advancing
+        }
+        return false; // gate allows advancing
+      },
+      tooltip: "Answer the discovery check to advance",
+      step: (currentAnswer !== undefined && currentAnswer !== null) ? 1 : 0,
+      totalSteps: 1,
+    };
+    return () => {
+      window.__slideNavigationGate = undefined;
+    };
+  }, [problem.id, currentAnswer]);
+
   const handleAnswer = (ans: boolean) => {
     presentationSound.play("reveal");
     setDiagnosticAnswer(problem.id, ans);
-    if (ans && onNavigate && typeof slideIndex === "number") {
+    if (onNavigate && typeof slideIndex === "number") {
       setTimeout(() => {
         onNavigate(slideIndex + 1);
-      }, 350);
+      }, 300);
     }
   };
 
@@ -392,14 +417,23 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
           )}
         </div>
 
-        {/* Interactive Diagnostic Self-Persuasion Question Bar (Bottom Center/Anchor) */}
+        {/* Interactive Diagnostic Self-Persuasion Question Bar (Compact, Left Anchor Focus Zone) */}
         <motion.div
-          initial={{ opacity: 0, y: 35, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 1.6, duration: 0.65, ease: presentationEase }}
-          className={`absolute bottom-[40px] z-20 ${
-            mirrored ? "left-[90px]" : "right-[90px]"
-          } max-w-[650px] p-5 rounded-3xl bg-[#090a12]/95 border-2 border-pres-accent/40 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(255,173,1,0.15)] flex flex-col gap-3 font-['Poppins',sans-serif]`}
+          initial={{ opacity: 0, y: 25, scale: 0.95 }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            scale: pulsePrompt ? [1, 1.05, 0.98, 1.03, 1] : 1,
+            borderColor: pulsePrompt ? "#ffffff" : "rgba(255, 173, 1, 0.4)",
+          }}
+          transition={{
+            delay: pulsePrompt ? 0 : 1.2,
+            duration: pulsePrompt ? 0.6 : 0.5,
+            ease: presentationEase,
+          }}
+          className={`absolute bottom-[40px] z-20 left-[100px] max-w-[560px] p-4 rounded-2xl bg-[#090a12]/95 border-2 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_30px_rgba(255,173,1,0.2)] flex flex-col gap-2.5 font-['Poppins',sans-serif] ${
+            pulsePrompt ? "ring-4 ring-pres-accent shadow-[0_0_40px_rgba(255,173,1,0.8)]" : ""
+          }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -413,7 +447,7 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
             </span>
           </div>
 
-          <p className="text-[18px] font-medium text-white leading-snug">
+          <p className="text-[16px] font-semibold text-white leading-snug">
             "{problem.questionText}"
           </p>
 

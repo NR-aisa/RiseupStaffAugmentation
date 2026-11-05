@@ -300,6 +300,74 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const leftBranches = data.branches.filter((b) => b.side === "left");
   const rightBranches = data.branches.filter((b) => b.side === "right");
 
+  const svgRef = React.useRef<SVGSVGElement>(null);
+  const centerRef = React.useRef<HTMLDivElement>(null);
+  const capsuleRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+
+  // Adaptive path coordinates connecting center hub borders to capsule borders
+  const [branchPaths, setBranchPaths] = React.useState<string[]>([
+    "M 423 358 C 400 358, 400 263, 385 263",
+    "M 423 358 C 400 358, 400 564, 385 564",
+    "M 726 358 C 745 358, 745 151, 765 151",
+    "M 726 358 C 745 358, 745 462, 765 462",
+  ]);
+
+  const updatePaths = React.useCallback(() => {
+    if (!svgRef.current || !centerRef.current) return;
+    const svgRect = svgRef.current.getBoundingClientRect();
+    if (!svgRect.width || !svgRect.height) return;
+
+    const toSvgX = (px: number) => ((px - svgRect.left) / svgRect.width) * 1150;
+    const toSvgY = (py: number) => ((py - svgRect.top) / svgRect.height) * 715;
+
+    const cRect = centerRef.current.getBoundingClientRect();
+    const cLeftX = toSvgX(cRect.left);
+    const cRightX = toSvgX(cRect.right);
+    const cMidY = toSvgY((cRect.top + cRect.bottom) / 2);
+
+    const newPaths: string[] = [];
+    capsuleRefs.current.forEach((cap, i) => {
+      if (!cap) {
+        newPaths.push("");
+        return;
+      }
+      const r = cap.getBoundingClientRect();
+      const capMidY = toSvgY((r.top + r.bottom) / 2);
+
+      if (i < 2) {
+        const capRightX = toSvgX(r.right);
+        const midX = cLeftX - (cLeftX - capRightX) * 0.45;
+        newPaths.push(
+          `M ${cLeftX} ${cMidY} C ${midX} ${cMidY}, ${midX} ${capMidY}, ${capRightX} ${capMidY}`
+        );
+      } else {
+        const capLeftX = toSvgX(r.left);
+        const midX = cRightX + (capLeftX - cRightX) * 0.45;
+        newPaths.push(
+          `M ${cRightX} ${cMidY} C ${midX} ${cMidY}, ${midX} ${capMidY}, ${capLeftX} ${capMidY}`
+        );
+      }
+    });
+
+    if (newPaths.length === 4 && newPaths.every(p => Boolean(p))) {
+      setBranchPaths(newPaths);
+    }
+  }, []);
+
+  React.useLayoutEffect(() => {
+    updatePaths();
+    const timer1 = setTimeout(updatePaths, 60);
+    const timer2 = setTimeout(updatePaths, 300);
+    const timer3 = setTimeout(updatePaths, 800);
+    window.addEventListener("resize", updatePaths);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+      window.removeEventListener("resize", updatePaths);
+    };
+  }, [index, updatePaths]);
+
   // Trigger sequential user "shuup" sounds for ALL 4 branches + pop sounds for child tags
   // Deliberate, relaxed executive pacing: 1.1s between branches, sound synchronized with visual expansion
   React.useEffect(() => {
@@ -475,14 +543,15 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               
               {/* Dynamic SVG Organic Bezier Splines Connecting Center to Branches */}
               <svg
+                ref={svgRef}
                 viewBox="0 0 1150 715"
                 preserveAspectRatio="none"
                 className="absolute inset-0 w-full h-full pointer-events-none z-0"
               >
                 {/* Center to Left Branch 1 (anim delay: 0.5s, draws ahead of node at 0.9s) */}
                 <motion.path
-                  d="M 410 358 C 385 358, 380 230, 360 230"
-                  stroke="#38BDF8"
+                  d={branchPaths[0]}
+                  stroke={leftBranches[0]?.color || "#38BDF8"}
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
@@ -492,8 +561,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 />
                 {/* Center to Left Branch 2 (anim delay: 1.6s, draws ahead of node at 2.0s) */}
                 <motion.path
-                  d="M 410 358 C 385 358, 380 570, 360 570"
-                  stroke="#A78BFA"
+                  d={branchPaths[1]}
+                  stroke={leftBranches[1]?.color || "#A78BFA"}
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
@@ -504,8 +573,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
                 {/* Center to Right Branch 1 (anim delay: 2.7s, draws ahead of node at 3.1s) */}
                 <motion.path
-                  d="M 740 358 C 765 358, 770 150, 790 150"
-                  stroke="#34D399"
+                  d={branchPaths[2]}
+                  stroke={rightBranches[0]?.color || "#34D399"}
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
@@ -515,8 +584,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 />
                 {/* Center to Right Branch 2 (anim delay: 3.8s, draws ahead of node at 4.2s) */}
                 <motion.path
-                  d="M 740 358 C 765 358, 770 490, 790 490"
-                  stroke="#FBBF24"
+                  d={branchPaths[3]}
+                  stroke={rightBranches[1]?.color || "#FBBF24"}
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   fill="none"
@@ -577,6 +646,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
+                        ref={(el) => { capsuleRefs.current[bIdx] = el; }}
                         initial={{ opacity: 0, scale: 0.8, x: 30 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         transition={{
@@ -623,6 +693,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
               {/* CENTER CORE CAPSULE: Solid Gold Business Transformation Hub */}
               <motion.div
+                ref={centerRef}
                 initial={{ scale: 0.75, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.2, type: "spring", stiffness: 200 }}
@@ -655,6 +726,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
+                        ref={(el) => { capsuleRefs.current[bIdx + 2] = el; }}
                         initial={{ opacity: 0, scale: 0.8, x: -30 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         transition={{
