@@ -189,7 +189,7 @@ export const CoverHeadline: React.FC<{
               <LabelDrop
                 tone={labelTone}
                 delay={Math.max(delay, 1.6)}
-                className="ml-[0.35em] mr-[0.1em]"
+                className="mx-[0.22em]"
               >
                 {word}
               </LabelDrop>
@@ -238,7 +238,9 @@ export const CoverHeadline: React.FC<{
       className={`font-cover font-bold tracking-tight leading-[1.04] whitespace-nowrap ${className}`}
     >
       {renderLine(line1, 0.15)}
-      {renderLine(line2, 0.9)}
+      <div className="mt-[0.18em]">
+        {renderLine(line2, 0.9)}
+      </div>
     </h1>
   );
 };

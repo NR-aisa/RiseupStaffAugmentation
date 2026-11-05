@@ -79,7 +79,7 @@ export const LabelDrop: React.FC<{
   <span className={`relative inline-block align-bottom ${className}`}>
     <motion.span
       aria-hidden
-      className={`absolute inset-[0.06em_-0.20em_0.06em_-0.20em] rounded-[0.22em] ${
+      className={`absolute inset-[0.07em_-0.13em] rounded-[0.2em] ${
         tone === "white" ? "bg-white" : "bg-pres-accent"
       }`}
       initial={{ y: "-130%", opacity: 0 }}
