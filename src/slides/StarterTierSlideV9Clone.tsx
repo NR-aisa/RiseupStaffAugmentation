@@ -217,13 +217,13 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   </span>
 
                   {/* Experience Subtitle */}
-                  <h3 className="text-[18px] font-bold text-pres-accent mb-3">
+                  <h3 className="font-['Poppins',sans-serif] text-[18px] font-medium text-pres-accent mb-3 tracking-normal">
                     3+ Years Coding · 1+ Year Industry
                   </h3>
 
                   {/* Discounted price banner if present */}
                   {(starterDiscounted || starterOffer?.featured) && (
-                    <div className="flex items-center gap-2.5 mb-1.5">
+                    <div className="flex items-center gap-2.5 mb-1.5 font-['Poppins',sans-serif]">
                       {starterDiscounted && (
                         <span className="text-[19px] text-pres-text-muted line-through">$1,900/mo</span>
                       )}
@@ -234,7 +234,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   )}
 
                   {/* Clean Price Amount */}
-                  <div className="flex items-baseline gap-1.5 mb-3">
+                  <div className="flex items-baseline gap-1.5 mb-3 font-['Poppins',sans-serif]">
                     <span className="font-heading text-[54px] font-black leading-none text-white tracking-tight">
                       {starterDiscounted ? formatOfferPrice(starterOffer!.amount!) : "$1,900"}
                     </span>
@@ -242,23 +242,23 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   </div>
 
                   {/* Badges: 160 hrs/month + deposit */}
-                  <div className="flex items-center gap-2.5 mb-5">
+                  <div className="flex items-center gap-2.5 mb-5 font-['Poppins',sans-serif]">
                     <span className="px-3 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/35 text-pres-accent font-mono text-[13px] font-bold">
                       160 hrs/month
                     </span>
-                    <span className="text-[13px] text-white/50 font-medium">
+                    <span className="text-[14px] text-white/70 font-normal">
                       + $2K onboarding deposit
                     </span>
                   </div>
 
                   {/* Feature Checklist */}
-                  <ul className="space-y-3 mb-5">
+                  <ul className="space-y-3 mb-5 font-['Poppins',sans-serif]">
                     {tierChecklist.map((item) => (
                       <li key={item} className="flex items-center gap-3">
                         <div className="w-5 h-5 rounded-full bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(255,173,1,0.25)]">
                           <CheckCircle2 className="w-3.5 h-3.5 text-pres-accent" />
                         </div>
-                        <span className="text-[17px] font-bold text-white tracking-wide">
+                        <span className="text-[17px] font-normal text-white/95 tracking-normal">
                           {item}
                         </span>
                       </li>
