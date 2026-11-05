@@ -316,17 +316,27 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     {/* Divider */}
                     <div className="h-px w-full bg-white/10 mb-5" />
 
-                    {/* Features List with crisp contrast and glowing checks */}
-                    <ul className="space-y-4">
+                    {/* Features List with Poppins font, not bold (font-normal/medium), bigger text, and minimal satisfying graphics */}
+                    <ul className="space-y-4 font-['Poppins',sans-serif]">
                       {tier.features.map((f, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-3.5">
-                          <div className="mt-1 w-6 h-6 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0">
+                        <motion.li
+                          key={fIdx}
+                          initial={{ opacity: 0, x: -14 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{
+                            delay: 0.35 + fIdx * 0.1,
+                            duration: 0.45,
+                            ease: presentationEase,
+                          }}
+                          className="flex items-center gap-3.5 group/item"
+                        >
+                          <div className="w-7 h-7 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(255,173,1,0.22)] group-hover/item:border-pres-accent group-hover/item:bg-pres-accent/25 transition-all">
                             <CheckCircle2 className="h-4 w-4 text-pres-accent" />
                           </div>
-                          <span className="text-[21px] font-bold text-white leading-snug tracking-wide">
+                          <span className="text-[23px] font-normal text-white/95 leading-snug tracking-normal">
                             {f}
                           </span>
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
                   </div>

@@ -394,21 +394,26 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
 
         {/* Interactive Diagnostic Self-Persuasion Question Bar (Bottom Center/Anchor) */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.8, duration: 0.6, ease: presentationEase }}
-          className={`absolute bottom-[45px] z-20 ${
-            mirrored ? "left-[100px]" : "right-[100px]"
-          } max-w-[620px] p-5 rounded-3xl bg-[#090a12]/92 border border-white/15 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col gap-3.5`}
+          initial={{ opacity: 0, y: 35, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 1.6, duration: 0.65, ease: presentationEase }}
+          className={`absolute bottom-[40px] z-20 ${
+            mirrored ? "left-[90px]" : "right-[90px]"
+          } max-w-[650px] p-5 rounded-3xl bg-[#090a12]/95 border-2 border-pres-accent/40 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(255,173,1,0.15)] flex flex-col gap-3 font-['Poppins',sans-serif]`}
         >
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-pres-accent animate-ping" />
-            <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-pres-accent">
-              DIAGNOSTIC SPRINT CHECK
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-pres-accent animate-ping" />
+              <span className="text-[12px] font-mono font-black uppercase tracking-wider text-pres-accent">
+                DISCOVERY DIAGNOSTIC CHECK
+              </span>
+            </div>
+            <span className="text-[12px] font-mono text-white/50">
+              {problem.id === "outage" ? "Step 1 of 3" : problem.id === "architecture" ? "Step 2 of 3" : "Step 3 of 3"}
             </span>
           </div>
 
-          <p className="text-[17px] font-semibold text-white leading-snug">
+          <p className="text-[18px] font-medium text-white leading-snug">
             "{problem.questionText}"
           </p>
 
@@ -416,27 +421,29 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
             <button
               type="button"
               onClick={() => handleAnswer(true)}
-              className={`flex-1 py-2.5 px-4 rounded-xl text-[14px] font-extrabold flex items-center justify-center gap-2 transition-all ${
+              className={`flex-1 py-3 px-5 rounded-xl text-[15px] font-bold flex items-center justify-center gap-2.5 transition-all shadow-md ${
                 currentAnswer === true
-                  ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_20px_rgba(255,173,1,0.6)] border-2 border-yellow-200"
-                  : "bg-white/10 hover:bg-white/20 text-white border border-white/15"
+                  ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_25px_rgba(255,173,1,0.7)] border-2 border-white scale-[1.02]"
+                  : "bg-pres-accent/20 hover:bg-pres-accent/30 text-white border border-pres-accent/50 hover:border-pres-accent"
               }`}
             >
-              <Check className="w-4 h-4 stroke-[3]" />
-              <span>YES — I'VE FACED THIS</span>
+              <Check className="w-4 h-4 stroke-[3] text-pres-accent" />
+              <span className={currentAnswer === true ? "text-pres-bg" : "text-white"}>
+                YES — WE STRUGGLE WITH THIS
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => handleAnswer(false)}
-              className={`py-2.5 px-4 rounded-xl text-[14px] font-bold flex items-center justify-center gap-1.5 transition-all ${
+              className={`py-3 px-5 rounded-xl text-[14px] font-medium flex items-center justify-center gap-1.5 transition-all ${
                 currentAnswer === false
                   ? "bg-white/30 text-white border border-white/40"
                   : "bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border border-white/10"
               }`}
             >
               <X className="w-4 h-4" />
-              <span>NO</span>
+              <span>NOT OUR ISSUE</span>
             </button>
           </div>
 
@@ -444,9 +451,9 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
-              className="text-[12px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1.5 rounded-lg"
+              className="text-[13px] font-mono font-semibold text-emerald-400 bg-emerald-950/50 border border-emerald-500/40 px-3.5 py-1.5 rounded-lg flex items-center gap-2"
             >
-              Bottleneck recorded · Navigating to next slide...
+              <span>✓ Verified client bottleneck · Tailoring executive tier...</span>
             </motion.div>
           )}
         </motion.div>
