@@ -7,12 +7,14 @@ import {
   Flame,
   ArrowUpRight,
   Sparkles,
+  Gift,
+  Award,
 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { RocketAnimation } from "@/components/presentation/RocketAnimation";
 import { presentationSound } from "@/lib/presentationSound";
-import { fadeUp, staggerDelay } from "@/lib/presentationMotion";
+import { fadeUp } from "@/lib/presentationMotion";
 import { UsdNote } from "@/components/presentation/UsdNote";
 import {
   getUrlOffer,
@@ -71,36 +73,82 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
     };
   }, [gateStep]);
 
-  const metrics = [
-    {
-      value: "3x",
-      label: "Faster than hiring",
-    },
-    {
-      value: "160h",
-      label: "Pure dev time/mo",
-    },
-    {
-      value: "$9,999",
-      label: "Expert bonus included",
-    },
-  ];
+  // Audio orchestrator for the 3 benefit rows + bottom underground banner
+  useEffect(() => {
+    const timers: number[] = [];
+
+    // Row 0: Icon enters 0.6s (nodeReveal), text expands 0.95s (whoosh/slide)
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("nodeReveal", 0);
+      }, 600)
+    );
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("tagPop");
+      }, 950)
+    );
+
+    // Row 1: Icon enters 1.8s (nodeReveal), text expands 2.15s (tagPop)
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("nodeReveal", 1);
+      }, 1800)
+    );
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("tagPop");
+      }, 2150)
+    );
+
+    // Row 2: Icon enters 3.0s (nodeReveal), text expands 3.35s (tagPop)
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("nodeReveal", 2);
+      }, 3000)
+    );
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("tagPop");
+      }, 3350)
+    );
+
+    // Underground banner: Rises at 4.2s with counterSwell / chime
+    timers.push(
+      window.setTimeout(() => {
+        presentationSound.play("counterSwell");
+      }, 4200)
+    );
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
 
   const features = [
     {
       icon: Shield,
       title: "Zero Risk",
       desc: "Cancel anytime. No lock-in contracts.",
+      color: "#FFAD01",
+      iconDelay: 0.6,
+      textDelay: 0.95,
     },
     {
       icon: Clock,
       title: "20 Min Onboarding",
       desc: "Developer matched & shipping in under an hour.",
+      color: "#38bdf8",
+      iconDelay: 1.8,
+      textDelay: 2.15,
     },
     {
-      icon: CheckCircle2,
+      icon: Award,
       title: "Top 5% Engineers",
       desc: "Rigorously vetted. Only the best pass.",
+      color: "#34d399",
+      iconDelay: 3.0,
+      textDelay: 3.35,
     },
   ];
 
@@ -204,11 +252,13 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   </div>
 
                   {/* Feature Checklist */}
-                  <ul className="space-y-2.5 mb-5">
+                  <ul className="space-y-3 mb-5">
                     {tierChecklist.map((item) => (
-                      <li key={item} className="flex items-center gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-pres-accent shrink-0" />
-                        <span className="text-[16px] font-medium text-white/90">
+                      <li key={item} className="flex items-center gap-3">
+                        <div className="w-5 h-5 rounded-full bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(255,173,1,0.25)]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-pres-accent" />
+                        </div>
+                        <span className="text-[17px] font-bold text-white tracking-wide">
                           {item}
                         </span>
                       </li>
@@ -258,65 +308,134 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
               
               {/* Top 3 Stat Cards */}
               <div className="grid grid-cols-3 gap-5">
-                {metrics.map((m, idx) => (
-                  <motion.div
-                    key={m.label}
-                    {...fadeUp(staggerDelay(idx, 0.22, 0.06))}
-                    className="p-6 rounded-2xl bg-[#0f1015]/80 border border-white/10 flex flex-col items-center justify-center text-center shadow-lg"
-                  >
-                    <div className="font-heading text-[44px] font-black leading-none text-pres-accent mb-2">
-                      {m.value}
-                    </div>
-                    <div className="text-[15px] font-medium text-white/70">
-                      {m.label}
-                    </div>
-                  </motion.div>
-                ))}
+                <motion.div
+                  {...fadeUp(0.22)}
+                  className="p-5 rounded-2xl bg-[#0f1015]/90 border border-white/10 flex flex-col items-center justify-center text-center shadow-lg"
+                >
+                  <div className="font-heading text-[44px] font-black leading-none text-pres-accent mb-2">
+                    3x
+                  </div>
+                  <div className="text-[15px] font-bold text-white/80">
+                    Faster than hiring
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  {...fadeUp(0.28)}
+                  className="p-5 rounded-2xl bg-[#0f1015]/90 border border-white/10 flex flex-col items-center justify-center text-center shadow-lg"
+                >
+                  <div className="font-heading text-[44px] font-black leading-none text-pres-accent mb-2">
+                    160h
+                  </div>
+                  <div className="text-[15px] font-bold text-white/80">
+                    Pure dev time/mo
+                  </div>
+                </motion.div>
+
+                {/* Third Card: Redesigned to clearly show 100% FREE BONUS Value so it is never confused for extra charges */}
+                <motion.div
+                  {...fadeUp(0.34)}
+                  className="p-5 rounded-2xl bg-gradient-to-b from-[#141820] to-[#0f1015] border-2 border-emerald-500/40 relative overflow-hidden flex flex-col items-center justify-center text-center shadow-[0_0_25px_rgba(16,185,129,0.12)]"
+                >
+                  <div className="absolute top-0 right-0 left-0 bg-emerald-500/20 text-emerald-300 border-b border-emerald-500/30 py-0.5 text-[11px] font-extrabold tracking-wider uppercase">
+                    100% Free Bonus
+                  </div>
+                  <div className="mt-2.5 flex items-baseline gap-1">
+                    <span className="font-heading text-[38px] font-black leading-none text-emerald-400">
+                      $10,000
+                    </span>
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-emerald-300/80">
+                      Value
+                    </span>
+                  </div>
+                  <div className="text-[14px] font-bold text-white mt-1">
+                    Chief Architect Included
+                  </div>
+                </motion.div>
               </div>
 
-              {/* 3 Horizontal Benefit Rows */}
+              {/* 3 Horizontal Benefit Rows: Two-Phase Sequential Reveal (Icon first from left -> Text expands with sound) */}
               <div className="space-y-3.5">
-                {features.map((item, idx) => {
+                {features.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <motion.div
+                    <div
                       key={item.title}
-                      {...fadeUp(staggerDelay(idx, 0.38, 0.06))}
-                      className="px-6 py-4 rounded-2xl bg-[#0f1015]/80 border border-white/10 flex items-center gap-4 hover:border-pres-accent/30 transition-colors shadow-sm"
+                      className="px-5 py-4 rounded-2xl bg-[#0f1015]/90 border border-white/10 flex items-center gap-5 hover:border-pres-accent/40 transition-colors shadow-sm overflow-hidden"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-pres-accent/10 border border-pres-accent/25 flex items-center justify-center text-pres-accent shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h4 className="text-[19px] font-bold font-heading text-white leading-tight">
+                      {/* Phase 1: High-impact Glowing Badge slides in from the left */}
+                      <motion.div
+                        initial={{ opacity: 0, x: -60, scale: 0.6 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        transition={{
+                          delay: item.iconDelay,
+                          duration: 0.55,
+                          type: "spring",
+                          stiffness: 240,
+                          damping: 18,
+                        }}
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg"
+                        style={{
+                          backgroundColor: `${item.color}22`,
+                          borderColor: `${item.color}88`,
+                          borderWidth: "1.5px",
+                          boxShadow: `0 0 16px ${item.color}40`,
+                          color: item.color,
+                        }}
+                      >
+                        <Icon className="w-6 h-6 stroke-[2.2]" />
+                      </motion.div>
+
+                      {/* Phase 2: Benefit text reveals and expands from the icon */}
+                      <motion.div
+                        initial={{ opacity: 0, x: -20, filter: "blur(4px)" }}
+                        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                        transition={{
+                          delay: item.textDelay,
+                          duration: 0.5,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="flex-1"
+                      >
+                        <h4 className="text-[20px] font-extrabold font-heading text-white leading-tight tracking-tight">
                           {item.title}
                         </h4>
-                        <p className="text-[15px] text-white/70 mt-0.5">
+                        <p className="text-[15px] font-medium text-white/80 mt-0.5">
                           {item.desc}
                         </p>
-                      </div>
-                    </motion.div>
+                      </motion.div>
+                    </div>
                   );
                 })}
               </div>
 
-              {/* Urgency Banner: Limited Slots This Quarter */}
+              {/* Urgency Banner: Rises from underground with satisfying audio */}
               <motion.div
-                {...fadeUp(0.52)}
-                className="px-6 py-4 rounded-2xl bg-gradient-to-r from-pres-accent/[0.08] via-[#14120e] to-transparent border border-pres-accent/30 flex items-center justify-between shadow-md"
+                initial={{ opacity: 0, y: 70 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  delay: 4.2,
+                  duration: 0.75,
+                  type: "spring",
+                  stiffness: 160,
+                  damping: 18,
+                }}
+                className="px-6 py-4 rounded-2xl bg-gradient-to-r from-pres-accent/[0.12] via-[#161410] to-transparent border border-pres-accent/40 flex items-center justify-between shadow-[0_4px_25px_rgba(255,173,1,0.15)]"
               >
                 <div className="flex items-center gap-3.5">
-                  <Flame className="w-5 h-5 text-pres-accent shrink-0" />
+                  <div className="w-8 h-8 rounded-lg bg-pres-accent/20 border border-pres-accent/40 flex items-center justify-center text-pres-accent shrink-0">
+                    <Flame className="w-5 h-5 text-pres-accent fill-pres-accent/30" />
+                  </div>
                   <div>
-                    <span className="text-[17px] font-bold text-white block">
+                    <span className="text-[17px] font-black text-white block tracking-wide">
                       Limited Slots This Quarter
                     </span>
-                    <span className="text-[14px] text-white/60">
+                    <span className="text-[14px] font-medium text-white/70">
                       We cap clients to maintain quality. Start today before spots fill.
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-pres-accent shrink-0" />
+                <ArrowUpRight className="w-5 h-5 text-pres-accent shrink-0 stroke-[2.5]" />
               </motion.div>
             </div>
           </div>

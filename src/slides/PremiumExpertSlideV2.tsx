@@ -71,14 +71,14 @@ const TIER_BONUSES = [
 ];
 
 export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
-  // Sequentially pop up the 4 bonus tier rows from bottom to top with nice sound effects
+  // Sequentially pop up the 4 bonus tier rows from bottom to top with relaxed, authoritative woosh sounds
   useEffect(() => {
     const timers: number[] = [];
-    // 4 rows: from bottom to top (Tier 3.B at 0.5s, Tier 3.A at 0.72s, Tier 2 at 0.94s, Tier 1 at 1.16s)
-    [0, 1, 2, 3].forEach((invertedStep, stepIdx) => {
-      const delayMs = Math.round((0.5 + stepIdx * 0.22) * 1000);
+    // 4 rows: from bottom to top (Tier 3.B at 0.8s, Tier 3.A at 1.5s, Tier 2 at 2.2s, Tier 1 at 2.9s)
+    [0, 1, 2, 3].forEach((_, stepIdx) => {
+      const delayMs = Math.round((0.8 + stepIdx * 0.7) * 1000);
       const timer = window.setTimeout(() => {
-        presentationSound.play("tagPop", stepIdx);
+        presentationSound.play("nodeReveal", stepIdx);
       }, delayMs);
       timers.push(timer);
     });
@@ -219,23 +219,23 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
             </span>
           </div>
 
-          {/* Rows - Graphically pop up one after another from bottom to top with sound */}
+          {/* Rows - Graphically pop up one after another from bottom to top with relaxed whoosh pacing */}
           <div className="space-y-2.5">
             {TIER_BONUSES.map((tb, idx) => {
-              // Pop up from bottom to top: Tier 3.B (idx 3) pops first at 0.5s, up to Tier 1 (idx 0) at 1.16s
+              // Pop up from bottom to top: Tier 3.B (idx 3) pops first at 0.8s, up to Tier 1 (idx 0) at 2.9s
               const invertedIndex = (TIER_BONUSES.length - 1) - idx;
-              const delay = 0.5 + invertedIndex * 0.22;
+              const delay = 0.8 + invertedIndex * 0.7;
               return (
                 <motion.div
                   key={tb.tier}
-                  initial={{ opacity: 0, y: 35, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 40, scale: 0.94 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{
                     delay,
-                    duration: 0.55,
+                    duration: 0.65,
                     type: "spring",
-                    stiffness: 220,
-                    damping: 18,
+                    stiffness: 180,
+                    damping: 20,
                   }}
                   className={`flex items-center justify-between px-6 py-3.5 rounded-2xl border transition-all ${
                     tb.highlight
