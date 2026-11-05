@@ -633,7 +633,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                       backgroundColor: `${branch.color}35`,
                                       borderColor: `${branch.color}95`,
                                       color: "#ffffff",
-                                      boxShadow: `0 0 20px ${branch.color}50`,
+                                      boxShadow: "0 8px 18px -2px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5)",
                                     }
                                   : {}
                               }
@@ -656,14 +656,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           stiffness: 180,
                           damping: 20,
                         }}
-                        whileHover={{
-                          boxShadow: `0 0 35px ${branch.color}90, inset 0 0 20px ${branch.color}30`,
-                          borderColor: "#ffffff",
-                        }}
+                        whileHover={{ boxShadow: "0 22px 40px -6px rgba(0,0,0,0.9), 0 6px 14px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.25)", y: -2, borderColor: "#ffffff" }}
                         className="group relative self-end w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
                         style={{
                           borderColor: branch.color,
-                          boxShadow: `0 0 20px ${branch.color}25`,
+                          boxShadow: "0 14px 28px -4px rgba(0,0,0,0.85), 0 4px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.12)",
                         }}
                       >
                         <div className="flex items-center gap-3.5">
@@ -698,10 +695,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.2, type: "spring", stiffness: 200 }}
                 whileHover={{
-                  boxShadow: "0 0 75px rgba(255, 173, 1, 0.85), inset 0 0 25px rgba(255, 255, 255, 0.4)",
+                  boxShadow: "0 28px 55px -8px rgba(0,0,0,0.85), 0 10px 25px -4px rgba(255,173,1,0.25), inset 0 1px 2px rgba(255,255,255,0.6)", y: -3,
                   borderColor: "#ffffff",
                 }}
-                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_0_55px_rgba(255,173,1,0.50)] border-2 border-yellow-200 cursor-pointer select-none transition-all duration-300"
+                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
               >
                 <div className="text-[12px] font-black tracking-widest text-black/80 uppercase mb-1">
                   CORE OUTCOME
@@ -736,14 +733,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           stiffness: 180,
                           damping: 20,
                         }}
-                        whileHover={{
-                          boxShadow: `0 0 35px ${branch.color}90, inset 0 0 20px ${branch.color}30`,
-                          borderColor: "#ffffff",
-                        }}
+                        whileHover={{ boxShadow: "0 22px 40px -6px rgba(0,0,0,0.9), 0 6px 14px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.25)", y: -2, borderColor: "#ffffff" }}
                         className="group relative self-start w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
                         style={{
                           borderColor: branch.color,
-                          boxShadow: `0 0 20px ${branch.color}25`,
+                          boxShadow: "0 14px 28px -4px rgba(0,0,0,0.85), 0 4px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.12)",
                         }}
                       >
                         <div className="flex items-center gap-3.5">
@@ -797,7 +791,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                       backgroundColor: `${branch.color}35`,
                                       borderColor: `${branch.color}95`,
                                       color: "#ffffff",
-                                      boxShadow: `0 0 20px ${branch.color}50`,
+                                      boxShadow: "0 8px 18px -2px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5)",
                                     }
                                   : {}
                               }
