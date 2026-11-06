@@ -533,9 +533,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   Execution Architecture & Capabilities
                 </h2>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[12px] font-mono text-white/70">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> INSTITUTIONAL OVERSIGHT
-              </div>
+
             </div>
 
             {/* TRUE MIND MAP TREE CANVAS */}
@@ -700,17 +698,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 }}
                 className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
               >
-                <div className="text-[12px] font-black tracking-widest text-black/80 uppercase mb-1">
-                  CORE OUTCOME
-                </div>
-                <h3 className="text-[24px] font-black text-black leading-tight">
+                <h3 className="text-[26px] font-black text-black leading-tight">
                   {data.centerTransformation}
                 </h3>
-                {data.centerSubtitle && (
-                  <p className="text-[14px] text-black/90 mt-2 font-black">
-                    {data.centerSubtitle}
-                  </p>
-                )}
               </motion.div>
 
               {/* RIGHT BRANCHES COLUMN: Dynamic Tech Cloud Clusters */}
@@ -808,26 +798,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
             </div>
 
-            {/* Bottom Assurance Bar */}
-            <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between text-[14px] text-white/70">
-              <div className="flex items-center gap-6">
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  Top 1% Asian Elite Talent
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  Direct CTO Escalation
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                  Immediate Replacement Guarantee
-                </span>
-              </div>
-              <span className="text-white/50 text-[12px] font-mono">
-                ZERO TAX / PAYROLL OVERHEAD
-              </span>
-            </div>
+
           </motion.div>
         </div>
 
