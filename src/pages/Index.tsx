@@ -15,6 +15,7 @@ import { PricingCTASlide } from "@/slides/PricingCTASlide";
 import "@/types/navigation";
 import { preloadSlideImages } from "@/lib/preloadImages";
 import { nextCoverOnReturn } from "@/lib/coverRotation";
+import { getInitialSlide2Variant, nextSlide2Image, Slide2ImageVariant } from "@/lib/slide2Rotation";
 import { presentationSound } from "@/lib/presentationSound";
 
 preloadSlideImages();
@@ -34,6 +35,15 @@ const Index = () => {
     try { sessionStorage.setItem("riseup_last_cover", coverVariant); } catch { /* blocked */ }
     try { window.name = `riseup_cover_${coverVariant}`; } catch { /* blocked */ }
   }, [coverVariant]);
+
+  // Alternate between the two available images for slide 2 on reload and return
+  const [slide2Variant, setSlide2Variant] = useState<Slide2ImageVariant>(() => getInitialSlide2Variant());
+
+  useEffect(() => {
+    try { localStorage.setItem("riseup_last_slide2_img", slide2Variant); } catch { /* blocked */ }
+    try { sessionStorage.setItem("riseup_last_slide2_img", slide2Variant); } catch { /* blocked */ }
+    try { window.name = `riseup_slide2_img_${slide2Variant}`; } catch { /* blocked */ }
+  }, [slide2Variant]);
 
 
   // Clean the legacy cover parameter on initial mount. The slide
@@ -85,17 +95,19 @@ const Index = () => {
     [coverVariant]
   );
 
+  const OutageSlideWrapper = useCallback(
+    (props: { onNavigate?: (index: number) => void }) => {
+      return <OutagePanicSlide {...props} imageVariant={slide2Variant} />;
+    },
+    [slide2Variant]
+  );
+
   const slides = useMemo(() => {
     return [
       CoverWrapper,
-      OutagePanicSlide,
+      OutageSlideWrapper,
       FragileCodeSlide,
       HiringSinkholeSlide,
-      // Batch 88: price anchoring slides sit between the pain and the
-      // solution pyramid. Batch 89: the second one stopped being the
-      // comparison at the owner's word and became the problems behind
-      // the $35,000 instead; AnchorComparisonSlide stays in the repo
-      // unreferenced, so the comparison can return with a one-line change.
       BadHireConsolidatedSlide,
       SolutionBridgeSlide,
       PricingTiersSlide,
@@ -106,7 +118,7 @@ const Index = () => {
       PricingSavingsSlide,
       PricingCTASlide,
     ];
-  }, [CoverWrapper]);
+  }, [CoverWrapper, OutageSlideWrapper]);
 
   const totalSlides = slides.length;
 
@@ -131,16 +143,6 @@ const Index = () => {
   // Core navigation handler: updates state cleanly in memory
   const handleNavigate = useCallback(
     (newIndex: number) => {
-      // Batch 80: tapping the bottom dot of the slide you are already on
-      // advances that slide's gated steps (slide 5 pyramid, slide 11
-      // bonus/rocket) instead of doing nothing. Dots for other slides
-      // still jump slides as before.
-      // Batch 86 (owner: the sequence must END on slide 6): Batch 80
-      // ignored trigger()'s return value, so once the pyramid was
-      // complete the dot went dead and never moved on — unlike Next,
-      // which advances when trigger() returns false. Now the dot
-      // mirrors Next exactly: a consumed step stays, an exhausted gate
-      // advances to the next slide, and a slide with no gate stays put.
       if (newIndex === currentIndex) {
         const gate = window.__slideNavigationGate;
         if (gate && typeof gate.trigger === "function") {
@@ -155,16 +157,7 @@ const Index = () => {
         }
         return;
       }
-      // Batch 86b (owner: bottom nav must not SKIP the pyramid): a
-      // FORWARD dot tap while a gate is unfinished advances one gated
-      // step and stays, exactly like Next — tapping slide 6's dot from
-      // slide 5 walks reveal, Initial Sign Up, Training & Assessment,
-      // Save Time Hiring, Avoid Missing Deadlines, Find Top 5% Talent,
-      // and only when the gate is finished does the tap jump to the
-      // tapped slide. Backward taps always jump freely. (An earlier
-      // forward-dot fix was approved but never landed on main — the
-      // current code proves it — so it is re-applied here surgically
-      // on fresh HEAD instead of as a full-file rewrite.)
+
       if (newIndex > currentIndex) {
         const gate = window.__slideNavigationGate;
         if (gate && typeof gate.trigger === "function") {
@@ -178,6 +171,8 @@ const Index = () => {
         presentationSound.play("transition");
         // Returning to slide 1 from any other slide shows the other cover.
         if (newIndex === 0) setCoverVariant((prev) => nextCoverOnReturn(prev));
+        // Returning to slide 2 from any other slide shows the other image.
+        if (newIndex === 1) setSlide2Variant((prev) => nextSlide2Image(prev));
         setDirection(newIndex > currentIndex ? 1 : -1);
         setCurrentIndex(newIndex);
       }
@@ -200,30 +195,12 @@ const Index = () => {
     }
   }, [currentIndex, totalSlides, handleNavigate]);
 
-  // Previous slide handler
+  // Prev slide handler
   const handlePrev = useCallback(() => {
     if (currentIndex > 0) {
       handleNavigate(currentIndex - 1);
     }
   }, [currentIndex, handleNavigate]);
-
-  // Keep the slide number in the URL (?slide=6) on every slide change,
-  // preserving any other parameters already present. replaceState (not
-  // pushState) so the address bar always shows the current slide without
-  // adding one history entry per slide change.
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      params.set("slide", (currentIndex + 1).toString());
-      const next = `${window.location.pathname}?${params.toString()}`;
-      const current = `${window.location.pathname}${window.location.search}`;
-      if (next !== current) {
-        window.history.replaceState(null, "", next);
-      }
-    } catch {
-      // Ignore sandboxed iframe history security restrictions
-    }
-  }, [currentIndex]);
 
   return (
     <PresentationEngine

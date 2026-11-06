@@ -18,8 +18,10 @@ import {
   PainHighlightStyle,
 } from "@/components/presentation/PainBeats";
 import { slide2OutageImage } from "@/assets/slide2OutageImageData";
+import { slide2OutageAltImage } from "@/assets/slide2OutageAltImageData";
 import { slide3FragileImage } from "@/assets/slide3FragileImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
+import { getInitialSlide2Variant, Slide2ImageVariant } from "@/lib/slide2Rotation";
 
 interface ProblemSlideProps {
   onNavigate?: (index: number) => void;
@@ -285,9 +287,20 @@ const problems: Problem[] = [
   },
 ];
 
-const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: number) => void; slideIndex?: number }> = ({ problem, onNavigate, slideIndex }) => {
+const ProblemStorySlide: React.FC<{
+  problem: Problem;
+  onNavigate?: (index: number) => void;
+  slideIndex?: number;
+  imageVariant?: Slide2ImageVariant;
+}> = ({ problem, onNavigate, slideIndex, imageVariant }) => {
   const mirrored = problem.align === "right";
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
+
+  const currentVariant = imageVariant || getInitialSlide2Variant();
+
+  const activeImage = problem.id === "outage"
+    ? (currentVariant === "2" ? slide2OutageAltImage : slide2OutageImage)
+    : problem.image;
 
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
   const [pulsePrompt, setPulsePrompt] = useState(false);
@@ -339,7 +352,7 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
         <motion.img
           {...fadeIn(0)}
-          src={problem.image}
+          src={activeImage}
           alt={problem.imageAlt}
           width={1920}
           height={1088}
@@ -498,8 +511,8 @@ const ProblemStorySlide: React.FC<{ problem: Problem; onNavigate?: (index: numbe
   );
 };
 
-export const OutagePanicSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
-  <ProblemStorySlide problem={problems[0]} onNavigate={onNavigate} slideIndex={1} />
+export const OutagePanicSlide: React.FC<ProblemSlideProps> = ({ onNavigate, imageVariant }) => (
+  <ProblemStorySlide problem={problems[0]} onNavigate={onNavigate} slideIndex={1} imageVariant={imageVariant} />
 );
 export const FragileCodeSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
   <ProblemStorySlide problem={problems[1]} onNavigate={onNavigate} slideIndex={2} />
