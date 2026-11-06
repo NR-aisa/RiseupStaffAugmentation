@@ -167,25 +167,13 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           {/* Header & Diagnostic Mirror */}
           <motion.div {...fadeUp(0)} className="absolute left-[80px] right-[80px] top-[54px] z-20 flex items-center justify-between">
             <div className="flex flex-col">
-              <h1 className="font-heading text-[44px] font-bold text-white tracking-tight leading-tight">
+              <h1 className="font-heading text-[48px] font-bold text-white tracking-tight leading-tight">
                 Choose Your <span className="text-pres-accent">Engineering Plan</span>
               </h1>
-              <p className="text-[16px] text-pres-text-muted mt-0.5">
-                Zero US overhead. Dedicated top 1% engineering talent living a King-Level life in Asia with 100% focused energy.
-              </p>
             </div>
 
-            {/* Sprint Focus Tabs & Prescribed Solution Indicator */}
+            {/* Sprint Focus Tabs */}
             <div className="flex items-center gap-3">
-              {prescribedTier && (
-                <div
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[11px] font-bold tracking-wide"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>PRESCRIBED FROM SPRINT DIAGNOSIS</span>
-                </div>
-              )}
-
               <div className="flex items-center gap-1.5 bg-[#0d0e15]/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md shadow-xl">
                 <span className="px-2.5 text-[11px] font-mono uppercase tracking-wider text-pres-accent font-bold">
                   FOCUS:
