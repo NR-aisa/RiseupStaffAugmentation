@@ -165,7 +165,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           <div className="pointer-events-none absolute left-1/2 top-[180px] -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-pres-accent/[0.04] blur-[180px]" />
 
           {/* Header & Diagnostic Mirror */}
-          <motion.div {...fadeUp(0)} className="absolute left-[80px] right-[80px] top-[54px] z-20 flex items-center justify-between">
+          <motion.div {...fadeUp(0)} className="absolute left-[80px] right-[80px] top-[100px] z-20 flex items-center justify-between">
             <div className="flex flex-col">
               <h1 className="font-heading text-[48px] font-bold text-white tracking-tight leading-tight">
                 Choose Your <span className="text-pres-accent">Engineering Plan</span>
