@@ -220,6 +220,60 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goNext, goPrev, toggleFullscreen, toggleCamera]);
 
+  // Mouse Back (button 3) and Forward (button 4) hardware button navigation
+  useEffect(() => {
+    const handleMouseAux = (e: MouseEvent) => {
+      // If the comparison overlay is open, let its own listener handle button 3 to close it
+      if (window.__comparisonOpen) return;
+
+      if (e.button === 3) {
+        // Standard mouse Back button
+        e.preventDefault();
+        e.stopPropagation();
+        goPrev();
+      } else if (e.button === 4) {
+        // Standard mouse Forward button
+        e.preventDefault();
+        e.stopPropagation();
+        goNext();
+      }
+    };
+
+    // Listen on pointerup / mouseup with capture to reliably intercept hardware button clicks
+    window.addEventListener("mouseup", handleMouseAux, { capture: true });
+    window.addEventListener("pointerup", handleMouseAux, { capture: true });
+    return () => {
+      window.removeEventListener("mouseup", handleMouseAux, { capture: true });
+      window.removeEventListener("pointerup", handleMouseAux, { capture: true });
+    };
+  }, [goNext, goPrev]);
+
+  // Browser History Back/Forward (popstate) navigation support
+  useEffect(() => {
+    const handlePopState = () => {
+      if (window.__comparisonOpen) return;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const slideParam = params.get("slide");
+        if (slideParam) {
+          const parsed = parseInt(slideParam, 10);
+          if (!isNaN(parsed) && parsed >= 1 && parsed <= totalSlides) {
+            const targetIndex = parsed - 1;
+            if (targetIndex !== currentIndex) {
+              onNavigate(targetIndex);
+            }
+          }
+        }
+      } catch {
+        // Ignore iframe sandbox restrictions
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [currentIndex, totalSlides, onNavigate]);
+
   const stopCamera = useCallback(() => {
     setCameraStream((s) => {
       if (s) s.getTracks().forEach((tr) => tr.stop());
