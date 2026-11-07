@@ -1,5 +1,6 @@
 import { nodeRevealSoundData } from "./nodeRevealSoundData";
 import { slashCutSoundData } from "./slashCutSoundData";
+import { waterBubbleSoundData } from "./waterBubbleSoundData";
 
 export type PresentationSound =
   | "transition"
@@ -657,16 +658,68 @@ const playCardWhooshOutSound = () => {
   noiseSource.stop(now + 0.12);
 };
 
+let waterBubbleBufferPromise: Promise<AudioBuffer | null> | null = null;
+
+const getWaterBubbleBuffer = async (ctx: AudioContext): Promise<AudioBuffer | null> => {
+  if (!waterBubbleBufferPromise) {
+    waterBubbleBufferPromise = (async () => {
+      try {
+        const resp = await fetch(waterBubbleSoundData);
+        const arrayBuf = await resp.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        return decoded;
+      } catch (err) {
+        console.warn("Failed to decode water bubble audio sample", err);
+        return null;
+      }
+    })();
+  }
+  return waterBubbleBufferPromise;
+};
+
 /**
- * Liquid water trickle & bubble resonance sound for rising water-fill letters
+ * Authentic liquid water trickle & bubble sound based on the user reference audio,
+ * tailored to match the paced wave filling animation.
  */
-const playWaterFillSound = () => {
+const playWaterFillSound = async () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
   const duration = 1.6;
 
-  // 1. Organic gentle water bubbling via bandpass noise
+  try {
+    const audioBuf = await getWaterBubbleBuffer(ctx);
+    if (audioBuf) {
+      const source = ctx.createBufferSource();
+      source.buffer = audioBuf;
+
+      // Soft bandpass/lowpass shaping for clean keynote aesthetics
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(3200, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + duration);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      // Fast smooth attack
+      gain.gain.exponentialRampToValueAtTime(0.24, now + 0.08);
+      // Gentle fade out at the end of the wave fill
+      gain.gain.setValueAtTime(0.24, now + duration - 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      source.start(now);
+      source.stop(now + duration + 0.05);
+      return;
+    }
+  } catch {
+    // Fallback to organic synthesis if audio decode fails
+  }
+
+  // Fallback procedural gentle water bubbling
   const bufferLen = Math.floor(ctx.sampleRate * duration);
   const buffer = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -684,7 +737,6 @@ const playWaterFillSound = () => {
   const bandpass = ctx.createBiquadFilter();
   bandpass.type = "bandpass";
   bandpass.Q.setValueAtTime(3.8, now);
-  // Pitch rises gently as water fills up
   bandpass.frequency.setValueAtTime(380, now);
   bandpass.frequency.exponentialRampToValueAtTime(780, now + duration);
 
@@ -699,29 +751,6 @@ const playWaterFillSound = () => {
   noiseGain.connect(ctx.destination);
   noiseSource.start(now);
   noiseSource.stop(now + duration + 0.05);
-
-  // 2. Play gentle organic liquid droplets / micro-plinks during the rise
-  const plinkTimes = [0.12, 0.35, 0.62, 0.92, 1.25];
-  const plinkPitches = [420, 510, 600, 710, 830];
-
-  plinkTimes.forEach((t, i) => {
-    const plinkStart = now + t;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = "sine";
-    const freq = plinkPitches[i];
-    osc.frequency.setValueAtTime(freq, plinkStart);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.2, plinkStart + 0.08);
-
-    g.gain.setValueAtTime(0.0001, plinkStart);
-    g.gain.exponentialRampToValueAtTime(0.028, plinkStart + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, plinkStart + 0.09);
-
-    osc.connect(g);
-    g.connect(ctx.destination);
-    osc.start(plinkStart);
-    osc.stop(plinkStart + 0.1);
-  });
 };
 
 /**
