@@ -427,7 +427,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[530px] shrink-0 p-8 rounded-3xl bg-[#0c0d14]/96 border border-white/10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between"
+            className="w-[540px] shrink-0 p-8 rounded-3xl bg-[#0c0d14]/96 border border-white/10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between"
           >
             <div>
               {/* Prominent BEST VALUE or Role Scope Badge */}
@@ -448,7 +448,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               </div>
 
               {/* Tier Name */}
-              <h1 className="font-heading text-[46px] font-bold leading-tight text-white tracking-tight mb-2">
+              <h1 className="font-heading text-[38px] font-bold leading-tight text-white tracking-tight mb-2 whitespace-nowrap">
                 {tier.name}
               </h1>
 
