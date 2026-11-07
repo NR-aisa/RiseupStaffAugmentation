@@ -308,6 +308,29 @@ function SelectWord({
           strokeWidth="1"
         />
       </motion.svg>
+
+      {/* Interactive Figma Code Inspection Popover for 'AI' */}
+      {children === "AI" && (
+        <motion.div
+          initial={{ opacity: 0, y: 12, scale: 0.88 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.45, delay: delay + 1.25, ease: presentationEase }}
+          className="absolute -bottom-[54px] left-1/2 -translate-x-1/2 whitespace-nowrap z-30 pointer-events-none"
+        >
+          {/* Caret pointing up to the word */}
+          <div className="w-0 h-0 border-x-4 border-x-transparent border-b-[5px] border-b-amber-400/50 mx-auto" />
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070b16]/95 border border-amber-400/40 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(255,173,1,0.25)] backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            <span className="font-mono text-[11px] font-bold tracking-tight text-white/90">
+              Author: <span className="text-amber-400">AI-Assistant</span>
+            </span>
+            <span className="w-1 h-1 rounded-full bg-white/30" />
+            <span className="font-mono text-[10px] text-rose-400 font-bold bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/30">
+              0% Tests
+            </span>
+          </div>
+        </motion.div>
+      )}
     </span>
   );
 }
