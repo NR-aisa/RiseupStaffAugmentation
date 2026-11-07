@@ -4,7 +4,7 @@ import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { fadeIn, fadeUp, presentationEase } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
-import { Check, X, Sparkles } from "lucide-react";
+import { Check, X } from "lucide-react";
 import {
   setDiagnosticAnswer,
   getDiagnosticAnswers,

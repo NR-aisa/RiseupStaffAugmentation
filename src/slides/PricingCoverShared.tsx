@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Check, Linkedin } from "lucide-react";
+import { ArrowRight, Check, Linkedin } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import marekImg from "@/assets/marek.webp";
@@ -159,7 +159,7 @@ export const PricingCoverShared: React.FC<Props> = ({ copy, recommendations, onN
             Book a Call <ArrowRight className="w-[18px] h-[18px]" />
           </DeckButton>
           <DeckButton variant="outline" onClick={() => onNavigate?.(1)}>
-            <Sparkles className="w-4 h-4 text-pres-accent" /> Explore Tiers
+            Explore Tiers
           </DeckButton>
         </motion.div>
         {recommendations[0] && (

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Gift, Clock, DollarSign, Sparkles, CheckCircle2 } from "lucide-react";
+import { Gift, Clock, DollarSign, CheckCircle2 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import alimImg from "@/assets/alim-updated.webp";
@@ -134,8 +134,8 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
               <img src={alimImg} alt="Alim Ul Karim" className="w-full h-full object-cover object-top scale-105" />
             </div>
             <div className="flex flex-col justify-center">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[13px] font-bold uppercase tracking-wider mb-2.5 w-fit">
-                <Sparkles className="w-4 h-4 text-pres-accent" /> Included Chief Architect
+              <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[13px] font-bold uppercase tracking-wider mb-2.5 w-fit">
+                Included Chief Architect
               </div>
               <h2 className="font-heading text-[32px] font-bold text-white leading-tight mb-0.5">Alim Ul Karim</h2>
               <p className="text-[18px] font-semibold text-pres-accent mb-3.5">Chief Software Engineer · 20+ Yrs</p>

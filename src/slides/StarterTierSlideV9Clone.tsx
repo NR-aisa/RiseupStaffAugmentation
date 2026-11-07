@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Flame,
   ArrowUpRight,
-  Sparkles,
   Gift,
   Award,
 } from "lucide-react";
@@ -285,7 +284,6 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                           <span className="text-[13px] font-black text-white uppercase tracking-wider">
                             Chief Architect Bonus Included
                           </span>
-                          <Sparkles className="w-3.5 h-3.5 text-pres-accent" />
                         </div>
                         <p className="text-[15px] font-bold text-white mb-0.5">
                           Alim Ul Karim · 20+ Yr Enterprise Veteran
