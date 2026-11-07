@@ -754,44 +754,81 @@ const playWaterFillSound = async () => {
 };
 
 /**
- * Satisfying tactile cushioned drop & magnetic snap sound for label drop on "Time." / "Minutes."
+ * Satisfying tactile "shuup" air suction glide & cushioned magnetic pill snap
+ * for label drop on "Time." / "Minutes."
  */
 const playPillDropSound = () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  // 1. Soft low-frequency cushioned impact thud
+  // 1. "Shuup" aerodynamic velvet suction whoosh (smooth inward air glide)
+  const whooshLen = Math.floor(ctx.sampleRate * 0.16);
+  const whooshBuffer = ctx.createBuffer(1, whooshLen, ctx.sampleRate);
+  const whooshData = whooshBuffer.getChannelData(0);
+
+  let b0 = 0, b1 = 0;
+  for (let i = 0; i < whooshLen; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.985 * b0 + white * 0.09;
+    b1 = 0.94 * b1 + white * 0.14;
+    whooshData[i] = (b0 + b1) * 0.38;
+  }
+
+  const whooshSource = ctx.createBufferSource();
+  whooshSource.buffer = whooshBuffer;
+
+  // Bandpass filter sweeping inward for that signature "shuup" suction
+  const whooshFilter = ctx.createBiquadFilter();
+  whooshFilter.type = "bandpass";
+  whooshFilter.Q.setValueAtTime(2.2, now);
+  whooshFilter.frequency.setValueAtTime(1100, now);
+  whooshFilter.frequency.exponentialRampToValueAtTime(2400, now + 0.08);
+  whooshFilter.frequency.exponentialRampToValueAtTime(750, now + 0.15);
+
+  const whooshGain = ctx.createGain();
+  whooshGain.gain.setValueAtTime(0.0001, now);
+  whooshGain.gain.exponentialRampToValueAtTime(0.085, now + 0.06);
+  whooshGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.155);
+
+  whooshSource.connect(whooshFilter);
+  whooshFilter.connect(whooshGain);
+  whooshGain.connect(ctx.destination);
+  whooshSource.start(now);
+  whooshSource.stop(now + 0.16);
+
+  // 2. Soft, rich cushioned magnetic dock thud (corks into place)
+  const landingTime = now + 0.065;
   const thudOsc = ctx.createOscillator();
   const thudGain = ctx.createGain();
   thudOsc.type = "sine";
-  thudOsc.frequency.setValueAtTime(190, now);
-  thudOsc.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+  thudOsc.frequency.setValueAtTime(220, landingTime);
+  thudOsc.frequency.exponentialRampToValueAtTime(60, landingTime + 0.11);
 
-  thudGain.gain.setValueAtTime(0.0001, now);
-  thudGain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
-  thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+  thudGain.gain.setValueAtTime(0.0001, landingTime);
+  thudGain.gain.exponentialRampToValueAtTime(0.09, landingTime + 0.012);
+  thudGain.gain.exponentialRampToValueAtTime(0.0001, landingTime + 0.12);
 
   thudOsc.connect(thudGain);
   thudGain.connect(ctx.destination);
-  thudOsc.start(now);
-  thudOsc.stop(now + 0.15);
+  thudOsc.start(landingTime);
+  thudOsc.stop(landingTime + 0.13);
 
-  // 2. Crisp micro-click satisfying snap
+  // 3. Crisp, micro-matte contact click
   const snapOsc = ctx.createOscillator();
   const snapGain = ctx.createGain();
   snapOsc.type = "triangle";
-  snapOsc.frequency.setValueAtTime(1400, now);
-  snapOsc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+  snapOsc.frequency.setValueAtTime(1650, landingTime);
+  snapOsc.frequency.exponentialRampToValueAtTime(420, landingTime + 0.035);
 
-  snapGain.gain.setValueAtTime(0.0001, now);
-  snapGain.gain.exponentialRampToValueAtTime(0.05, now + 0.005);
-  snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+  snapGain.gain.setValueAtTime(0.0001, landingTime);
+  snapGain.gain.exponentialRampToValueAtTime(0.055, landingTime + 0.004);
+  snapGain.gain.exponentialRampToValueAtTime(0.0001, landingTime + 0.04);
 
   snapOsc.connect(snapGain);
   snapGain.connect(ctx.destination);
-  snapOsc.start(now);
-  snapOsc.stop(now + 0.06);
+  snapOsc.start(landingTime);
+  snapOsc.stop(landingTime + 0.045);
 };
 
 export const presentationSound = {
