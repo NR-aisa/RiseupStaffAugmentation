@@ -21,7 +21,8 @@ export type PresentationSound =
   | "cardSlideSnap"
   | "cardWhooshOut"
   | "waterFill"
-  | "pillDrop";
+  | "pillDrop"
+  | "paperUnfold";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -890,6 +891,82 @@ const playPillDropSound = () => {
   snapOsc.stop(landingTime + 0.045);
 };
 
+/**
+ * Organic tactile paper banner unroll & parchment snap sound effect
+ * for TierPlanDetail specifications banner
+ */
+const playPaperUnfoldSound = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const duration = 0.52;
+
+  // 1. Whispering paper unrolling rustle (gentle textured friction flutter)
+  const rustleLen = Math.floor(ctx.sampleRate * duration);
+  const rustleBuffer = ctx.createBuffer(1, rustleLen, ctx.sampleRate);
+  const rustleData = rustleBuffer.getChannelData(0);
+
+  let b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < rustleLen; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.94 * b0 + white * 0.055;
+    b1 = 0.88 * b1 + white * 0.075;
+    b2 = 0.75 * b2 + white * 0.12;
+    // Micro-fluctuations mimicking parchment paper folds straightening out
+    const flutter = 1 + 0.35 * Math.sin((i / rustleLen) * Math.PI * 18);
+    rustleData[i] = (b0 + b1 * 0.5 + b2 * 0.25) * flutter * 0.65;
+  }
+
+  const rustleSource = ctx.createBufferSource();
+  rustleSource.buffer = rustleBuffer;
+
+  const rustleFilter = ctx.createBiquadFilter();
+  rustleFilter.type = "bandpass";
+  rustleFilter.Q.setValueAtTime(1.8, now);
+  rustleFilter.frequency.setValueAtTime(650, now);
+  rustleFilter.frequency.exponentialRampToValueAtTime(1850, now + 0.18);
+  rustleFilter.frequency.exponentialRampToValueAtTime(820, now + duration);
+
+  const rustleGain = ctx.createGain();
+  rustleGain.gain.setValueAtTime(0.0001, now);
+  rustleGain.gain.exponentialRampToValueAtTime(0.12, now + 0.08);
+  rustleGain.gain.setValueAtTime(0.12, now + 0.28);
+  rustleGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  rustleSource.connect(rustleFilter);
+  rustleFilter.connect(rustleGain);
+  rustleGain.connect(ctx.destination);
+  rustleSource.start(now);
+  rustleSource.stop(now + duration + 0.02);
+
+  // 2. Light parchment snap & weighted lock when banner reaches full length
+  const lockTime = now + 0.38;
+  const lockLen = Math.floor(ctx.sampleRate * 0.06);
+  const lockBuf = ctx.createBuffer(1, lockLen, ctx.sampleRate);
+  const lockData = lockBuf.getChannelData(0);
+  for (let i = 0; i < lockLen; i++) {
+    lockData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+  }
+  const lockSource = ctx.createBufferSource();
+  lockSource.buffer = lockBuf;
+
+  const lockFilter = ctx.createBiquadFilter();
+  lockFilter.type = "bandpass";
+  lockFilter.frequency.setValueAtTime(2400, lockTime);
+  lockFilter.Q.setValueAtTime(3.0, lockTime);
+
+  const lockGain = ctx.createGain();
+  lockGain.gain.setValueAtTime(0.0001, lockTime);
+  lockGain.gain.exponentialRampToValueAtTime(0.08, lockTime + 0.003);
+  lockGain.gain.exponentialRampToValueAtTime(0.0001, lockTime + 0.05);
+
+  lockSource.connect(lockFilter);
+  lockFilter.connect(lockGain);
+  lockGain.connect(ctx.destination);
+  lockSource.start(lockTime);
+  lockSource.stop(lockTime + 0.06);
+};
+
 export const presentationSound = {
   isMuted: () => muted,
   subscribe(listener: (nextMuted: boolean) => void) {
@@ -963,6 +1040,9 @@ export const presentationSound = {
     }
     if (kind === "pillDrop") {
       playPillDropSound();
+    }
+    if (kind === "paperUnfold") {
+      playPaperUnfoldSound();
     }
   },
 };

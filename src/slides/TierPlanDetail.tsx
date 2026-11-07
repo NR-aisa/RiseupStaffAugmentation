@@ -369,10 +369,17 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   }, [index, updatePaths]);
 
   // Pacing choreography:
+  // Phase 0: Left Column Banner Unrolls like a parchment banner with paper unfold sound
   // Phase 1: The 4 core subnodes appear one after another (0.7s, 1.4s, 2.1s, 2.8s)
   // Phase 2: ONLY after all 4 finished appearing (>= 3.6s), the tiny independent tags pop into view with sound
   React.useEffect(() => {
     const timers: number[] = [];
+
+    // Trigger paper unfold sound on mount / tier transition
+    const paperTimer = window.setTimeout(() => {
+      presentationSound.play("paperUnfold");
+    }, 40);
+    timers.push(paperTimer);
 
     // The 4 subnodes reveal delays
     const subnodeDelays = [0.7, 1.4, 2.1, 2.8];
@@ -422,93 +429,130 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         {/* Main Two-Column Layout */}
         <div className="absolute left-[70px] right-[70px] top-[105px] bottom-[85px] flex gap-8 items-stretch">
           
-          {/* LEFT COLUMN: Psychological Problem-Solution Persona */}
-          <motion.div
-            key={`left-${index}`}
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[540px] shrink-0 p-8 rounded-3xl bg-[#0c0d14]/96 border border-white/10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between"
-          >
-            <div>
-              {/* Prominent BEST VALUE or Role Scope Badge */}
-              <div className="flex items-center gap-3 mb-3">
-                {tier.badge ? (
-                  <motion.span
-                    initial={{ scale: 0.9, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_25px_rgba(255,173,1,0.5)] border border-yellow-200"
-                  >
-                    <Award className="w-4 h-4 fill-black" /> {tier.badge}
-                  </motion.span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-[13px] uppercase tracking-wider">
-                    {data.scopeBadge}
+          {/* LEFT COLUMN: Tactical 3D Paper Banner Unfold */}
+          <div className="relative w-[540px] shrink-0 [perspective:1400px]">
+            <motion.div
+              key={`left-banner-${index}`}
+              initial={{ 
+                opacity: 0, 
+                rotateX: -26, 
+                rotateY: 3, 
+                scaleY: 0.82, 
+                transformOrigin: "top center",
+                boxShadow: "0 4px 20px rgba(0,0,0,0.5)"
+              }}
+              animate={{ 
+                opacity: 1, 
+                rotateX: 0, 
+                rotateY: 0, 
+                scaleY: 1, 
+                transformOrigin: "top center",
+                boxShadow: "0 25px 70px rgba(0,0,0,0.9)"
+              }}
+              transition={{ 
+                duration: 0.65, 
+                ease: [0.16, 1, 0.3, 1] 
+              }}
+              className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/20 backdrop-blur-2xl flex flex-col justify-between overflow-hidden"
+              style={{
+                transformStyle: "preserve-3d"
+              }}
+            >
+              {/* Subtle metallic parchment sheen highlight sweeping across during unfold */}
+              <motion.div 
+                aria-hidden
+                initial={{ top: "-100%", opacity: 0.6 }}
+                animate={{ top: "200%", opacity: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="absolute inset-x-0 h-40 bg-gradient-to-b from-transparent via-white/[0.08] to-transparent pointer-events-none transform -skew-y-6"
+              />
+
+              {/* Top banner unroll crease line */}
+              <div className="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
+
+              <div>
+                {/* Prominent BEST VALUE or Role Scope Badge */}
+                <div className="flex items-center gap-3 mb-3">
+                  {tier.badge ? (
+                    <motion.span
+                      initial={{ scale: 0.9, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_25px_rgba(255,173,1,0.5)] border border-yellow-200"
+                    >
+                      <Award className="w-4 h-4 fill-black" /> {tier.badge}
+                    </motion.span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-[13px] uppercase tracking-wider">
+                      {data.scopeBadge}
+                    </span>
+                  )}
+                </div>
+
+                {/* Tier Name */}
+                <h1 className="font-heading text-[38px] font-bold leading-tight text-white tracking-tight mb-2 whitespace-nowrap">
+                  {tier.name}
+                </h1>
+
+                {/* Experience Badge (Clean, No AI icon) - High Contrast & Sized */}
+                <div className="inline-flex items-center px-5 py-2 rounded-xl bg-pres-accent/20 border-2 border-pres-accent/60 shadow-md mb-5">
+                  <span className="text-[20px] font-black text-amber-300 tracking-wide">
+                    {tier.experience}
                   </span>
-                )}
-              </div>
+                </div>
 
-              {/* Tier Name */}
-              <h1 className="font-heading text-[38px] font-bold leading-tight text-white tracking-tight mb-2 whitespace-nowrap">
-                {tier.name}
-              </h1>
-
-              {/* Experience Badge (Clean, No AI icon) - High Contrast & Sized */}
-              <div className="inline-flex items-center px-5 py-2 rounded-xl bg-pres-accent/20 border-2 border-pres-accent/60 shadow-md mb-5">
-                <span className="text-[20px] font-black text-amber-300 tracking-wide">
-                  {tier.experience}
-                </span>
-              </div>
-
-              {/* 3 Primal Reptilian Questions (Who is this for / Problem Solved) - Bigger & High Contrast */}
-              <div className="space-y-3.5 mb-6">
-                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/15">
-                  <div className="text-[13px] font-black tracking-wider uppercase text-pres-accent mb-1">
-                    WHO IS THIS FOR
+                {/* 3 Primal Reptilian Questions (Who is this for / Problem Solved) - Bigger & High Contrast */}
+                <div className="space-y-3.5 mb-6">
+                  <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/15">
+                    <div className="text-[13px] font-black tracking-wider uppercase text-pres-accent mb-1">
+                      WHO IS THIS FOR
+                    </div>
+                    <p className="text-[17px] text-white font-medium leading-relaxed">
+                      {data.whoIsThisFor}
+                    </p>
                   </div>
-                  <p className="text-[17px] text-white font-medium leading-relaxed">
-                    {data.whoIsThisFor}
-                  </p>
-                </div>
-                <div className="p-4 rounded-2xl bg-emerald-500/[0.10] border border-emerald-500/30">
-                  <div className="text-[13px] font-black tracking-wider uppercase text-emerald-400 mb-1">
-                    CORE PAIN ELIMINATED
+                  <div className="p-4 rounded-2xl bg-emerald-500/[0.10] border border-emerald-500/30">
+                    <div className="text-[13px] font-black tracking-wider uppercase text-emerald-400 mb-1">
+                      CORE PAIN ELIMINATED
+                    </div>
+                    <p className="text-[17px] text-white font-semibold leading-relaxed">
+                      {data.painSolved}
+                    </p>
                   </div>
-                  <p className="text-[17px] text-white font-semibold leading-relaxed">
-                    {data.painSolved}
-                  </p>
                 </div>
-              </div>
 
-              {/* Pricing Presentation */}
-              <div className="pt-1">
-                <div className="text-[14px] uppercase tracking-wider font-bold text-white/60 mb-1">
-                  Monthly Engineering Investment
+                {/* Pricing Presentation */}
+                <div className="pt-1">
+                  <div className="text-[14px] uppercase tracking-wider font-bold text-white/60 mb-1">
+                    Monthly Engineering Investment
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-heading text-[48px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)]">
+                      {tier.price}
+                    </span>
+                    <span className="text-[22px] text-white/80 font-normal">
+                      {tier.priceSuffix}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-heading text-[48px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)]">
-                    {tier.price}
+
+                {/* 160 hrs Commitment Pill */}
+                <div className="mt-3.5 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 bg-black/70 border border-white/15">
+                  <span className="h-2.5 w-2.5 rounded-full bg-pres-accent animate-pulse" />
+                  <span className="font-mono text-[15px] font-bold text-white">
+                    160 HRS / MONTH · FULL TIME DEDICATED
                   </span>
-                  <span className="text-[22px] text-white/80 font-normal">
-                    {tier.priceSuffix}
-                  </span>
                 </div>
               </div>
 
-              {/* 160 hrs Commitment Pill */}
-              <div className="mt-3.5 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 bg-black/70 border border-white/15">
-                <span className="h-2.5 w-2.5 rounded-full bg-pres-accent animate-pulse" />
-                <span className="font-mono text-[15px] font-bold text-white">
-                  160 HRS / MONTH · FULL TIME DEDICATED
-                </span>
+              {/* Workflow Diagram */}
+              <div className="p-4 rounded-2xl bg-black/60 border border-white/15 text-[16px] font-mono text-white/95">
+                <span className="text-pres-accent font-bold text-[17px]">Workflow:</span> {data.teamDiagram}
               </div>
-            </div>
 
-            {/* Workflow Diagram */}
-            <div className="p-4 rounded-2xl bg-black/60 border border-white/15 text-[16px] font-mono text-white/95">
-              <span className="text-pres-accent font-bold text-[17px]">Workflow:</span> {data.teamDiagram}
-            </div>
-          </motion.div>
+              {/* Bottom banner curl accent glow */}
+              <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
+            </motion.div>
+          </div>
 
           {/* RIGHT COLUMN: Authentic XMind Tree + amCharts Tech Cloud */}
           <motion.div
