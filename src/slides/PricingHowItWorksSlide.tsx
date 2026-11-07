@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   MessageSquare, 
   UserCheck, 
   Rocket, 
   HeartHandshake, 
-  Sparkles, 
   CheckCircle2, 
   Clock, 
   Zap, 
@@ -18,6 +17,7 @@ import {
   Filter,
   GitPullRequest,
   Activity,
+  Layers,
   ArrowRight
 } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
@@ -30,7 +30,7 @@ interface PricingHowItWorksSlideProps {
 }
 
 export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () => {
-  // Active stage: 0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4, 4 = Grand Finale (All 4 Active)
+  // 0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4, 4 = Complete Flow (All 4)
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
 
@@ -45,7 +45,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       time: "Day 1",
       milestone: "Hours 0–24",
       accent: "#f59e0b", // Amber
-      accentBorder: "rgba(245, 158, 11, 0.5)",
+      accentBorder: "rgba(245, 158, 11, 0.6)",
       glowColor: "rgba(245, 158, 11, 0.35)",
       pillTag: "Scope Lock",
       outcome: "Custom Tier Proposal Delivered in 24 Hours",
@@ -66,7 +66,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       time: "7 to 21 days",
       milestone: "Days 2–7",
       accent: "#10b981", // Emerald
-      accentBorder: "rgba(16, 185, 129, 0.5)",
+      accentBorder: "rgba(16, 185, 129, 0.6)",
       glowColor: "rgba(16, 185, 129, 0.35)",
       pillTag: "Top 5% Talent",
       outcome: "2-3 Pre-Vetted Elite Engineers to Interview",
@@ -87,7 +87,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       time: "Day 6–14",
       milestone: "Week 2 Launch",
       accent: "#0ea5e9", // Sky Blue
-      accentBorder: "rgba(14, 165, 233, 0.5)",
+      accentBorder: "rgba(14, 165, 233, 0.6)",
       glowColor: "rgba(14, 165, 233, 0.35)",
       pillTag: "Sprint Zero",
       outcome: "First Production PR Merged in Week 1",
@@ -108,7 +108,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       time: "Ongoing",
       milestone: "Day 15 & Beyond",
       accent: "#a855f7", // Purple
-      accentBorder: "rgba(168, 85, 247, 0.5)",
+      accentBorder: "rgba(168, 85, 247, 0.6)",
       glowColor: "rgba(168, 85, 247, 0.35)",
       pillTag: "Zero Lock-In",
       outcome: "100% Performance Guarantee & Free Replacement",
@@ -121,17 +121,17 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
     },
   ];
 
-  // Auto-play timer for progressive stepping
+  // Auto-play timer
   useEffect(() => {
     if (!isPlaying) return;
 
     const timer = setInterval(() => {
       setCurrentStep((prev) => {
-        const next = (prev + 1) % (steps.length + 1); // 0 -> 1 -> 2 -> 3 -> 4 (All) -> 0
+        const next = (prev + 1) % (steps.length + 1);
         presentationSound.play("hoverNode");
         return next;
       });
-    }, 4200);
+    }, 4500);
 
     return () => clearInterval(timer);
   }, [isPlaying, steps.length]);
@@ -148,7 +148,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
   // Laser line progress percentage
   const progressPercent = isAllView 
     ? 100 
-    : ((currentStep) / (steps.length - 1)) * 100;
+    : (currentStep / (steps.length - 1)) * 100;
 
   return (
     <ScaledSlide>
@@ -157,7 +157,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       >
         <SlideHeader />
 
-        {/* Ambient Dark Tech Texture */}
+        {/* Ambient Dark Texture */}
         <div
           className="absolute inset-0 z-[1] pointer-events-none opacity-30"
           style={{
@@ -167,32 +167,32 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         />
 
         {/* Ambient Glow */}
-        <div className="absolute top-[80px] left-1/2 -translate-x-1/2 w-[900px] h-[220px] bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-transparent blur-[90px] rounded-full pointer-events-none z-[1]" />
+        <div className="absolute top-[80px] left-1/2 -translate-x-1/2 w-[900px] h-[200px] bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-transparent blur-[90px] rounded-full pointer-events-none z-[1]" />
 
-        {/* Header Section */}
+        {/* Header Section - Clean Professional Badge, No Sparkles */}
         <motion.div 
           {...fadeUp(0)} 
-          className="relative z-20 pt-[75px] flex flex-col items-center text-center"
+          className="relative z-20 pt-[65px] flex flex-col items-center text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[12px] font-bold tracking-[0.2em] uppercase mb-2 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Progressive Storyline Timeline</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[12px] font-bold tracking-[0.2em] uppercase mb-2 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            <span>DELIVERY PROCESS & TIMELINE</span>
           </div>
           
-          <h1 className="text-[60px] font-extrabold font-heading tracking-tight text-white leading-none">
+          <h1 className="text-[58px] font-extrabold font-heading tracking-tight text-white leading-none">
             How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500">Works</span>
           </h1>
 
-          <p className="mt-2.5 text-[20px] text-slate-300 font-medium">
-            From first call to productive developer — <span className="text-amber-400 font-semibold underline decoration-amber-500/40 underline-offset-4">in under 2 weeks</span>.
+          {/* High-Contrast Subline with crisp white & amber text */}
+          <p className="mt-2.5 text-[21px] text-slate-100 font-semibold tracking-wide">
+            From first call to productive developer — <span className="text-amber-400 font-bold underline decoration-amber-400/60 underline-offset-4">in under 2 weeks</span>.
           </p>
         </motion.div>
 
-        {/* PROGRESSIVE LASER TIMELINE TRACK (Interactive stepper bar) */}
-        <div className="relative z-20 px-[140px] pt-4">
+        {/* PROGRESSIVE LASER TIMELINE TRACK (Proper vertical clearance: pt-[45px] ensures zero collision) */}
+        <div className="relative z-20 px-[160px] pt-[55px]">
           <div className="relative w-full">
-            {/* Gray Background Base Wire */}
-            <div className="h-[6px] w-full bg-white/[0.08] rounded-full" />
+            {/* Base Wire Track */}
+            <div className="h-[6px] w-full bg-white/[0.12] rounded-full" />
 
             {/* Glowing Active Laser Track filling up as steps advance */}
             <motion.div 
@@ -219,15 +219,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     <motion.div 
                       className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
                         isCurrent 
-                          ? "ring-4 ring-white/30 scale-110" 
+                          ? "ring-4 ring-white/40 scale-110" 
                           : isPassed 
                             ? "opacity-100" 
-                            : "opacity-45 hover:opacity-80"
+                            : "opacity-60 hover:opacity-100"
                       }`}
                       style={{
-                        backgroundColor: isCurrent ? step.accent : (isPassed ? "#121520" : "#0c0d14"),
-                        border: `2.5px solid ${isPassed ? step.accent : "rgba(255,255,255,0.2)"}`,
-                        color: isCurrent ? "#000" : (isPassed ? step.accent : "#888"),
+                        backgroundColor: isCurrent ? step.accent : (isPassed ? "#141724" : "#0f111a"),
+                        border: `2.5px solid ${isPassed ? step.accent : "rgba(255,255,255,0.3)"}`,
+                        color: isCurrent ? "#000" : (isPassed ? step.accent : "#a0aec0"),
                         boxShadow: isCurrent ? `0 0 30px ${step.glowColor}` : "none"
                       }}
                       whileHover={{ scale: 1.12 }}
@@ -235,17 +235,17 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                       <Icon className="w-6 h-6" />
                     </motion.div>
 
-                    {/* Step Label below */}
-                    <div className="mt-2 text-center">
+                    {/* Step Label below node with HIGH CONTRAST */}
+                    <div className="mt-2.5 text-center">
                       <span 
                         className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${
-                          isCurrent ? "font-black" : "text-slate-400"
+                          isCurrent ? "font-black" : "text-slate-300"
                         }`}
                         style={{ color: isCurrent ? step.accent : undefined }}
                       >
                         {step.stepTag}
                       </span>
-                      <span className="text-[13px] font-semibold text-white/90 block">
+                      <span className="text-[14px] font-bold text-white block mt-0.5">
                         {step.title}
                       </span>
                     </div>
@@ -253,24 +253,26 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 );
               })}
 
-              {/* Step 5: "Show All" Node Button */}
+              {/* Complete Flow (All 4) Button Node - Professional Layers Icon, No Sparkles */}
               <div
                 onClick={() => goToStep(4)}
                 className="relative flex flex-col items-center cursor-pointer group"
               >
                 <motion.div 
                   className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
-                    isAllView ? "ring-4 ring-amber-400/40 scale-110 bg-amber-500 text-black" : "bg-[#121520] border-2 border-white/20 text-slate-300 hover:border-amber-400"
+                    isAllView 
+                      ? "ring-4 ring-amber-400/50 scale-110 bg-amber-400 text-black shadow-[0_0_25px_#f59e0b]" 
+                      : "bg-[#141724] border-2 border-white/30 text-white hover:border-amber-400"
                   }`}
                   whileHover={{ scale: 1.12 }}
                 >
-                  <Sparkles className="w-6 h-6" />
+                  <Layers className="w-6 h-6" />
                 </motion.div>
-                <div className="mt-2 text-center">
-                  <span className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${isAllView ? "text-amber-400" : "text-slate-400"}`}>
+                <div className="mt-2.5 text-center">
+                  <span className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${isAllView ? "text-amber-400" : "text-slate-300"}`}>
                     ALL 4
                   </span>
-                  <span className="text-[13px] font-semibold text-white/90 block">
+                  <span className="text-[14px] font-bold text-white block mt-0.5">
                     Complete Flow
                   </span>
                 </div>
@@ -280,20 +282,20 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         </div>
 
         {/* DYNAMIC CONTENT AREA */}
-        <div className="relative z-20 px-[120px] flex-grow flex items-center justify-center my-3">
+        <div className="relative z-20 px-[120px] flex-grow flex items-center justify-center my-2">
           <AnimatePresence mode="wait">
             {!isAllView && activeData ? (
-              /* VIEW MODE A: SINGLE STEP SPOTLIGHT CARD (Rich detail, high focus) */
+              /* VIEW MODE A: SINGLE STEP SPOTLIGHT CARD */
               <motion.div
                 key={currentStep}
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-[1250px] bg-gradient-to-br from-white/[0.08] via-[#0f111a]/95 to-[#08090e]/98 rounded-3xl p-10 border shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl relative overflow-hidden"
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full max-w-[1250px] bg-gradient-to-br from-white/[0.1] via-[#121420]/95 to-[#0a0c14]/98 rounded-3xl p-9 border shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl relative overflow-hidden"
                 style={{
                   borderColor: activeData.accentBorder,
-                  boxShadow: `0 0 45px ${activeData.glowColor}, inset 0 1px 1px rgba(255,255,255,0.2)`
+                  boxShadow: `0 0 45px ${activeData.glowColor}, inset 0 1px 1px rgba(255,255,255,0.25)`
                 }}
               >
                 {/* Glowing Top Stripe */}
@@ -311,16 +313,16 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                         <span 
                           className="px-3 py-1 rounded-full text-[12px] font-mono font-black tracking-widest uppercase"
                           style={{
-                            backgroundColor: `${activeData.accent}20`,
+                            backgroundColor: `${activeData.accent}25`,
                             color: activeData.accent,
-                            border: `1px solid ${activeData.accent}50`
+                            border: `1px solid ${activeData.accent}60`
                           }}
                         >
                           {activeData.badge}
                         </span>
 
-                        <span className="text-[13px] font-mono font-semibold text-slate-300 bg-white/[0.05] px-3 py-1 rounded-full border border-white/10 flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5" style={{ color: activeData.accent }} />
+                        <span className="text-[13.5px] font-mono font-bold text-white bg-white/[0.08] px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
+                          <Clock className="w-4 h-4" style={{ color: activeData.accent }} />
                           {activeData.time}
                         </span>
                       </div>
@@ -329,7 +331,8 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                         {activeData.title}
                       </h2>
 
-                      <p className="mt-3 text-[19px] text-slate-300 leading-relaxed font-light">
+                      {/* Crisp high-contrast description text */}
+                      <p className="mt-3 text-[20px] text-slate-100 leading-relaxed font-normal">
                         {activeData.desc}
                       </p>
                     </div>
@@ -338,32 +341,32 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     <div 
                       className="mt-6 p-4 rounded-xl border flex items-center gap-3"
                       style={{
-                        backgroundColor: `${activeData.accent}12`,
-                        borderColor: `${activeData.accent}35`,
+                        backgroundColor: `${activeData.accent}18`,
+                        borderColor: `${activeData.accent}50`,
                       }}
                     >
                       <Zap className="w-5 h-5 shrink-0" style={{ color: activeData.accent }} />
                       <div>
-                        <span className="text-[11.5px] font-mono uppercase tracking-wider text-slate-400 block">Milestone Outcome</span>
-                        <strong className="text-[16px] text-white font-bold">{activeData.outcome}</strong>
+                        <span className="text-[11.5px] font-mono uppercase tracking-wider text-slate-300 font-semibold block">Milestone Outcome</span>
+                        <strong className="text-[17px] text-white font-extrabold">{activeData.outcome}</strong>
                       </div>
                     </div>
                   </div>
 
                   {/* Right Column: Execution Checklist & Fast Pills */}
-                  <div className="col-span-5 bg-[#090b12]/90 rounded-2xl p-6 border border-white/10 shadow-inner flex flex-col justify-between">
-                    <h4 className="text-[14px] font-mono uppercase tracking-wider text-slate-400 font-bold mb-4 flex items-center justify-between">
+                  <div className="col-span-5 bg-[#0d101a]/95 rounded-2xl p-6 border border-white/15 shadow-inner flex flex-col justify-between">
+                    <h4 className="text-[14px] font-mono uppercase tracking-wider text-slate-200 font-bold mb-4 flex items-center justify-between">
                       <span>Execution Protocol</span>
-                      <span className="text-[11px] font-bold" style={{ color: activeData.accent }}>Verified SLA</span>
+                      <span className="text-[12px] font-black" style={{ color: activeData.accent }}>Verified SLA</span>
                     </h4>
 
-                    {/* Bullets */}
+                    {/* High-Contrast Bullets */}
                     <div className="flex flex-col gap-3">
                       {activeData.bullets.map((b, bIdx) => (
-                        <div key={bIdx} className="flex items-start gap-3 text-[15px] text-slate-200">
+                        <div key={bIdx} className="flex items-start gap-3 text-[15.5px] text-white font-medium">
                           <div 
                             className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                            style={{ backgroundColor: `${activeData.accent}25`, color: activeData.accent }}
+                            style={{ backgroundColor: `${activeData.accent}30`, color: activeData.accent }}
                           >
                             <Check className="w-3.5 h-3.5 font-bold" />
                           </div>
@@ -372,12 +375,12 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                       ))}
                     </div>
 
-                    {/* Meta Badges */}
-                    <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.08]">
+                    {/* High-Contrast Meta Badges */}
+                    <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.12]">
                       {activeData.metaPills.map((pill, pIdx) => (
                         <span 
                           key={pIdx}
-                          className="px-2.5 py-1 text-[12px] font-mono font-medium rounded bg-white/[0.04] border border-white/10 text-slate-300"
+                          className="px-3 py-1 text-[12.5px] font-mono font-semibold rounded bg-white/[0.08] border border-white/20 text-white"
                         >
                           {pill}
                         </span>
@@ -387,15 +390,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
 
                 </div>
 
-                {/* Bottom Step Indicator Navigation inside card */}
-                <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between">
+                {/* Bottom Step Indicator Navigation */}
+                <div className="mt-7 pt-4 border-t border-white/[0.1] flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {steps.map((_, dotIdx) => (
                       <button
                         key={dotIdx}
                         onClick={() => goToStep(dotIdx)}
-                        className={`h-2 rounded-full transition-all duration-300 ${
-                          currentStep === dotIdx ? "w-8 bg-amber-400" : "w-2 bg-white/20 hover:bg-white/40"
+                        className={`h-2.5 rounded-full transition-all duration-300 ${
+                          currentStep === dotIdx ? "w-9 bg-amber-400" : "w-2.5 bg-white/30 hover:bg-white/60"
                         }`}
                       />
                     ))}
@@ -404,13 +407,13 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => goToStep((currentStep - 1 + steps.length) % steps.length)}
-                      className="px-4 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[13px] font-semibold text-slate-300 transition-colors flex items-center gap-1"
+                      className="px-4 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/20 text-[13.5px] font-bold text-white transition-colors flex items-center gap-1"
                     >
                       <ChevronLeft className="w-4 h-4" /> Previous
                     </button>
                     <button
                       onClick={() => goToStep((currentStep + 1) % (steps.length + 1))}
-                      className="px-5 py-1.5 rounded-lg text-[13px] font-bold text-slate-950 transition-all flex items-center gap-1.5 shadow-md"
+                      className="px-5 py-1.5 rounded-lg text-[13.5px] font-bold text-slate-950 transition-all flex items-center gap-1.5 shadow-md"
                       style={{ backgroundColor: activeData.accent }}
                     >
                       Next Step <ChevronRight className="w-4 h-4" />
@@ -419,13 +422,13 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 </div>
               </motion.div>
             ) : (
-              /* VIEW MODE B: GRAND FINALE (All 4 cards simultaneously displayed) */
+              /* VIEW MODE B: GRAND FINALE (All 4 cards simultaneously displayed with High-Contrast Typography) */
               <motion.div
                 key="all"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45 }}
+                transition={{ duration: 0.4 }}
                 className="w-full grid grid-cols-4 gap-5"
               >
                 {steps.map((step, idx) => {
@@ -434,44 +437,45 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     <div
                       key={idx}
                       onClick={() => goToStep(idx)}
-                      className="rounded-2xl p-6 bg-gradient-to-b from-white/[0.07] via-[#0e1017]/95 to-[#08090f]/98 border backdrop-blur-xl flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 transition-all shadow-xl"
+                      className="rounded-2xl p-6 bg-gradient-to-b from-white/[0.1] via-[#121422]/98 to-[#0b0c16]/98 border backdrop-blur-xl flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 transition-all shadow-xl"
                       style={{
                         borderColor: step.accentBorder,
-                        boxShadow: `0 8px 30px rgba(0,0,0,0.6)`
+                        boxShadow: `0 8px 30px rgba(0,0,0,0.7)`
                       }}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <span 
-                            className="text-[11px] font-mono font-bold tracking-wider px-2 py-0.5 rounded"
-                            style={{ backgroundColor: `${step.accent}20`, color: step.accent }}
+                            className="text-[12px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded"
+                            style={{ backgroundColor: `${step.accent}25`, color: step.accent }}
                           >
                             {step.stepTag}
                           </span>
-                          <span className="text-[11.5px] font-mono text-slate-300 bg-white/[0.05] px-2 py-0.5 rounded border border-white/10">
+                          <span className="text-[12.5px] font-mono font-bold text-white bg-white/[0.08] px-2.5 py-0.5 rounded border border-white/20">
                             {step.time}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-3 my-2">
+                        <div className="flex items-center gap-3 my-2.5">
                           <div 
-                            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: `${step.accent}20`, color: step.accent, border: `1px solid ${step.accent}40` }}
+                            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                            style={{ backgroundColor: `${step.accent}25`, color: step.accent, border: `1.5px solid ${step.accent}60` }}
                           >
                             <Icon className="w-5 h-5" />
                           </div>
-                          <h3 className="text-[20px] font-bold font-heading text-white">{step.title}</h3>
+                          <h3 className="text-[22px] font-bold font-heading text-white">{step.title}</h3>
                         </div>
 
-                        <p className="text-[13px] text-slate-300 mt-2 leading-relaxed">
+                        {/* Crisp readable description */}
+                        <p className="text-[14.5px] text-slate-200 mt-2.5 leading-relaxed font-normal">
                           {step.desc}
                         </p>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-white/[0.08]">
+                      <div className="mt-5 pt-3 border-t border-white/[0.1]">
                         <div 
-                          className="p-2 rounded text-[11.5px] font-bold text-center"
-                          style={{ backgroundColor: `${step.accent}15`, color: step.accent }}
+                          className="p-2.5 rounded-lg text-[12.5px] font-extrabold text-center"
+                          style={{ backgroundColor: `${step.accent}20`, color: step.accent }}
                         >
                           {step.outcome}
                         </div>
@@ -487,26 +491,26 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         {/* Bottom Control / SLA Bar */}
         <motion.div 
           {...fadeUp(0.6)}
-          className="relative z-20 pb-[30px] flex items-center justify-between px-[140px]"
+          className="relative z-20 pb-[28px] flex items-center justify-between px-[140px]"
         >
           {/* Left: SLA badge */}
-          <div className="flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#12141c]/90 border border-white/10 shadow-lg text-[13px] text-slate-300 backdrop-blur-md">
+          <div className="flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#12141c]/90 border border-white/15 shadow-lg text-[13.5px] text-slate-200 backdrop-blur-md">
             <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
-            <span>Riseup Speed SLA: <strong className="text-white">Active in 14 Calendar Days</strong> or 100% refund.</span>
+            <span>Riseup Speed SLA: <strong className="text-white font-bold underline decoration-amber-400">Active in 14 Calendar Days</strong> or 100% refund.</span>
           </div>
 
           {/* Right: Autoplay Toggle Controller */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-mono border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-mono border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white transition-colors"
             >
               <Play className={`w-3 h-3 ${isPlaying ? "text-amber-400" : "text-slate-400"}`} />
               <span>{isPlaying ? "Auto-Advancing" : "Paused"}</span>
             </button>
             <button
               onClick={() => goToStep(0)}
-              className="p-1 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 transition-colors"
+              className="p-1 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white transition-colors"
               title="Restart from Step 1"
             >
               <RotateCcw className="w-3.5 h-3.5" />
