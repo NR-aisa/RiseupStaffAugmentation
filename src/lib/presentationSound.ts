@@ -542,72 +542,117 @@ const playPendulumDropSound = () => {
 };
 
 /**
- * Satisfying acoustic card slide-in + magnetic center snap
- * Uses ascending harmonic intervals (C, D, E, G, A, C) for cards 0 to 5.
+ * Authentic tactile card shuffle / heavy paper page flick sound:
+ * 1. Initial quick thumb-release flick & paper edge snap (textured burst)
+ * 2. Rapid multi-leaf air flutter (like riffling 2-3 deck cards or book pages)
+ * 3. Dry, warm paper-to-felt landing thud (soft matte slap, zero synthetic oscillation)
  */
 const playCardSlideSnapSound = (cardIndex = 0) => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  const freqs = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // Pentatonic progression
-  const fundamental = freqs[cardIndex % freqs.length];
+  // Slight micro-variation based on card index so each shuffle sounds natural & non-mechanical
+  const pitchVar = 1 + (cardIndex % 6) * 0.05;
 
-  // 1. Friction sweep (card sliding on smooth surface)
-  const sweepOsc = ctx.createOscillator();
-  const sweepGain = ctx.createGain();
-  sweepOsc.type = "sine";
-  sweepOsc.frequency.setValueAtTime(fundamental * 0.7, now);
-  sweepOsc.frequency.exponentialRampToValueAtTime(fundamental, now + 0.08);
+  // 1. Tactile thumb flick / leaf riffle noise buffer
+  const bufferLen = Math.floor(ctx.sampleRate * 0.14);
+  const buffer = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
 
-  sweepGain.gain.setValueAtTime(0.0001, now);
-  sweepGain.gain.exponentialRampToValueAtTime(0.025, now + 0.02);
-  sweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+  // Generate pink/brown velvet noise for authentic cardboard/paper texture
+  let b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < bufferLen; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.96900 * b2 + white * 0.1538520;
+    const pink = b0 + b1 + b2 + white * 0.25;
+    
+    // Add micro-riffle ripples (simulating 3-4 cards fluttering past the thumb)
+    const t = i / ctx.sampleRate;
+    const flutterEnvelope = 1 + 0.35 * Math.sin(t * 180 * Math.PI);
+    data[i] = pink * flutterEnvelope * 0.4;
+  }
 
-  sweepOsc.connect(sweepGain);
-  sweepGain.connect(ctx.destination);
-  sweepOsc.start(now);
-  sweepOsc.stop(now + 0.1);
+  const noiseSource = ctx.createBufferSource();
+  noiseSource.buffer = buffer;
 
-  // 2. Crisp magnetic lock / glass tap on arrival
-  const snapOsc = ctx.createOscillator();
-  const snapGain = ctx.createGain();
-  snapOsc.type = "triangle";
-  snapOsc.frequency.setValueAtTime(fundamental * 1.5, now + 0.06);
-  snapOsc.frequency.exponentialRampToValueAtTime(fundamental * 0.9, now + 0.14);
+  // Bandpass filter centered around 2,800Hz - 4,500Hz for that crisp cardboard edge brush
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(3200 * pitchVar, now);
+  filter.Q.setValueAtTime(1.8, now);
 
-  snapGain.gain.setValueAtTime(0.0001, now + 0.06);
-  snapGain.gain.exponentialRampToValueAtTime(0.05, now + 0.07);
-  snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.09, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.06);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
 
-  snapOsc.connect(snapGain);
-  snapGain.connect(ctx.destination);
-  snapOsc.start(now + 0.06);
-  snapOsc.stop(now + 0.25);
+  noiseSource.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  noiseSource.start(now);
+  noiseSource.stop(now + 0.14);
+
+  // 2. Dry matte card landing "thwap" (the quiet physical impact on the table)
+  const thudOsc = ctx.createOscillator();
+  const thudGain = ctx.createGain();
+  thudOsc.type = "sine";
+  thudOsc.frequency.setValueAtTime(185 * pitchVar, now + 0.02);
+  thudOsc.frequency.exponentialRampToValueAtTime(55, now + 0.075);
+
+  thudGain.gain.setValueAtTime(0.0001, now + 0.02);
+  thudGain.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
+  thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
+  thudOsc.connect(thudGain);
+  thudGain.connect(ctx.destination);
+  thudOsc.start(now + 0.02);
+  thudOsc.stop(now + 0.09);
 };
 
 /**
- * Silky airy sweep when card departs to the left
+ * Swift card glide-away / page turn sweep:
+ * Tactile paper friction as the card slices off the deck to the left.
  */
 const playCardWhooshOutSound = () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  const osc = ctx.createOscillator();
+  const bufferLen = Math.floor(ctx.sampleRate * 0.12);
+  const buffer = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  let b0 = 0, b1 = 0;
+  for (let i = 0; i < bufferLen; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.99 * b0 + white * 0.08;
+    b1 = 0.95 * b1 + white * 0.12;
+    data[i] = (b0 + b1) * 0.35;
+  }
+
+  const noiseSource = ctx.createBufferSource();
+  noiseSource.buffer = buffer;
+
+  // Lowpass sweep mimicking card slicing through the air
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(2600, now);
+  filter.frequency.exponentialRampToValueAtTime(800, now + 0.11);
+
   const gain = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(480, now);
-  osc.frequency.exponentialRampToValueAtTime(180, now + 0.18);
-
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+  gain.gain.exponentialRampToValueAtTime(0.065, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.115);
 
-  osc.connect(gain);
+  noiseSource.connect(filter);
+  filter.connect(gain);
   gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.22);
+  noiseSource.start(now);
+  noiseSource.stop(now + 0.12);
 };
 
 export const presentationSound = {
