@@ -117,7 +117,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     if (isGridMode || stage >= 6) return;
 
     autoPlayTimerRef.current = setTimeout(() => {
-      presentationSound.play("cardWhooshOut");
+      presentationSound.play("cardWhooshOut", stage);
       setStage((prev) => {
         if (prev >= 5) {
           setIsGridMode(true);
@@ -143,7 +143,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       trigger: () => {
         if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
         if (!isGridMode && stage < 5) {
-          presentationSound.play("cardWhooshOut");
+          presentationSound.play("cardWhooshOut", stage);
           setStage((s) => s + 1);
           return true; // consumed gate step
         }
