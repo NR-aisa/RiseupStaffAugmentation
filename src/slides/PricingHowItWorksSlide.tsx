@@ -150,6 +150,61 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
     ? 100 
     : (currentStep / (steps.length - 1)) * 100;
 
+  // Keyboard navigation & slide navigation gate integration:
+  // Pressing Enter, Spacebar, or ArrowRight advances through the 4 steps and the Complete Flow view before leaving the slide.
+  // Pressing ArrowLeft or ArrowUp steps backwards through the steps first.
+  useEffect(() => {
+    const tooltipText = isAllView
+      ? "Continue to next slide"
+      : `Step ${currentStep + 1} of 4 (Enter to advance)`;
+
+    window.__slideNavigationGate = {
+      trigger: () => {
+        setIsPlaying(false);
+        if (currentStep < steps.length) {
+          // Advance to next step (0 -> 1 -> 2 -> 3 -> 4)
+          const next = currentStep + 1;
+          setCurrentStep(next);
+          presentationSound.play("hoverNode", next);
+          return true; // consumed gate step
+        }
+        return false; // let presentation advance to slide 11
+      },
+      goToStep: (targetStep: number) => {
+        setIsPlaying(false);
+        setCurrentStep(targetStep);
+      },
+      tooltip: tooltipText,
+      step: currentStep + 1,
+      totalSteps: 5,
+    };
+
+    return () => {
+      delete window.__slideNavigationGate;
+    };
+  }, [currentStep, isAllView, steps.length]);
+
+  // Backward navigation with ArrowLeft / ArrowUp:
+  // Intercept ArrowLeft on this slide if currentStep > 0 to step backward before changing slides.
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
+      if (window.__comparisonOpen) return;
+
+      if ((e.key === "ArrowLeft" || e.key === "ArrowUp") && currentStep > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsPlaying(false);
+        const prev = currentStep - 1;
+        setCurrentStep(prev);
+        presentationSound.play("hoverNode", prev);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown, { capture: true });
+    return () => window.removeEventListener("keydown", handleKeyDown, { capture: true });
+  }, [currentStep]);
+
   return (
     <ScaledSlide>
       <div 
