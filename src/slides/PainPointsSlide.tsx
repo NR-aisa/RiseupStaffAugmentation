@@ -23,7 +23,6 @@ import { slide3FragileImage } from "@/assets/slide3FragileImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
 import { getInitialSlide2Variant, Slide2ImageVariant } from "@/lib/slide2Rotation";
 import { HiringSinkholeAnimation } from "@/components/presentation/HiringSinkholeAnimation";
-import { FragileCodeMonitorOverlay } from "@/components/presentation/FragileCodeMonitorOverlay";
 
 interface ProblemSlideProps {
   onNavigate?: (index: number) => void;
@@ -451,9 +450,6 @@ const ProblemStorySlide: React.FC<{
 
         {/* Dynamic Recruitment Drag HUD & Friction Badges for Slide 4 (Hiring Sinkhole) */}
         {problem.id === "hiring" && <HiringSinkholeAnimation />}
-
-        {/* Real-time Code Glitch & Terminal Reflection Monitor for Slide 3 (Fragile Code) */}
-        {problem.id === "architecture" && <FragileCodeMonitorOverlay />}
 
         {/* Interactive Diagnostic Self-Persuasion Question Bar (Enlarged Card Size + Click Next Reveal) */}
         <AnimatePresence>
