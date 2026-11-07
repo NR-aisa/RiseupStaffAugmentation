@@ -51,14 +51,14 @@ export const HiringSinkholeAnimation: React.FC = () => {
         className="w-[440px] p-5 rounded-3xl bg-[#090b14]/95 border border-amber-500/35 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.18)] flex flex-col gap-3.5"
       >
         {/* HUD Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between border-b border-white/15 pb-3">
+          <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-            <span className="text-[12px] font-mono font-black tracking-widest text-rose-400 uppercase">
+            <span className="text-[13px] font-mono font-black tracking-widest text-rose-400 uppercase drop-shadow-[0_0_12px_rgba(244,63,94,0.4)]">
               RECRUITMENT SINKHOLE METRICS
             </span>
           </div>
-          <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+          <span className="text-[11.5px] font-mono font-bold text-slate-300 uppercase tracking-wider bg-white/5 px-2 py-0.5 rounded border border-white/10">
             AVG. IN-HOUSE
           </span>
         </div>
@@ -67,34 +67,34 @@ export const HiringSinkholeAnimation: React.FC = () => {
         <div className="grid grid-cols-3 gap-3 text-center">
           
           {/* Days Sunk */}
-          <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center">
-            <Clock className="w-4 h-4 text-amber-400 mb-1" />
-            <span className="font-heading text-[32px] font-extrabold text-white leading-none">
-              {days}<span className="text-[18px] text-amber-400 font-bold">d</span>
+          <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/15 flex flex-col items-center shadow-inner">
+            <Clock className="w-4.5 h-4.5 text-amber-400 mb-1 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]" />
+            <span className="font-heading text-[34px] font-black text-white leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+              {days}<span className="text-[20px] text-amber-400 font-black ml-0.5">d</span>
             </span>
-            <span className="text-[11px] font-mono font-bold text-slate-400 uppercase mt-1">
+            <span className="text-[12px] font-mono font-black text-slate-200 uppercase tracking-wide mt-1.5">
               Time Sunk
             </span>
           </div>
 
           {/* Resumes Screened */}
-          <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center">
-            <Users className="w-4 h-4 text-sky-400 mb-1" />
-            <span className="font-heading text-[32px] font-extrabold text-white leading-none">
+          <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/15 flex flex-col items-center shadow-inner">
+            <Users className="w-4.5 h-4.5 text-sky-400 mb-1 drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]" />
+            <span className="font-heading text-[34px] font-black text-white leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
               {resumes}
             </span>
-            <span className="text-[11px] font-mono font-bold text-slate-400 uppercase mt-1">
+            <span className="text-[12px] font-mono font-black text-slate-200 uppercase tracking-wide mt-1.5">
               Resumes
             </span>
           </div>
 
           {/* Founder Hours Wasted */}
-          <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col items-center">
-            <AlertCircle className="w-4 h-4 text-rose-400 mb-1" />
-            <span className="font-heading text-[32px] font-extrabold text-white leading-none">
-              {interviewHours}<span className="text-[18px] text-rose-400 font-bold">h</span>
+          <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/15 flex flex-col items-center shadow-inner">
+            <AlertCircle className="w-4.5 h-4.5 text-rose-400 mb-1 drop-shadow-[0_0_8px_rgba(244,63,94,0.5)]" />
+            <span className="font-heading text-[34px] font-black text-white leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+              {interviewHours}<span className="text-[20px] text-rose-400 font-black ml-0.5">h</span>
             </span>
-            <span className="text-[11px] font-mono font-bold text-slate-400 uppercase mt-1">
+            <span className="text-[12px] font-mono font-black text-slate-200 uppercase tracking-wide mt-1.5">
               CTO Hours
             </span>
           </div>
@@ -102,9 +102,11 @@ export const HiringSinkholeAnimation: React.FC = () => {
         </div>
 
         {/* Summary Impact Pill */}
-        <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between text-[12.5px] font-mono text-rose-300">
-          <span>Net Product Delay:</span>
-          <strong className="text-white font-extrabold">1 full quarter lost</strong>
+        <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-between text-[13.5px] font-mono text-rose-200 shadow-sm">
+          <span className="font-bold">Net Product Delay:</span>
+          <strong className="text-white font-black tracking-wide bg-rose-500/30 px-2.5 py-0.5 rounded border border-rose-500/50">
+            1 full quarter lost
+          </strong>
         </div>
       </motion.div>
 
@@ -116,18 +118,18 @@ export const HiringSinkholeAnimation: React.FC = () => {
             <motion.div
               key={idx}
               initial={{ opacity: 0, x: 50, scale: 0.9 }}
-              animate={{ opacity: [0, 1, 0.85], x: 0, scale: 1 }}
+              animate={{ opacity: [0, 1, 0.95], x: 0, scale: 1 }}
               transition={{
                 delay: pill.delay,
                 duration: 0.6,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="px-4 py-2.5 rounded-2xl bg-[#090b12]/85 border border-rose-500/30 backdrop-blur-xl shadow-lg flex items-center gap-3 text-[13px] text-slate-200"
+              className="px-4 py-2.5 rounded-2xl bg-[#090b14]/95 border-2 border-rose-500/40 backdrop-blur-2xl shadow-[0_8px_25px_rgba(0,0,0,0.8),0_0_15px_rgba(244,63,94,0.2)] flex items-center gap-3.5 text-[14.5px] text-white font-bold"
             >
-              <div className="w-6 h-6 rounded-lg bg-rose-500/20 flex items-center justify-center shrink-0 text-rose-400">
-                <Icon className="w-3.5 h-3.5" />
+              <div className="w-7 h-7 rounded-xl bg-rose-500/25 border border-rose-500/40 flex items-center justify-center shrink-0 text-rose-400 shadow-inner">
+                <Icon className="w-4 h-4 stroke-[2.5]" />
               </div>
-              <span className="font-medium truncate">{pill.text}</span>
+              <span className="font-extrabold text-white tracking-tight truncate drop-shadow-sm">{pill.text}</span>
             </motion.div>
           );
         })}
