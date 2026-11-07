@@ -296,6 +296,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const data = TIER_MINDMAP_DATA[index];
   const HubIcon = data.icon;
 
+  // The 4 subnodes reveal delays (paced comfortably after the banner completes rolling)
+  const subnodeDelays = [3.05, 3.85, 4.65, 5.45];
+  const TAGS_START_DELAY = 6.35; // seconds (comfortably spaced after roll and nodes)
+  const TAG_INTERVAL = 0.22; // deliberate, readable pacing
+
   // Split into left and right branches
   const leftBranches = data.branches.filter((b) => b.side === "left");
   const rightBranches = data.branches.filter((b) => b.side === "right");
@@ -381,9 +386,6 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     }, 40);
     timers.push(paperTimer);
 
-    // The 4 subnodes reveal delays (paced comfortably after the banner completes rolling)
-    const subnodeDelays = [3.05, 3.85, 4.65, 5.45];
-
     // Trigger sound for each of the 4 subnodes
     subnodeDelays.forEach((delay, idx) => {
       const soundTime = (delay + 0.22) * 1000;
@@ -397,8 +399,6 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     // Tiny independent nodes (tags) appear smoothly with pop sound effects
     // Relaxed pacing: 0.22s interval between tags so viewers can absorb each capability
     let globalTagIndex = 0;
-    const TAGS_START_DELAY = 6.35; // seconds (comfortably spaced after roll and nodes)
-    const TAG_INTERVAL = 0.22; // deliberate, readable pacing
 
     data.branches.forEach((branch) => {
       branch.cloudTags.forEach(() => {
