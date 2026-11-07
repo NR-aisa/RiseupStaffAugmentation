@@ -387,14 +387,15 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     });
 
     // AFTER all 4 subnodes finish appearing:
-    // Tiny independent nodes (tags) appear with pop sound effects
+    // Tiny independent nodes (tags) appear smoothly with pop sound effects
+    // Relaxed pacing: 0.22s interval between tags so viewers can absorb each capability
     let globalTagIndex = 0;
     const TAGS_START_DELAY = 3.65; // seconds
-    const TAG_INTERVAL = 0.11; // snappy sequential bubble pop
+    const TAG_INTERVAL = 0.22; // deliberate, readable pacing (doubled from 0.11s)
 
     data.branches.forEach((branch) => {
       branch.cloudTags.forEach(() => {
-        const tagSoundTime = (TAGS_START_DELAY + globalTagIndex * TAG_INTERVAL + 0.04) * 1000;
+        const tagSoundTime = (TAGS_START_DELAY + globalTagIndex * TAG_INTERVAL + 0.08) * 1000;
         const currentTagIndex = globalTagIndex;
         const tt = window.setTimeout(() => {
           presentationSound.play("tagPop", currentTagIndex);
@@ -615,10 +616,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{
-                                delay: 3.65 + (bIdx * 4 + tIdx) * 0.11,
-                                duration: 0.45,
+                                delay: 3.65 + (bIdx * 4 + tIdx) * 0.22,
+                                duration: 0.6,
                                 type: "spring",
-                                stiffness: 220,
+                                stiffness: 160,
+                                damping: 18,
                               }}
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
@@ -765,10 +767,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{
-                                delay: 3.65 + ((bIdx + 2) * 4 + tIdx) * 0.11,
-                                duration: 0.45,
+                                delay: 3.65 + ((bIdx + 2) * 4 + tIdx) * 0.22,
+                                duration: 0.6,
                                 type: "spring",
-                                stiffness: 220,
+                                stiffness: 160,
+                                damping: 18,
                               }}
                               whileHover={{ scale: 1.08 }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
