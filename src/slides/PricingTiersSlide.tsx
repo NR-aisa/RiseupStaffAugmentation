@@ -58,18 +58,70 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
     else if (prescribedTier === "leadership") setActiveDiagnosis("leadership");
   }, [prescribedTier]);
 
+  // Handle browser back/forward and mouse back button (popstate + mouseup auxclick)
+  useEffect(() => {
+    // 1. Sync URL state with overlay
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const tierParam = params.get("tier");
+      if (tierParam === "compare") {
+        setOverlay("compare");
+      } else if (tierParam === "0" || tierParam === "1" || tierParam === "2") {
+        setOverlay(parseInt(tierParam, 10));
+      } else {
+        setOverlay(null);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  // Sync overlay changes to URL query param (?tier=0, ?tier=1, ?tier=2, or ?tier=compare)
+  const openOverlay = (target: "compare" | number) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set("tier", target.toString());
+    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    window.history.pushState({ tier: target }, "", newUrl);
+    setOverlay(target);
+  };
+
+  const closeOverlay = () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("tier")) {
+      params.delete("tier");
+      const newUrl = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+      window.history.pushState(null, "", newUrl);
+    }
+    setOverlay(null);
+  };
+
+  // Listen for Mouse Back Button (auxclick with button === 3 or 4) and Escape key
   useEffect(() => {
     window.__comparisonOpen = compareOpen;
     if (!compareOpen) return;
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        setCompareOpen(false);
+        closeOverlay();
       }
     };
+
+    const onMouseAux = (e: MouseEvent) => {
+      // Button 3 is standard Browser Back button on mice
+      if (e.button === 3) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeOverlay();
+      }
+    };
+
     window.addEventListener("keydown", onKey);
+    window.addEventListener("mouseup", onMouseAux);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mouseup", onMouseAux);
       window.__comparisonOpen = false;
     };
   }, [compareOpen]);
@@ -80,12 +132,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       roleTitle: "Autonomous Feature Developer",
       key: "growth" as TierKey,
       meaning: "2x faster execution. Breaks down tasks and mentors 2 junior devs.",
-      experience: "2–3+ Years Experience",
-      expHighlight: "Industrial Experience",
+      experience: "2–3+ Years Industrial Experience",
       price: "$4,299",
       priceSuffix: "/mo",
-      hours: "160 hrs/month",
+      hours: "160 hrs/mo Dedicated",
       badge: null,
+      matrixAction: "Explore Velocity Matrix",
       highlight: activeDiagnosis === "velocity",
       diagnosisCategory: "velocity",
       position: "left" as const,
@@ -101,12 +153,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       roleTitle: "System Architect & Designer",
       key: "skilled" as TierKey,
       meaning: "System Architect who commands architecture & mentors 3–5 engineers.",
-      experience: "7–15+ Years Experience",
-      expHighlight: "10+ Years Coding Mastery",
+      experience: "7–15+ Years Architecture Mastery",
       price: "$6,800–$8,000",
       priceSuffix: "/mo",
-      hours: "160 hrs/month",
+      hours: "160 hrs/mo Dedicated",
       badge: "BEST VALUE",
+      matrixAction: "Explore Architecture Matrix",
       highlight: activeDiagnosis === "all" || activeDiagnosis === "architecture",
       diagnosisCategory: "architecture",
       position: "center" as const,
@@ -114,7 +166,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
         "System Architecture & DB Scaling",
         "Mentors & manages 3–5 engineers",
         "Audits & fixes fragile AI logic",
-        "King-Level focus · Zero burnout",
+        "100% Dedicated focus · Zero context loss",
       ],
     },
     {
@@ -122,12 +174,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       roleTitle: "Chief Architect & Director",
       key: "leadership" as TierKey,
       meaning: "Fractional CTO managing up to 15 developers with included QA.",
-      experience: "7–15+ Years Leadership",
-      expHighlight: "Enterprise Governance",
+      experience: "7–15+ Years Technical Leadership",
       price: "$7,500–$10,000",
       priceSuffix: "/mo",
-      hours: "160 hrs/month",
+      hours: "160 hrs/mo Dedicated",
       badge: null,
+      matrixAction: "Explore Leadership Matrix",
       highlight: activeDiagnosis === "leadership",
       diagnosisCategory: "leadership",
       position: "right" as const,
@@ -223,7 +275,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   role="button"
                   tabIndex={0}
                   aria-label={`View ${tier.name} details`}
-                  onClick={(e) => { e.stopPropagation(); setOverlay(idx); }}
+                  onClick={(e) => { e.stopPropagation(); openOverlay(idx); }}
                   initial={{ opacity: 0, y: 28 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -256,11 +308,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
 
                     {/* Experience Subtitle - BOLD & HIGH CONTRAST */}
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/40 mb-3 shadow-sm">
-                      <span className="text-[16px] font-black text-amber-300">
+                      <span className="text-[15.5px] font-bold text-amber-300">
                         {tier.experience}
-                      </span>
-                      <span className="text-[12px] font-mono text-white/70 uppercase">
-                        · {tier.expHighlight}
                       </span>
                     </div>
 
@@ -287,10 +336,10 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     )}
 
                     {/* High-Definition 160 hrs Commitment Badge */}
-                    <div className="mt-4 mb-6 inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-black/60 border border-pres-accent/40 shadow-inner">
+                    <div className="mt-4 mb-6 inline-flex items-center gap-2 rounded-xl px-4 py-1.5 bg-black/60 border border-pres-accent/40 shadow-inner">
                       <span className="h-2 w-2 rounded-full bg-pres-accent animate-pulse" />
-                      <span className="font-mono text-[16px] font-bold tracking-wide text-white">
-                        {tier.hours.toUpperCase()}
+                      <span className="font-mono text-[15px] font-bold tracking-wide text-white">
+                        {tier.hours}
                       </span>
                     </div>
 
@@ -324,7 +373,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
 
                   {/* High-Impact Interactive Card Action Pill */}
                   <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-pres-accent group-hover:text-white transition-colors">
-                    <span className="text-[17px] font-bold tracking-wide">Explore Execution Matrix</span>
+                    <span className="text-[17px] font-bold tracking-wide">{tier.matrixAction}</span>
                     <span className="flex items-center justify-center w-8 h-8 rounded-full bg-pres-accent/15 border border-pres-accent/30 group-hover:bg-pres-accent group-hover:text-pres-bg transition-all">
                       <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
                     </span>
@@ -370,14 +419,14 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
               <TierPlanDetail
                 tiers={effectiveTiers}
                 index={overlay as number}
-                onSelect={(i) => setOverlay(i)}
-                onCompare={() => setOverlay("compare")}
+                onSelect={(i) => openOverlay(i)}
+                onCompare={() => openOverlay("compare")}
               />
             )}
             <motion.button
               type="button"
               autoFocus
-              onClick={() => setCompareOpen(false)}
+              onClick={() => closeOverlay()}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.25, ease: presentationEase }}
