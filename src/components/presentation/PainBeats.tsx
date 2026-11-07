@@ -403,6 +403,15 @@ function TileLetter({
 
 // Event Horizon gravitational singularity in place of the "o" in Sinkhole
 function BlackHoleLetter({ delay }: { delay: number }) {
+  // Spawning subtle cosmic suction particles pulled into the event horizon
+  const suctionParticles = [
+    { id: 1, angle: 45, dist: 130, dur: 2.4, delay: 0 },
+    { id: 2, angle: 135, dist: 150, dur: 2.8, delay: 0.6 },
+    { id: 3, angle: 220, dist: 120, dur: 2.2, delay: 1.2 },
+    { id: 4, angle: 310, dist: 160, dur: 2.6, delay: 1.8 },
+    { id: 5, angle: 80, dist: 140, dur: 2.5, delay: 0.9 },
+  ];
+
   return (
     <motion.span
       className="relative inline-flex items-center justify-center align-middle"
@@ -412,53 +421,96 @@ function BlackHoleLetter({ delay }: { delay: number }) {
         verticalAlign: "-0.16em",
         margin: "0 -0.12em",
       }}
-      initial={{ opacity: 0, scale: 0.5 }}
+      initial={{ opacity: 0, scale: 0.3 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6, delay: delay + 0.35, ease: presentationEase }}
+      transition={{ duration: 0.7, delay: delay + 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Outer ambient gravitational lensing aura */}
       <motion.div
-        className="absolute inset-[-12%] rounded-full pointer-events-none"
+        className="absolute inset-[-20%] rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 173, 1, 0.40) 0%, rgba(255, 100, 0, 0.20) 45%, transparent 75%)",
-          filter: "blur(6px)",
+            "radial-gradient(circle, rgba(255, 173, 1, 0.45) 0%, rgba(255, 90, 0, 0.25) 45%, transparent 75%)",
+          filter: "blur(8px)",
         }}
         animate={{
-          scale: [0.92, 1.14, 0.92],
-          opacity: [0.65, 0.95, 0.65],
+          scale: [0.9, 1.22, 0.9],
+          opacity: [0.6, 1, 0.6],
         }}
         transition={{
-          duration: 3.2,
+          duration: 3,
           repeat: Infinity,
           ease: "easeInOut",
         }}
       />
 
-      {/* Luminous spinning accretion disk ring */}
+      {/* Rotating swirling gravitational vortex spiral */}
       <motion.div
-        className="absolute inset-[2%] rounded-full pointer-events-none border border-amber-400/50"
+        className="absolute inset-[-8%] rounded-full pointer-events-none border border-dashed border-amber-400/40"
         style={{
           boxShadow:
-            "0 0 20px rgba(255, 173, 1, 0.65), inset 0 0 14px rgba(255, 120, 0, 0.55)",
+            "0 0 25px rgba(255, 173, 1, 0.5), inset 0 0 16px rgba(255, 120, 0, 0.4)",
         }}
         animate={{
-          rotate: 360,
+          rotate: [0, 360],
+          scale: [1, 1.08, 1],
         }}
         transition={{
-          duration: 18,
+          rotate: { duration: 12, repeat: Infinity, ease: "linear" },
+          scale: { duration: 2.5, repeat: Infinity, ease: "easeInOut" }
+        }}
+      />
+
+      {/* Luminous spinning accretion disk ring */}
+      <motion.div
+        className="absolute inset-[2%] rounded-full pointer-events-none border border-amber-400/70"
+        style={{
+          boxShadow:
+            "0 0 22px rgba(255, 173, 1, 0.8), inset 0 0 18px rgba(255, 120, 0, 0.7)",
+        }}
+        animate={{
+          rotate: -360,
+        }}
+        transition={{
+          duration: 16,
           repeat: Infinity,
           ease: "linear",
         }}
       />
 
-      {/* Core black hole asset with deep shadow */}
+      {/* Cosmic Inward Dust Particles Sucking Into Event Horizon */}
+      {suctionParticles.map((p) => {
+        const rad = (p.angle * Math.PI) / 180;
+        const startX = Math.cos(rad) * p.dist;
+        const startY = Math.sin(rad) * p.dist;
+
+        return (
+          <motion.div
+            key={p.id}
+            className="absolute w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#f59e0b] pointer-events-none"
+            animate={{
+              x: [startX, 0],
+              y: [startY, 0],
+              scale: [1.2, 0.1],
+              opacity: [0, 0.9, 0],
+            }}
+            transition={{
+              duration: p.dur,
+              repeat: Infinity,
+              delay: delay + p.delay,
+              ease: "easeIn",
+            }}
+          />
+        );
+      })}
+
+      {/* Core black hole asset with deep gravitational shadow */}
       <img
         src={blackHoleImage}
         alt=""
         aria-hidden
         draggable={false}
-        className="relative z-10 w-full h-full object-contain drop-shadow-[0_0_18px_rgba(255,173,1,0.55)]"
+        className="relative z-10 w-full h-full object-contain drop-shadow-[0_0_22px_rgba(255,173,1,0.65)]"
       />
     </motion.span>
   );
@@ -533,6 +585,8 @@ export const PainBeats: React.FC<{
       // Batch 57: line text with letter devices (tile / object letter).
       const renderDeviceText = () => {
         const chars = beat.text.split("");
+        const isSinkhole = beat.text === "Sinkhole";
+
         return (
           <>
             {chars.map((ch, ci) => {
@@ -547,6 +601,40 @@ export const PainBeats: React.FC<{
                 );
               if (beat.objectAt === ci && beat.objectKind === "blackhole")
                 return <BlackHoleLetter key={ci} delay={delay} />;
+
+              // Gravitational Distortion effect on neighboring letters of Sinkhole ('k', 'h', 'l', 'e')
+              if (isSinkhole) {
+                // 'k' (index 3), 'h' (index 4) get pulled right toward 'o' (index 5)
+                // 'l' (index 6), 'e' (index 7) get pulled left toward 'o' (index 5)
+                let pullX = 0;
+                let rotateDeg = 0;
+                if (ci === 3) { pullX = 4; rotateDeg = 3; }
+                else if (ci === 4) { pullX = 8; rotateDeg = 6; }
+                else if (ci === 6) { pullX = -8; rotateDeg = -6; }
+                else if (ci === 7) { pullX = -4; rotateDeg = -3; }
+
+                return (
+                  <motion.span
+                    key={ci}
+                    className="inline-block"
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      x: [0, pullX, pullX * 0.7],
+                      rotate: [0, rotateDeg, rotateDeg * 0.7],
+                    }}
+                    transition={{
+                      delay: delay + ci * 0.05,
+                      duration: 0.8,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {ch}
+                  </motion.span>
+                );
+              }
+
               return <React.Fragment key={ci}>{ch}</React.Fragment>;
             })}
           </>
