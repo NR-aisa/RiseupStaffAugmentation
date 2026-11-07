@@ -2,6 +2,7 @@ import { nodeRevealSoundData } from "./nodeRevealSoundData";
 import { slashCutSoundData } from "./slashCutSoundData";
 import { waterBubbleSoundData } from "./waterBubbleSoundData";
 import { cardShuffleSoundData } from "./cardShuffleSoundData";
+import { paperRollAudioData } from "./paperRollAudioData";
 
 export type PresentationSound =
   | "transition"
@@ -891,21 +892,55 @@ const playPillDropSound = () => {
   snapOsc.stop(landingTime + 0.045);
 };
 
+let paperRollBufferPromise: Promise<AudioBuffer | null> | null = null;
+
+const getPaperRollBuffer = async (ctx: AudioContext): Promise<AudioBuffer | null> => {
+  if (!paperRollBufferPromise) {
+    paperRollBufferPromise = (async () => {
+      try {
+        const resp = await fetch(paperRollAudioData);
+        const arrayBuf = await resp.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        return decoded;
+      } catch (err) {
+        console.warn("Failed to decode paper roll audio sample", err);
+        return null;
+      }
+    })();
+  }
+  return paperRollBufferPromise;
+};
+
 /**
- * Authentic tactile crisp parchment/paper unrolling & fibrous crinkle sound effect
- * for TierPlanDetail specifications banner:
- * Real paper unrolling has two key physical acoustic characteristics:
- * 1. High-frequency dry fibrous friction / page surface drag (filtered crisp noise 2,800Hz - 4,800Hz).
- * 2. Irregular micro-crinkle & fold transients (staccato crackle bursts as stiff rolled parchment flexes).
- * 3. Soft cushioned landing pat as the bottom sheet settles flat.
+ * Authentic tactile crisp parchment/paper unrolling sound effect
+ * played directly from the user's high-fidelity recording
  */
-const playPaperUnfoldSound = () => {
+const playPaperUnfoldSound = async () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const duration = 2.85; // Matches the relaxed, majestic 2.85s banner unroll
 
-  // 1. Dry, crisp fibrous paper scrape & table friction (combines high-frequency fibrous grain)
+  try {
+    const audioBuffer = await getPaperRollBuffer(ctx);
+    if (audioBuffer) {
+      const source = ctx.createBufferSource();
+      source.buffer = audioBuffer;
+
+      // Master gain for natural, crisp presentation volume
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.85, now);
+
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(now);
+      return;
+    }
+  } catch {
+    // Fallback if audio buffer decoding is unavailable
+  }
+
+  // Fallback high-frequency fibrous paper scrape & micro-crinkle synthesis
+  const duration = 1.75;
   const frictionLen = Math.floor(ctx.sampleRate * duration);
   const frictionBuffer = ctx.createBuffer(1, frictionLen, ctx.sampleRate);
   const frictionData = frictionBuffer.getChannelData(0);
@@ -914,13 +949,9 @@ const playPaperUnfoldSound = () => {
   for (let i = 0; i < frictionLen; i++) {
     const t = i / ctx.sampleRate;
     const progress = t / duration;
-    // White noise source
     const white = Math.random() * 2 - 1;
-    // Crisp high-frequency emphasis for dry parchment paper fibers
     b0 = 0.82 * b0 + white * 0.18;
     b1 = 0.55 * b1 + white * 0.45;
-
-    // Cylinder roll micro-variation: as cylinder rolls down, speed gently decelerates
     const rotationRipple = 1 + 0.35 * Math.sin(t * (24 - 12 * progress) * Math.PI);
     frictionData[i] = (white * 0.5 + b1 * 0.35 - b0 * 0.2) * rotationRipple * 0.38;
   }
@@ -928,23 +959,21 @@ const playPaperUnfoldSound = () => {
   const frictionSource = ctx.createBufferSource();
   frictionSource.buffer = frictionBuffer;
 
-  // Dual-pole high bandpass filter centered around 3,200Hz - 4,200Hz for tactile crispness (NOT wind-like low whoosh)
   const bandpass = ctx.createBiquadFilter();
   bandpass.type = "bandpass";
   bandpass.Q.setValueAtTime(2.2, now);
-  bandpass.frequency.setValueAtTime(3100, now);
-  bandpass.frequency.exponentialRampToValueAtTime(4200, now + 0.6);
+  bandpass.frequency.setValueAtTime(3200, now);
+  bandpass.frequency.exponentialRampToValueAtTime(4200, now + 0.5);
   bandpass.frequency.exponentialRampToValueAtTime(3300, now + duration);
 
-  // Subtle highpass to eliminate any boomy or windy low end below 1,600Hz
   const highpass = ctx.createBiquadFilter();
   highpass.type = "highpass";
   highpass.frequency.setValueAtTime(1800, now);
 
   const frictionGain = ctx.createGain();
   frictionGain.gain.setValueAtTime(0.0001, now);
-  frictionGain.gain.exponentialRampToValueAtTime(0.055, now + 0.12);
-  frictionGain.gain.setValueAtTime(0.05, now + duration - 0.4);
+  frictionGain.gain.exponentialRampToValueAtTime(0.07, now + 0.1);
+  frictionGain.gain.setValueAtTime(0.065, now + duration - 0.3);
   frictionGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   frictionSource.connect(bandpass);
@@ -953,72 +982,6 @@ const playPaperUnfoldSound = () => {
   frictionGain.connect(ctx.destination);
   frictionSource.start(now);
   frictionSource.stop(now + duration + 0.05);
-
-  // 2. Procedural crisp micro-crinkles & fold snaps (tiny parchment fiber flex crackles)
-  // Real rolled paper emits small stochastic crinkle pops as tension releases
-  const crinkleCount = 14;
-  for (let c = 0; c < crinkleCount; c++) {
-    // Distribute crinkles over the unrolling duration with natural irregularity
-    const crinkleOffset = 0.08 + Math.pow((c + 0.5) / crinkleCount, 1.1) * (duration - 0.35) + (Math.random() * 0.08 - 0.04);
-    const crinkleTime = now + crinkleOffset;
-
-    // Burst length: 8ms - 18ms
-    const burstLen = Math.floor(ctx.sampleRate * (0.008 + Math.random() * 0.01));
-    const burstBuf = ctx.createBuffer(1, burstLen, ctx.sampleRate);
-    const bData = burstBuf.getChannelData(0);
-    for (let k = 0; k < burstLen; k++) {
-      // Exponential decay click
-      const decay = Math.exp(-k / (ctx.sampleRate * 0.003));
-      bData[k] = (Math.random() * 2 - 1) * decay;
-    }
-
-    const bSource = ctx.createBufferSource();
-    bSource.buffer = burstBuf;
-
-    const bFilter = ctx.createBiquadFilter();
-    bFilter.type = "bandpass";
-    // Crisp resonant frequency between 2.4kHz and 5.2kHz
-    bFilter.frequency.setValueAtTime(2400 + Math.random() * 2800, crinkleTime);
-    bFilter.Q.setValueAtTime(3.5, crinkleTime);
-
-    const bGain = ctx.createGain();
-    bGain.gain.setValueAtTime(0.0001, crinkleTime);
-    bGain.gain.exponentialRampToValueAtTime(0.045 + Math.random() * 0.035, crinkleTime + 0.0015);
-    bGain.gain.exponentialRampToValueAtTime(0.0001, crinkleTime + burstLen / ctx.sampleRate);
-
-    bSource.connect(bFilter);
-    bFilter.connect(bGain);
-    bGain.connect(ctx.destination);
-    bSource.start(crinkleTime);
-    bSource.stop(crinkleTime + burstLen / ctx.sampleRate + 0.01);
-  }
-
-  // 3. Gentle parchment landing flap / table tap when the roll reaches the bottom
-  const settleTime = now + duration - 0.15;
-  const settleLen = Math.floor(ctx.sampleRate * 0.08);
-  const settleBuf = ctx.createBuffer(1, settleLen, ctx.sampleRate);
-  const settleData = settleBuf.getChannelData(0);
-  for (let i = 0; i < settleLen; i++) {
-    settleData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.018));
-  }
-  const settleSource = ctx.createBufferSource();
-  settleSource.buffer = settleBuf;
-
-  const settleFilter = ctx.createBiquadFilter();
-  settleFilter.type = "bandpass";
-  settleFilter.frequency.setValueAtTime(1600, settleTime);
-  settleFilter.Q.setValueAtTime(2.2, settleTime);
-
-  const settleGain = ctx.createGain();
-  settleGain.gain.setValueAtTime(0.0001, settleTime);
-  settleGain.gain.exponentialRampToValueAtTime(0.06, settleTime + 0.006);
-  settleGain.gain.exponentialRampToValueAtTime(0.0001, settleTime + 0.075);
-
-  settleSource.connect(settleFilter);
-  settleFilter.connect(settleGain);
-  settleGain.connect(ctx.destination);
-  settleSource.start(settleTime);
-  settleSource.stop(settleTime + 0.09);
 };
 
 export const presentationSound = {

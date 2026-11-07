@@ -296,9 +296,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const data = TIER_MINDMAP_DATA[index];
   const HubIcon = data.icon;
 
-  // The 4 subnodes reveal delays (paced comfortably after the banner completes rolling)
-  const subnodeDelays = [3.05, 3.85, 4.65, 5.45];
-  const TAGS_START_DELAY = 6.35; // seconds (comfortably spaced after roll and nodes)
+  // The 4 subnodes reveal delays (paced comfortably right after the 1.75s banner roll completes)
+  const subnodeDelays = [1.95, 2.75, 3.55, 4.35];
+  const TAGS_START_DELAY = 5.25; // seconds (comfortably spaced after roll and nodes)
   const TAG_INTERVAL = 0.22; // deliberate, readable pacing
 
   // Split into left and right branches
@@ -443,7 +443,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 opacity: 1
               }}
               transition={{ 
-                duration: 2.85, 
+                duration: 1.75, 
                 ease: [0.12, 1, 0.28, 1] 
               }}
               className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/25 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden"
@@ -550,7 +550,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 scaleY: [1, 0.94, 0.45, 0]
               }}
               transition={{ 
-                duration: 2.88, 
+                duration: 1.78, 
                 ease: [0.12, 1, 0.28, 1],
                 times: [0, 0.88, 0.97, 1]
               }}
@@ -621,7 +621,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 preserveAspectRatio="none"
                 className="absolute inset-0 w-full h-full pointer-events-none z-0"
               >
-                {/* Center to Left Branch 1 (anim delay: 2.7s, draws ahead of node at 3.05s) */}
+                {/* Center to Left Branch 1 (anim delay: 1.6s, draws ahead of node at 1.95s) */}
                 <motion.path
                   d={branchPaths[0]}
                   stroke={leftBranches[0]?.color || "#38BDF8"}
@@ -630,9 +630,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 2.7, ease: "easeOut" }}
+                  transition={{ duration: 0.5, delay: 1.6, ease: "easeOut" }}
                 />
-                {/* Center to Left Branch 2 (anim delay: 3.5s, draws ahead of node at 3.85s) */}
+                {/* Center to Left Branch 2 (anim delay: 2.4s, draws ahead of node at 2.75s) */}
                 <motion.path
                   d={branchPaths[1]}
                   stroke={leftBranches[1]?.color || "#A78BFA"}
@@ -641,10 +641,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 3.5, ease: "easeOut" }}
+                  transition={{ duration: 0.5, delay: 2.4, ease: "easeOut" }}
                 />
 
-                {/* Center to Right Branch 1 (anim delay: 4.3s, draws ahead of node at 4.65s) */}
+                {/* Center to Right Branch 1 (anim delay: 3.2s, draws ahead of node at 3.55s) */}
                 <motion.path
                   d={branchPaths[2]}
                   stroke={rightBranches[0]?.color || "#34D399"}
@@ -653,9 +653,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 4.3, ease: "easeOut" }}
+                  transition={{ duration: 0.5, delay: 3.2, ease: "easeOut" }}
                 />
-                {/* Center to Right Branch 2 (anim delay: 5.1s, draws ahead of node at 5.45s) */}
+                {/* Center to Right Branch 2 (anim delay: 4.0s, draws ahead of node at 4.35s) */}
                 <motion.path
                   d={branchPaths[3]}
                   stroke={rightBranches[1]?.color || "#FBBF24"}
@@ -664,7 +664,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   fill="none"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 0.95 }}
-                  transition={{ duration: 0.5, delay: 5.1, ease: "easeOut" }}
+                  transition={{ duration: 0.5, delay: 4.0, ease: "easeOut" }}
                 />
               </svg>
 
