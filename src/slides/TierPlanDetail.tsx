@@ -369,9 +369,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   }, [index, updatePaths]);
 
   // Pacing choreography:
-  // Phase 0: Left Column Banner Unrolls like a parchment banner with paper unfold sound
-  // Phase 1: The 4 core subnodes appear one after another (0.7s, 1.4s, 2.1s, 2.8s)
-  // Phase 2: ONLY after all 4 finished appearing (>= 3.6s), the tiny independent tags pop into view with sound
+  // Phase 0: Left Column Banner Unrolls like a parchment banner (relaxed 1.35s roll-out)
+  // Phase 1: The 4 core subnodes appear one after another (1.4s, 2.1s, 2.8s, 3.5s)
+  // Phase 2: ONLY after all 4 finished appearing (>= 4.4s), the tiny independent tags pop into view with sound
   React.useEffect(() => {
     const timers: number[] = [];
 
@@ -381,8 +381,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     }, 40);
     timers.push(paperTimer);
 
-    // The 4 subnodes reveal delays
-    const subnodeDelays = [0.7, 1.4, 2.1, 2.8];
+    // The 4 subnodes reveal delays (paced comfortably after the banner completes rolling)
+    const subnodeDelays = [1.4, 2.1, 2.8, 3.5];
 
     // Trigger sound for each of the 4 subnodes
     subnodeDelays.forEach((delay, idx) => {
@@ -397,8 +397,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     // Tiny independent nodes (tags) appear smoothly with pop sound effects
     // Relaxed pacing: 0.22s interval between tags so viewers can absorb each capability
     let globalTagIndex = 0;
-    const TAGS_START_DELAY = 3.65; // seconds
-    const TAG_INTERVAL = 0.22; // deliberate, readable pacing (doubled from 0.11s)
+    const TAGS_START_DELAY = 4.4; // seconds (comfortably spaced)
+    const TAG_INTERVAL = 0.22; // deliberate, readable pacing
 
     data.branches.forEach((branch) => {
       branch.cloudTags.forEach(() => {
@@ -443,8 +443,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 opacity: 1
               }}
               transition={{ 
-                duration: 0.75, 
-                ease: [0.22, 1, 0.36, 1] 
+                duration: 1.35, 
+                ease: [0.16, 1, 0.3, 1] 
               }}
               className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/25 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden"
             >
@@ -534,7 +534,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
             </motion.div>
 
-            {/* THE PHYSICAL PAPER ROLL CYLINDER: Rolls all the way from top to bottom, unrolling the sheet */}
+            {/* THE PHYSICAL PAPER ROLL CYLINDER: Rolls smoothly and calmly from top to bottom */}
             <motion.div
               key={`roll-cylinder-${index}`}
               aria-hidden
@@ -547,13 +547,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               animate={{ 
                 top: "100%", 
                 opacity: [1, 1, 0.9, 0], 
-                scaleX: [1.02, 1.01, 0.96, 0.9],
-                scaleY: [1, 0.9, 0.4, 0]
+                scaleX: [1.02, 1.01, 0.97, 0.92],
+                scaleY: [1, 0.92, 0.45, 0]
               }}
               transition={{ 
-                duration: 0.78, 
-                ease: [0.22, 1, 0.36, 1],
-                times: [0, 0.75, 0.92, 1]
+                duration: 1.38, 
+                ease: [0.16, 1, 0.3, 1],
+                times: [0, 0.8, 0.94, 1]
               }}
               className="absolute left-[-10px] right-[-10px] -translate-y-1/2 h-14 pointer-events-none z-30 flex items-center justify-between"
             >
