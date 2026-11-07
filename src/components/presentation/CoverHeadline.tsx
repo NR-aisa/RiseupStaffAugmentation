@@ -62,19 +62,21 @@ const liquidPolygon = (level: number, phase: number): string => {
  * wavy clip window, so the color inside the letters behaves like
  * water — it fills on mount and its surface never stops moving.
  */
-const LiquidWord = ({ word, delay }: { word: string; delay: number }) => {
+const LiquidWord = ({ word, delay, isActive = true }: { word: string; delay: number; isActive?: boolean }) => {
   const controls = useAnimationControls();
 
   React.useEffect(() => {
     let cancelled = false;
     let soundTimer: NodeJS.Timeout | null = null;
 
-    // Trigger subtle water trickle and bubble sound at the start of liquid rise
-    soundTimer = setTimeout(() => {
-      if (!cancelled) {
-        presentationSound.play("waterFill");
-      }
-    }, (delay + 0.15) * 1000);
+    // Trigger subtle water trickle and bubble sound at the start of liquid rise ONLY if active
+    if (isActive) {
+      soundTimer = setTimeout(() => {
+        if (!cancelled) {
+          presentationSound.play("waterFill");
+        }
+      }, (delay + 0.15) * 1000);
+    }
 
     (async () => {
       const rise: string[] = [];
@@ -141,7 +143,8 @@ const LiquidWord = ({ word, delay }: { word: string; delay: number }) => {
 export const CoverHeadline: React.FC<{
   config: CoverHeadlineConfig;
   className?: string;
-}> = ({ config, className = "" }) => {
+  isActive?: boolean;
+}> = ({ config, className = "", isActive = true }) => {
   const {
     line1,
     line2,
@@ -165,7 +168,7 @@ export const CoverHeadline: React.FC<{
           baseDelay + i * 0.08 + (fillIdx >= 0 && i > fillIdx ? 1.0 : 0);
         if (word === fillWord) {
           if (fillGradient) {
-            return <LiquidWord key={i} word={word} delay={delay} />;
+            return <LiquidWord key={i} word={word} delay={delay} isActive={isActive} />;
           }          return (
             <React.Fragment key={i}>
               <WaterFill
@@ -192,7 +195,7 @@ export const CoverHeadline: React.FC<{
           );
         }
         if (liquidWords?.includes(word)) {
-          return <LiquidWord key={i} word={word} delay={delay} />;
+          return <LiquidWord key={i} word={word} delay={delay} isActive={isActive} />;
         }
         if (word === labelWord) {
           return (
@@ -200,6 +203,7 @@ export const CoverHeadline: React.FC<{
               <LabelDrop
                 tone={labelTone}
                 delay={Math.max(delay, 1.6)}
+                isActive={isActive}
                 className={word === "Minutes." ? "ml-[0.574em] mr-[0.22em]" : "mx-[0.22em]"}
                 badgeClassName={word === "Minutes." ? "inset-[0.07em_-0.265em]" : undefined}
               >

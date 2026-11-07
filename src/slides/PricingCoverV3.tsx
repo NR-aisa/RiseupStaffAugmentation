@@ -22,8 +22,9 @@ interface Props {
   onNavigate?: (index: number) => void;
   onToggleCover?: () => void;
   coverVariant?: string;
+  isActive?: boolean;
 }
 
-export const PricingCoverV3: React.FC<Props> = ({ onNavigate }) => (
-  <PricingCoverShared copy={COPY_B} recommendations={COVER_RECOMMENDATIONS.v3} onNavigate={onNavigate} />
+export const PricingCoverV3: React.FC<Props> = ({ onNavigate, isActive }) => (
+  <PricingCoverShared copy={COPY_B} recommendations={COVER_RECOMMENDATIONS.v3} onNavigate={onNavigate} isActive={isActive} />
 );

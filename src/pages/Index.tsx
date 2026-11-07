@@ -90,14 +90,14 @@ const Index = () => {
             style={{ opacity: showV1 ? 0 : 1, pointerEvents: showV1 ? "none" : "auto" }}
             aria-hidden={showV1}
           >
-            <PricingCoverV3 {...props} coverVariant="3" />
+            <PricingCoverV3 {...props} coverVariant="3" isActive={!showV1} />
           </div>
           <div
             className="absolute inset-0 transition-opacity duration-500"
             style={{ opacity: showV1 ? 1 : 0, pointerEvents: showV1 ? "auto" : "none" }}
             aria-hidden={!showV1}
           >
-            <PricingCoverV1 {...props} coverVariant="1" />
+            <PricingCoverV1 {...props} coverVariant="1" isActive={showV1} />
           </div>
         </div>
       );

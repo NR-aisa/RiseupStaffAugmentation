@@ -77,21 +77,25 @@ export const LabelDrop: React.FC<{
   delay?: number;
   className?: string;
   badgeClassName?: string;
-}> = ({ children, tone = "amber", delay = 0, className = "", badgeClassName }) => {
+  isActive?: boolean;
+}> = ({ children, tone = "amber", delay = 0, className = "", badgeClassName, isActive = true }) => {
   React.useEffect(() => {
     let cancelled = false;
-    // Play satisfying magnetic pill drop & cushion snap sound exactly as label lands
-    const timer = setTimeout(() => {
-      if (!cancelled) {
-        presentationSound.play("pillDrop");
-      }
-    }, (delay + 0.16) * 1000);
+    // Play satisfying magnetic pill drop & cushion snap sound exactly as label lands ONLY if active
+    let timer: NodeJS.Timeout | null = null;
+    if (isActive) {
+      timer = setTimeout(() => {
+        if (!cancelled) {
+          presentationSound.play("pillDrop");
+        }
+      }, (delay + 0.16) * 1000);
+    }
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      if (timer) clearTimeout(timer);
     };
-  }, [delay]);
+  }, [delay, isActive]);
 
   return (
     <span className={`relative inline-block align-bottom ${className}`}>

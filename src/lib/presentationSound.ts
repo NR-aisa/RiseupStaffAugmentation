@@ -966,3 +966,7 @@ export const presentationSound = {
     }
   },
 };
+
+if (typeof window !== "undefined") {
+  (window as unknown as { presentationSound?: typeof presentationSound }).presentationSound = presentationSound;
+}

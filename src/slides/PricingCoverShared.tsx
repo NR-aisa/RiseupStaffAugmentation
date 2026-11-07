@@ -71,6 +71,7 @@ interface Props {
   copy: CoverCopy;
   recommendations: Recommendation[];
   onNavigate?: (index: number) => void;
+  isActive?: boolean;
 }
 
 const highlights = [
@@ -125,7 +126,7 @@ const QuoteCard: React.FC<{ recommendation: Recommendation; className?: string; 
   </motion.a>
 );
 
-export const PricingCoverShared: React.FC<Props> = ({ copy, recommendations, onNavigate }) => (
+export const PricingCoverShared: React.FC<Props> = ({ copy, recommendations, onNavigate, isActive = true }) => (
   <ScaledSlide>
     <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans">
       <SlideHeader />
@@ -141,7 +142,7 @@ export const PricingCoverShared: React.FC<Props> = ({ copy, recommendations, onN
 
       {/* Left column */}
       <div className="absolute left-[80px] top-[130px] bottom-[60px] w-[720px] z-10 flex flex-col justify-center">
-        <CoverHeadline config={copy.headline} className="text-[90px] mb-6" />
+        <CoverHeadline config={copy.headline} isActive={isActive} className="text-[90px] mb-6" />
         <motion.div {...fadeUp(0.24, 12)} className="flex flex-wrap gap-3 mb-8">
           {copy.chips.map((c) => (
             <span key={c} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/40 border border-white/15 text-[20px] font-medium">
