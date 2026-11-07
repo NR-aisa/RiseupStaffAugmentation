@@ -14,7 +14,10 @@ export type PresentationSound =
   | "nodeReveal"
   | "slashCut"
   | "whooshFast"
-  | "tagPop";
+  | "tagPop"
+  | "pendulumDrop"
+  | "cardSlideSnap"
+  | "cardWhooshOut";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -496,6 +499,117 @@ const playFastWhooshSound = () => {
   noise.stop(now + duration);
 };
 
+/**
+ * Deep mechanical pendulum signboard catch sound:
+ * Initial soft metal chain tautness + warm wooden swing woosh.
+ */
+const playPendulumDropSound = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // 1. Cable / chain taut snap (metallic high tap)
+  const oscTap = ctx.createOscillator();
+  const gainTap = ctx.createGain();
+  oscTap.type = "triangle";
+  oscTap.frequency.setValueAtTime(2400, now);
+  oscTap.frequency.exponentialRampToValueAtTime(400, now + 0.04);
+
+  gainTap.gain.setValueAtTime(0.0001, now);
+  gainTap.gain.exponentialRampToValueAtTime(0.06, now + 0.002);
+  gainTap.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+
+  oscTap.connect(gainTap);
+  gainTap.connect(ctx.destination);
+  oscTap.start(now);
+  oscTap.stop(now + 0.07);
+
+  // 2. Heavy wooden/acrylic signboard body swing resonance (warm low thud + whoosh)
+  const oscThud = ctx.createOscillator();
+  const gainThud = ctx.createGain();
+  oscThud.type = "sine";
+  oscThud.frequency.setValueAtTime(140, now + 0.01);
+  oscThud.frequency.exponentialRampToValueAtTime(65, now + 0.35);
+
+  gainThud.gain.setValueAtTime(0.0001, now + 0.01);
+  gainThud.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+  gainThud.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+  oscThud.connect(gainThud);
+  gainThud.connect(ctx.destination);
+  oscThud.start(now + 0.01);
+  oscThud.stop(now + 0.5);
+};
+
+/**
+ * Satisfying acoustic card slide-in + magnetic center snap
+ * Uses ascending harmonic intervals (C, D, E, G, A, C) for cards 0 to 5.
+ */
+const playCardSlideSnapSound = (cardIndex = 0) => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  const freqs = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // Pentatonic progression
+  const fundamental = freqs[cardIndex % freqs.length];
+
+  // 1. Friction sweep (card sliding on smooth surface)
+  const sweepOsc = ctx.createOscillator();
+  const sweepGain = ctx.createGain();
+  sweepOsc.type = "sine";
+  sweepOsc.frequency.setValueAtTime(fundamental * 0.7, now);
+  sweepOsc.frequency.exponentialRampToValueAtTime(fundamental, now + 0.08);
+
+  sweepGain.gain.setValueAtTime(0.0001, now);
+  sweepGain.gain.exponentialRampToValueAtTime(0.025, now + 0.02);
+  sweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+  sweepOsc.connect(sweepGain);
+  sweepGain.connect(ctx.destination);
+  sweepOsc.start(now);
+  sweepOsc.stop(now + 0.1);
+
+  // 2. Crisp magnetic lock / glass tap on arrival
+  const snapOsc = ctx.createOscillator();
+  const snapGain = ctx.createGain();
+  snapOsc.type = "triangle";
+  snapOsc.frequency.setValueAtTime(fundamental * 1.5, now + 0.06);
+  snapOsc.frequency.exponentialRampToValueAtTime(fundamental * 0.9, now + 0.14);
+
+  snapGain.gain.setValueAtTime(0.0001, now + 0.06);
+  snapGain.gain.exponentialRampToValueAtTime(0.05, now + 0.07);
+  snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+  snapOsc.connect(snapGain);
+  snapGain.connect(ctx.destination);
+  snapOsc.start(now + 0.06);
+  snapOsc.stop(now + 0.25);
+};
+
+/**
+ * Silky airy sweep when card departs to the left
+ */
+const playCardWhooshOutSound = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(480, now);
+  osc.frequency.exponentialRampToValueAtTime(180, now + 0.18);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.22);
+};
+
 export const presentationSound = {
   isMuted: () => muted,
   subscribe(listener: (nextMuted: boolean) => void) {
@@ -554,6 +668,15 @@ export const presentationSound = {
     }
     if (kind === "rocket") {
       playRocketFlightSound();
+    }
+    if (kind === "pendulumDrop") {
+      playPendulumDropSound();
+    }
+    if (kind === "cardSlideSnap") {
+      playCardSlideSnapSound(param ?? 0);
+    }
+    if (kind === "cardWhooshOut") {
+      playCardWhooshOutSound();
     }
   },
 };
