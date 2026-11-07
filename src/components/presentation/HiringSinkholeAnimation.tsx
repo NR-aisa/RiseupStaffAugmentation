@@ -41,14 +41,14 @@ export const HiringSinkholeAnimation: React.FC = () => {
   ];
 
   return (
-    <div className="absolute right-[90px] top-[240px] z-20 flex flex-col items-end gap-5 pointer-events-none select-none">
+    <div className="absolute right-[80px] bottom-[50px] z-20 flex flex-col items-end gap-3.5 pointer-events-none select-none">
       
       {/* Real-time Startup Loss HUD: The Recruitment Drain Tracker */}
       <motion.div
-        initial={{ opacity: 0, x: 40, scale: 0.95 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="w-[430px] p-6 rounded-3xl bg-[#0a0c14]/90 border border-amber-500/30 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(255,173,1,0.15)] flex flex-col gap-4.5"
+        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="w-[440px] p-5 rounded-3xl bg-[#090b14]/95 border border-amber-500/35 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.18)] flex flex-col gap-3.5"
       >
         {/* HUD Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-3">

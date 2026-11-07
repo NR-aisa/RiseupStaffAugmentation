@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { presentationEase } from "@/lib/presentationMotion";
+import { presentationSound } from "@/lib/presentationSound";
 import {
   MarkerHighlight,
   UnderlineSweep,
@@ -328,6 +329,17 @@ function TileLetter({
   symbol: "hourglass" | "letter" | "person";
   letter: string;
 }) {
+  // Synchronized sound effect when the person tile lands and shakes
+  useEffect(() => {
+    if (symbol === "person") {
+      const soundTimer = setTimeout(() => {
+        presentationSound.play("cardSlideSnap", 1);
+      }, (delay + 0.35) * 1000);
+
+      return () => clearTimeout(soundTimer);
+    }
+  }, [delay, symbol]);
+
   return (
     <motion.span
       className="relative inline-flex items-center justify-center overflow-hidden"
@@ -343,9 +355,18 @@ function TileLetter({
         boxShadow:
           "0 16px 36px rgba(0,0,0,0.6), 0 0 25px rgba(255, 173, 1, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8)",
       }}
-      initial={{ opacity: 0, scale: 0.6, rotate: -16 }}
-      animate={{ opacity: 1, scale: 1, rotate: -5 }}
-      transition={{ duration: 0.55, delay: delay + 0.35, ease: presentationEase }}
+      initial={{ opacity: 0, scale: 0.4, y: -40, rotate: -22 }}
+      animate={{ 
+        opacity: 1, 
+        scale: 1, 
+        y: [-40, 6, -3, 2, 0], 
+        rotate: [-22, 4, -8, -3, -5] 
+      }}
+      transition={{ 
+        duration: 0.65, 
+        delay: delay + 0.35, 
+        ease: [0.34, 1.56, 0.64, 1] 
+      }}
     >
       {/* Subtle specular glass sheen sweep */}
       <motion.div
