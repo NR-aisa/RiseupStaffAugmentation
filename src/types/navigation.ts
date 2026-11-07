@@ -11,6 +11,7 @@ declare global {
   interface Window {
     __slideNavigationGate?: SlideNavigationGate;
     __comparisonOpen?: boolean;
+    __closeOverlay?: () => void;
     __goToSlide?: (index: number) => void;
   }
 }

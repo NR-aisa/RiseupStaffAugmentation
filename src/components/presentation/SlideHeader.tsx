@@ -9,7 +9,17 @@ import { presentationSound } from "@/lib/presentationSound";
 export const SlideHeader: React.FC = () => {
   const handleLogoClick = (e: React.MouseEvent) => {
     e.stopPropagation();
+
+    // 1. If inside a detail/comparison overlay, clicking the logo reverts to the main options (closes overlay)
+    if (typeof window !== "undefined" && typeof window.__closeOverlay === "function") {
+      presentationSound.play("cardSlideSnap", 0.8);
+      window.__closeOverlay();
+      return;
+    }
+
+    // 2. When in a main slide, clicking the logo reverts to the home slide (Slide 1)
     if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
+      presentationSound.play("transition");
       window.__goToSlide(0);
     }
   };

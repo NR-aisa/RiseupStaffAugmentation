@@ -96,9 +96,18 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
     setOverlay(null);
   };
 
+  // Keep window.__closeOverlay updated on every render
+  useEffect(() => {
+    window.__closeOverlay = overlay !== null ? closeOverlay : undefined;
+    window.__comparisonOpen = overlay !== null;
+    return () => {
+      window.__closeOverlay = undefined;
+      window.__comparisonOpen = false;
+    };
+  }, [overlay]);
+
   // Listen for Mouse Back Button (auxclick with button === 3 or 4) and Escape key
   useEffect(() => {
-    window.__comparisonOpen = compareOpen;
     if (!compareOpen) return;
 
     const onKey = (e: KeyboardEvent) => {
@@ -123,6 +132,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mouseup", onMouseAux);
       window.__comparisonOpen = false;
+      window.__closeOverlay = undefined;
     };
   }, [compareOpen]);
 
