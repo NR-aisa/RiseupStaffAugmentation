@@ -195,12 +195,37 @@ const Index = () => {
     }
   }, [currentIndex, totalSlides, handleNavigate]);
 
-  // Prev slide handler
+  // Previous slide handler
   const handlePrev = useCallback(() => {
     if (currentIndex > 0) {
       handleNavigate(currentIndex - 1);
     }
   }, [currentIndex, handleNavigate]);
+
+  // Expose global slide jump so SlideHeader Riseup logo can navigate to home slide
+  useEffect(() => {
+    window.__goToSlide = (targetIndex: number) => {
+      handleNavigate(targetIndex);
+    };
+    return () => {
+      delete window.__goToSlide;
+    };
+  }, [handleNavigate]);
+
+  // Keep the slide number in the URL (?slide=N) on every slide change so reload stays on the current page
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      params.set("slide", (currentIndex + 1).toString());
+      const next = `${window.location.pathname}?${params.toString()}`;
+      const current = `${window.location.pathname}${window.location.search}`;
+      if (next !== current) {
+        window.history.replaceState(null, "", next);
+      }
+    } catch {
+      // Ignore sandboxed iframe history security restrictions
+    }
+  }, [currentIndex]);
 
   return (
     <PresentationEngine
