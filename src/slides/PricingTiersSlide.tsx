@@ -291,13 +291,30 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-xl ${
                     tier.highlight
-                      ? "bg-gradient-to-b from-[#16130d] via-pres-surface to-[#0d0d10] border-pres-accent/35 shadow-[0_0_24px_rgba(255,173,1,0.10)] hover:border-pres-accent/60 hover:shadow-[0_0_32px_rgba(255,173,1,0.16)]"
+                      ? "bg-gradient-to-b from-[#18140c] via-pres-surface to-[#0e0e12] border-pres-accent/60 shadow-[0_0_36px_rgba(255,173,1,0.22),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-pres-accent hover:shadow-[0_0_48px_rgba(255,173,1,0.32)]"
                       : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(255,173,1,0.08)]"
                   }`}
                 >
+                  {/* Subtle breathing aura behind the highlighted Best Value card */}
+                  {tier.highlight && (
+                    <motion.div
+                      aria-hidden
+                      animate={{
+                        opacity: [0.35, 0.6, 0.35],
+                        scale: [0.99, 1.015, 0.99],
+                      }}
+                      transition={{
+                        duration: 3.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="pointer-events-none absolute -inset-1 rounded-[26px] bg-gradient-to-b from-pres-accent/25 via-pres-accent/10 to-transparent blur-xl -z-10"
+                    />
+                  )}
+
                   {/* Top Corner Badge for Best Value - Highly Illuminated & Prominent */}
                   {tier.badge && (
-                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-pres-bg pres-dark-safe-accent text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_30px_rgba(255,173,1,0.7)] border-2 border-white/60">
+                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-pres-bg pres-dark-safe-accent text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_35px_rgba(255,173,1,0.85),0_4px_12px_rgba(0,0,0,0.5)] border-2 border-white/70">
                       <Award className="w-4 h-4 fill-current stroke-[2.5]" />
                       <span>{tier.badge}</span>
                     </div>
