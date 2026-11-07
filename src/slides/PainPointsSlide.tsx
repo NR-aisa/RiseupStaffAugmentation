@@ -20,8 +20,10 @@ import {
 import { slide2OutageImage } from "@/assets/slide2OutageImageData";
 import { slide2OutageAltImage } from "@/assets/slide2OutageAltImageData";
 import { slide3FragileImage } from "@/assets/slide3FragileImageData";
+import { slide3FragileAltImage } from "@/assets/slide3FragileAltImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
 import { getInitialSlide2Variant, Slide2ImageVariant } from "@/lib/slide2Rotation";
+import { getInitialSlide3Variant, Slide3ImageVariant } from "@/lib/slide3Rotation";
 import { HiringSinkholeAnimation } from "@/components/presentation/HiringSinkholeAnimation";
 
 interface ProblemSlideProps {
@@ -292,16 +294,19 @@ const ProblemStorySlide: React.FC<{
   problem: Problem;
   onNavigate?: (index: number) => void;
   slideIndex?: number;
-  imageVariant?: Slide2ImageVariant;
+  imageVariant?: Slide2ImageVariant | Slide3ImageVariant;
 }> = ({ problem, onNavigate, slideIndex, imageVariant }) => {
   const mirrored = problem.align === "right";
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
-  const currentVariant = imageVariant || getInitialSlide2Variant();
+  const currentSlide2Variant = (imageVariant as Slide2ImageVariant) || getInitialSlide2Variant();
+  const currentSlide3Variant = (imageVariant as Slide3ImageVariant) || getInitialSlide3Variant();
 
   const activeImage = problem.id === "outage"
-    ? (currentVariant === "2" ? slide2OutageAltImage : slide2OutageImage)
-    : problem.image;
+    ? (currentSlide2Variant === "2" ? slide2OutageAltImage : slide2OutageImage)
+    : problem.id === "architecture"
+      ? (currentSlide3Variant === "2" ? slide3FragileAltImage : slide3FragileImage)
+      : problem.image;
 
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
   const [pulsePrompt, setPulsePrompt] = useState(false);
@@ -536,11 +541,11 @@ const ProblemStorySlide: React.FC<{
   );
 };
 
-export const OutagePanicSlide: React.FC<ProblemSlideProps> = ({ onNavigate, imageVariant }) => (
+export const OutagePanicSlide: React.FC<ProblemSlideProps & { imageVariant?: Slide2ImageVariant }> = ({ onNavigate, imageVariant }) => (
   <ProblemStorySlide problem={problems[0]} onNavigate={onNavigate} slideIndex={1} imageVariant={imageVariant} />
 );
-export const FragileCodeSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
-  <ProblemStorySlide problem={problems[1]} onNavigate={onNavigate} slideIndex={2} />
+export const FragileCodeSlide: React.FC<ProblemSlideProps & { imageVariant?: Slide3ImageVariant }> = ({ onNavigate, imageVariant }) => (
+  <ProblemStorySlide problem={problems[1]} onNavigate={onNavigate} slideIndex={2} imageVariant={imageVariant} />
 );
 export const HiringSinkholeSlide: React.FC<ProblemSlideProps> = ({ onNavigate }) => (
   <ProblemStorySlide problem={problems[2]} onNavigate={onNavigate} slideIndex={3} />
