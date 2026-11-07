@@ -172,7 +172,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         {/* Header Section - Clean Professional Badge, No Sparkles */}
         <motion.div 
           {...fadeUp(0)} 
-          className="relative z-20 pt-[65px] flex flex-col items-center text-center"
+          className="relative z-20 pt-[85px] flex flex-col items-center text-center"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[12px] font-bold tracking-[0.2em] uppercase mb-2 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
             <span>DELIVERY PROCESS & TIMELINE</span>
@@ -188,8 +188,8 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
           </p>
         </motion.div>
 
-        {/* PROGRESSIVE LASER TIMELINE TRACK (Proper vertical clearance: pt-[45px] ensures zero collision) */}
-        <div className="relative z-20 px-[160px] pt-[55px]">
+        {/* PROGRESSIVE LASER TIMELINE TRACK (Shifted downward for comfortable clearance) */}
+        <div className="relative z-20 px-[160px] pt-[75px]">
           <div className="relative w-full">
             {/* Base Wire Track */}
             <div className="h-[6px] w-full bg-white/[0.12] rounded-full" />
@@ -215,11 +215,11 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     onClick={() => goToStep(idx)}
                     className="relative flex flex-col items-center cursor-pointer group"
                   >
-                    {/* Node Circle */}
+                    {/* Node Circle - Position static on hover, only glowing shadow */}
                     <motion.div 
                       className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
                         isCurrent 
-                          ? "ring-4 ring-white/40 scale-110" 
+                          ? "ring-4 ring-white/40" 
                           : isPassed 
                             ? "opacity-100" 
                             : "opacity-60 hover:opacity-100"
@@ -228,9 +228,13 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                         backgroundColor: isCurrent ? step.accent : (isPassed ? "#141724" : "#0f111a"),
                         border: `2.5px solid ${isPassed ? step.accent : "rgba(255,255,255,0.3)"}`,
                         color: isCurrent ? "#000" : (isPassed ? step.accent : "#a0aec0"),
-                        boxShadow: isCurrent ? `0 0 30px ${step.glowColor}` : "none"
+                        boxShadow: isCurrent 
+                          ? `0 0 32px ${step.glowColor}, 0 0 16px ${step.accent}` 
+                          : "none"
                       }}
-                      whileHover={{ scale: 1.12 }}
+                      whileHover={{
+                        boxShadow: `0 0 28px ${step.glowColor}, 0 0 14px ${step.accent}`
+                      }}
                     >
                       <Icon className="w-6 h-6" />
                     </motion.div>
@@ -261,10 +265,12 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 <motion.div 
                   className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
                     isAllView 
-                      ? "ring-4 ring-amber-400/50 scale-110 bg-amber-400 text-black shadow-[0_0_25px_#f59e0b]" 
+                      ? "ring-4 ring-amber-400/50 bg-amber-400 text-black shadow-[0_0_25px_#f59e0b]" 
                       : "bg-[#141724] border-2 border-white/30 text-white hover:border-amber-400"
                   }`}
-                  whileHover={{ scale: 1.12 }}
+                  whileHover={{
+                    boxShadow: "0 0 28px rgba(245, 158, 11, 0.4), 0 0 14px #f59e0b"
+                  }}
                 >
                   <Layers className="w-6 h-6" />
                 </motion.div>
@@ -437,7 +443,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     <div
                       key={idx}
                       onClick={() => goToStep(idx)}
-                      className="rounded-2xl p-6 bg-gradient-to-b from-white/[0.1] via-[#121422]/98 to-[#0b0c16]/98 border backdrop-blur-xl flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 transition-all shadow-xl"
+                      className="group rounded-2xl p-6 bg-gradient-to-b from-white/[0.1] via-[#121422]/98 to-[#0b0c16]/98 border backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-shadow duration-300 shadow-xl hover:shadow-[0_0_35px_rgba(255,255,255,0.15)]"
                       style={{
                         borderColor: step.accentBorder,
                         boxShadow: `0 8px 30px rgba(0,0,0,0.7)`
