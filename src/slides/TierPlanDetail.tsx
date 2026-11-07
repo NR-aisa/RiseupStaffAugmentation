@@ -74,7 +74,7 @@ interface TierMindMapConfig {
 const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
   {
     role: "Sprint Velocity & Backlog Engine",
-    scopeBadge: "AUTONOMOUS BACKLOG SHIPPER",
+    scopeBadge: "Autonomous Backlog Shipper",
     whoIsThisFor: "Funded startups drowning under backlog with zero time to babysit junior hires.",
     painSolved: "Saves 15+ hrs/week of founder/CTO time; eliminates tickets without meeting drag.",
     centerTransformation: "Backlog Clearance Engine",
@@ -87,12 +87,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b1",
         side: "left",
-        headline: "DAILY PRODUCTION PRs",
-        tag: "VELOCITY",
+        headline: "Daily Production PRs",
+        tag: "Velocity",
         color: "#38BDF8", // Cyan
         icon: GitBranch,
         cloudTags: [
-          { text: "DAILY PRs", weight: "hero" },
+          { text: "Daily PRs", weight: "hero" },
           { text: "Zero Babysitting", weight: "primary" },
           { text: "React / Next.js", weight: "hero" },
           { text: "TypeScript", weight: "ambient" },
@@ -101,12 +101,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b2",
         side: "left",
-        headline: "KILLS TECH DEBT DRAG",
-        tag: "CODE HEALTH",
+        headline: "Kills Tech Debt Drag",
+        tag: "Code Health",
         color: "#A78BFA", // Violet
         icon: Terminal,
         cloudTags: [
-          { text: "CLEAN REFACTOR", weight: "hero" },
+          { text: "Clean Refactor", weight: "hero" },
           { text: "Node / APIs", weight: "primary" },
           { text: "PostgreSQL", weight: "primary" },
           { text: "Zero Regressions", weight: "ambient" },
@@ -115,12 +115,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b3",
         side: "right",
-        headline: "SAVES 15+ HRS/WEEK",
-        tag: "CTO LEVERAGE",
+        headline: "Saves 15+ Hrs/Week",
+        tag: "CTO Leverage",
         color: "#34D399", // Emerald
         icon: Zap,
         cloudTags: [
-          { text: "ZERO MENTOR DRAG", weight: "hero" },
+          { text: "Zero Mentor Drag", weight: "hero" },
           { text: "Autonomous Scope", weight: "primary" },
           { text: "100% Focus", weight: "hero" },
           { text: "No Equity Loss", weight: "ambient" },
@@ -129,12 +129,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b4",
         side: "right",
-        headline: "IN SLACK IN 20 MINS",
-        tag: "INSTANT IMPACT",
+        headline: "In Slack in 20 Mins",
+        tag: "Instant Impact",
         color: "#FBBF24", // Amber
         icon: Users,
         cloudTags: [
-          { text: "DAY-1 SLACK SYNC", weight: "hero" },
+          { text: "Day-1 Slack Sync", weight: "hero" },
           { text: "Daily Standups", weight: "primary" },
           { text: "Async Reviews", weight: "primary" },
           { text: "Zero Tax Overhead", weight: "ambient" },
@@ -144,7 +144,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
   },
   {
     role: "System Architect & Designer",
-    scopeBadge: "SYSTEM DESIGN & ARCHITECTURE",
+    scopeBadge: "System Design & Architecture",
     whoIsThisFor: "Products scaling fast or struggling with brittle AI logic and database crashes.",
     painSolved: "Hardens code architecture, unblocks team PRs, and multiplies junior throughput.",
     centerTransformation: "System Architect & Designer",
@@ -157,12 +157,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b1",
         side: "left",
-        headline: "SYSTEM DESIGN & DB SCALING",
-        tag: "ARCHITECTURE CORE",
+        headline: "System Design & DB Scaling",
+        tag: "Architecture Core",
         color: "#38BDF8", // Sky Blue
         icon: Layers,
         cloudTags: [
-          { text: "HIGH-LOAD DBs", weight: "hero" },
+          { text: "High-Load DBs", weight: "hero" },
           { text: "Schema Hardening", weight: "primary" },
           { text: "Microservices", weight: "primary" },
           { text: "Zero Regressions", weight: "ambient" },
@@ -171,12 +171,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b2",
         side: "left",
-        headline: "AUDITS FRAGILE AI LOGIC",
-        tag: "SECURITY & RESILIENCE",
+        headline: "Audits Fragile AI Logic",
+        tag: "Security & Resilience",
         color: "#F43F5E", // Rose
         icon: ShieldAlert,
         cloudTags: [
-          { text: "AI CODE AUDIT", weight: "hero" },
+          { text: "AI Code Audit", weight: "hero" },
           { text: "LLM Pipeline Stability", weight: "primary" },
           { text: "Python / Vector DBs", weight: "hero" },
           { text: "Zero Hallucination Bugs", weight: "ambient" },
@@ -185,12 +185,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b3",
         side: "right",
-        headline: "MENTORS 3 TO 5 DEVS",
-        tag: "TEAM MULTIPLIER",
+        headline: "Mentors 3 to 5 Devs",
+        tag: "Team Multiplier",
         color: "#A78BFA", // Purple
         icon: Users,
         cloudTags: [
-          { text: "PR REVIEW GATES", weight: "hero" },
+          { text: "PR Review Gates", weight: "hero" },
           { text: "Unblocks Junior PRs", weight: "primary" },
           { text: "Sprint Mentorship", weight: "hero" },
           { text: "Code Quality Gates", weight: "ambient" },
@@ -199,12 +199,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b4",
         side: "right",
-        headline: "DEVOPS & ZERO-DOWNTIME",
-        tag: "INFRASTRUCTURE",
+        headline: "DevOps & Zero-Downtime",
+        tag: "Infrastructure",
         color: "#34D399", // Emerald
         icon: Server,
         cloudTags: [
-          { text: "AWS / GCP PIPELINES", weight: "hero" },
+          { text: "AWS / GCP Pipelines", weight: "hero" },
           { text: "Docker / K8s", weight: "primary" },
           { text: "Auto-Failover", weight: "primary" },
           { text: "Chief Architect Sync", weight: "ambient" },
@@ -214,7 +214,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
   },
   {
     role: "Fractional CTO & Delivery Engine",
-    scopeBadge: "FRACTIONAL CTO STRATEGY",
+    scopeBadge: "Fractional CTO Strategy",
     whoIsThisFor: "Growth-stage tech companies needing executive technical governance without a $350k US salary.",
     painSolved: "Direct command of up to 15 engineers with 2 QA Automation Engineers included.",
     centerTransformation: "Fractional CTO & Governance",
@@ -227,12 +227,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b1",
         side: "left",
-        headline: "EXECUTIVE TECH ROADMAP",
-        tag: "C-LEVEL STRATEGY",
+        headline: "Executive Tech Roadmap",
+        tag: "C-Level Strategy",
         color: "#FFAD01", // Gold
         icon: Award,
         cloudTags: [
-          { text: "CTO GOVERNANCE", weight: "hero" },
+          { text: "CTO Governance", weight: "hero" },
           { text: "Board Milestones", weight: "primary" },
           { text: "Investor Due Diligence", weight: "hero" },
           { text: "Zero Technical Drift", weight: "ambient" },
@@ -241,12 +241,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b2",
         side: "left",
-        headline: "2 QA ENGINEERS INCLUDED",
-        tag: "ZERO BUG ESCAPES",
+        headline: "2 QA Engineers Included",
+        tag: "Zero Bug Escapes",
         color: "#34D399", // Emerald
         icon: Zap,
         cloudTags: [
-          { text: "DUAL QA EMBEDDED", weight: "hero" },
+          { text: "Dual QA Embedded", weight: "hero" },
           { text: "Automated E2E Tests", weight: "primary" },
           { text: "Cypress / Playwright", weight: "primary" },
           { text: "Zero Extra Payroll", weight: "ambient" },
@@ -255,12 +255,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b3",
         side: "right",
-        headline: "COMMANDS UP TO 15 DEVS",
-        tag: "ENGINEERING MANAGEMENT",
+        headline: "Commands Up to 15 Devs",
+        tag: "Engineering Management",
         color: "#A78BFA", // Violet
         icon: Users,
         cloudTags: [
-          { text: "15 DEV SPRINT GATES", weight: "hero" },
+          { text: "15 Dev Sprint Gates", weight: "hero" },
           { text: "Daily Sync & Standups", weight: "primary" },
           { text: "Strict Deadlines", weight: "hero" },
           { text: "Velocity Accountability", weight: "ambient" },
@@ -269,12 +269,12 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
       {
         id: "b4",
         side: "right",
-        headline: "DIRECT CTO ESCALATION",
-        tag: "PRIORITY ASSURANCE",
+        headline: "Direct CTO Escalation",
+        tag: "Priority Assurance",
         color: "#38BDF8", // Cyan
         icon: Server,
         cloudTags: [
-          { text: "HOT-LINE ACCESS", weight: "hero" },
+          { text: "Hot-Line Access", weight: "hero" },
           { text: "Immediate Escalation", weight: "primary" },
           { text: "Rapid Bug Response", weight: "primary" },
           { text: "Chief Architect Backup", weight: "ambient" },
@@ -530,10 +530,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             {/* Header: Value Deliverables Scope */}
             <div className="relative z-10 flex items-center justify-between mb-2">
               <div>
-                <span className="text-[13px] font-bold tracking-[0.25em] text-pres-accent uppercase">
+                <span className="font-body text-[13px] font-semibold tracking-[0.18em] text-pres-accent">
                   Institutional Engineering Matrix
                 </span>
-                <h2 className="text-[26px] font-bold text-white tracking-tight mt-0.5">
+                <h2 className="font-body text-[26px] font-bold text-white tracking-tight mt-0.5">
                   Execution Architecture & Capabilities
                 </h2>
               </div>
@@ -541,7 +541,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
             </div>
 
             {/* TRUE MIND MAP TREE CANVAS */}
-            <div className="relative z-10 flex-1 flex items-center justify-between px-2 min-h-[500px]">
+            <div className="relative z-10 flex-1 flex items-center justify-between px-2 min-h-[500px] font-body">
               
               {/* Dynamic SVG Organic Bezier Splines Connecting Center to Branches */}
               <svg
@@ -628,10 +628,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
-                                  ? "px-4 py-2 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
+                                  ? "px-4 py-2 rounded-xl font-body text-[18px] font-semibold text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3.5 py-1.5 rounded-xl text-[15px] font-bold text-white border border-white/25 bg-white/[0.12]"
-                                  : "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
+                                  ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border border-white/25 bg-white/[0.12]"
+                                  : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
                               }`}
                               style={
                                 isHero
@@ -681,12 +681,12 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           </div>
                           <div>
                             <div
-                              className="text-[11px] font-black uppercase tracking-wider mb-0.5"
+                              className="font-body text-[12px] font-semibold tracking-wide mb-0.5"
                               style={{ color: branch.color }}
                             >
                               {branch.tag}
                             </div>
-                            <div className="text-[17px] font-black text-white leading-tight tracking-tight">
+                            <div className="font-body text-[17px] font-semibold text-white leading-tight tracking-tight">
                               {branch.headline}
                             </div>
                           </div>
@@ -709,7 +709,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 }}
                 className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
               >
-                <h3 className="text-[26px] font-black text-black leading-tight">
+                <h3 className="font-body text-[25px] font-bold text-black leading-tight tracking-tight">
                   {data.centerTransformation}
                 </h3>
               </motion.div>
@@ -753,12 +753,12 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           </div>
                           <div>
                             <div
-                              className="text-[11px] font-black uppercase tracking-wider mb-0.5"
+                              className="font-body text-[12px] font-semibold tracking-wide mb-0.5"
                               style={{ color: branch.color }}
                             >
                               {branch.tag}
                             </div>
-                            <div className="text-[17px] font-black text-white leading-tight tracking-tight">
+                            <div className="font-body text-[17px] font-semibold text-white leading-tight tracking-tight">
                               {branch.headline}
                             </div>
                           </div>
@@ -788,10 +788,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
-                                  ? "px-4 py-2 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
+                                  ? "px-4 py-2 rounded-xl font-body text-[18px] font-semibold text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3.5 py-1.5 rounded-xl text-[15px] font-bold text-white border border-white/25 bg-white/[0.12]"
-                                  : "px-3.5 py-1.5 rounded-xl text-[14px] font-bold text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
+                                  ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border border-white/25 bg-white/[0.12]"
+                                  : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
                               }`}
                               style={
                                 isHero
