@@ -622,7 +622,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                 stiffness: 160,
                                 damping: 18,
                               }}
-                              whileHover={{ scale: 1.08 }}
+                              whileHover={{
+                                boxShadow: "0 14px 28px -4px rgba(0,0,0,0.95), 0 6px 12px rgba(0,0,0,0.8)",
+                                borderColor: "#ffffff",
+                              }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
                                   ? "px-4 py-2 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
@@ -659,7 +662,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           stiffness: 180,
                           damping: 20,
                         }}
-                        whileHover={{ boxShadow: "0 22px 40px -6px rgba(0,0,0,0.9), 0 6px 14px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.25)", y: -2, borderColor: "#ffffff" }}
+                        whileHover={{
+                          boxShadow: "0 22px 40px -6px rgba(0,0,0,0.95), 0 8px 18px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.25)",
+                          borderColor: "#ffffff",
+                        }}
                         className="group relative self-end w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
                         style={{
                           borderColor: branch.color,
@@ -698,7 +704,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.2, type: "spring", stiffness: 200 }}
                 whileHover={{
-                  boxShadow: "0 28px 55px -8px rgba(0,0,0,0.85), 0 10px 25px -4px rgba(255,173,1,0.25), inset 0 1px 2px rgba(255,255,255,0.6)", y: -3,
+                  boxShadow: "0 28px 55px -8px rgba(0,0,0,0.95), 0 10px 25px -4px rgba(255,173,1,0.25), inset 0 1px 2px rgba(255,255,255,0.6)",
                   borderColor: "#ffffff",
                 }}
                 className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
@@ -728,7 +734,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           stiffness: 180,
                           damping: 20,
                         }}
-                        whileHover={{ boxShadow: "0 22px 40px -6px rgba(0,0,0,0.9), 0 6px 14px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.25)", y: -2, borderColor: "#ffffff" }}
+                        whileHover={{
+                          boxShadow: "0 22px 40px -6px rgba(0,0,0,0.95), 0 8px 18px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.25)",
+                          borderColor: "#ffffff",
+                        }}
                         className="group relative self-start w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
                         style={{
                           borderColor: branch.color,
@@ -773,7 +782,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                 stiffness: 160,
                                 damping: 18,
                               }}
-                              whileHover={{ scale: 1.08 }}
+                              whileHover={{
+                                boxShadow: "0 14px 28px -4px rgba(0,0,0,0.95), 0 6px 12px rgba(0,0,0,0.8)",
+                                borderColor: "#ffffff",
+                              }}
                               className={`cursor-pointer transition-all duration-200 select-none ${
                                 isHero
                                   ? "px-4 py-2 rounded-xl font-heading text-[19px] font-black text-white shadow-md border"
