@@ -899,9 +899,9 @@ const playPaperUnfoldSound = () => {
   const ctx = getContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const duration = 0.52;
+  const duration = 0.75; // realistic continuous roll duration matching unroll progress
 
-  // 1. Whispering paper unrolling rustle (gentle textured friction flutter)
+  // 1. Whispering paper unrolling rustle (continuous cylinder friction glide)
   const rustleLen = Math.floor(ctx.sampleRate * duration);
   const rustleBuffer = ctx.createBuffer(1, rustleLen, ctx.sampleRate);
   const rustleData = rustleBuffer.getChannelData(0);
@@ -909,12 +909,13 @@ const playPaperUnfoldSound = () => {
   let b0 = 0, b1 = 0, b2 = 0;
   for (let i = 0; i < rustleLen; i++) {
     const white = Math.random() * 2 - 1;
-    b0 = 0.94 * b0 + white * 0.055;
-    b1 = 0.88 * b1 + white * 0.075;
-    b2 = 0.75 * b2 + white * 0.12;
-    // Micro-fluctuations mimicking parchment paper folds straightening out
-    const flutter = 1 + 0.35 * Math.sin((i / rustleLen) * Math.PI * 18);
-    rustleData[i] = (b0 + b1 * 0.5 + b2 * 0.25) * flutter * 0.65;
+    b0 = 0.95 * b0 + white * 0.05;
+    b1 = 0.89 * b1 + white * 0.07;
+    b2 = 0.78 * b2 + white * 0.11;
+    // Rolling frequency texture as the paper diameter decreases
+    const rotSpeed = 12 + 10 * (i / rustleLen);
+    const texture = 1 + 0.3 * Math.sin((i / rustleLen) * Math.PI * rotSpeed);
+    rustleData[i] = (b0 + b1 * 0.5 + b2 * 0.25) * texture * 0.7;
   }
 
   const rustleSource = ctx.createBufferSource();
@@ -922,15 +923,15 @@ const playPaperUnfoldSound = () => {
 
   const rustleFilter = ctx.createBiquadFilter();
   rustleFilter.type = "bandpass";
-  rustleFilter.Q.setValueAtTime(1.8, now);
-  rustleFilter.frequency.setValueAtTime(650, now);
-  rustleFilter.frequency.exponentialRampToValueAtTime(1850, now + 0.18);
-  rustleFilter.frequency.exponentialRampToValueAtTime(820, now + duration);
+  rustleFilter.Q.setValueAtTime(1.9, now);
+  rustleFilter.frequency.setValueAtTime(550, now);
+  rustleFilter.frequency.exponentialRampToValueAtTime(1450, now + 0.35);
+  rustleFilter.frequency.exponentialRampToValueAtTime(750, now + duration);
 
   const rustleGain = ctx.createGain();
   rustleGain.gain.setValueAtTime(0.0001, now);
-  rustleGain.gain.exponentialRampToValueAtTime(0.12, now + 0.08);
-  rustleGain.gain.setValueAtTime(0.12, now + 0.28);
+  rustleGain.gain.exponentialRampToValueAtTime(0.14, now + 0.06);
+  rustleGain.gain.setValueAtTime(0.14, now + duration - 0.15);
   rustleGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   rustleSource.connect(rustleFilter);
@@ -939,32 +940,32 @@ const playPaperUnfoldSound = () => {
   rustleSource.start(now);
   rustleSource.stop(now + duration + 0.02);
 
-  // 2. Light parchment snap & weighted lock when banner reaches full length
-  const lockTime = now + 0.38;
-  const lockLen = Math.floor(ctx.sampleRate * 0.06);
+  // 2. Light parchment snap & weighted lock when the paper roll finishes rolling out
+  const lockTime = now + duration - 0.08;
+  const lockLen = Math.floor(ctx.sampleRate * 0.08);
   const lockBuf = ctx.createBuffer(1, lockLen, ctx.sampleRate);
   const lockData = lockBuf.getChannelData(0);
   for (let i = 0; i < lockLen; i++) {
-    lockData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+    lockData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.015));
   }
   const lockSource = ctx.createBufferSource();
   lockSource.buffer = lockBuf;
 
   const lockFilter = ctx.createBiquadFilter();
   lockFilter.type = "bandpass";
-  lockFilter.frequency.setValueAtTime(2400, lockTime);
-  lockFilter.Q.setValueAtTime(3.0, lockTime);
+  lockFilter.frequency.setValueAtTime(2200, lockTime);
+  lockFilter.Q.setValueAtTime(2.8, lockTime);
 
   const lockGain = ctx.createGain();
   lockGain.gain.setValueAtTime(0.0001, lockTime);
-  lockGain.gain.exponentialRampToValueAtTime(0.08, lockTime + 0.003);
-  lockGain.gain.exponentialRampToValueAtTime(0.0001, lockTime + 0.05);
+  lockGain.gain.exponentialRampToValueAtTime(0.09, lockTime + 0.004);
+  lockGain.gain.exponentialRampToValueAtTime(0.0001, lockTime + 0.07);
 
   lockSource.connect(lockFilter);
   lockFilter.connect(lockGain);
   lockGain.connect(ctx.destination);
   lockSource.start(lockTime);
-  lockSource.stop(lockTime + 0.06);
+  lockSource.stop(lockTime + 0.08);
 };
 
 export const presentationSound = {

@@ -429,46 +429,27 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         {/* Main Two-Column Layout */}
         <div className="absolute left-[70px] right-[70px] top-[105px] bottom-[85px] flex gap-8 items-stretch">
           
-          {/* LEFT COLUMN: Tactical 3D Paper Banner Unfold */}
-          <div className="relative w-[540px] shrink-0 [perspective:1400px]">
+          {/* LEFT COLUMN: Physical Paper Scroll Unroll (Cylindrical Roll Mechanism) */}
+          <div className="relative w-[540px] shrink-0">
+            {/* The main parchment paper sheet that is revealed by the moving scroll cylinder */}
             <motion.div
-              key={`left-banner-${index}`}
+              key={`paper-sheet-${index}`}
               initial={{ 
-                opacity: 0, 
-                rotateX: -26, 
-                rotateY: 3, 
-                scaleY: 0.82, 
-                transformOrigin: "top center",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.5)"
+                clipPath: "inset(0% 0% 100% 0%)",
+                opacity: 0.95
               }}
               animate={{ 
-                opacity: 1, 
-                rotateX: 0, 
-                rotateY: 0, 
-                scaleY: 1, 
-                transformOrigin: "top center",
-                boxShadow: "0 25px 70px rgba(0,0,0,0.9)"
+                clipPath: "inset(0% 0% 0% 0%)",
+                opacity: 1
               }}
               transition={{ 
-                duration: 0.65, 
-                ease: [0.16, 1, 0.3, 1] 
+                duration: 0.75, 
+                ease: [0.22, 1, 0.36, 1] 
               }}
-              className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/20 backdrop-blur-2xl flex flex-col justify-between overflow-hidden"
-              style={{
-                transformStyle: "preserve-3d"
-              }}
+              className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/25 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden"
             >
-              {/* Subtle metallic parchment sheen highlight sweeping across during unfold */}
-              <motion.div 
-                aria-hidden
-                initial={{ top: "-100%", opacity: 0.6 }}
-                animate={{ top: "200%", opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="absolute inset-x-0 h-40 bg-gradient-to-b from-transparent via-white/[0.08] to-transparent pointer-events-none transform -skew-y-6"
-              />
-
-              {/* Top banner unroll crease line */}
-              <div className="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
+              {/* Top paper boundary with subtle fiber texture */}
+              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
 
               <div>
                 {/* Prominent BEST VALUE or Role Scope Badge */}
@@ -549,8 +530,55 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 <span className="text-pres-accent font-bold text-[17px]">Workflow:</span> {data.teamDiagram}
               </div>
 
-              {/* Bottom banner curl accent glow */}
+              {/* Bottom curl accent */}
               <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
+            </motion.div>
+
+            {/* THE PHYSICAL PAPER ROLL CYLINDER: Rolls all the way from top to bottom, unrolling the sheet */}
+            <motion.div
+              key={`roll-cylinder-${index}`}
+              aria-hidden
+              initial={{ 
+                top: 0, 
+                opacity: 1, 
+                scaleX: 1.02,
+                scaleY: 1
+              }}
+              animate={{ 
+                top: "100%", 
+                opacity: [1, 1, 0.9, 0], 
+                scaleX: [1.02, 1.01, 0.96, 0.9],
+                scaleY: [1, 0.9, 0.4, 0]
+              }}
+              transition={{ 
+                duration: 0.78, 
+                ease: [0.22, 1, 0.36, 1],
+                times: [0, 0.75, 0.92, 1]
+              }}
+              className="absolute left-[-10px] right-[-10px] -translate-y-1/2 h-14 pointer-events-none z-30 flex items-center justify-between"
+            >
+              {/* Dark contact shadow cast directly under the cylinder onto the unrolled paper */}
+              <div className="absolute inset-x-2 -bottom-2 h-4 bg-black/80 blur-[6px] rounded-full" />
+
+              {/* Left rolled paper tube edge (circular cap) */}
+              <div className="w-9 h-14 rounded-full bg-gradient-to-r from-[#2a261a] via-[#1a1710] to-[#0d0c08] border-2 border-amber-400/60 shadow-[0_0_12px_rgba(0,0,0,0.8)] relative flex items-center justify-center shrink-0">
+                {/* Spiral paper ring spirals */}
+                <div className="w-5 h-8 rounded-full border border-amber-300/40 bg-[#080705]" />
+                <div className="w-2.5 h-4 rounded-full bg-black border border-amber-500/30" />
+              </div>
+
+              {/* Main cylinder body (wrapped paper tube with parchment highlight & curvature gradient) */}
+              <div className="flex-1 h-12 bg-gradient-to-b from-[#352e1f] via-[#fff1cc] via-40% via-[#1f1a11] to-[#0a0805] rounded-lg shadow-[0_8px_25px_rgba(0,0,0,0.9)] border-t border-b border-amber-300/60 relative overflow-hidden">
+                {/* Surface sheen highlight reflecting off the cylindrical curve */}
+                <div className="absolute inset-x-0 top-1 h-[2.5px] bg-gradient-to-r from-amber-200/40 via-white/80 to-amber-200/40" />
+                <div className="absolute inset-x-0 bottom-1 h-[3px] bg-black/60" />
+              </div>
+
+              {/* Right rolled paper tube edge (circular cap) */}
+              <div className="w-9 h-14 rounded-full bg-gradient-to-l from-[#2a261a] via-[#1a1710] to-[#0d0c08] border-2 border-amber-400/60 shadow-[0_0_12px_rgba(0,0,0,0.8)] relative flex items-center justify-center shrink-0">
+                <div className="w-5 h-8 rounded-full border border-amber-300/40 bg-[#080705]" />
+                <div className="w-2.5 h-4 rounded-full bg-black border border-amber-500/30" />
+              </div>
             </motion.div>
           </div>
 
