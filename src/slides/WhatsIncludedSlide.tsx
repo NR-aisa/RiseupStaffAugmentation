@@ -229,7 +229,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
           </motion.div>
         </div>
 
-        {/* View All / Skip Pill (Top Right, Meeting Safe Control) */}
+        {/* View All / Skip Pill (Positioned cleanly below top navigation bar, right-aligned) */}
         {!isGridMode && (
           <motion.button
             initial={{ opacity: 0, y: -10 }}
@@ -237,7 +237,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
             transition={{ delay: 0.4 }}
             type="button"
             onClick={handleSkipToGrid}
-            className="absolute top-[52px] right-[80px] z-30 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d0e15]/90 border border-white/20 text-white/80 hover:text-white hover:border-pres-accent/60 hover:bg-pres-accent/15 transition-all shadow-lg text-[14px] font-bold tracking-wide"
+            className="absolute top-[88px] right-[80px] z-30 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d0e15]/90 border border-white/20 text-white/80 hover:text-white hover:border-pres-accent/60 hover:bg-pres-accent/15 transition-all shadow-lg text-[14px] font-bold tracking-wide"
           >
             <Eye className="w-4 h-4 text-pres-accent" />
             <span>Show All 6 Guarantees</span>
