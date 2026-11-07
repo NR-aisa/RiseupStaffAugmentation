@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { presentationEase } from "@/lib/presentationMotion";
+import { presentationSound } from "@/lib/presentationSound";
 
 /**
  * Reusable reveal/highlight effects for the deck (G-07).
@@ -76,27 +77,44 @@ export const LabelDrop: React.FC<{
   delay?: number;
   className?: string;
   badgeClassName?: string;
-}> = ({ children, tone = "amber", delay = 0, className = "", badgeClassName }) => (
-  <span className={`relative inline-block align-bottom ${className}`}>
-    <motion.span
-      aria-hidden
-      className={`absolute ${badgeClassName || "inset-[0.07em_-0.13em]"} rounded-[0.2em] ${
-        tone === "white" ? "bg-white" : "bg-pres-accent"
-      }`}
-      initial={{ y: "-130%", opacity: 0 }}
-      animate={{ y: "0%", opacity: 1 }}
-      transition={{ delay, type: "spring", stiffness: 280, damping: 21 }}
-    />
-    <motion.span
-      className="relative z-10 pres-dark-safe-accent"
-      initial={{ color: "rgba(255,255,255,1)" }}
-      animate={{ color: "rgba(24,18,8,1)" }}
-      transition={{ delay: delay + 0.28, duration: 0.3, ease: presentationEase }}
-    >
-      {children}
-    </motion.span>
-  </span>
-);
+}> = ({ children, tone = "amber", delay = 0, className = "", badgeClassName }) => {
+  React.useEffect(() => {
+    let cancelled = false;
+    // Play satisfying magnetic pill drop & cushion snap sound exactly as label lands
+    const timer = setTimeout(() => {
+      if (!cancelled) {
+        presentationSound.play("pillDrop");
+      }
+    }, (delay + 0.16) * 1000);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [delay]);
+
+  return (
+    <span className={`relative inline-block align-bottom ${className}`}>
+      <motion.span
+        aria-hidden
+        className={`absolute ${badgeClassName || "inset-[0.07em_-0.13em]"} rounded-[0.2em] ${
+          tone === "white" ? "bg-white" : "bg-pres-accent"
+        }`}
+        initial={{ y: "-130%", opacity: 0 }}
+        animate={{ y: "0%", opacity: 1 }}
+        transition={{ delay, type: "spring", stiffness: 280, damping: 21 }}
+      />
+      <motion.span
+        className="relative z-10 pres-dark-safe-accent"
+        initial={{ color: "rgba(255,255,255,1)" }}
+        animate={{ color: "rgba(24,18,8,1)" }}
+        transition={{ delay: delay + 0.28, duration: 0.3, ease: presentationEase }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+};
 
 /**
  * MarkerHighlight — a marker streak sweeps behind the text (scaleX), for

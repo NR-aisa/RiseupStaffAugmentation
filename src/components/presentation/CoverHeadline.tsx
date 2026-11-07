@@ -2,6 +2,7 @@ import React from "react";
 import { motion, useAnimationControls } from "framer-motion";
 import { presentationEase } from "@/lib/presentationMotion";
 import { WaterFill, LabelDrop } from "@/components/presentation/reveal";
+import { presentationSound } from "@/lib/presentationSound";
 
 export interface CoverHeadlineConfig {
   line1: string;
@@ -66,6 +67,15 @@ const LiquidWord = ({ word, delay }: { word: string; delay: number }) => {
 
   React.useEffect(() => {
     let cancelled = false;
+    let soundTimer: NodeJS.Timeout | null = null;
+
+    // Trigger subtle water trickle and bubble sound at the start of liquid rise
+    soundTimer = setTimeout(() => {
+      if (!cancelled) {
+        presentationSound.play("waterFill");
+      }
+    }, (delay + 0.15) * 1000);
+
     (async () => {
       const rise: string[] = [];
       for (let f = 0; f <= 10; f++) {
@@ -73,7 +83,7 @@ const LiquidWord = ({ word, delay }: { word: string; delay: number }) => {
       }
       await controls.start({
         clipPath: rise,
-        transition: { delay: delay + 0.15, duration: 1.25, ease: "easeInOut" },
+        transition: { delay: delay + 0.15, duration: 1.6, ease: [0.25, 1, 0.5, 1] },
       });
       if (cancelled) return;
       const loop: string[] = [];
@@ -87,6 +97,7 @@ const LiquidWord = ({ word, delay }: { word: string; delay: number }) => {
     })();
     return () => {
       cancelled = true;
+      if (soundTimer) clearTimeout(soundTimer);
     };
   }, [controls, delay]);
 

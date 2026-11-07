@@ -17,7 +17,9 @@ export type PresentationSound =
   | "tagPop"
   | "pendulumDrop"
   | "cardSlideSnap"
-  | "cardWhooshOut";
+  | "cardWhooshOut"
+  | "waterFill"
+  | "pillDrop";
 
 const STORAGE_KEY = "riseup-presentation-sound";
 const listeners = new Set<(muted: boolean) => void>();
@@ -655,6 +657,114 @@ const playCardWhooshOutSound = () => {
   noiseSource.stop(now + 0.12);
 };
 
+/**
+ * Liquid water trickle & bubble resonance sound for rising water-fill letters
+ */
+const playWaterFillSound = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const duration = 1.6;
+
+  // 1. Organic gentle water bubbling via bandpass noise
+  const bufferLen = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  let last = 0;
+  for (let i = 0; i < bufferLen; i++) {
+    const white = Math.random() * 2 - 1;
+    last = 0.92 * last + white * 0.15;
+    data[i] = last;
+  }
+
+  const noiseSource = ctx.createBufferSource();
+  noiseSource.buffer = buffer;
+
+  const bandpass = ctx.createBiquadFilter();
+  bandpass.type = "bandpass";
+  bandpass.Q.setValueAtTime(3.8, now);
+  // Pitch rises gently as water fills up
+  bandpass.frequency.setValueAtTime(380, now);
+  bandpass.frequency.exponentialRampToValueAtTime(780, now + duration);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.0001, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.045, now + 0.18);
+  noiseGain.gain.setValueAtTime(0.045, now + duration - 0.25);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  noiseSource.connect(bandpass);
+  bandpass.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+  noiseSource.start(now);
+  noiseSource.stop(now + duration + 0.05);
+
+  // 2. Play gentle organic liquid droplets / micro-plinks during the rise
+  const plinkTimes = [0.12, 0.35, 0.62, 0.92, 1.25];
+  const plinkPitches = [420, 510, 600, 710, 830];
+
+  plinkTimes.forEach((t, i) => {
+    const plinkStart = now + t;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    const freq = plinkPitches[i];
+    osc.frequency.setValueAtTime(freq, plinkStart);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.2, plinkStart + 0.08);
+
+    g.gain.setValueAtTime(0.0001, plinkStart);
+    g.gain.exponentialRampToValueAtTime(0.028, plinkStart + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, plinkStart + 0.09);
+
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(plinkStart);
+    osc.stop(plinkStart + 0.1);
+  });
+};
+
+/**
+ * Satisfying tactile cushioned drop & magnetic snap sound for label drop on "Time." / "Minutes."
+ */
+const playPillDropSound = () => {
+  const ctx = getContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+
+  // 1. Soft low-frequency cushioned impact thud
+  const thudOsc = ctx.createOscillator();
+  const thudGain = ctx.createGain();
+  thudOsc.type = "sine";
+  thudOsc.frequency.setValueAtTime(190, now);
+  thudOsc.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+
+  thudGain.gain.setValueAtTime(0.0001, now);
+  thudGain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+  thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+  thudOsc.connect(thudGain);
+  thudGain.connect(ctx.destination);
+  thudOsc.start(now);
+  thudOsc.stop(now + 0.15);
+
+  // 2. Crisp micro-click satisfying snap
+  const snapOsc = ctx.createOscillator();
+  const snapGain = ctx.createGain();
+  snapOsc.type = "triangle";
+  snapOsc.frequency.setValueAtTime(1400, now);
+  snapOsc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+
+  snapGain.gain.setValueAtTime(0.0001, now);
+  snapGain.gain.exponentialRampToValueAtTime(0.05, now + 0.005);
+  snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+  snapOsc.connect(snapGain);
+  snapGain.connect(ctx.destination);
+  snapOsc.start(now);
+  snapOsc.stop(now + 0.06);
+};
+
 export const presentationSound = {
   isMuted: () => muted,
   subscribe(listener: (nextMuted: boolean) => void) {
@@ -722,6 +832,12 @@ export const presentationSound = {
     }
     if (kind === "cardWhooshOut") {
       playCardWhooshOutSound();
+    }
+    if (kind === "waterFill") {
+      playWaterFillSound();
+    }
+    if (kind === "pillDrop") {
+      playPillDropSound();
     }
   },
 };
