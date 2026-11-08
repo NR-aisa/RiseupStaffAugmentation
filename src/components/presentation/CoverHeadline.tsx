@@ -204,8 +204,7 @@ export const CoverHeadline: React.FC<{
                 tone={labelTone}
                 delay={Math.max(delay, 1.6)}
                 isActive={isActive}
-                className={word === "Minutes." ? "ml-[0.574em] mr-[0.22em]" : "mx-[0.22em]"}
-                badgeClassName={word === "Minutes." ? "inset-[0.07em_-0.265em]" : undefined}
+                className="mx-[0.22em]"
               >
                 {word}
               </LabelDrop>
