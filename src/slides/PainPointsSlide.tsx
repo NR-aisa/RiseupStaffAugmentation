@@ -471,7 +471,7 @@ const ProblemStorySlide: React.FC<{
               }}
               className={`absolute bottom-[40px] z-20 ${
                 mirrored ? "left-[100px]" : "right-[100px]"
-              } w-[620px] p-5 rounded-3xl bg-[#090a14]/98 border-2 backdrop-blur-3xl shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.25)] flex flex-col gap-3 font-['Poppins',sans-serif] ${
+              } w-[620px] p-5 rounded-3xl bg-[#000000] border-2 border-amber-400/50 shadow-[0_25px_60px_rgba(0,0,0,1),0_0_25px_rgba(255,173,1,0.2)] flex flex-col gap-3 font-['Poppins',sans-serif] ${
                 pulsePrompt ? "ring-4 ring-pres-accent shadow-[0_0_45px_rgba(255,173,1,0.85)]" : ""
               }`}
             >
