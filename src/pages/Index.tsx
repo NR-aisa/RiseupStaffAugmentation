@@ -17,6 +17,7 @@ import { preloadSlideImages } from "@/lib/preloadImages";
 import { nextCoverOnReturn } from "@/lib/coverRotation";
 import { getInitialSlide2Variant, nextSlide2Image, Slide2ImageVariant } from "@/lib/slide2Rotation";
 import { getInitialSlide3Variant, nextSlide3Image, Slide3ImageVariant } from "@/lib/slide3Rotation";
+import { getInitialSlide5Variant, nextSlide5Image, Slide5ImageVariant } from "@/lib/slide5Rotation";
 import { presentationSound } from "@/lib/presentationSound";
 
 preloadSlideImages();
@@ -54,6 +55,15 @@ const Index = () => {
     try { sessionStorage.setItem("riseup_last_slide3_img", slide3Variant); } catch { /* blocked */ }
     try { window.name = `riseup_slide3_img_${slide3Variant}`; } catch { /* blocked */ }
   }, [slide3Variant]);
+
+  // Alternate between the two available images for slide 5 on reload and return
+  const [slide5Variant, setSlide5Variant] = useState<Slide5ImageVariant>(() => getInitialSlide5Variant());
+
+  useEffect(() => {
+    try { localStorage.setItem("riseup_last_slide5_img", slide5Variant); } catch { /* blocked */ }
+    try { sessionStorage.setItem("riseup_last_slide5_img", slide5Variant); } catch { /* blocked */ }
+    try { window.name = `riseup_slide5_img_${slide5Variant}`; } catch { /* blocked */ }
+  }, [slide5Variant]);
 
 
   // Clean the legacy cover parameter on initial mount. The slide
@@ -119,13 +129,20 @@ const Index = () => {
     [slide3Variant]
   );
 
+  const BadHireSlideWrapper = useCallback(
+    (props: { onNavigate?: (index: number) => void }) => {
+      return <BadHireConsolidatedSlide {...props} imageVariant={slide5Variant} />;
+    },
+    [slide5Variant]
+  );
+
   const slides = useMemo(() => {
     return [
       CoverWrapper,
       OutageSlideWrapper,
       FragileCodeSlideWrapper,
       HiringSinkholeSlide,
-      BadHireConsolidatedSlide,
+      BadHireSlideWrapper,
       SolutionBridgeSlide,
       PricingTiersSlide,
       PremiumExpertSlideV2,
@@ -135,7 +152,7 @@ const Index = () => {
       PricingSavingsSlide,
       PricingCTASlide,
     ];
-  }, [CoverWrapper, OutageSlideWrapper, FragileCodeSlideWrapper]);
+  }, [CoverWrapper, OutageSlideWrapper, FragileCodeSlideWrapper, BadHireSlideWrapper]);
 
   const totalSlides = slides.length;
 
@@ -192,6 +209,8 @@ const Index = () => {
         if (newIndex === 1) setSlide2Variant((prev) => nextSlide2Image(prev));
         // Returning to slide 3 from any other slide shows the other image.
         if (newIndex === 2) setSlide3Variant((prev) => nextSlide3Image(prev));
+        // Returning to slide 5 from any other slide shows the other image.
+        if (newIndex === 4) setSlide5Variant((prev) => nextSlide5Image(prev));
         setDirection(newIndex > currentIndex ? 1 : -1);
         setCurrentIndex(newIndex);
       }

@@ -4,6 +4,8 @@ import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { fadeUp, fadeIn, presentationEase } from "@/lib/presentationMotion";
 import { slide5CostImage } from "@/assets/slide5CostImageData";
+import { slide5CostAltImage } from "@/assets/slide5CostAltImageData";
+import { Slide5ImageVariant, getInitialSlide5Variant } from "@/lib/slide5Rotation";
 import { Clock, RefreshCw, Moon, Banknote, SearchCheck, RotateCcw } from "lucide-react";
 import { presentationSound } from "@/lib/presentationSound";
 
@@ -116,14 +118,24 @@ const CounterNumber = ({ target }: { target: number }) => {
   return <span>{displayValue}</span>;
 };
 
-export const BadHireConsolidatedSlide: React.FC = () => {
+export const BadHireConsolidatedSlide: React.FC<{
+  imageVariant?: Slide5ImageVariant;
+}> = ({ imageVariant }) => {
+  let paramVariant: Slide5ImageVariant | null = null;
+  if (typeof window !== "undefined") {
+    const p = new URLSearchParams(window.location.search).get("v5img");
+    if (p === "1" || p === "2") paramVariant = p;
+  }
+  const currentVariant = paramVariant || imageVariant || getInitialSlide5Variant();
+  const activeImage = currentVariant === "2" ? slide5CostAltImage : slide5CostImage;
+
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
         {/* Background photo: starts 100% crystal clear, fades smoothly as writing emerges */}
         <motion.img
-          src={slide5CostImage}
-          alt="Late-night office desk with cash, calculator, and dual monitors"
+          src={activeImage}
+          alt="Late-night office workspace depicting bad hire cost context"
           width={1920}
           height={1088}
           loading="eager"
