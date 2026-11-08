@@ -402,7 +402,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         </div>
 
         {/* DYNAMIC CONTENT AREA */}
-        <div className="relative z-20 px-[120px] flex-grow flex items-center justify-center my-2">
+        <div className="relative z-20 px-[80px] flex-grow flex items-center justify-center my-1">
           <AnimatePresence mode="wait">
             {!isAllView && activeData ? (
               /* VIEW MODE A: SINGLE STEP SPOTLIGHT CARD */
@@ -412,7 +412,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-[1250px] bg-gradient-to-br from-white/[0.1] via-[#121420]/95 to-[#0a0c14]/98 rounded-3xl p-9 border shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl relative overflow-hidden"
+                className="w-full max-w-[1280px] bg-gradient-to-br from-white/[0.1] via-[#121420]/95 to-[#0a0c14]/98 rounded-3xl p-9 border shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl relative overflow-hidden"
                 style={{
                   borderColor: activeData.accentBorder,
                   boxShadow: `0 0 45px ${activeData.glowColor}, inset 0 1px 1px rgba(255,255,255,0.25)`
@@ -561,14 +561,14 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 </div>
               </motion.div>
             ) : (
-              /* VIEW MODE B: GRAND FINALE (Showcase all 4 together using clean black & yellow / amber theme ONLY) */
+              /* VIEW MODE B: GRAND FINALE (Showcase all 4 together - enlarged cards for maximum clarity and focus) */
               <motion.div
                 key="all"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="w-full grid grid-cols-4 gap-5"
+                className="w-full max-w-[1720px] grid grid-cols-4 gap-6"
               >
                 {steps.map((step, idx) => {
                   const Icon = step.icon;
@@ -576,33 +576,33 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     <div
                       key={idx}
                       onClick={() => goToStep(idx)}
-                      className="group rounded-2xl p-6 bg-[#0c0d15]/95 border-2 border-amber-400/35 hover:border-amber-400 backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-[0_12px_36px_rgba(0,0,0,0.85)] hover:shadow-[0_0_30px_rgba(245,158,11,0.22)]"
+                      className="group rounded-3xl p-7 bg-[#0a0b12]/98 border-2 border-amber-400/35 hover:border-amber-400 backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-[0_16px_45px_rgba(0,0,0,0.92)] hover:shadow-[0_0_35px_rgba(245,158,11,0.28)] hover:-translate-y-1 min-h-[350px]"
                     >
                       <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-[12px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="text-[13px] font-mono font-black tracking-wider px-3 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
                             {step.stepTag}
                           </span>
-                          <span className="text-[12.5px] font-mono font-bold text-white bg-white/[0.08] px-2.5 py-0.5 rounded border border-white/20">
+                          <span className="text-[13.5px] font-mono font-bold text-white bg-white/[0.08] px-3 py-1 rounded border border-white/20">
                             {step.time}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-3 my-2.5">
-                          <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-amber-400/15 text-amber-400 border border-amber-400/40 group-hover:border-amber-400 transition-colors">
-                            <Icon className="w-5 h-5 stroke-[2.2]" />
+                        <div className="flex items-center gap-3.5 my-3.5">
+                          <div className="w-13 h-13 rounded-2xl flex items-center justify-center shrink-0 bg-amber-400/15 text-amber-400 border border-amber-400/40 group-hover:border-amber-400 transition-colors p-2.5">
+                            <Icon className="w-6 h-6 stroke-[2.4]" />
                           </div>
-                          <h3 className="text-[22px] font-bold font-heading text-white">{step.title}</h3>
+                          <h3 className="text-[25px] font-bold font-heading text-white tracking-tight">{step.title}</h3>
                         </div>
 
-                        {/* Crisp readable description */}
-                        <p className="text-[14.5px] text-slate-200 mt-2.5 leading-relaxed font-normal">
+                        {/* Crisp readable description with larger presentation type */}
+                        <p className="text-[16px] text-slate-100 mt-3 leading-relaxed font-normal">
                           {step.desc}
                         </p>
                       </div>
 
-                      <div className="mt-5 pt-3 border-t border-white/[0.1]">
-                        <div className="p-2.5 rounded-lg text-[12.5px] font-extrabold text-center bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                      <div className="mt-6 pt-4 border-t border-white/[0.1]">
+                        <div className="p-3 rounded-xl text-[13.5px] font-extrabold text-center bg-amber-400/15 text-amber-300 border border-amber-400/30 tracking-tight">
                           {step.outcome}
                         </div>
                       </div>
