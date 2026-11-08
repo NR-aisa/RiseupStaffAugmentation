@@ -296,11 +296,17 @@ const ProblemStorySlide: React.FC<{
   slideIndex?: number;
   imageVariant?: Slide2ImageVariant | Slide3ImageVariant;
 }> = ({ problem, onNavigate, slideIndex, imageVariant }) => {
-  const mirrored = problem.align === "right";
+  const isSlide3 = problem.id === "architecture";
+  // The user rule: the text must be placed on the side of the monitors so it NEVER covers human faces.
+  // In Slide 3 Variant 1 (2 people, mirrored): monitor is on the left -> text on left (mirrored = false).
+  // In Slide 3 Variant 2 (3 people): monitors are on the left -> text on left (mirrored = false).
+  const mirrored = isSlide3 ? false : problem.align === "right";
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
   const currentSlide2Variant = (imageVariant as Slide2ImageVariant) || getInitialSlide2Variant();
   const currentSlide3Variant = (imageVariant as Slide3ImageVariant) || getInitialSlide3Variant();
+
+  const isSlide3Variant1 = problem.id === "architecture" && currentSlide3Variant === "1";
 
   const activeImage = problem.id === "outage"
     ? (currentSlide2Variant === "2" ? slide2OutageAltImage : slide2OutageImage)
@@ -395,7 +401,11 @@ const ProblemStorySlide: React.FC<{
               ? { delay: 1.5, duration: 2.4, ease: [0.22, 1, 0.36, 1] }
               : { duration: 0.3 }
           }
-          className={`absolute inset-0 ${problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")}`}
+          className={`absolute inset-0 ${
+            isSlide3
+              ? "problem-story-overlay"
+              : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+          }`}
         />
         <SlideHeader />
 
