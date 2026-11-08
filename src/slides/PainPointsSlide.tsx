@@ -236,7 +236,7 @@ const problems: Problem[] = [
     // "explain" and "AI" — see SelectWord in PainBeats.
     align: "right",
     bare: true,
-    imageFlip: false,
+    imageFlip: true,
     imageClassName: "",
     overlayClassName: "problem-story-overlay-slide3-clarity",
   },
