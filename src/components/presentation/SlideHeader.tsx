@@ -25,7 +25,7 @@ export const SlideHeader: React.FC = () => {
   };
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-20 pointer-events-none px-[60px] py-[36px] flex items-center justify-between">
+    <header className="absolute top-0 left-0 right-0 z-50 pointer-events-none px-[60px] py-[36px] flex items-center justify-between">
       <div className="flex flex-col items-start pointer-events-auto">
         <button
           type="button"
