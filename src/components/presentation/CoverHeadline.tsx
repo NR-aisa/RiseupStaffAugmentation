@@ -41,6 +41,10 @@ export interface CoverHeadlineConfig {
    * wave at the waterline). V1 sets ["Hiring"] (owner, Oct 20).
    */
   liquidWords?: string[];
+  /** Optional class name to pass directly to LabelDrop wrapper */
+  labelClassName?: string;
+  /** Optional class name to pass to LabelDrop background badge */
+  labelBadgeClassName?: string;
 }
 
 /**
@@ -156,6 +160,8 @@ export const CoverHeadline: React.FC<{
     accentWord,
     fillGradient = false,
     liquidWords,
+    labelClassName,
+    labelBadgeClassName,
   } = config;
 
   const renderLine = (line: string, baseDelay: number) => {
@@ -204,7 +210,8 @@ export const CoverHeadline: React.FC<{
                 tone={labelTone}
                 delay={Math.max(delay, 1.6)}
                 isActive={isActive}
-                className="mx-[0.22em]"
+                className={labelClassName || "mx-[0.22em]"}
+                badgeClassName={labelBadgeClassName}
               >
                 {word}
               </LabelDrop>

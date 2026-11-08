@@ -15,6 +15,7 @@ const COPY_B: CoverCopy = {
     fadeWord: "In",
     labelWord: "Minutes.",
     labelTone: "white",
+    labelClassName: "inline-flex justify-center items-baseline mx-[0.22em] w-[400px]",
   },
 };
 
