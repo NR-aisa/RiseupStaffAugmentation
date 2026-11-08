@@ -62,6 +62,14 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
   const [isGridMode, setIsGridMode] = useState<boolean>(false);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Play pendulum signboard entry sound on slide mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      presentationSound.play("pendulumDrop");
+    }, 150);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Spotlight card sound triggers:
   // When switching cards, play cardSlideSnap sound; when transitioning to grid finale, play counterSwell resolution chord!
   useEffect(() => {
@@ -144,24 +152,31 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
         {/* Ambient subtle backdrop */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[600px] rounded-full bg-pres-accent/[0.04] blur-[190px] pointer-events-none" />
 
-        {/* Clean, high-contrast slide title floating cleanly on dark theme (No wires, no signboard) */}
-        <div className="absolute top-[85px] left-0 right-0 z-20 flex flex-col items-center pointer-events-none">
-          <motion.h1
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: presentationEase }}
-            className="font-heading text-[54px] font-extrabold tracking-tight text-white leading-none text-center"
+        {/* PENDULUM SIGNBOARD: Suspended signboard with damped harmonic swing (ropes and bracket buttons removed) */}
+        <div className="absolute top-[50px] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
+          {/* Swinging Signboard Container: Damped oscillation */}
+          <motion.div
+            initial={{ y: -60, rotate: -12, opacity: 0 }}
+            animate={{
+              y: 0,
+              rotate: [0, 8, -5, 3, -1, 0],
+              opacity: 1,
+            }}
+            transition={{
+              y: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+              rotate: { duration: 2.8, ease: "easeOut", delay: 0.15 },
+              opacity: { duration: 0.35 },
+            }}
+            style={{ transformOrigin: "top center" }}
+            className="relative px-12 py-4 rounded-3xl bg-[#0d0e15]/95 border-2 border-amber-400/50 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_25px_rgba(255,173,1,0.15)] flex flex-col items-center"
           >
-            What's <span className="text-pres-accent">Included</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.45, ease: presentationEase }}
-            className="text-[19px] text-pres-text-muted font-normal mt-2.5 text-center"
-          >
-            Every plan comes with these guarantees — no extra charges.
-          </motion.p>
+            <h1 className="font-heading text-[52px] font-extrabold tracking-tight text-white leading-none text-center">
+              What's <span className="text-pres-accent">Included</span>
+            </h1>
+            <p className="text-[17px] text-pres-text-muted font-normal mt-1 text-center">
+              Every plan comes with these guarantees — no extra charges.
+            </p>
+          </motion.div>
         </div>
 
         {/* View All / Skip Pill (Positioned cleanly at bottom right with plenty of breathing room) */}
