@@ -50,8 +50,8 @@ export const WaterFill: React.FC<{
   duration = 1.1,
   className = "",
 }) => (
-  <span className={`relative inline-block align-bottom ${className}`}>
-    <span className="absolute left-[-0.13em] right-[-0.13em] top-[0.07em] bottom-[0.07em] overflow-hidden rounded-[0.2em]">
+  <span className={`relative inline-block align-baseline ${className}`} style={{ lineHeight: 1 }}>
+    <span className="absolute -inset-x-[0.18em] -top-[0.14em] -bottom-[0.14em] overflow-hidden rounded-[0.24em]">
       <motion.span
         aria-hidden
         className={`absolute bottom-0 left-0 right-0 ${fillClassName}`}
@@ -60,7 +60,7 @@ export const WaterFill: React.FC<{
         transition={{ delay, duration, ease: presentationEase }}
       />
     </span>
-    <span className="relative z-10">{children}</span>
+    <span className="relative z-10 inline-block px-[0.02em]">{children}</span>
   </span>
 );
 
@@ -98,10 +98,10 @@ export const LabelDrop: React.FC<{
   }, [delay, isActive]);
 
   return (
-    <span className={`relative inline-block align-bottom ${className}`}>
+    <span className={`relative inline-block align-baseline ${className}`} style={{ lineHeight: 1 }}>
       <motion.span
         aria-hidden
-        className={`absolute ${badgeClassName || "inset-[0.07em_-0.13em]"} rounded-[0.2em] ${
+        className={`absolute ${badgeClassName || "-inset-x-[0.18em] -top-[0.14em] -bottom-[0.14em]"} rounded-[0.24em] ${
           tone === "white" ? "bg-white" : "bg-pres-accent"
         }`}
         initial={{ y: "-130%", opacity: 0 }}
@@ -109,7 +109,7 @@ export const LabelDrop: React.FC<{
         transition={{ delay, type: "spring", stiffness: 280, damping: 21 }}
       />
       <motion.span
-        className="relative z-10 pres-dark-safe-accent"
+        className="relative z-10 inline-block px-[0.02em] pres-dark-safe-accent"
         initial={{ color: "rgba(255,255,255,1)" }}
         animate={{ color: "rgba(24,18,8,1)" }}
         transition={{ delay: delay + 0.28, duration: 0.3, ease: presentationEase }}
