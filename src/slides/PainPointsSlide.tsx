@@ -381,7 +381,11 @@ const ProblemStorySlide: React.FC<{
           height={1088}
           loading="eager"
           className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
-          style={problem.imageFlip ? { transform: "scaleX(-1)" } : undefined}
+          style={
+            (problem.imageFlip && (problem.id !== "architecture" || currentSlide3Variant === "1"))
+              ? { transform: "scaleX(-1)" }
+              : undefined
+          }
         />
         <motion.div
           initial={problem.stagedOverlay ? { opacity: 0.05 } : { opacity: 1 }}
