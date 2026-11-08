@@ -39,14 +39,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       num: "01",
       stepTag: "STEP 01",
       badge: "ALIGNMENT PHASE",
+      emoji: "📞",
       icon: MessageSquare,
       title: "Discovery Call",
       desc: "Share your requirements, tech stack, and team culture. We'll recommend the right tier.",
       time: "Day 1",
       milestone: "Hours 0–24",
-      accent: "#f59e0b", // Amber
-      accentBorder: "rgba(245, 158, 11, 0.6)",
-      glowColor: "rgba(245, 158, 11, 0.35)",
+      accent: "#f59e0b", // Brand Amber
+      accentBorder: "rgba(245, 158, 11, 0.45)",
+      glowColor: "rgba(245, 158, 11, 0.18)",
       pillTag: "Scope Lock",
       outcome: "Custom Tier Proposal Delivered in 24 Hours",
       bullets: [
@@ -60,14 +61,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       num: "02",
       stepTag: "STEP 02",
       badge: "VETTING & MATCHING",
+      emoji: "🎯",
       icon: UserCheck,
       title: "7-Stage Vetting",
       desc: "We present candidates who passed our 7-stage assessment. You interview & select.",
       time: "7 to 21 days",
       milestone: "Days 2–7",
       accent: "#10b981", // Emerald
-      accentBorder: "rgba(16, 185, 129, 0.6)",
-      glowColor: "rgba(16, 185, 129, 0.35)",
+      accentBorder: "rgba(16, 185, 129, 0.45)",
+      glowColor: "rgba(16, 185, 129, 0.18)",
       pillTag: "Top 5% Talent",
       outcome: "2-3 Pre-Vetted Elite Engineers to Interview",
       bullets: [
@@ -81,14 +83,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       num: "03",
       stepTag: "STEP 03",
       badge: "DEPLOYMENT & INTEGRATION",
+      emoji: "🚀",
       icon: Rocket,
       title: "Onboarding",
       desc: "Your new team member joins your tools, attends standups, and starts contributing.",
       time: "Day 6–14",
       milestone: "Week 2 Launch",
-      accent: "#0ea5e9", // Sky Blue
-      accentBorder: "rgba(14, 165, 233, 0.6)",
-      glowColor: "rgba(14, 165, 233, 0.35)",
+      accent: "#38bdf8", // Sky Blue
+      accentBorder: "rgba(56, 189, 248, 0.45)",
+      glowColor: "rgba(56, 189, 248, 0.18)",
       pillTag: "Sprint Zero",
       outcome: "First Production PR Merged in Week 1",
       bullets: [
@@ -102,14 +105,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       num: "04",
       stepTag: "STEP 04",
       badge: "GUARANTEED SCALE",
+      emoji: "🤝",
       icon: HeartHandshake,
       title: "Ongoing Support",
       desc: "Continuous performance monitoring, monthly check-ins, and scaling as needed.",
       time: "Ongoing",
       milestone: "Day 15 & Beyond",
-      accent: "#a855f7", // Purple
-      accentBorder: "rgba(168, 85, 247, 0.6)",
-      glowColor: "rgba(168, 85, 247, 0.35)",
+      accent: "#c084fc", // Purple
+      accentBorder: "rgba(192, 132, 252, 0.45)",
+      glowColor: "rgba(192, 132, 252, 0.18)",
       pillTag: "Zero Lock-In",
       outcome: "100% Performance Guarantee & Free Replacement",
       bullets: [
@@ -243,15 +247,15 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
           </p>
         </motion.div>
 
-        {/* PROGRESSIVE LASER TIMELINE TRACK (Shifted downward for comfortable clearance) */}
-        <div className="relative z-20 px-[160px] pt-[75px]">
+        {/* PROGRESSIVE LASER TIMELINE TRACK (Shifted comfortably downward to clear headline) */}
+        <div className="relative z-30 px-[160px] pt-[95px] pb-[10px]">
           <div className="relative w-full">
             {/* Base Wire Track */}
-            <div className="h-[6px] w-full bg-white/[0.12] rounded-full" />
+            <div className="h-[4px] w-full bg-white/[0.12] rounded-full" />
 
             {/* Glowing Active Laser Track filling up as steps advance */}
             <motion.div 
-              className="absolute top-0 left-0 h-[6px] rounded-full bg-gradient-to-r from-amber-500 via-emerald-400 to-sky-400 shadow-[0_0_20px_#f59e0b]"
+              className="absolute top-0 left-0 h-[4px] rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.5)]"
               initial={false}
               animate={{ width: `${progressPercent}%` }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -270,37 +274,67 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     onClick={() => goToStep(idx)}
                     className="relative flex flex-col items-center cursor-pointer group"
                   >
-                    {/* Node Circle - Position static on hover, only glowing shadow */}
+                    {/* Floating Bouncing Emoji Drop Indicator above the active node */}
+                    <AnimatePresence>
+                      {isCurrent && (
+                        <motion.div
+                          key={`emoji-${idx}`}
+                          initial={{ y: -45, scale: 0, opacity: 0 }}
+                          animate={{ 
+                            y: [ -45, 0, -12, 0, -4, 0 ],
+                            scale: 1, 
+                            opacity: 1 
+                          }}
+                          exit={{ y: -20, scale: 0, opacity: 0 }}
+                          transition={{ 
+                            duration: 0.75,
+                            ease: [0.25, 1, 0.5, 1],
+                            times: [0, 0.45, 0.65, 0.8, 0.9, 1]
+                          }}
+                          className="absolute -top-[52px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none"
+                        >
+                          <span className="text-[20px] select-none leading-none drop-shadow">
+                            {step.emoji}
+                          </span>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    {/* Node Circle - Balanced executive styling, no overpowering neon halos */}
                     <motion.div 
                       className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
                         isCurrent 
-                          ? "ring-4 ring-white/40" 
+                          ? "ring-4 ring-amber-400/40 bg-[#161824] text-amber-400" 
                           : isPassed 
-                            ? "opacity-100" 
-                            : "opacity-60 hover:opacity-100"
+                            ? "bg-[#141724] text-white/90 opacity-100" 
+                            : "bg-[#0f111a] text-white/40 opacity-70 hover:opacity-100"
                       }`}
                       style={{
-                        backgroundColor: isCurrent ? step.accent : (isPassed ? "#141724" : "#0f111a"),
-                        border: `2.5px solid ${isPassed ? step.accent : "rgba(255,255,255,0.3)"}`,
-                        color: isCurrent ? "#000" : (isPassed ? step.accent : "#a0aec0"),
+                        border: isCurrent 
+                          ? "2.5px solid #f59e0b" 
+                          : isPassed 
+                            ? "2px solid rgba(245, 158, 11, 0.5)" 
+                            : "2px solid rgba(255,255,255,0.18)",
                         boxShadow: isCurrent 
-                          ? `0 0 32px ${step.glowColor}, 0 0 16px ${step.accent}` 
-                          : "none"
+                          ? "0 0 22px rgba(245, 158, 11, 0.35), 0 8px 16px rgba(0,0,0,0.6)" 
+                          : isPassed
+                            ? "0 4px 12px rgba(0,0,0,0.5)"
+                            : "none"
                       }}
                       whileHover={{
-                        boxShadow: `0 0 28px ${step.glowColor}, 0 0 14px ${step.accent}`
+                        borderColor: "#f59e0b",
+                        boxShadow: "0 0 16px rgba(245, 158, 11, 0.25)"
                       }}
                     >
-                      <Icon className="w-6 h-6" />
+                      <Icon className="w-6 h-6 stroke-[2.2]" />
                     </motion.div>
 
                     {/* Step Label below node with HIGH CONTRAST */}
                     <div className="mt-2.5 text-center">
                       <span 
                         className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${
-                          isCurrent ? "font-black" : "text-slate-300"
+                          isCurrent ? "font-black text-amber-400" : "text-slate-400"
                         }`}
-                        style={{ color: isCurrent ? step.accent : undefined }}
                       >
                         {step.stepTag}
                       </span>
@@ -312,25 +346,52 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 );
               })}
 
-              {/* Complete Flow (All 4) Button Node - Professional Layers Icon, No Sparkles */}
+              {/* Complete Flow (All 4) Button Node - Professional Layers Icon */}
               <div
                 onClick={() => goToStep(4)}
                 className="relative flex flex-col items-center cursor-pointer group"
               >
+                {/* Floating Bouncing Emoji Drop Indicator for All 4 */}
+                <AnimatePresence>
+                  {isAllView && (
+                    <motion.div
+                      key="emoji-all"
+                      initial={{ y: -45, scale: 0, opacity: 0 }}
+                      animate={{ 
+                        y: [ -45, 0, -12, 0, -4, 0 ],
+                        scale: 1, 
+                        opacity: 1 
+                      }}
+                      exit={{ y: -20, scale: 0, opacity: 0 }}
+                      transition={{ 
+                        duration: 0.75,
+                        ease: [0.25, 1, 0.5, 1],
+                        times: [0, 0.45, 0.65, 0.8, 0.9, 1]
+                      }}
+                      className="absolute -top-[52px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none"
+                    >
+                      <span className="text-[20px] select-none leading-none drop-shadow">
+                        ✨
+                      </span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
                 <motion.div 
                   className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
                     isAllView 
-                      ? "ring-4 ring-amber-400/50 bg-amber-400 text-black shadow-[0_0_25px_#f59e0b]" 
-                      : "bg-[#141724] border-2 border-white/30 text-white hover:border-amber-400"
+                      ? "ring-4 ring-amber-400/40 bg-amber-400 text-black shadow-[0_0_20px_rgba(245,158,11,0.4)]" 
+                      : "bg-[#141724] border-2 border-white/20 text-white/70 hover:text-white hover:border-amber-400"
                   }`}
                   whileHover={{
-                    boxShadow: "0 0 28px rgba(245, 158, 11, 0.4), 0 0 14px #f59e0b"
+                    borderColor: "#f59e0b",
+                    boxShadow: "0 0 18px rgba(245, 158, 11, 0.3)"
                   }}
                 >
-                  <Layers className="w-6 h-6" />
+                  <Layers className="w-6 h-6 stroke-[2.2]" />
                 </motion.div>
                 <div className="mt-2.5 text-center">
-                  <span className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${isAllView ? "text-amber-400" : "text-slate-300"}`}>
+                  <span className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${isAllView ? "text-amber-400" : "text-slate-400"}`}>
                     ALL 4
                   </span>
                   <span className="text-[14px] font-bold text-white block mt-0.5">
@@ -388,9 +449,28 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                         </span>
                       </div>
 
-                      <h2 className="text-[44px] font-bold font-heading text-white tracking-tight leading-tight">
-                        {activeData.title}
-                      </h2>
+                      <div className="flex items-center gap-3.5">
+                        <motion.div
+                          key={`hero-emoji-${currentStep}`}
+                          initial={{ y: -35, opacity: 0, scale: 0.3 }}
+                          animate={{ 
+                            y: [ -35, 0, -8, 0 ],
+                            opacity: 1, 
+                            scale: 1 
+                          }}
+                          transition={{ 
+                            duration: 0.6,
+                            ease: [0.25, 1, 0.5, 1],
+                            times: [0, 0.5, 0.75, 1]
+                          }}
+                          className="w-12 h-12 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-[26px] shadow-lg shrink-0"
+                        >
+                          {activeData.emoji}
+                        </motion.div>
+                        <h2 className="text-[44px] font-bold font-heading text-white tracking-tight leading-tight">
+                          {activeData.title}
+                        </h2>
+                      </div>
 
                       {/* Crisp high-contrast description text */}
                       <p className="mt-3 text-[20px] text-slate-100 leading-relaxed font-normal">
@@ -522,7 +602,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                             className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
                             style={{ backgroundColor: `${step.accent}25`, color: step.accent, border: `1.5px solid ${step.accent}60` }}
                           >
-                            <Icon className="w-5 h-5" />
+                            <span className="text-[18px]">{step.emoji}</span>
                           </div>
                           <h3 className="text-[22px] font-bold font-heading text-white">{step.title}</h3>
                         </div>
