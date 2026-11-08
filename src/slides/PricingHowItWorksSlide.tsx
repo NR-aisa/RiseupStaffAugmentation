@@ -351,11 +351,11 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 onClick={() => goToStep(4)}
                 className="relative flex flex-col items-center cursor-pointer group"
               >
-                {/* Floating Bouncing Emoji Drop Indicator for All 4 */}
+                {/* Floating Bouncing Layers Drop Indicator for All 4 (Clean Layers icon badge, NO Sparkles/AI icons) */}
                 <AnimatePresence>
                   {isAllView && (
                     <motion.div
-                      key="emoji-all"
+                      key="badge-all"
                       initial={{ y: -45, scale: 0, opacity: 0 }}
                       animate={{ 
                         y: [ -45, 0, -12, 0, -4, 0 ],
@@ -368,11 +368,9 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                         ease: [0.25, 1, 0.5, 1],
                         times: [0, 0.45, 0.65, 0.8, 0.9, 1]
                       }}
-                      className="absolute -top-[52px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none"
+                      className="absolute -top-[52px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none text-amber-400"
                     >
-                      <span className="text-[20px] select-none leading-none drop-shadow">
-                        ✨
-                      </span>
+                      <Layers className="w-5 h-5 stroke-[2.4]" />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -563,7 +561,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 </div>
               </motion.div>
             ) : (
-              /* VIEW MODE B: GRAND FINALE (All 4 cards simultaneously displayed with High-Contrast Typography) */
+              /* VIEW MODE B: GRAND FINALE (Showcase all 4 together using clean black & yellow / amber theme ONLY) */
               <motion.div
                 key="all"
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -578,18 +576,11 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     <div
                       key={idx}
                       onClick={() => goToStep(idx)}
-                      className="group rounded-2xl p-6 bg-gradient-to-b from-white/[0.1] via-[#121422]/98 to-[#0b0c16]/98 border backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-shadow duration-300 shadow-xl hover:shadow-[0_0_35px_rgba(255,255,255,0.15)]"
-                      style={{
-                        borderColor: step.accentBorder,
-                        boxShadow: `0 8px 30px rgba(0,0,0,0.7)`
-                      }}
+                      className="group rounded-2xl p-6 bg-[#0c0d15]/95 border-2 border-amber-400/35 hover:border-amber-400 backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-[0_12px_36px_rgba(0,0,0,0.85)] hover:shadow-[0_0_30px_rgba(245,158,11,0.22)]"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <span 
-                            className="text-[12px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded"
-                            style={{ backgroundColor: `${step.accent}25`, color: step.accent }}
-                          >
+                          <span className="text-[12px] font-mono font-black tracking-wider px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
                             {step.stepTag}
                           </span>
                           <span className="text-[12.5px] font-mono font-bold text-white bg-white/[0.08] px-2.5 py-0.5 rounded border border-white/20">
@@ -598,11 +589,8 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                         </div>
 
                         <div className="flex items-center gap-3 my-2.5">
-                          <div 
-                            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: `${step.accent}25`, color: step.accent, border: `1.5px solid ${step.accent}60` }}
-                          >
-                            <span className="text-[18px]">{step.emoji}</span>
+                          <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-amber-400/15 text-amber-400 border border-amber-400/40 group-hover:border-amber-400 transition-colors">
+                            <Icon className="w-5 h-5 stroke-[2.2]" />
                           </div>
                           <h3 className="text-[22px] font-bold font-heading text-white">{step.title}</h3>
                         </div>
@@ -614,10 +602,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                       </div>
 
                       <div className="mt-5 pt-3 border-t border-white/[0.1]">
-                        <div 
-                          className="p-2.5 rounded-lg text-[12.5px] font-extrabold text-center"
-                          style={{ backgroundColor: `${step.accent}20`, color: step.accent }}
-                        >
+                        <div className="p-2.5 rounded-lg text-[12.5px] font-extrabold text-center bg-amber-400/15 text-amber-300 border border-amber-400/30">
                           {step.outcome}
                         </div>
                       </div>
