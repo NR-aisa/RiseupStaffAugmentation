@@ -46,9 +46,9 @@ const BREAKDOWN_BUBBLES = [
     iconBg: "bg-white/10",
     iconColor: "text-white",
     dotColor: "#FFFFFF",
-    iconDelay: 4.8,
-    unfoldDelay: 5.4, // 600ms gap after icon appears
-    textDelay: 5.65,
+    iconDelay: 8.2, // 3rd (last to appear, on row 1 left)
+    unfoldDelay: 8.8,
+    textDelay: 9.05,
   },
   {
     icon: SearchCheck,
@@ -59,8 +59,8 @@ const BREAKDOWN_BUBBLES = [
     iconBg: "bg-[#FFAD01]/15",
     iconColor: "text-[#FFAD01]",
     dotColor: "#FFAD01",
-    iconDelay: 6.5,
-    unfoldDelay: 7.1, // 600ms gap after icon appears
+    iconDelay: 6.5, // 2nd (middle, on row 1 right)
+    unfoldDelay: 7.1,
     textDelay: 7.35,
   },
   {
@@ -72,9 +72,9 @@ const BREAKDOWN_BUBBLES = [
     iconBg: "bg-slate-400/15",
     iconColor: "text-slate-300",
     dotColor: "#CBD5E1",
-    iconDelay: 8.2,
-    unfoldDelay: 8.8, // 600ms gap after icon appears
-    textDelay: 9.05,
+    iconDelay: 4.8, // 1st (starts first from the bottom row 2!)
+    unfoldDelay: 5.4,
+    textDelay: 5.65,
   },
 ];
 
