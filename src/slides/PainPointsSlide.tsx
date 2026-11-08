@@ -453,10 +453,7 @@ const ProblemStorySlide: React.FC<{
           )}
         </div>
 
-        {/* Dynamic Recruitment Drag HUD & Friction Badges for Slide 4 (Hiring Sinkhole) */}
-        {problem.id === "hiring" && <HiringSinkholeAnimation />}
-
-        {/* Interactive Diagnostic Self-Persuasion Question Bar (mirrors to right when content is left, or left when content is right) */}
+        {/* Diagnostic Self-Persuasion Question Bar (mirrors to right when content is left, or left when content is right) */}
         <AnimatePresence>
           {isQuestionVisible && (
             <motion.div
