@@ -67,7 +67,7 @@ type Problem = {
 const problems: Problem[] = [
   {
     id: "outage",
-    questionText: "Have you ever faced midnight production outages while customers were waiting?",
+    questionText: "Production outage keeping you up at night?",
     subText: "$18,500/mo bleed in churn & founder sleepless nights.",
     eyebrow: "Problem 01 · Production Risk",
     // Split-hook title design (Batches 39–42, owner direction Oct 20):
@@ -190,7 +190,7 @@ const problems: Problem[] = [
   },
   {
     id: "architecture",
-    questionText: "Is your team struggling to explain, audit, or scale fragile AI-generated code?",
+    questionText: "Struggling to explain fragile AI-generated code?",
     subText: "Velocity drops 3x. Architectural debt chokes your roadmap.",
     eyebrow: "Problem 02 · Technical Debt",
     beats: [
@@ -242,7 +242,7 @@ const problems: Problem[] = [
   },
   {
     id: "hiring",
-    questionText: "Have you burned 3+ months trying to hire local engineers who couldn't deliver?",
+    questionText: "Burned 3+ months hiring engineers who couldn't deliver?",
     subText: "Sunk salary, wasted recruiting fees, zero delivery guarantee.",
     eyebrow: "Problem 03 · Hiring Drag",
     beats: [
@@ -334,7 +334,18 @@ const ProblemStorySlide: React.FC<{
   // Navigation Gate for Problem Slides (Slide 2, 3, 4):
   // 1st Next press: reveals the Diagnostic Question card with a satisfying sound effect.
   // 2nd Next press: if unanswered, pulses the card and prevents advancing until answered.
+  const isNoQuestionMode = typeof window !== "undefined" && (() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      return sp.has("noQuestion") || sp.has("noQuestions") || sp.has("skipQuestions") || sp.get("questions") === "false";
+    } catch { return false; }
+  })();
+
   useEffect(() => {
+    if (isNoQuestionMode) {
+      window.__slideNavigationGate = undefined;
+      return;
+    }
     window.__slideNavigationGate = {
       trigger: () => {
         // Step 1: If question card is not revealed yet, reveal it now with sound!
@@ -375,6 +386,22 @@ const ProblemStorySlide: React.FC<{
       }, 300);
     }
   };
+
+  useEffect(() => {
+    if (!isQuestionVisible || isNoQuestionMode) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === "y" || e.key === "Y") {
+        e.preventDefault();
+        handleAnswer(true);
+      } else if (e.key === "n" || e.key === "N") {
+        e.preventDefault();
+        handleAnswer(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isQuestionVisible, isNoQuestionMode]);
 
   return (
     <ScaledSlide>
@@ -467,83 +494,59 @@ const ProblemStorySlide: React.FC<{
           )}
         </div>
 
-        {/* Diagnostic Self-Persuasion Question Bar (mirrors to right when content is left, or left when content is right) */}
+        {/* Redesigned Large, Prominent Diagnostic Question Card — Clean, Big, High-Contrast */}
         <AnimatePresence>
-          {isQuestionVisible && (
+          {isQuestionVisible && !isNoQuestionMode && (
             <motion.div
-              initial={{ opacity: 0, y: 35, scale: 0.92 }}
+              initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{
                 opacity: 1,
                 y: 0,
-                scale: pulsePrompt ? [1, 1.05, 0.98, 1.03, 1] : 1,
-                borderColor: pulsePrompt ? "#ffffff" : "rgba(255, 173, 1, 0.45)",
+                scale: pulsePrompt ? [1, 1.04, 0.98, 1.02, 1] : 1,
+                borderColor: pulsePrompt ? "#ffffff" : "rgba(255, 173, 1, 0.6)",
               }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{
-                duration: pulsePrompt ? 0.6 : 0.5,
+                duration: pulsePrompt ? 0.5 : 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`absolute bottom-[40px] z-20 ${
-                mirrored ? "left-[100px]" : "right-[100px]"
-              } w-[620px] p-5 rounded-3xl bg-[#000000] border-2 border-amber-400/50 shadow-[0_25px_60px_rgba(0,0,0,1),0_0_25px_rgba(255,173,1,0.2)] flex flex-col gap-3 font-['Poppins',sans-serif] ${
-                pulsePrompt ? "ring-4 ring-pres-accent shadow-[0_0_45px_rgba(255,173,1,0.85)]" : ""
+              className={`absolute ${
+                mirrored ? "left-[90px]" : "right-[90px]"
+              } top-1/2 -translate-y-1/2 z-30 w-[580px] p-9 rounded-[28px] bg-[#0c0d12]/95 border-2 border-amber-400/60 backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.22)] flex flex-col gap-6 font-['Poppins',sans-serif] ${
+                pulsePrompt ? "ring-4 ring-pres-accent shadow-[0_0_50px_rgba(255,173,1,0.9)]" : ""
               }`}
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-pres-accent animate-ping" />
-                  <span className="text-[12.5px] font-mono font-black uppercase tracking-wider text-pres-accent">
-                    DISCOVERY DIAGNOSTIC CHECK
-                  </span>
-                </div>
-                <span className="text-[12.5px] font-mono font-semibold text-white/60">
-                  {problem.id === "outage" ? "Step 1 of 3" : problem.id === "architecture" ? "Step 2 of 3" : "Step 3 of 3"}
-                </span>
-              </div>
+              <h3 className="text-[34px] font-bold text-white leading-[1.22] font-['Ubuntu',sans-serif] tracking-tight">
+                {problem.questionText}
+              </h3>
 
-              <p className="text-[17.5px] font-semibold text-white leading-snug">
-                "{problem.questionText}"
-              </p>
-
-              <div className="flex items-center gap-3 pt-1">
+              <div className="flex items-center gap-5 pt-2">
                 <button
                   type="button"
                   onClick={() => handleAnswer(true)}
-                  className={`flex-1 py-3 px-5 rounded-2xl text-[15px] font-extrabold flex items-center justify-center gap-2 transition-all shadow-md ${
+                  className={`flex-1 py-4 px-6 rounded-2xl text-[24px] font-extrabold flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer ${
                     currentAnswer === true
-                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_25px_rgba(255,173,1,0.7)] border-2 border-white scale-[1.02]"
-                      : "bg-pres-accent/20 hover:bg-pres-accent/30 text-white border border-pres-accent/50 hover:border-pres-accent"
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_30px_rgba(255,173,1,0.8)] border-2 border-white scale-[1.03]"
+                      : "bg-pres-accent/20 hover:bg-pres-accent text-pres-accent hover:text-black border-2 border-pres-accent/60 hover:border-pres-accent hover:scale-[1.02]"
                   }`}
                 >
-                  <Check className="w-4 h-4 stroke-[3] text-pres-accent" />
-                  <span className={currentAnswer === true ? "text-pres-bg" : "text-white"}>
-                    YES — WE STRUGGLE WITH THIS
-                  </span>
+                  <span>YES</span>
+                  <span className="text-[14px] opacity-60 font-mono font-normal ml-1">[Y]</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleAnswer(false)}
-                  className={`py-3 px-5 rounded-2xl text-[14.5px] font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`flex-1 py-4 px-6 rounded-2xl text-[24px] font-bold flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer ${
                     currentAnswer === false
-                      ? "bg-white/30 text-white border border-white/40"
-                      : "bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border border-white/10"
+                      ? "bg-white/30 text-white border-2 border-white/60 scale-[1.02]"
+                      : "bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border-2 border-white/20 hover:border-white/40 hover:scale-[1.02]"
                   }`}
                 >
-                  <X className="w-4 h-4" />
-                  <span>NOT OUR ISSUE</span>
+                  <span>NO</span>
+                  <span className="text-[14px] opacity-50 font-mono font-normal ml-1">[N]</span>
                 </button>
               </div>
-
-              {currentAnswer === true && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  className="text-[13px] font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1.5 rounded-xl flex items-center gap-2"
-                >
-                  <span>✓ Verified client bottleneck · Tailoring executive tier...</span>
-                </motion.div>
-              )}
             </motion.div>
           )}
         </AnimatePresence>

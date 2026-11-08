@@ -82,12 +82,7 @@
 }
 
 .noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  display: none !important;
 }
 
 .slide-dark-bg {
@@ -102,11 +97,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.07;
-  background-image:
-    radial-gradient(ellipse 600px 600px at 55% 50%, hsl(41 100% 50% / 0.5), transparent),
-    radial-gradient(circle 1.2px at center, hsl(41 80% 50% / 0.4) 1px, transparent 1px);
-  background-size: 100% 100%, 8px 8px;
+  opacity: 0.04;
+  background-image: radial-gradient(ellipse 800px 800px at 50% 50%, hsl(41 100% 50% / 0.15), transparent);
   pointer-events: none;
 }
 
