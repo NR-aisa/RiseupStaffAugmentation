@@ -260,7 +260,7 @@ export const CoverHeadline: React.FC<{
       className={`font-cover font-bold tracking-tight leading-[1.04] whitespace-nowrap ${className}`}
     >
       {renderLine(line1, 0.15)}
-      <div className="mt-[0.18em]">
+      <div className="mt-[0.28em]">
         {renderLine(line2, 0.9)}
       </div>
     </h1>
