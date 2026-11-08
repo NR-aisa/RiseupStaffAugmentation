@@ -231,24 +231,24 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         {/* Header Section - Clean Professional Badge, No Sparkles */}
         <motion.div 
           {...fadeUp(0)} 
-          className="relative z-20 pt-[85px] flex flex-col items-center text-center"
+          className="relative z-20 pt-[55px] flex flex-col items-center text-center"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[12px] font-bold tracking-[0.2em] uppercase mb-2 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[12px] font-bold tracking-[0.2em] uppercase mb-1.5 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
             <span>DELIVERY PROCESS & TIMELINE</span>
           </div>
           
-          <h1 className="text-[58px] font-extrabold font-heading tracking-tight text-white leading-none">
+          <h1 className="text-[54px] font-extrabold font-heading tracking-tight text-white leading-none">
             How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500">Works</span>
           </h1>
 
           {/* High-Contrast Subline with crisp white & amber text */}
-          <p className="mt-2.5 text-[21px] text-slate-100 font-semibold tracking-wide">
+          <p className="mt-2 text-[20px] text-slate-100 font-semibold tracking-wide">
             From first call to productive developer — <span className="text-amber-400 font-bold underline decoration-amber-400/60 underline-offset-4">in under 2 weeks</span>.
           </p>
         </motion.div>
 
-        {/* PROGRESSIVE LASER TIMELINE TRACK (Shifted comfortably downward to clear headline) */}
-        <div className="relative z-30 px-[160px] pt-[95px] pb-[10px]">
+        {/* PROGRESSIVE LASER TIMELINE TRACK (Ample clearance from subtitle and well above card) */}
+        <div className="relative z-30 px-[160px] pt-[115px] pb-[16px]">
           <div className="relative w-full">
             {/* Base Wire Track */}
             <div className="h-[4px] w-full bg-white/[0.12] rounded-full" />
