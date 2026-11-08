@@ -456,7 +456,7 @@ const ProblemStorySlide: React.FC<{
         {/* Dynamic Recruitment Drag HUD & Friction Badges for Slide 4 (Hiring Sinkhole) */}
         {problem.id === "hiring" && <HiringSinkholeAnimation />}
 
-        {/* Interactive Diagnostic Self-Persuasion Question Bar (Enlarged Card Size + Click Next Reveal) */}
+        {/* Interactive Diagnostic Self-Persuasion Question Bar (mirrors to right when content is left, or left when content is right) */}
         <AnimatePresence>
           {isQuestionVisible && (
             <motion.div
@@ -472,31 +472,33 @@ const ProblemStorySlide: React.FC<{
                 duration: pulsePrompt ? 0.6 : 0.5,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`absolute bottom-[40px] z-20 left-[100px] w-[660px] p-6 rounded-3xl bg-[#090a14]/98 border-2 backdrop-blur-3xl shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.25)] flex flex-col gap-3.5 font-['Poppins',sans-serif] ${
+              className={`absolute bottom-[40px] z-20 ${
+                mirrored ? "left-[100px]" : "right-[100px]"
+              } w-[620px] p-5 rounded-3xl bg-[#090a14]/98 border-2 backdrop-blur-3xl shadow-[0_24px_60px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.25)] flex flex-col gap-3 font-['Poppins',sans-serif] ${
                 pulsePrompt ? "ring-4 ring-pres-accent shadow-[0_0_45px_rgba(255,173,1,0.85)]" : ""
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-pres-accent animate-ping" />
-                  <span className="text-[13px] font-mono font-black uppercase tracking-wider text-pres-accent">
+                  <span className="text-[12.5px] font-mono font-black uppercase tracking-wider text-pres-accent">
                     DISCOVERY DIAGNOSTIC CHECK
                   </span>
                 </div>
-                <span className="text-[13px] font-mono font-semibold text-white/60">
+                <span className="text-[12.5px] font-mono font-semibold text-white/60">
                   {problem.id === "outage" ? "Step 1 of 3" : problem.id === "architecture" ? "Step 2 of 3" : "Step 3 of 3"}
                 </span>
               </div>
 
-              <p className="text-[19px] font-semibold text-white leading-snug">
+              <p className="text-[17.5px] font-semibold text-white leading-snug">
                 "{problem.questionText}"
               </p>
 
-              <div className="flex items-center gap-3.5 pt-1">
+              <div className="flex items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => handleAnswer(true)}
-                  className={`flex-1 py-3.5 px-6 rounded-2xl text-[16px] font-extrabold flex items-center justify-center gap-2.5 transition-all shadow-md ${
+                  className={`flex-1 py-3 px-5 rounded-2xl text-[15px] font-extrabold flex items-center justify-center gap-2 transition-all shadow-md ${
                     currentAnswer === true
                       ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_25px_rgba(255,173,1,0.7)] border-2 border-white scale-[1.02]"
                       : "bg-pres-accent/20 hover:bg-pres-accent/30 text-white border border-pres-accent/50 hover:border-pres-accent"
@@ -511,7 +513,7 @@ const ProblemStorySlide: React.FC<{
                 <button
                   type="button"
                   onClick={() => handleAnswer(false)}
-                  className={`py-3.5 px-6 rounded-2xl text-[15px] font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-3 px-5 rounded-2xl text-[14.5px] font-semibold flex items-center justify-center gap-1.5 transition-all ${
                     currentAnswer === false
                       ? "bg-white/30 text-white border border-white/40"
                       : "bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border border-white/10"
@@ -526,7 +528,7 @@ const ProblemStorySlide: React.FC<{
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
-                  className="text-[13.5px] font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-4 py-2 rounded-xl flex items-center gap-2"
+                  className="text-[13px] font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1.5 rounded-xl flex items-center gap-2"
                 >
                   <span>✓ Verified client bottleneck · Tailoring executive tier...</span>
                 </motion.div>
