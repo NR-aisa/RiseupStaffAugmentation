@@ -180,61 +180,123 @@ export const BadHireConsolidatedSlide: React.FC<{
           {/* Left Column: The Quantifiable $35,000 Sunk Capital */}
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
             {/* Sequential Icon -> Time Gap -> Text Unfolding Chips:
-                Fixed 2-row layout with min-h-[124px] prevents ANY downward pushing on $35,000 */}
-            <div className="flex flex-wrap content-start items-center gap-x-3.5 gap-y-3 mb-6 h-[124px] w-full">
-              {BREAKDOWN_BUBBLES.map((bubble) => {
-                const ChipIcon = bubble.icon;
-                return (
-                  <div key={bubble.label} className="relative flex items-center h-[52px]">
-                    {/* The Unfolding Container: pill container holding icon and sliding text */}
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{
-                        delay: bubble.iconDelay,
-                        duration: 0.45,
-                        type: "spring",
-                        stiffness: 280,
-                        damping: 18,
-                      }}
-                      className="flex items-center overflow-hidden rounded-full border shadow-xl backdrop-blur-xl bg-[#0b0c14]/94 h-[50px]"
-                      style={{
-                        borderColor: bubble.borderColor,
-                        boxShadow: `0 0 16px ${bubble.glowColor}, 0 8px 24px rgba(0,0,0,0.5)`,
-                      }}
-                    >
-                      {/* 1. Graphic Icon: presents first */}
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${bubble.iconBg} ${bubble.iconColor} ml-1 my-1`}>
-                        <ChipIcon className="w-5 h-5" />
-                      </div>
-
-                      {/* 2. Text Content: unfolds smoothly from behind the icon after a deliberate time gap */}
+                Row 1 contains Chip 1 & Chip 2; Row 2 contains Chip 3.
+                Explicit 2-row layout guarantees Chip 3 starts and unfolds directly on Row 2
+                with zero awkward wrapping, bouncing, or sudden dropping from Row 1. */}
+            <div className="flex flex-col gap-y-3 mb-6 h-[124px] w-full">
+              {/* Row 1: 3 mo sunk salary + Recruiting & vetting */}
+              <div className="flex items-center gap-x-3.5 h-[52px]">
+                {BREAKDOWN_BUBBLES.slice(0, 2).map((bubble) => {
+                  const ChipIcon = bubble.icon;
+                  return (
+                    <div key={bubble.label} className="relative flex items-center h-[52px]">
+                      {/* The Unfolding Container: pill container holding icon and sliding text */}
                       <motion.div
-                        initial={{ maxWidth: 0, opacity: 0, x: -16, filter: "blur(4px)" }}
-                        animate={{ maxWidth: "320px", opacity: 1, x: 0, filter: "blur(0px)" }}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
                         transition={{
-                          delay: bubble.unfoldDelay,
-                          duration: 0.65,
-                          ease: [0.16, 1, 0.3, 1],
+                          delay: bubble.iconDelay,
+                          duration: 0.45,
+                          type: "spring",
+                          stiffness: 280,
+                          damping: 18,
                         }}
-                        className="flex items-center gap-2.5 pl-2 pr-5 py-2 whitespace-nowrap overflow-hidden"
+                        className="flex items-center overflow-hidden rounded-full border shadow-xl backdrop-blur-xl bg-[#0b0c14]/94 h-[50px]"
+                        style={{
+                          borderColor: bubble.borderColor,
+                          boxShadow: `0 0 16px ${bubble.glowColor}, 0 8px 24px rgba(0,0,0,0.5)`,
+                        }}
                       >
-                        {/* Status bullet matching the border tone */}
-                        <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
-                          style={{ backgroundColor: bubble.dotColor }}
-                        />
-                        <span className="text-[19px] font-medium tracking-tight text-white/95">
-                          {bubble.label}
-                        </span>
-                        <span className="text-[20px] font-bold font-mono text-white ml-0.5">
-                          {bubble.amount}
-                        </span>
+                        {/* 1. Graphic Icon: presents first */}
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${bubble.iconBg} ${bubble.iconColor} ml-1 my-1`}>
+                          <ChipIcon className="w-5 h-5" />
+                        </div>
+
+                        {/* 2. Text Content: unfolds smoothly from behind the icon after a deliberate time gap */}
+                        <motion.div
+                          initial={{ maxWidth: 0, opacity: 0, x: -16, filter: "blur(4px)" }}
+                          animate={{ maxWidth: "320px", opacity: 1, x: 0, filter: "blur(0px)" }}
+                          transition={{
+                            delay: bubble.unfoldDelay,
+                            duration: 0.65,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="flex items-center gap-2.5 pl-2 pr-5 py-2 whitespace-nowrap overflow-hidden"
+                        >
+                          {/* Status bullet matching the border tone */}
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
+                            style={{ backgroundColor: bubble.dotColor }}
+                          />
+                          <span className="text-[19px] font-medium tracking-tight text-white/95">
+                            {bubble.label}
+                          </span>
+                          <span className="text-[20px] font-bold font-mono text-white ml-0.5">
+                            {bubble.amount}
+                          </span>
+                        </motion.div>
                       </motion.div>
-                    </motion.div>
-                  </div>
-                );
-              })}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Row 2: Severance & restart (starts on its own row, rises into place smoothly) */}
+              <div className="flex items-center h-[52px]">
+                {BREAKDOWN_BUBBLES.slice(2).map((bubble) => {
+                  const ChipIcon = bubble.icon;
+                  return (
+                    <div key={bubble.label} className="relative flex items-center h-[52px]">
+                      {/* The Unfolding Container: pill container holding icon and sliding text */}
+                      <motion.div
+                        initial={{ opacity: 0, y: 16, scale: 0.8 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{
+                          delay: bubble.iconDelay,
+                          duration: 0.5,
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 18,
+                        }}
+                        className="flex items-center overflow-hidden rounded-full border shadow-xl backdrop-blur-xl bg-[#0b0c14]/94 h-[50px]"
+                        style={{
+                          borderColor: bubble.borderColor,
+                          boxShadow: `0 0 16px ${bubble.glowColor}, 0 8px 24px rgba(0,0,0,0.5)`,
+                        }}
+                      >
+                        {/* 1. Graphic Icon: presents first */}
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${bubble.iconBg} ${bubble.iconColor} ml-1 my-1`}>
+                          <ChipIcon className="w-5 h-5" />
+                        </div>
+
+                        {/* 2. Text Content: unfolds smoothly from behind the icon after a deliberate time gap */}
+                        <motion.div
+                          initial={{ maxWidth: 0, opacity: 0, x: -16, filter: "blur(4px)" }}
+                          animate={{ maxWidth: "320px", opacity: 1, x: 0, filter: "blur(0px)" }}
+                          transition={{
+                            delay: bubble.unfoldDelay,
+                            duration: 0.65,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="flex items-center gap-2.5 pl-2 pr-5 py-2 whitespace-nowrap overflow-hidden"
+                        >
+                          {/* Status bullet matching the border tone */}
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
+                            style={{ backgroundColor: bubble.dotColor }}
+                          />
+                          <span className="text-[19px] font-medium tracking-tight text-white/95">
+                            {bubble.label}
+                          </span>
+                          <span className="text-[20px] font-bold font-mono text-white ml-0.5">
+                            {bubble.amount}
+                          </span>
+                        </motion.div>
+                      </motion.div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Clean white counter number with subtle neutral glow: position is permanently locked and stable */}
