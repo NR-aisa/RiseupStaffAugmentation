@@ -18,6 +18,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       title: "160 hrs/month",
       desc: "Guaranteed dedicated hours — full-time commitment to your project.",
       highlight: "Full-Time Dedicated",
+      accentColor: "#F59E0B", // Warm Amber
+      bgGradient: "from-[#FFFBEB] via-[#FFFFFF] to-[#FEF3C7]",
+      badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
+      iconBg: "bg-amber-500/15 border-amber-400 text-amber-600",
+      accentBorder: "border-amber-400/80 shadow-[0_20px_60px_rgba(245,158,11,0.25)]",
     },
     {
       num: "02",
@@ -25,6 +30,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       title: "7-Stage Vetting",
       desc: "Technical tests, live coding, English fluency, culture fit, and 4 more stages — only top 5% pass.",
       highlight: "Top 5% Elite Pass Rate",
+      accentColor: "#10B981", // Emerald
+      bgGradient: "from-[#ECFDF5] via-[#FFFFFF] to-[#D1FAE5]",
+      badgeBg: "bg-emerald-100 text-emerald-900 border-emerald-300",
+      iconBg: "bg-emerald-500/15 border-emerald-400 text-emerald-600",
+      accentBorder: "border-emerald-400/80 shadow-[0_20px_60px_rgba(16,185,129,0.25)]",
     },
     {
       num: "03",
@@ -32,6 +42,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       title: "Direct Communication",
       desc: "Slack, Teams, or your preferred tool — no middlemen, no delays.",
       highlight: "Direct in your Slack",
+      accentColor: "#0284C7", // Cyan / Sky
+      bgGradient: "from-[#F0F9FF] via-[#FFFFFF] to-[#E0F2FE]",
+      badgeBg: "bg-sky-100 text-sky-900 border-sky-300",
+      iconBg: "bg-sky-500/15 border-sky-400 text-sky-600",
+      accentBorder: "border-sky-400/80 shadow-[0_20px_60px_rgba(2,132,199,0.25)]",
     },
     {
       num: "04",
@@ -39,6 +54,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       title: "Hire in 20 Minutes",
       desc: "Pre-vetted bench talent ready to start immediately. Niche roles filled within 30 days.",
       highlight: "Zero Recruiter Lag",
+      accentColor: "#8B5CF6", // Purple / Violet
+      bgGradient: "from-[#F5F3FF] via-[#FFFFFF] to-[#EDE9FE]",
+      badgeBg: "bg-purple-100 text-purple-900 border-purple-300",
+      iconBg: "bg-purple-500/15 border-purple-400 text-purple-600",
+      accentBorder: "border-purple-400/80 shadow-[0_20px_60px_rgba(139,92,246,0.25)]",
     },
     {
       num: "05",
@@ -46,6 +66,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       title: "Flexible Scaling",
       desc: "Add or reduce team members as your project evolves. No lock-in.",
       highlight: "Instant Elastic Scale",
+      accentColor: "#EC4899", // Rose / Pink
+      bgGradient: "from-[#FDF2F8] via-[#FFFFFF] to-[#FCE7F3]",
+      badgeBg: "bg-pink-100 text-pink-900 border-pink-300",
+      iconBg: "bg-pink-500/15 border-pink-400 text-pink-600",
+      accentBorder: "border-pink-400/80 shadow-[0_20px_60px_rgba(236,72,153,0.25)]",
     },
     {
       num: "06",
@@ -53,6 +78,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       title: "Free Replacement",
       desc: "Not satisfied? We'll replace the developer at no extra cost.",
       highlight: "100% Risk Protected",
+      accentColor: "#F97316", // Coral Orange
+      bgGradient: "from-[#FFF7ED] via-[#FFFFFF] to-[#FFEDD5]",
+      badgeBg: "bg-orange-100 text-orange-900 border-orange-300",
+      iconBg: "bg-orange-500/15 border-orange-400 text-orange-600",
+      accentBorder: "border-orange-400/80 shadow-[0_20px_60px_rgba(249,115,22,0.25)]",
     },
   ];
 
@@ -198,7 +228,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
         {/* MAIN STAGE CONTENT */}
         <div className="relative z-10 w-full px-[100px] pt-[150px] flex flex-col items-center justify-center min-h-[750px]">
           
-          {/* MODE 1: Individual Center Spotlight Card (Dark Native Theme, No Rainbow Gradients) */}
+          {/* MODE 1: Individual Center Spotlight Card (Rich Color Palette Restored) */}
           {!isGridMode && (
             <div className="relative w-full max-w-[760px] h-[460px] flex items-center justify-center">
               <AnimatePresence mode="wait">
@@ -211,59 +241,63 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                     duration: 0.45,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="w-[680px] p-10 rounded-[32px] bg-[#0c0d15]/98 border-2 border-amber-400/50 shadow-[0_25px_70px_rgba(0,0,0,0.95),0_0_35px_rgba(255,173,1,0.18)] flex flex-col justify-between"
+                  className={`w-[680px] p-10 rounded-[32px] bg-gradient-to-br ${currentHeroCard.bgGradient} border-2 ${currentHeroCard.accentBorder} flex flex-col justify-between`}
                 >
                   <div>
                     {/* Top Header: Badge, Step Number & Hero Icon */}
                     <div className="flex items-center justify-between mb-8">
                       <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-2xl border-2 border-pres-accent/60 bg-pres-accent/15 flex items-center justify-center shadow-md text-amber-400">
-                          {HeroIcon && <HeroIcon className="w-8 h-8 stroke-[2.2]" />}
+                        <div className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center shadow-md ${currentHeroCard.iconBg}`}>
+                          {HeroIcon && <HeroIcon className="w-8 h-8 stroke-[2.4]" />}
                         </div>
                         <div>
-                          <span className="font-mono text-[14px] font-bold tracking-widest text-pres-accent uppercase">
-                            Guarantee {currentHeroCard.num} of 06
+                          <span
+                            className="font-mono text-[13px] font-black uppercase tracking-[0.2em]"
+                            style={{ color: currentHeroCard.accentColor }}
+                          >
+                            GUARANTEE {currentHeroCard.num} OF 06
                           </span>
-                          <div className="text-[13px] text-white/50 font-medium">
+                          <div className="text-[14px] text-gray-500 font-bold">
                             Institutional SLA Standard
                           </div>
                         </div>
                       </div>
 
-                      <div className="px-4 py-1.5 rounded-full bg-pres-accent/15 border border-pres-accent/40 text-amber-300 font-bold text-[13px] tracking-wide uppercase">
+                      <div className={`px-4 py-1.5 rounded-full border font-black text-[13px] tracking-wide uppercase shadow-sm ${currentHeroCard.badgeBg}`}>
                         {currentHeroCard.highlight}
                       </div>
                     </div>
 
                     {/* Card Title */}
-                    <h2 className="text-[44px] font-extrabold font-heading text-white mb-4 leading-tight tracking-tight">
+                    <h2 className="text-[44px] font-black font-heading text-slate-900 mb-4 leading-tight tracking-tight">
                       {currentHeroCard.title}
                     </h2>
 
                     {/* Card Description */}
-                    <p className="text-[22px] text-white/85 leading-relaxed font-normal">
+                    <p className="text-[22px] text-slate-700 leading-relaxed font-semibold">
                       {currentHeroCard.desc}
                     </p>
                   </div>
 
                   {/* Progress Indicator dots at bottom of card */}
-                  <div className="flex items-center justify-between pt-6 border-t border-white/10 mt-6">
+                  <div className="flex items-center justify-between pt-6 border-t border-slate-200 mt-6">
                     <div className="flex items-center gap-2">
                       {cards.map((_, i) => (
                         <div
                           key={i}
                           className={`h-2 rounded-full transition-all duration-300 ${
                             i === stage
-                              ? "w-8 bg-pres-accent shadow-[0_0_10px_rgba(255,173,1,0.6)]"
+                              ? "w-8 shadow-sm"
                               : i < stage
-                              ? "w-2.5 bg-white/50"
-                              : "w-2.5 bg-white/15"
+                              ? "w-2.5 bg-slate-400"
+                              : "w-2.5 bg-slate-200"
                           }`}
+                          style={i === stage ? { backgroundColor: currentHeroCard.accentColor } : {}}
                         />
                       ))}
                     </div>
 
-                    <span className="text-[13px] font-mono text-white/50 font-bold">
+                    <span className="text-[13px] font-mono text-slate-400 font-bold">
                       CLICK / SPACE TO STEP
                     </span>
                   </div>
