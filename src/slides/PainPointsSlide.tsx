@@ -516,7 +516,7 @@ const ProblemStorySlide: React.FC<{
             isSlide3
               ? "problem-story-overlay"
               : isSlide2 && isQuestionVisible
-                ? "bg-gradient-to-t from-[#06070a]/95 via-[#06070a]/75 to-transparent h-full md:bg-gradient-to-r md:from-[#06070a]/95 md:via-[#06070a]/80 md:to-transparent md:w-[70%]"
+                ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
                 : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
@@ -600,26 +600,27 @@ const ProblemStorySlide: React.FC<{
           )}
         </motion.div>
 
-        {/* Roller Coaster Word-by-Word Question Reveal (Front & Center for Slide 2) */}
+        {/* Roller Coaster Word-by-Word Question Reveal (Placed cleanly on the Right side to leave monitor free) */}
         <AnimatePresence>
           {isQuestionVisible && !isNoQuestionMode && isSlide2 && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 40 }}
+              initial={{ opacity: 0, scale: 0.8, x: 60, y: 0 }}
               animate={{
                 opacity: 1,
                 scale: pulsePrompt ? [1, 1.05, 0.97, 1.02, 1] : 1,
+                x: 0,
                 y: 0,
               }}
-              exit={{ opacity: 0, scale: 0.75, y: -20 }}
+              exit={{ opacity: 0, scale: 0.75, x: 40 }}
               transition={{
                 duration: pulsePrompt ? 0.45 : 0.75,
                 delay: 0.35, // Enters smoothly right as camera finishes roller coaster dive
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="absolute left-[100px] top-[48%] -translate-y-1/2 z-30 max-w-[920px] flex flex-col items-start gap-8"
+              className="absolute right-[80px] top-[48%] -translate-y-1/2 z-30 max-w-[560px] flex flex-col items-start gap-8"
             >
               {/* Word-by-Word Dramatic Question Reveal */}
-              <div className="font-heading font-black text-[72px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2">
+              <div className="font-heading font-black text-[56px] leading-[1.14] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2">
                 {"Did this happen to you?".split(" ").map((word, idx) => (
                   <motion.span
                     key={idx}
