@@ -445,9 +445,9 @@ const ProblemStorySlide: React.FC<{
             className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
             style={{
               transformOrigin: "62% 48%", // Dives directly toward the code monitor
-              ...(problem.imageFlip && (problem.id !== "architecture" || currentSlide3Variant === "1")
-                ? { transform: "scaleX(-1)" }
-                : undefined),
+              ...(problem.id === "architecture"
+                ? (currentSlide3Variant === "1" ? undefined : { transform: "scaleX(-1)" })
+                : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
             }}
           />
 
