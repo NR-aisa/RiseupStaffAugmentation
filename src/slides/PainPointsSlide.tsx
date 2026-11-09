@@ -451,39 +451,41 @@ const ProblemStorySlide: React.FC<{
             }}
           />
 
-          {/* Destination Closeup Image: Warp in from deep space directly into the cockpit */}
+          {/* Destination Closeup Image: Flying into the foreground failed deployment desk monitor */}
           {isSlide2 && (
             <motion.img
               src={slide2OutageCloseupImage}
-              alt="Outage Panic Failure Screen Cockpit"
+              alt="Outage Deployment Failed Monitor on Desk"
               width={1920}
               height={1088}
               loading="eager"
               initial={{
-                scale: 0.5,
+                scale: 1.4,
+                x: 300,
                 opacity: 0,
-                filter: "blur(25px)",
+                filter: "blur(20px)",
               }}
               animate={
                 isQuestionVisible
                   ? {
                       scale: 1,
+                      x: 0,
                       opacity: 1,
                       filter: "blur(0px)",
                     }
                   : {
-                      scale: 0.5,
+                      scale: 1.4,
+                      x: 300,
                       opacity: 0,
-                      filter: "blur(25px)",
+                      filter: "blur(20px)",
                     }
               }
               transition={{
-                duration: 1.05,
-                delay: isQuestionVisible ? 0.15 : 0,
+                duration: 1.15,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
-              style={{ transformOrigin: "50% 50%" }}
+              style={{ transformOrigin: "40% 50%" }}
             />
           )}
 
@@ -514,7 +516,7 @@ const ProblemStorySlide: React.FC<{
             isSlide3
               ? "problem-story-overlay"
               : isSlide2 && isQuestionVisible
-                ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 to-transparent w-[85%]"
+                ? "bg-gradient-to-t from-[#06070a]/95 via-[#06070a]/75 to-transparent h-full md:bg-gradient-to-r md:from-[#06070a]/95 md:via-[#06070a]/80 md:to-transparent md:w-[70%]"
                 : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
