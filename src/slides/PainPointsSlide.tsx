@@ -600,33 +600,31 @@ const ProblemStorySlide: React.FC<{
           )}
         </motion.div>
 
-        {/* Roller Coaster Word-by-Word Question Reveal: Ultra-Rich Frosted Obsidian Glass Plate */}
+        {/* Roller Coaster Word-by-Word Question: Pure, Ultra-Minimal (No Box, No Tiny Writings, 100% Focus) */}
         <AnimatePresence>
           {isQuestionVisible && !isNoQuestionMode && isSlide2 && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, x: 40 }}
+              initial={{ opacity: 0, scale: 0.95, x: 30 }}
               animate={{
                 opacity: 1,
-                scale: pulsePrompt ? [1, 1.03, 0.98, 1.01, 1] : 1,
+                scale: pulsePrompt ? [1, 1.04, 0.98, 1.02, 1] : 1,
                 x: 0,
-                borderColor: pulsePrompt ? "#ffffff" : "rgba(255, 173, 1, 0.4)",
               }}
-              exit={{ opacity: 0, scale: 0.88, x: 30 }}
+              exit={{ opacity: 0, scale: 0.9, x: 20 }}
               transition={{
                 duration: pulsePrompt ? 0.45 : 0.65,
                 delay: 0.25,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="absolute right-[80px] top-[48%] -translate-y-1/2 z-30 w-[580px] p-9 rounded-[28px] bg-[#07080c]/85 backdrop-blur-2xl border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.95),0_0_35px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-start gap-6 font-sans"
+              className="absolute right-[100px] top-[48%] -translate-y-1/2 z-30 max-w-[620px] flex flex-col items-start gap-8 font-sans"
             >
-              {/* Subtle Category Pill on the Card */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 text-[12px] font-bold tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                <span>Discovery Diagnostic Check</span>
-              </div>
-
-              {/* Word-by-Word Drops Animation: Clean, Tight, Left-Aligned Anchor */}
-              <div className="font-heading font-black text-[54px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-1">
+              {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
+              <div
+                className="font-heading font-black text-[64px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2"
+                style={{
+                  filter: "drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9))",
+                }}
+              >
                 {["Did", "this", "happen", "to", "you?"].map((word, idx) => {
                   const isAccent = word.toLowerCase().includes("this") || word.toLowerCase().includes("happen");
                   const dropDelay = 0.45 + idx * 0.22;
@@ -634,7 +632,7 @@ const ProblemStorySlide: React.FC<{
                     <motion.span
                       key={idx}
                       className="inline-block"
-                      initial={{ opacity: 0, y: -35, filter: "blur(6px)" }}
+                      initial={{ opacity: 0, y: -40, filter: "blur(6px)" }}
                       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                       transition={{
                         delay: dropDelay,
@@ -645,7 +643,7 @@ const ProblemStorySlide: React.FC<{
                       <span
                         className={
                           isAccent
-                            ? "text-transparent bg-clip-text bg-gradient-to-r from-[#FFAD01] via-[#FFC043] to-[#FF9500]"
+                            ? "text-[#FFAD01]"
                             : "text-white"
                         }
                       >
@@ -656,49 +654,39 @@ const ProblemStorySlide: React.FC<{
                 })}
               </div>
 
-              {/* Subtitle context */}
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + 5 * 0.22 + 0.15, duration: 0.4 }}
-                className="text-[19px] text-white/70 max-w-[500px] leading-relaxed"
-              >
-                Production outage keeping you up at night with high churn risk.
-              </motion.p>
-
-              {/* Refined, Ultra-Rich Interactive Buttons */}
+              {/* Clean, Prominent Interactive Buttons directly below the question */}
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + 5 * 0.22 + 0.3, duration: 0.4 }}
-                className="flex items-center gap-4 pt-1 w-full"
+                transition={{ delay: 0.45 + 5 * 0.22 + 0.25, duration: 0.45 }}
+                className="flex items-center gap-5 pt-2"
               >
                 <button
                   type="button"
                   onClick={() => handleAnswer(true)}
-                  className={`flex-1 py-3.5 px-6 rounded-2xl text-[18px] font-extrabold flex items-center justify-center gap-2.5 transition-all shadow-lg cursor-pointer ${
+                  className={`py-3.5 px-8 rounded-2xl text-[19px] font-extrabold flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer ${
                     currentAnswer === true
-                      ? "bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-[0_0_30px_rgba(255,173,1,0.7)] scale-[1.02]"
-                      : "bg-gradient-to-r from-amber-400/90 to-amber-500/90 hover:from-amber-400 hover:to-amber-500 text-black shadow-[0_0_20px_rgba(255,173,1,0.35)] hover:scale-[1.02]"
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_35px_rgba(255,173,1,0.9)] border-2 border-white scale-[1.04]"
+                      : "bg-pres-accent text-pres-bg pres-dark-safe-accent hover:brightness-110 shadow-[0_0_25px_rgba(255,173,1,0.45)] hover:scale-[1.03]"
                   }`}
                 >
                   <Check className="w-5 h-5 stroke-[3]" />
                   <span>YES — IT HAPPENED</span>
-                  <span className="text-[12px] opacity-75 font-mono font-normal ml-0.5">[Y]</span>
+                  <span className="text-[13px] opacity-75 font-mono font-normal ml-0.5">[Y]</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleAnswer(false)}
-                  className={`py-3.5 px-6 rounded-2xl text-[16px] font-bold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer ${
+                  className={`py-3.5 px-7 rounded-2xl text-[17px] font-bold flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer ${
                     currentAnswer === false
-                      ? "bg-white/20 text-white border border-white/50 scale-[1.02]"
-                      : "bg-white/5 hover:bg-white/10 text-white/75 hover:text-white border border-white/10 hover:border-white/25 hover:scale-[1.02]"
+                      ? "bg-white/30 text-white border-2 border-white/70 scale-[1.02]"
+                      : "bg-white/10 hover:bg-white/20 text-white/85 hover:text-white border border-white/20 hover:border-white/40 hover:scale-[1.02] backdrop-blur-md"
                   }`}
                 >
                   <X className="w-4 h-4 stroke-[2.5]" />
                   <span>NO</span>
-                  <span className="text-[12px] opacity-50 font-mono font-normal ml-0.5">[N]</span>
+                  <span className="text-[13px] opacity-50 font-mono font-normal ml-0.5">[N]</span>
                 </button>
               </motion.div>
             </motion.div>
