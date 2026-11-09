@@ -619,83 +619,104 @@ const ProblemStorySlide: React.FC<{
               }}
               className="absolute right-[80px] top-[48%] -translate-y-1/2 z-30 max-w-[560px] flex flex-col items-start gap-8"
             >
-              {/* Word-by-Word Drops Animation (Matching 'no sleep tonight' dropping entrance) */}
-              <div className="font-heading font-extrabold text-[58px] leading-[1.14] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2">
-                {"Did this happen to you?".split(" ").map((word, idx) => {
-                  const isAccent = word.toLowerCase().includes("this") || word.toLowerCase().includes("happen");
-                  const dropDelay = 0.5 + idx * 0.28; // rhythmic word-by-word pacing like PainBeats
-                  return (
-                    <motion.span
-                      key={idx}
-                      className="inline-block"
-                      style={{
-                        textShadow: "0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.8)",
-                      }}
-                      initial={{ opacity: 0, y: -50, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      transition={{
-                        delay: dropDelay,
-                        duration: 0.55,
-                        ease: presentationEase,
-                      }}
-                    >
-                      <span
-                        className={
-                          isAccent
-                            ? "text-[#FFAD01] drop-shadow-[0_0_25px_rgba(255,173,1,0.5)]"
-                            : "text-white"
-                        }
+              {/* Word-by-Word Drops Animation: 'Did this happen to' in Line 1, 'you?' pushed to the far right */}
+              <div className="w-full font-heading font-extrabold text-[52px] leading-[1.14] text-white tracking-tight flex flex-col gap-1">
+                <div className="flex items-center gap-x-3.5">
+                  {["Did", "this", "happen", "to"].map((word, idx) => {
+                    const isAccent = word.toLowerCase().includes("this") || word.toLowerCase().includes("happen");
+                    const dropDelay = 0.5 + idx * 0.26;
+                    return (
+                      <motion.span
+                        key={idx}
+                        className="inline-block"
+                        style={{
+                          textShadow: "0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.8)",
+                        }}
+                        initial={{ opacity: 0, y: -45, filter: "blur(6px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        transition={{
+                          delay: dropDelay,
+                          duration: 0.55,
+                          ease: presentationEase,
+                        }}
                       >
-                        {word}
-                      </span>
-                    </motion.span>
-                  );
-                })}
+                        <span
+                          className={
+                            isAccent
+                              ? "text-[#FFAD01] drop-shadow-[0_0_25px_rgba(255,173,1,0.5)]"
+                              : "text-white"
+                          }
+                        >
+                          {word}
+                        </span>
+                      </motion.span>
+                    );
+                  })}
+                </div>
+
+                {/* 'you?' aligned to the far right with dropping animation */}
+                <div className="flex justify-end pr-2">
+                  <motion.span
+                    className="inline-block"
+                    style={{
+                      textShadow: "0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.8)",
+                    }}
+                    initial={{ opacity: 0, y: -45, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    transition={{
+                      delay: 0.5 + 4 * 0.26,
+                      duration: 0.55,
+                      ease: presentationEase,
+                    }}
+                  >
+                    <span className="text-white">you?</span>
+                  </motion.span>
+                </div>
               </div>
 
               {/* Subtitle context */}
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + 5 * 0.28 + 0.3, duration: 0.45 }}
-                className="text-[25px] text-white/75 max-w-[750px] leading-relaxed"
+                transition={{ delay: 0.5 + 5 * 0.26 + 0.25, duration: 0.45 }}
+                className="text-[21px] text-white/70 max-w-[540px] leading-relaxed"
               >
                 Production outage keeping you up at night with high churn risk.
               </motion.p>
 
-              {/* Interactive Yes / No Answers */}
+              {/* Refined, Compact Yes / No Answers (sleek & balanced) */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + 5 * 0.28 + 0.5, duration: 0.45 }}
-                className="flex items-center gap-6 pt-1"
+                transition={{ delay: 0.5 + 5 * 0.26 + 0.4, duration: 0.45 }}
+                className="flex items-center gap-4 pt-1"
               >
                 <button
                   type="button"
                   onClick={() => handleAnswer(true)}
-                  className={`py-4 px-10 rounded-2xl text-[24px] font-extrabold flex items-center justify-center gap-3 transition-all shadow-xl cursor-pointer ${
+                  className={`py-2.5 px-6 rounded-xl text-[17px] font-bold flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer ${
                     currentAnswer === true
-                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_35px_rgba(255,173,1,0.9)] border-2 border-white scale-[1.04]"
-                      : "bg-pres-accent/25 hover:bg-pres-accent text-pres-accent hover:text-black border-2 border-pres-accent/70 hover:border-pres-accent hover:scale-[1.03]"
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_25px_rgba(255,173,1,0.8)] border border-white scale-[1.03]"
+                      : "bg-pres-accent/20 hover:bg-pres-accent text-pres-accent hover:text-black border border-pres-accent/60 hover:border-pres-accent hover:scale-[1.02]"
                   }`}
                 >
-                  <Check className="w-7 h-7 stroke-[3]" />
+                  <Check className="w-5 h-5 stroke-[2.5]" />
                   <span>YES — IT HAPPENED</span>
-                  <span className="text-[15px] opacity-70 font-mono font-normal ml-1">[Y]</span>
+                  <span className="text-[13px] opacity-70 font-mono font-normal ml-1">[Y]</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleAnswer(false)}
-                  className={`py-4 px-8 rounded-2xl text-[22px] font-bold flex items-center justify-center gap-3 transition-all shadow-md cursor-pointer ${
+                  className={`py-2.5 px-5 rounded-xl text-[16px] font-semibold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer ${
                     currentAnswer === false
-                      ? "bg-white/30 text-white border-2 border-white/70 scale-[1.02]"
-                      : "bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border-2 border-white/25 hover:border-white/50 hover:scale-[1.02]"
+                      ? "bg-white/30 text-white border border-white/70 scale-[1.02]"
+                      : "bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/20 hover:border-white/40 hover:scale-[1.02]"
                   }`}
                 >
-                  <X className="w-6 h-6 stroke-[2.5]" />
+                  <X className="w-4 h-4 stroke-[2]" />
                   <span>NO</span>
-                  <span className="text-[14px] opacity-50 font-mono font-normal ml-1">[N]</span>
+                  <span className="text-[12px] opacity-50 font-mono font-normal ml-0.5">[N]</span>
                 </button>
               </motion.div>
             </motion.div>
