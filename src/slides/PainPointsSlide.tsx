@@ -619,34 +619,45 @@ const ProblemStorySlide: React.FC<{
               }}
               className="absolute right-[80px] top-[48%] -translate-y-1/2 z-30 max-w-[560px] flex flex-col items-start gap-8"
             >
-              {/* Word-by-Word Dramatic Question Reveal */}
-              <div className="font-heading font-black text-[56px] leading-[1.14] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2">
-                {"Did this happen to you?".split(" ").map((word, idx) => (
-                  <motion.span
-                    key={idx}
-                    initial={{ opacity: 0, y: 30, scale: 0.85, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                    transition={{
-                      delay: 0.5 + idx * 0.13,
-                      duration: 0.5,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className={
-                      word.toLowerCase().includes("this") || word.toLowerCase().includes("happen")
-                        ? "text-pres-accent drop-shadow-[0_0_25px_rgba(255,173,1,0.5)]"
-                        : "text-white"
-                    }
-                  >
-                    {word}
-                  </motion.span>
-                ))}
+              {/* Word-by-Word Drops Animation (Matching 'no sleep tonight' dropping entrance) */}
+              <div className="font-heading font-extrabold text-[58px] leading-[1.14] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2">
+                {"Did this happen to you?".split(" ").map((word, idx) => {
+                  const isAccent = word.toLowerCase().includes("this") || word.toLowerCase().includes("happen");
+                  const dropDelay = 0.5 + idx * 0.28; // rhythmic word-by-word pacing like PainBeats
+                  return (
+                    <motion.span
+                      key={idx}
+                      className="inline-block"
+                      style={{
+                        textShadow: "0 4px 18px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.8)",
+                      }}
+                      initial={{ opacity: 0, y: -50, filter: "blur(6px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      transition={{
+                        delay: dropDelay,
+                        duration: 0.55,
+                        ease: presentationEase,
+                      }}
+                    >
+                      <span
+                        className={
+                          isAccent
+                            ? "text-[#FFAD01] drop-shadow-[0_0_25px_rgba(255,173,1,0.5)]"
+                            : "text-white"
+                        }
+                      >
+                        {word}
+                      </span>
+                    </motion.span>
+                  );
+                })}
               </div>
 
               {/* Subtitle context */}
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.15, duration: 0.45 }}
+                transition={{ delay: 0.5 + 5 * 0.28 + 0.3, duration: 0.45 }}
                 className="text-[25px] text-white/75 max-w-[750px] leading-relaxed"
               >
                 Production outage keeping you up at night with high churn risk.
@@ -656,7 +667,7 @@ const ProblemStorySlide: React.FC<{
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.3, duration: 0.45 }}
+                transition={{ delay: 0.5 + 5 * 0.28 + 0.5, duration: 0.45 }}
                 className="flex items-center gap-6 pt-1"
               >
                 <button
