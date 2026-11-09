@@ -408,46 +408,99 @@ const ProblemStorySlide: React.FC<{
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
-        {/* Base Cinematic Image (Mid-shot / Hook state) */}
-        <motion.img
-          {...fadeIn(0)}
-          src={activeImage}
-          alt={problem.imageAlt}
-          width={1920}
-          height={1088}
-          loading="eager"
-          animate={
-            isSlide2 && isQuestionVisible
-              ? { scale: 1.35, opacity: 0, filter: "blur(14px)" }
-              : { scale: 1, opacity: 1, filter: "blur(0px)" }
-          }
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
-          style={
-            (problem.imageFlip && (problem.id !== "architecture" || currentSlide3Variant === "1"))
-              ? { transform: "scaleX(-1)" }
-              : undefined
-          }
-        />
-
-        {/* Roller Coaster Closeup Image (Dramatic Shift on Next Click for Slide 2) */}
-        {isSlide2 && (
+        {/* 3D Roller Coaster Traveling Background Scene */}
+        <div
+          className="absolute inset-0 overflow-hidden"
+          style={{ perspective: 1200, perspectiveOrigin: "60% 50%" }}
+        >
+          {/* Base Image: Dive & Fly-through into the monitor */}
           <motion.img
-            src={slide2OutageCloseupImage}
-            alt="Outage Panic Closeup on Failure Screen"
+            {...fadeIn(0)}
+            src={activeImage}
+            alt={problem.imageAlt}
             width={1920}
             height={1088}
             loading="eager"
-            initial={{ scale: 0.85, opacity: 0, filter: "blur(8px)" }}
             animate={
-              isQuestionVisible
-                ? { scale: 1, opacity: 1, filter: "blur(0px)" }
-                : { scale: 0.85, opacity: 0, filter: "blur(8px)" }
+              isSlide2 && isQuestionVisible
+                ? {
+                    scale: 3.4,
+                    x: -320,
+                    y: -120,
+                    opacity: 0,
+                    filter: "blur(18px) brightness(1.4)",
+                  }
+                : {
+                    scale: 1,
+                    x: 0,
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px) brightness(1)",
+                  }
             }
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 w-full h-full object-cover"
+            transition={{
+              duration: 1.1,
+              ease: [0.12, 0.8, 0.2, 1], // Roller coaster acceleration curve
+            }}
+            className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
+            style={{
+              transformOrigin: "62% 48%", // Dives directly toward the code monitor
+              ...(problem.imageFlip && (problem.id !== "architecture" || currentSlide3Variant === "1")
+                ? { transform: "scaleX(-1)" }
+                : undefined),
+            }}
           />
-        )}
+
+          {/* Destination Closeup Image: Warp in from deep space directly into the cockpit */}
+          {isSlide2 && (
+            <motion.img
+              src={slide2OutageCloseupImage}
+              alt="Outage Panic Failure Screen Cockpit"
+              width={1920}
+              height={1088}
+              loading="eager"
+              initial={{
+                scale: 0.5,
+                opacity: 0,
+                filter: "blur(25px)",
+              }}
+              animate={
+                isQuestionVisible
+                  ? {
+                      scale: 1,
+                      opacity: 1,
+                      filter: "blur(0px)",
+                    }
+                  : {
+                      scale: 0.5,
+                      opacity: 0,
+                      filter: "blur(25px)",
+                    }
+              }
+              transition={{
+                duration: 1.05,
+                delay: isQuestionVisible ? 0.15 : 0,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ transformOrigin: "50% 50%" }}
+            />
+          )}
+
+          {/* High-speed motion streak / warp light flash during transition */}
+          {isSlide2 && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={
+                isQuestionVisible
+                  ? { opacity: [0, 0.45, 0] }
+                  : { opacity: 0 }
+              }
+              transition={{ duration: 0.8, times: [0, 0.35, 1], ease: "easeInOut" }}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-red-600/25 via-amber-500/20 to-transparent mix-blend-screen"
+            />
+          )}
+        </div>
 
         <motion.div
           initial={problem.stagedOverlay ? { opacity: 0.05 } : { opacity: 1 }}
@@ -461,21 +514,35 @@ const ProblemStorySlide: React.FC<{
             isSlide3
               ? "problem-story-overlay"
               : isSlide2 && isQuestionVisible
-                ? "bg-gradient-to-r from-[#08090d]/95 via-[#08090d]/80 to-transparent w-[80%]"
+                ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 to-transparent w-[85%]"
                 : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
         <SlideHeader />
 
-        {/* Cinematic Problem Text (Zooms out and fades away on Next click) */}
+        {/* Cinematic Problem Text: Zooms out to top tiny space while preserving exact sentences */}
         <motion.div
           animate={
             isQuestionVisible && isSlide2
-              ? { scale: 0.8, opacity: 0, x: -100, pointerEvents: "none" }
-              : { scale: 1, opacity: 1, x: 0 }
+              ? {
+                  scale: 0.42,
+                  x: 0,
+                  y: -230,
+                  opacity: 0.95,
+                }
+              : {
+                  scale: 1,
+                  x: 0,
+                  y: 0,
+                  opacity: 1,
+                }
           }
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className={`relative z-10 h-full flex flex-col justify-center pt-[40px] ${
+          transition={{
+            duration: 0.95,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          style={{ transformOrigin: "100px 300px" }}
+          className={`relative z-20 h-full flex flex-col justify-center pt-[40px] pointer-events-none ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
               : "pl-[100px] pr-[980px] text-left items-start"
@@ -531,38 +598,39 @@ const ProblemStorySlide: React.FC<{
           )}
         </motion.div>
 
-        {/* Roller Coaster Word-by-Word Question Reveal (Centered & High-Impact for Slide 2) */}
+        {/* Roller Coaster Word-by-Word Question Reveal (Front & Center for Slide 2) */}
         <AnimatePresence>
           {isQuestionVisible && !isNoQuestionMode && isSlide2 && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.75, y: 30 }}
+              initial={{ opacity: 0, scale: 0.8, y: 40 }}
               animate={{
                 opacity: 1,
                 scale: pulsePrompt ? [1, 1.05, 0.97, 1.02, 1] : 1,
                 y: 0,
               }}
-              exit={{ opacity: 0, scale: 0.7, y: -30 }}
+              exit={{ opacity: 0, scale: 0.75, y: -20 }}
               transition={{
-                duration: pulsePrompt ? 0.45 : 0.65,
+                duration: pulsePrompt ? 0.45 : 0.75,
+                delay: 0.35, // Enters smoothly right as camera finishes roller coaster dive
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="absolute left-[130px] top-1/2 -translate-y-1/2 z-30 max-w-[900px] flex flex-col items-start gap-8"
+              className="absolute left-[100px] top-[48%] -translate-y-1/2 z-30 max-w-[920px] flex flex-col items-start gap-8"
             >
               {/* Word-by-Word Dramatic Question Reveal */}
-              <div className="font-heading font-black text-[68px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2">
+              <div className="font-heading font-black text-[72px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2">
                 {"Did this happen to you?".split(" ").map((word, idx) => (
                   <motion.span
                     key={idx}
-                    initial={{ opacity: 0, y: 25, scale: 0.85 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ opacity: 0, y: 30, scale: 0.85, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                     transition={{
-                      delay: 0.2 + idx * 0.12,
-                      duration: 0.45,
+                      delay: 0.5 + idx * 0.13,
+                      duration: 0.5,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     className={
                       word.toLowerCase().includes("this") || word.toLowerCase().includes("happen")
-                        ? "text-pres-accent"
+                        ? "text-pres-accent drop-shadow-[0_0_25px_rgba(255,173,1,0.5)]"
                         : "text-white"
                     }
                   >
@@ -571,12 +639,12 @@ const ProblemStorySlide: React.FC<{
                 ))}
               </div>
 
-              {/* Subtitle context for the bottleneck */}
+              {/* Subtitle context */}
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.75, duration: 0.4 }}
-                className="text-[24px] text-white/70 max-w-[700px] leading-relaxed"
+                transition={{ delay: 1.15, duration: 0.45 }}
+                className="text-[25px] text-white/75 max-w-[750px] leading-relaxed"
               >
                 Production outage keeping you up at night with high churn risk.
               </motion.p>
@@ -585,8 +653,8 @@ const ProblemStorySlide: React.FC<{
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.4 }}
-                className="flex items-center gap-6 pt-2"
+                transition={{ delay: 1.3, duration: 0.45 }}
+                className="flex items-center gap-6 pt-1"
               >
                 <button
                   type="button"
