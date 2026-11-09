@@ -300,14 +300,17 @@ const ProblemStorySlide: React.FC<{
 }> = ({ problem, onNavigate, slideIndex, imageVariant }) => {
   const isSlide2 = problem.id === "outage";
   const isSlide3 = problem.id === "architecture";
-  // The user rule: the text must be placed on the side of the monitors so it NEVER covers human faces.
-  // In Slide 3 Variant 1 (2 people, mirrored): monitor is on the left -> text on left (mirrored = false).
-  // In Slide 3 Variant 2 (3 people): monitors are on the left -> text on left (mirrored = false).
-  const mirrored = isSlide3 ? false : problem.align === "right";
-  const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
   const currentSlide2Variant = (imageVariant as Slide2ImageVariant) || getInitialSlide2Variant();
   const currentSlide3Variant = (imageVariant as Slide3ImageVariant) || getInitialSlide3Variant();
+
+  // The user rule: the text must be placed on the side of the monitors so it NEVER covers human faces.
+  // In Slide 3 Variant 1: original image has developers on left, dark monitor on right -> text on right (mirrored = true).
+  // In Slide 3 Variant 2 (3 people): monitors are on the left -> text on left (mirrored = false).
+  const mirrored = isSlide3
+    ? (currentSlide3Variant === "1" ? true : false)
+    : problem.align === "right";
+  const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
   const isSlide3Variant1 = problem.id === "architecture" && currentSlide3Variant === "1";
 
@@ -451,7 +454,7 @@ const ProblemStorySlide: React.FC<{
             style={{
               transformOrigin: "62% 48%", // Dives directly toward the code monitor
               ...(problem.id === "architecture"
-                ? (currentSlide3Variant === "1" ? { transform: "scaleX(-1)" } : undefined)
+                ? undefined
                 : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
             }}
           />
@@ -519,7 +522,7 @@ const ProblemStorySlide: React.FC<{
           }
           className={`absolute inset-0 ${
             isSlide3
-              ? "problem-story-overlay"
+              ? (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
               : isSlide2 && isQuestionVisible
                 ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
                 : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
