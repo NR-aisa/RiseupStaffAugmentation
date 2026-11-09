@@ -19,6 +19,7 @@ import {
 } from "@/components/presentation/PainBeats";
 import { slide2OutageImage } from "@/assets/slide2OutageImageData";
 import { slide2OutageAltImage } from "@/assets/slide2OutageAltImageData";
+import { slide2OutageCloseupImage } from "@/assets/slide2OutageCloseupImageData";
 import { slide3FragileImage } from "@/assets/slide3FragileImageData";
 import { slide3FragileAltImage } from "@/assets/slide3FragileAltImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
@@ -296,6 +297,7 @@ const ProblemStorySlide: React.FC<{
   slideIndex?: number;
   imageVariant?: Slide2ImageVariant | Slide3ImageVariant;
 }> = ({ problem, onNavigate, slideIndex, imageVariant }) => {
+  const isSlide2 = problem.id === "outage";
   const isSlide3 = problem.id === "architecture";
   // The user rule: the text must be placed on the side of the monitors so it NEVER covers human faces.
   // In Slide 3 Variant 1 (2 people, mirrored): monitor is on the left -> text on left (mirrored = false).
@@ -332,8 +334,8 @@ const ProblemStorySlide: React.FC<{
   const currentAnswer = answers[problem.id];
 
   // Navigation Gate for Problem Slides (Slide 2, 3, 4):
-  // 1st Next press: reveals the Diagnostic Question card with a satisfying sound effect.
-  // 2nd Next press: if unanswered, pulses the card and prevents advancing until answered.
+  // 1st Next press: triggers the roller coaster cinematic transition to the closeup and reveals the question!
+  // 2nd Next press: if unanswered, pulses the question card and prevents advancing.
   const isNoQuestionMode = typeof window !== "undefined" && (() => {
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -348,14 +350,14 @@ const ProblemStorySlide: React.FC<{
     }
     window.__slideNavigationGate = {
       trigger: () => {
-        // Step 1: If question card is not revealed yet, reveal it now with sound!
+        // Step 1: If question is not revealed yet, trigger the Roller Coaster transition with transition sound!
         if (!isQuestionVisible) {
-          presentationSound.play("pendulumDrop");
+          presentationSound.play("transition");
           setIsQuestionVisible(true);
           return true; // gate intercepts and reveals card
         }
 
-        // Step 2: If question card is visible but not answered yet, pulse it
+        // Step 2: If question is visible but not answered yet, pulse it
         const latest = getDiagnosticAnswers()[problem.id];
         if (latest === undefined || latest === null) {
           presentationSound.play("tagPop");
@@ -367,7 +369,7 @@ const ProblemStorySlide: React.FC<{
         return false; // gate allows advancing to next slide
       },
       tooltip: !isQuestionVisible 
-        ? "Click Next to reveal diagnostic question" 
+        ? "Click Next to experience the transition" 
         : "Answer the discovery check to advance",
       step: (currentAnswer !== undefined && currentAnswer !== null) ? 2 : (isQuestionVisible ? 1 : 0),
       totalSteps: 2,
@@ -406,6 +408,7 @@ const ProblemStorySlide: React.FC<{
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
+        {/* Base Cinematic Image (Mid-shot / Hook state) */}
         <motion.img
           {...fadeIn(0)}
           src={activeImage}
@@ -413,6 +416,12 @@ const ProblemStorySlide: React.FC<{
           width={1920}
           height={1088}
           loading="eager"
+          animate={
+            isSlide2 && isQuestionVisible
+              ? { scale: 1.35, opacity: 0, filter: "blur(14px)" }
+              : { scale: 1, opacity: 1, filter: "blur(0px)" }
+          }
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
           style={
             (problem.imageFlip && (problem.id !== "architecture" || currentSlide3Variant === "1"))
@@ -420,6 +429,26 @@ const ProblemStorySlide: React.FC<{
               : undefined
           }
         />
+
+        {/* Roller Coaster Closeup Image (Dramatic Shift on Next Click for Slide 2) */}
+        {isSlide2 && (
+          <motion.img
+            src={slide2OutageCloseupImage}
+            alt="Outage Panic Closeup on Failure Screen"
+            width={1920}
+            height={1088}
+            loading="eager"
+            initial={{ scale: 0.85, opacity: 0, filter: "blur(8px)" }}
+            animate={
+              isQuestionVisible
+                ? { scale: 1, opacity: 1, filter: "blur(0px)" }
+                : { scale: 0.85, opacity: 0, filter: "blur(8px)" }
+            }
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        )}
+
         <motion.div
           initial={problem.stagedOverlay ? { opacity: 0.05 } : { opacity: 1 }}
           animate={{ opacity: 1 }}
@@ -431,13 +460,21 @@ const ProblemStorySlide: React.FC<{
           className={`absolute inset-0 ${
             isSlide3
               ? "problem-story-overlay"
-              : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+              : isSlide2 && isQuestionVisible
+                ? "bg-gradient-to-r from-[#08090d]/95 via-[#08090d]/80 to-transparent w-[80%]"
+                : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
         <SlideHeader />
 
-        {/* Cinematic Problem Text */}
-        <div
+        {/* Cinematic Problem Text (Zooms out and fades away on Next click) */}
+        <motion.div
+          animate={
+            isQuestionVisible && isSlide2
+              ? { scale: 0.8, opacity: 0, x: -100, pointerEvents: "none" }
+              : { scale: 1, opacity: 1, x: 0 }
+          }
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className={`relative z-10 h-full flex flex-col justify-center pt-[40px] ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
@@ -492,11 +529,98 @@ const ProblemStorySlide: React.FC<{
               </p>
             </motion.div>
           )}
-        </div>
+        </motion.div>
 
-        {/* Redesigned Large, Prominent Diagnostic Question Card — Clean, Big, High-Contrast */}
+        {/* Roller Coaster Word-by-Word Question Reveal (Centered & High-Impact for Slide 2) */}
         <AnimatePresence>
-          {isQuestionVisible && !isNoQuestionMode && (
+          {isQuestionVisible && !isNoQuestionMode && isSlide2 && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.75, y: 30 }}
+              animate={{
+                opacity: 1,
+                scale: pulsePrompt ? [1, 1.05, 0.97, 1.02, 1] : 1,
+                y: 0,
+              }}
+              exit={{ opacity: 0, scale: 0.7, y: -30 }}
+              transition={{
+                duration: pulsePrompt ? 0.45 : 0.65,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="absolute left-[130px] top-1/2 -translate-y-1/2 z-30 max-w-[900px] flex flex-col items-start gap-8"
+            >
+              {/* Word-by-Word Dramatic Question Reveal */}
+              <div className="font-heading font-black text-[68px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2">
+                {"Did this happen to you?".split(" ").map((word, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={{ opacity: 0, y: 25, scale: 0.85 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{
+                      delay: 0.2 + idx * 0.12,
+                      duration: 0.45,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={
+                      word.toLowerCase().includes("this") || word.toLowerCase().includes("happen")
+                        ? "text-pres-accent"
+                        : "text-white"
+                    }
+                  >
+                    {word}
+                  </motion.span>
+                ))}
+              </div>
+
+              {/* Subtitle context for the bottleneck */}
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.75, duration: 0.4 }}
+                className="text-[24px] text-white/70 max-w-[700px] leading-relaxed"
+              >
+                Production outage keeping you up at night with high churn risk.
+              </motion.p>
+
+              {/* Interactive Yes / No Answers */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.9, duration: 0.4 }}
+                className="flex items-center gap-6 pt-2"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleAnswer(true)}
+                  className={`py-4 px-10 rounded-2xl text-[24px] font-extrabold flex items-center justify-center gap-3 transition-all shadow-xl cursor-pointer ${
+                    currentAnswer === true
+                      ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_35px_rgba(255,173,1,0.9)] border-2 border-white scale-[1.04]"
+                      : "bg-pres-accent/25 hover:bg-pres-accent text-pres-accent hover:text-black border-2 border-pres-accent/70 hover:border-pres-accent hover:scale-[1.03]"
+                  }`}
+                >
+                  <Check className="w-7 h-7 stroke-[3]" />
+                  <span>YES — IT HAPPENED</span>
+                  <span className="text-[15px] opacity-70 font-mono font-normal ml-1">[Y]</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleAnswer(false)}
+                  className={`py-4 px-8 rounded-2xl text-[22px] font-bold flex items-center justify-center gap-3 transition-all shadow-md cursor-pointer ${
+                    currentAnswer === false
+                      ? "bg-white/30 text-white border-2 border-white/70 scale-[1.02]"
+                      : "bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border-2 border-white/25 hover:border-white/50 hover:scale-[1.02]"
+                  }`}
+                >
+                  <X className="w-6 h-6 stroke-[2.5]" />
+                  <span>NO</span>
+                  <span className="text-[14px] opacity-50 font-mono font-normal ml-1">[N]</span>
+                </button>
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* Standard Question Card for Slide 3 & Slide 4 */}
+          {isQuestionVisible && !isNoQuestionMode && !isSlide2 && (
             <motion.div
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{
