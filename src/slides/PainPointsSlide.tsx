@@ -20,6 +20,7 @@ import {
 import { slide2OutageImage } from "@/assets/slide2OutageImageData";
 import { slide2OutageAltImage } from "@/assets/slide2OutageAltImageData";
 import { slide2OutageCloseupImage } from "@/assets/slide2OutageCloseupImageData";
+import { slide2OutageAltCloseupImage } from "@/assets/slide2OutageAltCloseupImageData";
 import { slide3FragileImage } from "@/assets/slide3FragileImageData";
 import { slide3FragileAltImage } from "@/assets/slide3FragileAltImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
@@ -316,6 +317,10 @@ const ProblemStorySlide: React.FC<{
       ? (currentSlide3Variant === "2" ? slide3FragileAltImage : slide3FragileImage)
       : problem.image;
 
+  const activeSlide2Closeup = currentSlide2Variant === "2" 
+    ? slide2OutageAltCloseupImage 
+    : slide2OutageCloseupImage;
+
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
   const [pulsePrompt, setPulsePrompt] = useState(false);
   // Only reveal question card after clicking Next (Spacebar / Right Arrow / Next Button)
@@ -454,7 +459,7 @@ const ProblemStorySlide: React.FC<{
           {/* Destination Closeup Image: Flying into the foreground failed deployment desk monitor */}
           {isSlide2 && (
             <motion.img
-              src={slide2OutageCloseupImage}
+              src={activeSlide2Closeup}
               alt="Outage Deployment Failed Monitor on Desk"
               width={1920}
               height={1088}
