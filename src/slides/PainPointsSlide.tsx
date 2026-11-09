@@ -451,7 +451,7 @@ const ProblemStorySlide: React.FC<{
             style={{
               transformOrigin: "62% 48%", // Dives directly toward the code monitor
               ...(problem.id === "architecture"
-                ? (currentSlide3Variant === "1" ? undefined : { transform: "scaleX(-1)" })
+                ? (currentSlide3Variant === "1" ? { transform: "scaleX(-1)" } : undefined)
                 : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
             }}
           />
