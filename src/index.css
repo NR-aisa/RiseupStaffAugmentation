@@ -194,15 +194,23 @@
     );
 }
 
-/* Slide 3 clarity overlay: reduced dark vignette opacity across the team and monitors */
+/* Slide 3 clarity overlay: protects text legibility over monitor while keeping the girl on the far right visible and bright */
 .problem-story-overlay-slide3-clarity {
-  background: linear-gradient(
-    270deg,
-    hsl(var(--pres-bg) / 0.88) 0%,
-    hsl(var(--pres-bg) / 0.72) 32%,
-    hsl(var(--pres-bg) / 0.22) 58%,
-    hsl(var(--pres-bg) / 0.00) 78%
-  );
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 68% 52%,
+      hsl(var(--pres-bg) / 0.88) 0%,
+      hsl(var(--pres-bg) / 0.65) 45%,
+      transparent 80%
+    ),
+    linear-gradient(
+      270deg,
+      hsl(var(--pres-bg) / 0.15) 0%,
+      hsl(var(--pres-bg) / 0.35) 20%,
+      hsl(var(--pres-bg) / 0.75) 40%,
+      hsl(var(--pres-bg) / 0.3) 65%,
+      transparent 85%
+    );
 }
 
 /* Slide 4 clarity overlay: soft perimeter blend without harsh half-dark masking */

@@ -455,9 +455,12 @@ const ProblemStorySlide: React.FC<{
               duration: 1.1,
               ease: [0.12, 0.8, 0.2, 1], // Roller coaster acceleration curve
             }}
-            className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
+            className={`absolute inset-0 w-full h-full object-cover ${
+              isSlide3 ? "object-[88%_center]" : (problem.imageClassName || "")
+            }`}
             style={{
               transformOrigin: isSlide3 ? "94% 48%" : "62% 48%", // S3 zooms precisely into the girl with laptop on the right!
+              transform: isSlide3 ? "scale(1.04)" : undefined,
               ...(problem.id === "architecture"
                 ? undefined
                 : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
@@ -565,7 +568,7 @@ const ProblemStorySlide: React.FC<{
           }
           className={`absolute inset-0 ${
             isSlide3
-              ? (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+              ? (mirrored ? "problem-story-overlay-slide3-clarity" : "problem-story-overlay")
               : isSlide2 && isQuestionVisible
                 ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
                 : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
