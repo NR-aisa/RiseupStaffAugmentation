@@ -426,7 +426,7 @@ const ProblemStorySlide: React.FC<{
           className="absolute inset-0 overflow-hidden"
           style={{ perspective: 1200, perspectiveOrigin: "60% 50%" }}
         >
-          {/* Base Image: Dive & Fly-through into the monitor */}
+          {/* Base Image: Dive & Fly-through into the monitor / girl with laptop */}
           <motion.img
             {...fadeIn(0)}
             src={activeImage}
@@ -437,11 +437,11 @@ const ProblemStorySlide: React.FC<{
             animate={
               (isSlide2 || isSlide3) && isQuestionVisible
                 ? {
-                    scale: 3.4,
-                    x: isSlide3 ? 320 : -320,
-                    y: -120,
+                    scale: 3.6,
+                    x: isSlide3 ? -900 : -320,
+                    y: isSlide3 ? -140 : -120,
                     opacity: 0,
-                    filter: "blur(18px) brightness(1.4)",
+                    filter: "blur(18px) brightness(1.3)",
                   }
                 : {
                     scale: 1,
@@ -457,7 +457,7 @@ const ProblemStorySlide: React.FC<{
             }}
             className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
             style={{
-              transformOrigin: isSlide3 ? "75% 50%" : "62% 48%", // Dives directly toward the code monitor
+              transformOrigin: isSlide3 ? "94% 48%" : "62% 48%", // S3 zooms precisely into the girl with laptop on the right!
               ...(problem.id === "architecture"
                 ? undefined
                 : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
@@ -502,17 +502,17 @@ const ProblemStorySlide: React.FC<{
             />
           )}
 
-          {/* Destination Closeup Image for Slide 3 */}
+          {/* Destination Closeup Image for Slide 3: zooms right onto that girl and her laptop */}
           {isSlide3 && activeSlide3Closeup && (
             <motion.img
               src={activeSlide3Closeup}
-              alt="Fragile AI Code Review Monitor Closeup"
+              alt="Fragile AI Code Review Laptop Closeup"
               width={1920}
               height={1088}
               loading="eager"
               initial={{
-                scale: 1.4,
-                x: -250,
+                scale: 1.5,
+                x: 180,
                 opacity: 0,
                 filter: "blur(20px)",
               }}
@@ -525,8 +525,8 @@ const ProblemStorySlide: React.FC<{
                       filter: "blur(0px)",
                     }
                   : {
-                      scale: 1.4,
-                      x: -250,
+                      scale: 1.5,
+                      x: 180,
                       opacity: 0,
                       filter: "blur(20px)",
                     }
@@ -536,7 +536,7 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
-              style={{ transformOrigin: "45% 50%" }}
+              style={{ transformOrigin: "60% 50%" }}
             />
           )}
 
