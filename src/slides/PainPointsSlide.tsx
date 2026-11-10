@@ -668,9 +668,17 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.32 : 0.42,
-                  x: isSlide4 ? 0 : isSlide3 ? 520 : 0, // Safely within the bottom right corner without overflowing the slide border
-                  y: isSlide4 ? -125 : isSlide3 ? 460 : -125, // Bottom area
+                  scale: isSlide4 ? 0.45 : isSlide3 ? (currentSlide3Variant === "2" ? 0.32 : 0.28) : 0.42,
+                  x: isSlide4
+                    ? 0
+                    : isSlide3
+                      ? (currentSlide3Variant === "2" ? 520 : 980) // Variant 1 pushed all the way to the bottom right corner (following red arrow)
+                      : 0,
+                  y: isSlide4
+                    ? -125
+                    : isSlide3
+                      ? (currentSlide3Variant === "2" ? 460 : 490) // Lowered right down to the bottom corner
+                      : -125,
                   opacity: 0.95,
                 }
               : {
