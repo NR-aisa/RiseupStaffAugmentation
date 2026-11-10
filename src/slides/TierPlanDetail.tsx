@@ -474,9 +474,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   {tier.name}
                 </h1>
 
-                {/* Experience Title - Clean typography without box */}
+                {/* Experience Title - Yellow Color as requested */}
                 <div className="mb-6">
-                  <span className="text-[20px] font-bold text-white/90 tracking-wide">
+                  <span className="text-[20px] font-bold text-amber-300 tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
                     {tier.experience}
                   </span>
                 </div>
@@ -513,14 +513,36 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </motion.div>
               </div>
 
-              {/* Special Limited-Time Offer: Replaces Workflow */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/50 shadow-[0_0_25px_rgba(255,173,1,0.25)] relative overflow-hidden">
-                <div className="absolute top-0 right-0 px-2.5 py-0.5 rounded-bl-lg bg-amber-400 text-black font-extrabold text-[11px] uppercase tracking-wider">
+              {/* Special Limited-Time Offer: Clickable banner navigating directly to Contact Slide */}
+              <div
+                role="button"
+                tabIndex={0}
+                aria-label="Claim 20% off launch offer - Go to Contact Page"
+                onClick={() => {
+                  if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
+                    // Contact slide is index 12 (13th slide)
+                    window.__goToSlide(12);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
+                      window.__goToSlide(12);
+                    }
+                  }
+                }}
+                className="group/offer p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/50 shadow-[0_0_25px_rgba(255,173,1,0.25)] hover:border-amber-300 hover:shadow-[0_0_35px_rgba(255,173,1,0.45)] hover:bg-amber-500/25 active:scale-[0.99] transition-all duration-200 cursor-pointer relative overflow-hidden select-none"
+              >
+                <div className="absolute top-0 right-0 px-2.5 py-0.5 rounded-bl-lg bg-amber-400 text-black font-extrabold text-[11px] uppercase tracking-wider group-hover/offer:bg-amber-300 transition-colors">
                   20% OFF
                 </div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-[14px] font-black uppercase tracking-wider text-amber-300">
                     SPECIAL LAUNCH OFFER
+                  </span>
+                  <span className="text-[12px] font-bold text-amber-300/80 group-hover/offer:text-white group-hover/offer:translate-x-0.5 transition-all inline-flex items-center gap-0.5">
+                    Claim Offer <ArrowRight className="w-3.5 h-3.5 inline" />
                   </span>
                 </div>
                 <p className="text-[15px] font-semibold text-white/95 leading-snug">
@@ -712,14 +734,16 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                     }
                                   : isPrimary
                                   ? {
-                                      backgroundColor: `${branch.color}22`,
-                                      borderColor: `${branch.color}55`,
-                                      color: "#f8fafc",
+                                      backgroundColor: `${branch.color}30`,
+                                      borderColor: `${branch.color}65`,
+                                      color: "#ffffff",
+                                      boxShadow: `0 4px 14px -2px rgba(0,0,0,0.65), 0 0 10px ${branch.color}25`,
                                     }
                                   : {
-                                      backgroundColor: `${branch.color}14`,
-                                      borderColor: `${branch.color}35`,
-                                      color: "#f1f5f9",
+                                      backgroundColor: `${branch.color}20`,
+                                      borderColor: `${branch.color}45`,
+                                      color: "#f8fafc",
+                                      boxShadow: `0 3px 10px -2px rgba(0,0,0,0.55), 0 0 8px ${branch.color}15`,
                                     }
                               }
                             >
@@ -882,14 +906,16 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                     }
                                   : isPrimary
                                   ? {
-                                      backgroundColor: `${branch.color}22`,
-                                      borderColor: `${branch.color}55`,
-                                      color: "#f8fafc",
+                                      backgroundColor: `${branch.color}30`,
+                                      borderColor: `${branch.color}65`,
+                                      color: "#ffffff",
+                                      boxShadow: `0 4px 14px -2px rgba(0,0,0,0.65), 0 0 10px ${branch.color}25`,
                                     }
                                   : {
-                                      backgroundColor: `${branch.color}14`,
-                                      borderColor: `${branch.color}35`,
-                                      color: "#f1f5f9",
+                                      backgroundColor: `${branch.color}20`,
+                                      borderColor: `${branch.color}45`,
+                                      color: "#f8fafc",
+                                      boxShadow: `0 3px 10px -2px rgba(0,0,0,0.55), 0 0 8px ${branch.color}15`,
                                     }
                               }
                             >

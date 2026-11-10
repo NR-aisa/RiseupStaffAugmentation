@@ -291,9 +291,9 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                       {tier.roleTitle}
                     </div>
 
-                    {/* Experience Subtitle - Clean typography without box */}
+                    {/* Experience Subtitle - Yellow Color as requested */}
                     <div className="mb-3">
-                      <span className="text-[16px] font-bold text-white/90 tracking-wide">
+                      <span className="text-[16px] font-bold text-amber-300 tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
                         {tier.experience}
                       </span>
                     </div>
