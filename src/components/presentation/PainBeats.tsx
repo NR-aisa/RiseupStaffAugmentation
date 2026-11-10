@@ -227,6 +227,9 @@ function SelectWord({
       {/* Text layer with animated color inversion to dark obsidian */}
       <motion.span
         className="relative z-10 inline-block"
+        style={{
+          textShadow: fill ? "none" : undefined,
+        }}
         initial={{ color: "#ffffff" }}
         animate={{ color: fill ? "#181208" : "#ffffff" }}
         transition={{ delay: fillDelay, duration: 0.32, ease: presentationEase }}
@@ -684,7 +687,7 @@ export const PainBeats: React.FC<{
               key={wi}
               className="inline-block"
               style={{
-                textShadow: WORD_SHADOW,
+                textShadow: isSelect && beat.fillWords?.includes(clean) ? "none" : WORD_SHADOW,
                 ...(wordColor ? { color: wordColor } : {}),
                 ...(wi < parts.length - 1
                   ? { marginRight: "0.27em" }
