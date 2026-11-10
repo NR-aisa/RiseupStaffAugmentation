@@ -492,7 +492,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.4,
                 x: 300,
                 opacity: 0,
-                filter: "blur(20px) brightness(1.2)",
+                filter: "blur(20px)",
               }}
               animate={
                 isQuestionVisible
@@ -500,13 +500,13 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px) brightness(1)",
+                      filter: "blur(0px)",
                     }
                   : {
                       scale: 1.4,
                       x: 300,
                       opacity: 0,
-                      filter: "blur(20px) brightness(1.2)",
+                      filter: "blur(20px)",
                     }
               }
               transition={{
@@ -531,7 +531,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.5,
                 x: currentSlide3Variant === "2" ? -180 : 180,
                 opacity: 0,
-                filter: "blur(20px) brightness(1.2)",
+                filter: "blur(20px)",
               }}
               animate={
                 isQuestionVisible
@@ -539,13 +539,13 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px) brightness(1)",
+                      filter: "blur(0px)",
                     }
                   : {
                       scale: 1.5,
                       x: currentSlide3Variant === "2" ? -180 : 180,
                       opacity: 0,
-                      filter: "blur(20px) brightness(1.2)",
+                      filter: "blur(20px)",
                     }
               }
               transition={{
@@ -569,7 +569,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.45,
                 x: 120,
                 opacity: 0,
-                filter: "blur(20px) brightness(1.2)",
+                filter: "blur(20px)",
               }}
               animate={
                 isQuestionVisible
@@ -577,13 +577,13 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px) brightness(1)",
+                      filter: "blur(0px)",
                     }
                   : {
                       scale: 1.45,
                       x: 120,
                       opacity: 0,
-                      filter: "blur(20px) brightness(1.2)",
+                      filter: "blur(20px)",
                     }
               }
               transition={{
@@ -610,16 +610,16 @@ const ProblemStorySlide: React.FC<{
           )}
         </div>
 
-        {/* Staged dynamic contrast overlay: Starts bright and clear during the dive, then smoothly dims down into dark theme to reveal the question */}
+        {/* Staged dynamic contrast overlay: Starts completely transparent while traveling bright, then smoothly dims down that side as words drop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{
             opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 1 : 0,
           }}
           transition={{
-            duration: 1.1,
-            delay: 0.35, // Delays dimming so traveling starts in bright lighting, then smoothly darkens
-            ease: [0.22, 1, 0.36, 1],
+            duration: 1.2,
+            delay: 0.65, // Stays bright during initial travel, then gradually dims into dark theme as the question drops
+            ease: [0.16, 1, 0.3, 1],
           }}
           className={`pointer-events-none absolute inset-0 ${
             isSlide3
@@ -739,7 +739,7 @@ const ProblemStorySlide: React.FC<{
               exit={{ opacity: 0, scale: 0.9, x: isSlide3 ? -20 : 20 }}
               transition={{
                 duration: pulsePrompt ? 0.45 : 0.7,
-                delay: 0.35, // Gives space for traveling to be seen bright first
+                delay: 0.55, // Synchronized with the gradual darkening of that side
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
@@ -764,7 +764,7 @@ const ProblemStorySlide: React.FC<{
                     : isSlide3
                       ? (word.toLowerCase().includes("fragile") || word.toLowerCase().includes("ai"))
                       : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
-                  const dropDelay = 0.45 + idx * (isSlide4 ? 0.12 : isSlide3 ? 0.16 : 0.22);
+                  const dropDelay = 0.65 + idx * (isSlide4 ? 0.12 : isSlide3 ? 0.16 : 0.22);
                   return (
                     <motion.span
                       key={idx}
@@ -797,7 +797,7 @@ const ProblemStorySlide: React.FC<{
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   delay:
-                    0.45 +
+                    0.65 +
                     (isSlide4 ? 11 * 0.12 : isSlide3 ? 6 * 0.16 : 5 * 0.22) +
                     0.25,
                   duration: 0.45,
