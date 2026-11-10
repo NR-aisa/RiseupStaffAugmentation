@@ -453,12 +453,13 @@ const ProblemStorySlide: React.FC<{
                     opacity: 1,
                     filter: [
                       "blur(0px) brightness(1.15) contrast(1.05)",
-                      "blur(0px) brightness(0.92) contrast(1.02)",
+                      "blur(0px) brightness(0.68) contrast(1.15)",
                     ],
                   }
             }
             transition={{
               duration: (isSlide2 || isSlide3 || isSlide4) && !isQuestionVisible ? 3.0 : (isSlide4 ? 1.35 : 1.1),
+              times: [0, 1],
               ease: [0.16, 1, 0.3, 1],
             }}
             className={`absolute inset-0 w-full h-full object-cover ${
