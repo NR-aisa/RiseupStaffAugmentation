@@ -249,8 +249,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-xl ${
                     tier.highlight
-                      ? "bg-gradient-to-b from-[#18140c] via-pres-surface to-[#0e0e12] border-pres-accent/60 shadow-[0_0_36px_rgba(255,173,1,0.22),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-pres-accent hover:shadow-[0_0_48px_rgba(255,173,1,0.32)]"
-                      : "bg-pres-surface/95 border-white/10 hover:border-pres-accent/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(255,173,1,0.08)]"
+                      ? "bg-gradient-to-b from-[#0f1916] via-pres-surface to-[#0e0e12] border-emerald-500/50 shadow-[0_0_36px_rgba(52,211,153,0.18),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-emerald-400 hover:shadow-[0_0_48px_rgba(52,211,153,0.28)]"
+                      : "bg-pres-surface/95 border-white/10 hover:border-emerald-500/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(52,211,153,0.08)]"
                   }`}
                 >
                   {/* Subtle breathing aura behind the highlighted Best Value card */}
@@ -258,7 +258,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     <motion.div
                       aria-hidden
                       animate={{
-                        opacity: [0.35, 0.6, 0.35],
+                        opacity: [0.3, 0.55, 0.3],
                         scale: [0.99, 1.015, 0.99],
                       }}
                       transition={{
@@ -266,13 +266,13 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="pointer-events-none absolute -inset-1 rounded-[26px] bg-gradient-to-b from-pres-accent/25 via-pres-accent/10 to-transparent blur-xl -z-10"
+                      className="pointer-events-none absolute -inset-1 rounded-[26px] bg-gradient-to-b from-emerald-500/25 via-emerald-500/10 to-transparent blur-xl -z-10"
                     />
                   )}
 
-                  {/* Top Corner Badge for Best Value - Highly Illuminated & Prominent */}
+                  {/* Top Corner Badge for Best Value - Eye-soothing Mint/Emerald Gradient */}
                   {tier.badge && (
-                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-pres-bg pres-dark-safe-accent text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_35px_rgba(255,173,1,0.85),0_4px_12px_rgba(0,0,0,0.5)] border-2 border-white/70">
+                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 text-slate-950 text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_28px_rgba(52,211,153,0.6),0_4px_12px_rgba(0,0,0,0.5)] border-2 border-emerald-200">
                       <Award className="w-4 h-4 fill-current stroke-[2.5]" />
                       <span>{tier.badge}</span>
                     </div>
@@ -287,13 +287,13 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     </div>
 
                     {/* Role Specific Title */}
-                    <div className="text-[15px] font-bold text-pres-accent mb-3">
+                    <div className="text-[15px] font-bold text-white/70 mb-2.5">
                       {tier.roleTitle}
                     </div>
 
-                    {/* Experience Subtitle - BOLD & HIGH CONTRAST */}
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/40 mb-3 shadow-sm">
-                      <span className="text-[15.5px] font-bold text-amber-300">
+                    {/* Experience Subtitle - Clean typography without box */}
+                    <div className="mb-3">
+                      <span className="text-[16px] font-bold text-white/90 tracking-wide">
                         {tier.experience}
                       </span>
                     </div>
@@ -321,8 +321,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     )}
 
                     {/* High-Definition 160 hrs Commitment Badge */}
-                    <div className="mt-4 mb-6 inline-flex items-center gap-2 rounded-xl px-4 py-1.5 bg-black/60 border border-pres-accent/40 shadow-inner">
-                      <span className="h-2 w-2 rounded-full bg-pres-accent animate-pulse" />
+                    <div className="mt-4 mb-6 inline-flex items-center gap-2 rounded-xl px-4 py-1.5 bg-black/60 border border-white/15 shadow-inner">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                       <span className="font-mono text-[15px] font-bold tracking-wide text-white">
                         {tier.hours}
                       </span>
@@ -331,7 +331,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     {/* Divider */}
                     <div className="h-px w-full bg-white/10 mb-5" />
 
-                    {/* Features List with Poppins font, not bold (font-normal/medium), bigger text, and minimal satisfying graphics */}
+                    {/* Features List with Poppins font, not bold (font-normal/medium), bigger text, and soothing green ticks */}
                     <ul className="space-y-4 font-['Poppins',sans-serif]">
                       {tier.features.map((f, fIdx) => (
                         <motion.li
@@ -345,8 +345,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                           }}
                           className="flex items-center gap-3.5 group/item"
                         >
-                          <div className="w-7 h-7 rounded-full bg-pres-accent/15 border border-pres-accent/40 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(255,173,1,0.22)] group-hover/item:border-pres-accent group-hover/item:bg-pres-accent/25 transition-all">
-                            <CheckCircle2 className="h-4 w-4 text-pres-accent" />
+                          <div className="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(52,211,153,0.22)] group-hover/item:border-emerald-400 group-hover/item:bg-emerald-500/25 transition-all">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                           </div>
                           <span className="text-[23px] font-normal text-white/95 leading-snug tracking-normal">
                             {f}

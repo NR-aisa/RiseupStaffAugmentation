@@ -458,9 +458,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                     <motion.span
                       initial={{ scale: 0.9, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_25px_rgba(255,173,1,0.5)] border border-yellow-200"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 text-slate-950 font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_24px_rgba(52,211,153,0.55)] border border-emerald-200"
                     >
-                      <Award className="w-4 h-4 fill-black" /> {tier.badge}
+                      <Award className="w-4 h-4 fill-slate-950" /> {tier.badge}
                     </motion.span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-[13px] uppercase tracking-wider">
@@ -474,9 +474,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   {tier.name}
                 </h1>
 
-                {/* Experience Badge (Clean, No AI icon) - High Contrast & Sized */}
-                <div className="inline-flex items-center px-5 py-2 rounded-xl bg-pres-accent/20 border-2 border-pres-accent/60 shadow-md mb-6">
-                  <span className="text-[20px] font-black text-amber-300 tracking-wide">
+                {/* Experience Title - Clean typography without box */}
+                <div className="mb-6">
+                  <span className="text-[20px] font-bold text-white/90 tracking-wide">
                     {tier.experience}
                   </span>
                 </div>

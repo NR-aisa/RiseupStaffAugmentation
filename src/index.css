@@ -306,13 +306,13 @@
 .comparison-tier-price,
 .comparison-value-cell[data-column="0"] .comparison-value-icon,
 .comparison-value-text[data-column-value="0"] {
-  color: hsl(var(--pres-accent));
+  color: hsl(158, 64%, 52%);
 }
 
 .comparison-tier-header[data-column="1"] .comparison-tier-price,
 .comparison-value-cell[data-column="1"] .comparison-value-icon,
 .comparison-value-text[data-column-value="1"] {
-  color: hsl(var(--pres-success));
+  color: hsl(158, 64%, 52%);
 }
 
 .comparison-tier-header[data-column="2"] .comparison-tier-price,
