@@ -191,7 +191,7 @@ const problems: Problem[] = [
     imageFlip: false,
     imageClassName: "object-right object-cover",
     overlayClassName: "problem-story-overlay-slide2-clarity",
-    stagedOverlay: true,
+    stagedOverlay: false,
   },
   {
     id: "architecture",
@@ -621,7 +621,7 @@ const ProblemStorySlide: React.FC<{
             delay: 0.65, // Stays bright during initial travel, then gradually dims into dark theme as the question drops
             ease: [0.16, 1, 0.3, 1],
           }}
-          className={`pointer-events-none absolute inset-0 ${
+          className={`pointer-events-none absolute inset-0 z-10 ${
             isSlide3
               ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
               : isSlide2
@@ -632,12 +632,12 @@ const ProblemStorySlide: React.FC<{
 
         {/* Ambient slide overlay for initial resting state */}
         <motion.div
-          initial={problem.stagedOverlay ? { opacity: 0.05 } : { opacity: 1 }}
+          initial={{ opacity: 0 }}
           animate={{
-            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.3 : 1,
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0 : 1,
           }}
           transition={{
-            duration: 0.8,
+            duration: 1.0,
             ease: [0.22, 1, 0.36, 1],
           }}
           className={`absolute inset-0 ${
