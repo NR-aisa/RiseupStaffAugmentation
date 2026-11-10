@@ -26,6 +26,7 @@ import { slide3FragileAltImage } from "@/assets/slide3FragileAltImageData";
 import { slide3FragileCloseupImage } from "@/assets/slide3FragileCloseupImageData";
 import { slide3FragileAltCloseupImage } from "@/assets/slide3FragileAltCloseupImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
+import { slide4HiringCloseupImage } from "@/assets/slide4HiringCloseupImageData";
 import { getInitialSlide2Variant, Slide2ImageVariant } from "@/lib/slide2Rotation";
 import { getInitialSlide3Variant, Slide3ImageVariant } from "@/lib/slide3Rotation";
 import { HiringSinkholeAnimation } from "@/components/presentation/HiringSinkholeAnimation";
@@ -302,6 +303,7 @@ const ProblemStorySlide: React.FC<{
 }> = ({ problem, onNavigate, slideIndex, imageVariant }) => {
   const isSlide2 = problem.id === "outage";
   const isSlide3 = problem.id === "architecture";
+  const isSlide4 = problem.id === "hiring";
 
   const currentSlide2Variant = (imageVariant as Slide2ImageVariant) || getInitialSlide2Variant();
   const currentSlide3Variant = (imageVariant as Slide3ImageVariant) || getInitialSlide3Variant();
@@ -427,7 +429,7 @@ const ProblemStorySlide: React.FC<{
           className="absolute inset-0 overflow-hidden"
           style={{ perspective: 1200, perspectiveOrigin: "60% 50%" }}
         >
-          {/* Base Image: Dive & Fly-through into the monitor / girl with laptop */}
+          {/* Base Image: Dive & Fly-through into the monitor / girl with laptop / colleagues */}
           <motion.img
             {...fadeIn(0)}
             src={activeImage}
@@ -436,11 +438,11 @@ const ProblemStorySlide: React.FC<{
             height={1088}
             loading="eager"
             animate={
-              (isSlide2 || isSlide3) && isQuestionVisible
+              (isSlide2 || isSlide3 || isSlide4) && isQuestionVisible
                 ? {
-                    scale: 3.6,
-                    x: isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
-                    y: isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
+                    scale: isSlide4 ? 3.2 : 3.6,
+                    x: isSlide4 ? -450 : isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
+                    y: isSlide4 ? -60 : isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
                     opacity: 0,
                     filter: "blur(18px) brightness(1.3)",
                   }
@@ -453,18 +455,22 @@ const ProblemStorySlide: React.FC<{
                   }
             }
             transition={{
-              duration: 1.1,
-              ease: [0.12, 0.8, 0.2, 1], // Roller coaster acceleration curve
+              duration: isSlide4 ? 1.35 : 1.1, // Slower, highly cinematic dive for slide 4
+              ease: isSlide4 ? [0.2, 0.8, 0.25, 1] : [0.12, 0.8, 0.2, 1], // Smooth progressive deceleration
             }}
             className={`absolute inset-0 w-full h-full object-cover ${
               isSlide3
                 ? (currentSlide3Variant === "2" ? "object-left object-cover" : "object-[88%_center]")
-                : (problem.imageClassName || "")
+                : isSlide4
+                  ? "object-[70%_center] object-cover"
+                  : (problem.imageClassName || "")
             }`}
             style={{
-              transformOrigin: isSlide3
-                ? (currentSlide3Variant === "2" ? "35% 55%" : "94% 48%")
-                : "62% 48%",
+              transformOrigin: isSlide4
+                ? "78% 50%" // Zooms smoothly into the 2 colleagues sitting in background on right
+                : isSlide3
+                  ? (currentSlide3Variant === "2" ? "35% 55%" : "94% 48%")
+                  : "62% 48%",
               transform: isSlide3
                 ? (currentSlide3Variant === "2" ? undefined : "scale(1.04)")
                 : undefined,
@@ -551,8 +557,46 @@ const ProblemStorySlide: React.FC<{
             />
           )}
 
+          {/* Destination Closeup Image for Slide 4 */}
+          {isSlide4 && (
+            <motion.img
+              src={slide4HiringCloseupImage}
+              alt="Hiring Drag Colleagues Office Transition View"
+              width={1920}
+              height={1088}
+              loading="eager"
+              initial={{
+                scale: 1.45,
+                x: 120,
+                opacity: 0,
+                filter: "blur(20px)",
+              }}
+              animate={
+                isQuestionVisible
+                  ? {
+                      scale: 1,
+                      x: 0,
+                      opacity: 1,
+                      filter: "blur(0px)",
+                    }
+                  : {
+                      scale: 1.45,
+                      x: 120,
+                      opacity: 0,
+                      filter: "blur(20px)",
+                    }
+              }
+              transition={{
+                duration: 1.4, // Smooth, slow cinematic reveal
+                ease: [0.18, 0.9, 0.3, 1],
+              }}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ transformOrigin: "50% 50%" }}
+            />
+          )}
+
           {/* High-speed motion streak / warp light flash during transition */}
-          {(isSlide2 || isSlide3) && (
+          {(isSlide2 || isSlide3 || isSlide4) && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={
@@ -560,7 +604,7 @@ const ProblemStorySlide: React.FC<{
                   ? { opacity: [0, 0.45, 0] }
                   : { opacity: 0 }
               }
-              transition={{ duration: 0.8, times: [0, 0.35, 1], ease: "easeInOut" }}
+              transition={{ duration: 0.9, times: [0, 0.35, 1], ease: "easeInOut" }}
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-amber-600/25 via-amber-500/20 to-transparent mix-blend-screen"
             />
           )}
@@ -587,11 +631,11 @@ const ProblemStorySlide: React.FC<{
         {/* Cinematic Problem Text: Zooms out to top tiny space while preserving exact sentences */}
         <motion.div
           animate={
-            isQuestionVisible && (isSlide2 || isSlide3)
+            isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide3 ? 0.44 : 0.42,
-                  x: isSlide3 ? 140 : 0,
-                  y: isSlide3 ? -130 : -125, // Lifted down so it sits comfortably lower in the clear dark copy space
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.44 : 0.42,
+                  x: isSlide4 ? 0 : isSlide3 ? 140 : 0,
+                  y: isSlide4 ? -125 : isSlide3 ? -130 : -125, // Lifted down so it sits comfortably lower in the clear dark copy space
                   opacity: 0.95,
                 }
               : {
@@ -602,7 +646,7 @@ const ProblemStorySlide: React.FC<{
                 }
           }
           transition={{
-            duration: 0.95,
+            duration: isSlide4 ? 1.2 : 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
           style={{ transformOrigin: isSlide3 ? "850px 300px" : "100px 300px" }}
