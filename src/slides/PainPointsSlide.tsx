@@ -500,7 +500,11 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px) brightness(0.7) contrast(1.1)",
+                      filter: [
+                        "blur(14px) brightness(1.15)",
+                        "blur(6px) brightness(1.0)",
+                        "blur(0px) brightness(0.65) contrast(1.15)",
+                      ],
                     }
                   : {
                       scale: 1.4,
@@ -510,7 +514,8 @@ const ProblemStorySlide: React.FC<{
                     }
               }
               transition={{
-                duration: 1.35,
+                duration: 1.6,
+                times: [0, 0.45, 1],
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
@@ -539,7 +544,11 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px) brightness(0.7) contrast(1.1)",
+                      filter: [
+                        "blur(14px) brightness(1.15)",
+                        "blur(6px) brightness(1.0)",
+                        "blur(0px) brightness(0.65) contrast(1.15)",
+                      ],
                     }
                   : {
                       scale: 1.5,
@@ -549,7 +558,8 @@ const ProblemStorySlide: React.FC<{
                     }
               }
               transition={{
-                duration: 1.35,
+                duration: 1.6,
+                times: [0, 0.45, 1],
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
@@ -577,7 +587,11 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px) brightness(0.7) contrast(1.1)",
+                      filter: [
+                        "blur(14px) brightness(1.15)",
+                        "blur(6px) brightness(1.0)",
+                        "blur(0px) brightness(0.65) contrast(1.15)",
+                      ],
                     }
                   : {
                       scale: 1.45,
@@ -587,7 +601,8 @@ const ProblemStorySlide: React.FC<{
                     }
               }
               transition={{
-                duration: 1.4, // Smooth, slow cinematic reveal
+                duration: 1.6,
+                times: [0, 0.45, 1],
                 ease: [0.18, 0.9, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
