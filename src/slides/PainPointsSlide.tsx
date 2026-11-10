@@ -501,9 +501,9 @@ const ProblemStorySlide: React.FC<{
                       x: 0,
                       opacity: [0.3, 1, 1], // Enters immediately at start of zoom, never leaving a black gap!
                       filter: [
-                        "blur(14px) brightness(1.15)",
-                        "blur(6px) brightness(1.0)",
-                        "blur(0px) brightness(0.65) contrast(1.15)",
+                        "blur(14px) brightness(1.2)",
+                        "blur(6px) brightness(1.1)",
+                        "blur(0px) brightness(0.9) contrast(1.05)",
                       ],
                     }
                   : {
@@ -545,9 +545,9 @@ const ProblemStorySlide: React.FC<{
                       x: 0,
                       opacity: [0.3, 1, 1],
                       filter: [
-                        "blur(14px) brightness(1.15)",
-                        "blur(6px) brightness(1.0)",
-                        "blur(0px) brightness(0.65) contrast(1.15)",
+                        "blur(14px) brightness(1.2)",
+                        "blur(6px) brightness(1.1)",
+                        "blur(0px) brightness(0.9) contrast(1.05)",
                       ],
                     }
                   : {
@@ -588,9 +588,9 @@ const ProblemStorySlide: React.FC<{
                       x: 0,
                       opacity: [0.3, 1, 1],
                       filter: [
-                        "blur(14px) brightness(1.15)",
-                        "blur(6px) brightness(1.0)",
-                        "blur(0px) brightness(0.65) contrast(1.15)",
+                        "blur(14px) brightness(1.2)",
+                        "blur(6px) brightness(1.1)",
+                        "blur(0px) brightness(0.9) contrast(1.05)",
                       ],
                     }
                   : {
@@ -629,7 +629,7 @@ const ProblemStorySlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{
-            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 1 : 0,
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.75 : 0, // Lightened overlay so background image remains comfortably visible
           }}
           transition={{
             duration: 1.2,
@@ -638,10 +638,10 @@ const ProblemStorySlide: React.FC<{
           }}
           className={`pointer-events-none absolute inset-0 z-10 ${
             isSlide3
-              ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
+              ? "bg-gradient-to-r from-[#06070a]/90 via-[#06070a]/65 to-transparent w-full"
               : isSlide2
-                ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/85 to-transparent w-full"
-                : "bg-gradient-to-l from-[#06070a]/92 via-[#06070a]/80 to-transparent w-full"
+                ? "bg-gradient-to-l from-[#06070a]/90 via-[#06070a]/70 to-transparent w-full"
+                : "bg-gradient-to-l from-[#06070a]/88 via-[#06070a]/65 to-transparent w-full"
           }`}
         />
 
