@@ -475,54 +475,42 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </h1>
 
                 {/* Experience Badge (Clean, No AI icon) - High Contrast & Sized */}
-                <div className="inline-flex items-center px-5 py-2 rounded-xl bg-pres-accent/20 border-2 border-pres-accent/60 shadow-md mb-5">
+                <div className="inline-flex items-center px-5 py-2 rounded-xl bg-pres-accent/20 border-2 border-pres-accent/60 shadow-md mb-6">
                   <span className="text-[20px] font-black text-amber-300 tracking-wide">
                     {tier.experience}
                   </span>
                 </div>
 
-                {/* 3 Primal Reptilian Questions (Who is this for / Problem Solved) - Bigger & High Contrast */}
-                <div className="space-y-3.5 mb-6">
-                  <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/15">
-                    <div className="text-[13px] font-black tracking-wider uppercase text-pres-accent mb-1">
-                      WHO IS THIS FOR
+                {/* Staggered Pricing Section: Reveals after parchment settles */}
+                <motion.div
+                  initial={{ opacity: 0, y: 22 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 2.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-4 mb-4"
+                >
+                  {/* Pricing Presentation */}
+                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
+                    <div className="text-[13px] uppercase tracking-wider font-extrabold text-white/60 mb-1.5">
+                      Monthly Engineering Investment
                     </div>
-                    <p className="text-[17px] text-white font-medium leading-relaxed">
-                      {data.whoIsThisFor}
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-emerald-500/[0.10] border border-emerald-500/30">
-                    <div className="text-[13px] font-black tracking-wider uppercase text-emerald-400 mb-1">
-                      CORE PAIN ELIMINATED
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-heading text-[52px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)]">
+                        {tier.price}
+                      </span>
+                      <span className="text-[22px] text-white/80 font-normal">
+                        {tier.priceSuffix}
+                      </span>
                     </div>
-                    <p className="text-[17px] text-white font-semibold leading-relaxed">
-                      {data.painSolved}
-                    </p>
-                  </div>
-                </div>
 
-                {/* Pricing Presentation */}
-                <div className="pt-1">
-                  <div className="text-[14px] uppercase tracking-wider font-bold text-white/60 mb-1">
-                    Monthly Engineering Investment
+                    {/* 160 hrs Commitment Pill */}
+                    <div className="mt-3 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 bg-black/60 border border-white/15">
+                      <span className="h-2.5 w-2.5 rounded-full bg-pres-accent animate-pulse" />
+                      <span className="font-mono text-[14px] font-bold text-white tracking-wide">
+                        160 HRS / MONTH · FULL TIME DEDICATED
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-heading text-[48px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)]">
-                      {tier.price}
-                    </span>
-                    <span className="text-[22px] text-white/80 font-normal">
-                      {tier.priceSuffix}
-                    </span>
-                  </div>
-                </div>
-
-                {/* 160 hrs Commitment Pill */}
-                <div className="mt-3.5 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 bg-black/70 border border-white/15">
-                  <span className="h-2.5 w-2.5 rounded-full bg-pres-accent animate-pulse" />
-                  <span className="font-mono text-[15px] font-bold text-white">
-                    160 HRS / MONTH · FULL TIME DEDICATED
-                  </span>
-                </div>
+                </motion.div>
               </div>
 
               {/* Special Limited-Time Offer: Replaces Workflow */}
@@ -711,8 +699,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                 isHero
                                   ? "px-4 py-2 rounded-xl font-body text-[18px] font-semibold text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border border-white/25 bg-white/[0.12]"
-                                  : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
+                                  ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border"
+                                  : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/95 border"
                               }`}
                               style={
                                 isHero
@@ -722,7 +710,17 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                       color: "#ffffff",
                                       boxShadow: "0 8px 18px -2px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5)",
                                     }
-                                  : {}
+                                  : isPrimary
+                                  ? {
+                                      backgroundColor: `${branch.color}22`,
+                                      borderColor: `${branch.color}55`,
+                                      color: "#f8fafc",
+                                    }
+                                  : {
+                                      backgroundColor: `${branch.color}14`,
+                                      borderColor: `${branch.color}35`,
+                                      color: "#f1f5f9",
+                                    }
                               }
                             >
                               {tag.text}
@@ -871,8 +869,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                 isHero
                                   ? "px-4 py-2 rounded-xl font-body text-[18px] font-semibold text-white shadow-md border"
                                   : isPrimary
-                                  ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border border-white/25 bg-white/[0.12]"
-                                  : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/90 bg-white/[0.08] border border-white/20 shadow-sm"
+                                  ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border"
+                                  : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/95 border"
                               }`}
                               style={
                                 isHero
@@ -882,7 +880,17 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                       color: "#ffffff",
                                       boxShadow: "0 8px 18px -2px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5)",
                                     }
-                                  : {}
+                                  : isPrimary
+                                  ? {
+                                      backgroundColor: `${branch.color}22`,
+                                      borderColor: `${branch.color}55`,
+                                      color: "#f8fafc",
+                                    }
+                                  : {
+                                      backgroundColor: `${branch.color}14`,
+                                      borderColor: `${branch.color}35`,
+                                      color: "#f1f5f9",
+                                    }
                               }
                             >
                               {tag.text}
