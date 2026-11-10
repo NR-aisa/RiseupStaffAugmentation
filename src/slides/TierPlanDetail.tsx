@@ -810,9 +810,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   boxShadow: "0 28px 55px -8px rgba(0,0,0,0.95), 0 10px 25px -4px rgba(255,173,1,0.25), inset 0 1px 2px rgba(255,255,255,0.6)",
                   borderColor: "#ffffff",
                 }}
-                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-black text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
+                className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-white text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
               >
-                <h3 className="font-body text-[25px] font-bold text-black leading-tight tracking-tight">
+                <h3 className="font-body text-[25px] font-extrabold text-white leading-tight tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
                   {data.centerTransformation}
                 </h3>
               </motion.div>
