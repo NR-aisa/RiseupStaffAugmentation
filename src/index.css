@@ -213,23 +213,23 @@
     );
 }
 
-/* Slide 4 clarity overlay: soft perimeter blend without harsh half-dark masking */
+/* Slide 4 clarity overlay: soft perimeter blend, keeping candidate and background visible and bright */
 .problem-story-overlay-slide4-clarity {
   background:
     linear-gradient(
       90deg,
-      hsl(var(--pres-bg) / 0.98) 0%,
-      hsl(var(--pres-bg) / 0.94) 28%,
-      hsl(var(--pres-bg) / 0.80) 48%,
-      hsl(var(--pres-bg) / 0.55) 70%,
-      hsl(var(--pres-bg) / 0.65) 100%
+      hsl(var(--pres-bg) / 0.88) 0%,
+      hsl(var(--pres-bg) / 0.72) 28%,
+      hsl(var(--pres-bg) / 0.35) 52%,
+      hsl(var(--pres-bg) / 0.12) 75%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
-      hsl(var(--pres-bg) / 0.92) 0%,
-      transparent 12%,
+      hsl(var(--pres-bg) / 0.75) 0%,
+      transparent 14%,
       transparent 84%,
-      hsl(var(--pres-bg) / 0.96) 100%
+      hsl(var(--pres-bg) / 0.85) 100%
     );
 }
 

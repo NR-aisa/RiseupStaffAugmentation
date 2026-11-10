@@ -440,9 +440,9 @@ const ProblemStorySlide: React.FC<{
             animate={
               (isSlide2 || isSlide3 || isSlide4) && isQuestionVisible
                 ? {
-                    scale: isSlide4 ? 3.2 : 3.6,
-                    x: isSlide4 ? -450 : isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
-                    y: isSlide4 ? -60 : isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
+                    scale: isSlide4 ? 3.4 : 3.6,
+                    x: isSlide4 ? -480 : isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
+                    y: isSlide4 ? -70 : isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
                     opacity: 0,
                     filter: "blur(18px) brightness(1.3)",
                   }
@@ -451,7 +451,7 @@ const ProblemStorySlide: React.FC<{
                     x: 0,
                     y: 0,
                     opacity: 1,
-                    filter: "blur(0px) brightness(1)",
+                    filter: isSlide4 ? "blur(0px) brightness(1.15) contrast(1.05)" : "blur(0px) brightness(1)",
                   }
             }
             transition={{
@@ -623,7 +623,9 @@ const ProblemStorySlide: React.FC<{
               ? (mirrored ? "problem-story-overlay-slide3-clarity" : "problem-story-overlay")
               : isSlide2 && isQuestionVisible
                 ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
-                : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+                : isSlide4 && isQuestionVisible
+                  ? "bg-gradient-to-l from-[#06070a]/90 via-[#06070a]/75 to-transparent w-full"
+                  : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
         <SlideHeader />
@@ -708,7 +710,7 @@ const ProblemStorySlide: React.FC<{
 
         {/* Roller Coaster Word-by-Word Question: Pure, Ultra-Minimal (No Box, No Tiny Writings, 100% Focus) */}
         <AnimatePresence>
-          {isQuestionVisible && !isNoQuestionMode && (isSlide2 || isSlide3) && (
+          {isQuestionVisible && !isNoQuestionMode && (isSlide2 || isSlide3 || isSlide4) && (
             <motion.div
               initial={{ opacity: 0, scale: 0.95, x: isSlide3 ? -30 : 30 }}
               animate={{
@@ -723,19 +725,24 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
-                isSlide3 ? "left-[100px]" : "right-[100px]"
-              } top-[48%] -translate-y-1/2 z-30 max-w-[620px] flex flex-col items-start gap-8 font-sans`}
+                isSlide3 ? "left-[100px]" : "right-[80px]"
+              } top-[48%] -translate-y-1/2 z-30 ${isSlide4 ? "max-w-[700px]" : "max-w-[620px]"} flex flex-col items-start gap-8 font-sans`}
             >
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
               <div
-                className="font-heading font-black text-[64px] leading-[1.12] text-white tracking-tight flex flex-wrap gap-x-4 gap-y-2"
+                className={`font-heading font-black ${isSlide4 ? "text-[52px]" : "text-[64px]"} leading-[1.14] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2`}
                 style={{
                   filter: "drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9))",
                 }}
               >
-                {["Did", "this", "happen", "to", "you?"].map((word, idx) => {
-                  const isAccent = word.toLowerCase().includes("this") || word.toLowerCase().includes("happen");
-                  const dropDelay = 0.45 + idx * 0.22;
+                {(isSlide4
+                  ? ["Have", "you", "hired", "a", "very", "good", "engineer", "in", "last", "3", "months?"]
+                  : ["Did", "this", "happen", "to", "you?"]
+                ).map((word, idx) => {
+                  const isAccent = isSlide4
+                    ? (word.toLowerCase().includes("hired") || word.toLowerCase().includes("engineer") || word.toLowerCase().includes("months"))
+                    : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
+                  const dropDelay = 0.45 + idx * (isSlide4 ? 0.12 : 0.22);
                   return (
                     <motion.span
                       key={idx}
@@ -766,7 +773,7 @@ const ProblemStorySlide: React.FC<{
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + 5 * 0.22 + 0.25, duration: 0.45 }}
+                transition={{ delay: 0.45 + (isSlide4 ? 11 * 0.12 : 5 * 0.22) + 0.25, duration: 0.45 }}
                 className="flex items-center gap-5 pt-2"
               >
                 <button
@@ -779,7 +786,7 @@ const ProblemStorySlide: React.FC<{
                   }`}
                 >
                   <Check className="w-5 h-5 stroke-[3]" />
-                  <span>YES — IT HAPPENED</span>
+                  <span>YES {isSlide4 ? "" : "— IT HAPPENED"}</span>
                   <span className="text-[13px] opacity-75 font-mono font-normal ml-0.5">[Y]</span>
                 </button>
 
@@ -800,8 +807,8 @@ const ProblemStorySlide: React.FC<{
             </motion.div>
           )}
 
-          {/* Standard Question Card for Slide 4 */}
-          {isQuestionVisible && !isNoQuestionMode && !isSlide2 && !isSlide3 && (
+          {/* Standard Question Card for other slides (if any) */}
+          {isQuestionVisible && !isNoQuestionMode && !isSlide2 && !isSlide3 && !isSlide4 && (
             <motion.div
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{
