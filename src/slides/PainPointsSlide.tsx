@@ -668,16 +668,16 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? (currentSlide3Variant === "2" ? 0.32 : 0.28) : 0.42,
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.30 : 0.42,
                   x: isSlide4
                     ? 0
                     : isSlide3
-                      ? (currentSlide3Variant === "2" ? 520 : 980) // Variant 1 pushed all the way to the bottom right corner (following red arrow)
+                      ? (mirrored ? -30 : 520) // Kept in the same bottom-right corner, safely pulled inside the frame
                       : 0,
                   y: isSlide4
                     ? -125
                     : isSlide3
-                      ? (currentSlide3Variant === "2" ? 460 : 490) // Lowered right down to the bottom corner
+                      ? 460 // Kept at the bottom corner, without lifting it up
                       : -125,
                   opacity: 0.95,
                 }
@@ -692,7 +692,7 @@ const ProblemStorySlide: React.FC<{
             duration: isSlide4 ? 1.2 : 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
-          style={{ transformOrigin: isSlide3 ? "850px 300px" : "100px 300px" }}
+          style={{ transformOrigin: isSlide3 ? (mirrored ? "right bottom" : "left bottom") : "100px 300px" }}
           className={`relative z-20 h-full flex flex-col justify-center pt-[40px] pointer-events-none ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
