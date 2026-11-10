@@ -195,7 +195,7 @@ const problems: Problem[] = [
   },
   {
     id: "architecture",
-    questionText: "Did this happen to you?",
+    questionText: "Struggling to explain fragile AI-generated code?",
     subText: "Velocity drops 3x. Architectural debt chokes your roadmap.",
     eyebrow: "Problem 02 · Technical Debt",
     beats: [
@@ -635,9 +635,9 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.44 : 0.42,
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.38 : 0.42,
                   x: isSlide4 ? 0 : isSlide3 ? 140 : 0,
-                  y: isSlide4 ? -125 : isSlide3 ? -130 : -125, // Lifted down so it sits comfortably lower in the clear dark copy space
+                  y: isSlide4 ? -125 : isSlide3 ? -250 : -125, // Slide 3 cleanly positioned in upper area to avoid crowding the left question
                   opacity: 0.95,
                 }
               : {
@@ -737,12 +737,16 @@ const ProblemStorySlide: React.FC<{
               >
                 {(isSlide4
                   ? ["Have", "you", "hired", "a", "very", "good", "engineer", "in", "last", "3", "months?"]
-                  : ["Did", "this", "happen", "to", "you?"]
+                  : isSlide3
+                    ? ["Struggling", "to", "explain", "fragile", "AI-generated", "code?"]
+                    : ["Did", "this", "happen", "to", "you?"]
                 ).map((word, idx) => {
                   const isAccent = isSlide4
                     ? (word.toLowerCase().includes("hired") || word.toLowerCase().includes("engineer") || word.toLowerCase().includes("months"))
-                    : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
-                  const dropDelay = 0.45 + idx * (isSlide4 ? 0.12 : 0.22);
+                    : isSlide3
+                      ? (word.toLowerCase().includes("fragile") || word.toLowerCase().includes("ai"))
+                      : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
+                  const dropDelay = 0.45 + idx * (isSlide4 ? 0.12 : isSlide3 ? 0.16 : 0.22);
                   return (
                     <motion.span
                       key={idx}
@@ -773,7 +777,13 @@ const ProblemStorySlide: React.FC<{
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + (isSlide4 ? 11 * 0.12 : 5 * 0.22) + 0.25, duration: 0.45 }}
+                transition={{
+                  delay:
+                    0.45 +
+                    (isSlide4 ? 11 * 0.12 : isSlide3 ? 6 * 0.16 : 5 * 0.22) +
+                    0.25,
+                  duration: 0.45,
+                }}
                 className="flex items-center gap-5 pt-2"
               >
                 <button
@@ -786,7 +796,7 @@ const ProblemStorySlide: React.FC<{
                   }`}
                 >
                   <Check className="w-5 h-5 stroke-[3]" />
-                  <span>YES {isSlide4 ? "" : "— IT HAPPENED"}</span>
+                  <span>YES {isSlide2 ? "— IT HAPPENED" : ""}</span>
                   <span className="text-[13px] opacity-75 font-mono font-normal ml-0.5">[Y]</span>
                 </button>
 
