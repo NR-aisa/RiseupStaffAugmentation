@@ -451,7 +451,7 @@ const ProblemStorySlide: React.FC<{
                     x: 0,
                     y: 0,
                     opacity: 1,
-                    filter: isSlide4 ? "blur(0px) brightness(1.15) contrast(1.05)" : "blur(0px) brightness(1)",
+                    filter: "blur(0px) brightness(1.15) contrast(1.05)",
                   }
             }
             transition={{

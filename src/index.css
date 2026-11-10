@@ -169,46 +169,45 @@
   );
 }
 
-/* Slide 2 clarity overlay: natural soft left vignette and all-edge perimeter blend, avoiding abrupt split */
+/* Slide 2 clarity overlay: natural soft left vignette keeping the photo bright and lively in first view */
 .problem-story-overlay-slide2-clarity {
   background:
     radial-gradient(
-      ellipse 70% 65% at 20% 45%,
-      hsl(var(--pres-bg) / 0.88) 0%,
-      hsl(var(--pres-bg) / 0.65) 45%,
-      transparent 80%
+      ellipse 65% 60% at 20% 45%,
+      hsl(var(--pres-bg) / 0.65) 0%,
+      hsl(var(--pres-bg) / 0.35) 45%,
+      transparent 75%
     ),
     linear-gradient(
       90deg,
-      hsl(var(--pres-bg) / 0.85) 0%,
-      hsl(var(--pres-bg) / 0.60) 25%,
-      hsl(var(--pres-bg) / 0.20) 55%,
-      transparent 80%
+      hsl(var(--pres-bg) / 0.55) 0%,
+      hsl(var(--pres-bg) / 0.25) 30%,
+      transparent 60%
     ),
     linear-gradient(
       180deg,
-      hsl(var(--pres-bg) / 0.90) 0%,
-      transparent 8%,
-      transparent 90%,
-      hsl(var(--pres-bg)) 100%
+      hsl(var(--pres-bg) / 0.60) 0%,
+      transparent 12%,
+      transparent 88%,
+      hsl(var(--pres-bg) / 0.70) 100%
     );
 }
 
-/* Slide 3 clarity overlay: protects text legibility over monitor while keeping the girl on the far right visible and bright */
+/* Slide 3 clarity overlay: keeps the whole scene bright in first view */
 .problem-story-overlay-slide3-clarity {
   background:
     radial-gradient(
       ellipse 60% 55% at 68% 52%,
-      hsl(var(--pres-bg) / 0.88) 0%,
-      hsl(var(--pres-bg) / 0.65) 45%,
+      hsl(var(--pres-bg) / 0.60) 0%,
+      hsl(var(--pres-bg) / 0.30) 45%,
       transparent 80%
     ),
     linear-gradient(
       270deg,
-      hsl(var(--pres-bg) / 0.15) 0%,
-      hsl(var(--pres-bg) / 0.35) 20%,
-      hsl(var(--pres-bg) / 0.75) 40%,
-      hsl(var(--pres-bg) / 0.3) 65%,
+      transparent 0%,
+      hsl(var(--pres-bg) / 0.20) 20%,
+      hsl(var(--pres-bg) / 0.55) 40%,
+      hsl(var(--pres-bg) / 0.20) 65%,
       transparent 85%
     );
 }
@@ -218,18 +217,17 @@
   background:
     linear-gradient(
       90deg,
-      hsl(var(--pres-bg) / 0.88) 0%,
-      hsl(var(--pres-bg) / 0.72) 28%,
-      hsl(var(--pres-bg) / 0.35) 52%,
-      hsl(var(--pres-bg) / 0.12) 75%,
-      transparent 100%
+      hsl(var(--pres-bg) / 0.65) 0%,
+      hsl(var(--pres-bg) / 0.45) 28%,
+      hsl(var(--pres-bg) / 0.20) 52%,
+      transparent 80%
     ),
     linear-gradient(
       180deg,
-      hsl(var(--pres-bg) / 0.75) 0%,
+      hsl(var(--pres-bg) / 0.50) 0%,
       transparent 14%,
       transparent 84%,
-      hsl(var(--pres-bg) / 0.85) 100%
+      hsl(var(--pres-bg) / 0.60) 100%
     );
 }
 
