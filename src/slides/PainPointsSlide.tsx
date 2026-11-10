@@ -591,7 +591,7 @@ const ProblemStorySlide: React.FC<{
               ? {
                   scale: isSlide3 ? 0.44 : 0.42,
                   x: isSlide3 ? 140 : 0,
-                  y: isSlide3 ? -220 : -230,
+                  y: isSlide3 ? -130 : -125, // Lifted down so it sits comfortably lower in the clear dark copy space
                   opacity: 0.95,
                 }
               : {
