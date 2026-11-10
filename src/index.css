@@ -271,11 +271,23 @@
   background-size: 22px 22px;
 }
 
-/* FB-08: light cinematic text-shadow for pain headlines over imagery */
+/* Heavy comic / gaming thumbnail 3D shadow & stroke effect */
 .pain-headline-shadow {
   text-shadow:
-    0 2px 18px hsl(var(--pres-bg) / 0.75),
-    0 1px 4px hsl(var(--pres-bg) / 0.9);
+    -3px -3px 0 #000000,
+     0px -3px 0 #000000,
+     3px -3px 0 #000000,
+    -3px  0px 0 #000000,
+     3px  0px 0 #000000,
+    -3px  3px 0 #000000,
+     0px  3px 0 #000000,
+     3px  3px 0 #000000,
+    -4px  0px 0 #000000,
+     4px  0px 0 #000000,
+     0px  5px 0 #000000,
+     0px  7px 0 #000000,
+     0px  9px 0 #000000,
+     0px 12px 18px rgba(0, 0, 0, 0.95);
 }
 
 .comparison-row,

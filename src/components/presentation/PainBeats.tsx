@@ -128,9 +128,9 @@ const BengaliFontLoader: React.FC = () => {
   return null;
 };
 
-/** Batch 50: a little soft drop shadow carried by every word. */
+/** Heavy comic / YouTube thumbnail 3D shadow & dark outline effect */
 const WORD_SHADOW =
-  "0 8px 22px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.5)";
+  "-3px -3px 0 #000000, 0px -3px 0 #000000, 3px -3px 0 #000000, -3px 0px 0 #000000, 3px 0px 0 #000000, -3px 3px 0 #000000, 0px 3px 0 #000000, 3px 3px 0 #000000, -4px 0px 0 #000000, 4px 0px 0 #000000, 0px 5px 0 #000000, 0px 7px 0 #000000, 0px 9px 0 #000000, 0px 12px 18px rgba(0,0,0,0.95)";
 
 // Batch 52: gradient pill highlight (owner's reference design) — the key
 // word sits on a gradient pill, popping in just after its line arrives.
