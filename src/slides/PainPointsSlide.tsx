@@ -629,7 +629,7 @@ const ProblemStorySlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{
-            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? (isSlide2 || isSlide3 ? 0.90 : 0.75) : 0,
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.90 : 0,
           }}
           transition={{
             duration: 1.3,
@@ -641,7 +641,7 @@ const ProblemStorySlide: React.FC<{
               ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
               : isSlide2
                 ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
-                : "bg-gradient-to-l from-[#06070a]/88 via-[#06070a]/65 to-transparent w-full"
+                : "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
           }`}
         />
 
