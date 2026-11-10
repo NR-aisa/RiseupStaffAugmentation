@@ -503,7 +503,7 @@ const ProblemStorySlide: React.FC<{
                       filter: [
                         "blur(14px) brightness(1.2)",
                         "blur(6px) brightness(1.1)",
-                        "blur(0px) brightness(0.9) contrast(1.05)",
+                        "blur(0px) brightness(0.68) contrast(1.15)", // Dynamically darkens as the words arrive
                       ],
                     }
                   : {
@@ -629,10 +629,10 @@ const ProblemStorySlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{
-            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.75 : 0, // Lightened overlay so background image remains comfortably visible
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? (isSlide2 ? 0.90 : 0.75) : 0,
           }}
           transition={{
-            duration: 1.2,
+            duration: 1.3,
             delay: 0.65, // Stays bright during initial travel, then gradually dims into dark theme as the question drops
             ease: [0.16, 1, 0.3, 1],
           }}
@@ -640,7 +640,7 @@ const ProblemStorySlide: React.FC<{
             isSlide3
               ? "bg-gradient-to-r from-[#06070a]/90 via-[#06070a]/65 to-transparent w-full"
               : isSlide2
-                ? "bg-gradient-to-l from-[#06070a]/90 via-[#06070a]/70 to-transparent w-full"
+                ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
                 : "bg-gradient-to-l from-[#06070a]/88 via-[#06070a]/65 to-transparent w-full"
           }`}
         />
