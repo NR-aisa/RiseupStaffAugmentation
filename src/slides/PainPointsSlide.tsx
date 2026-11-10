@@ -636,8 +636,8 @@ const ProblemStorySlide: React.FC<{
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
                   scale: isSlide4 ? 0.45 : isSlide3 ? 0.38 : 0.42,
-                  x: isSlide4 ? 0 : isSlide3 ? 140 : 0,
-                  y: isSlide4 ? -125 : isSlide3 ? -250 : -125, // Slide 3 cleanly positioned in upper area to avoid crowding the left question
+                  x: isSlide4 ? 0 : isSlide3 ? 60 : 0,
+                  y: isSlide4 ? -125 : isSlide3 ? 240 : -125, // Slide 3 moved down to the bottom right (as marked by user arrow)
                   opacity: 0.95,
                 }
               : {
