@@ -451,12 +451,15 @@ const ProblemStorySlide: React.FC<{
                     x: 0,
                     y: 0,
                     opacity: 1,
-                    filter: "blur(0px) brightness(1.15) contrast(1.05)",
+                    filter: [
+                      "blur(0px) brightness(1.15) contrast(1.05)",
+                      "blur(0px) brightness(0.92) contrast(1.02)",
+                    ],
                   }
             }
             transition={{
-              duration: isSlide4 ? 1.35 : 1.1, // Slower, highly cinematic dive for slide 4
-              ease: isSlide4 ? [0.2, 0.8, 0.25, 1] : [0.12, 0.8, 0.2, 1], // Smooth progressive deceleration
+              duration: (isSlide2 || isSlide3 || isSlide4) && !isQuestionVisible ? 3.0 : (isSlide4 ? 1.35 : 1.1),
+              ease: [0.16, 1, 0.3, 1],
             }}
             className={`absolute inset-0 w-full h-full object-cover ${
               isSlide3
