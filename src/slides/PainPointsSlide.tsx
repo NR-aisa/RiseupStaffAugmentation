@@ -641,13 +641,9 @@ const ProblemStorySlide: React.FC<{
             ease: [0.16, 1, 0.3, 1],
           }}
           className={`pointer-events-none absolute inset-0 z-10 ${
-            isSlide3
-              ? (currentSlide3Variant === "1"
-                  ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
-                  : "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full")
-              : isSlide2
-                ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
-                : "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
+            mirrored
+              ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
+              : "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
           }`}
         />
 
@@ -662,11 +658,7 @@ const ProblemStorySlide: React.FC<{
             ease: [0.22, 1, 0.36, 1],
           }}
           className={`absolute inset-0 ${
-            isSlide3
-              ? (currentSlide3Variant === "1" ? "problem-story-overlay" : "problem-story-overlay-slide3-clarity")
-              : isSlide4
-                ? "problem-story-overlay"
-                : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+            mirrored ? "problem-story-overlay-right" : "problem-story-overlay"
           }`}
         />
         <SlideHeader />
