@@ -630,14 +630,14 @@ const ProblemStorySlide: React.FC<{
           }`}
         />
 
-        {/* Ambient slide overlay for initial resting state */}
+        {/* Ambient slide overlay for initial resting state: darkens smoothly as headline words enter and settle */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 0.2 }}
           animate={{
             opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0 : 1,
           }}
           transition={{
-            duration: 1.0,
+            duration: isSlide2 ? 3.0 : 1.2,
             ease: [0.22, 1, 0.36, 1],
           }}
           className={`absolute inset-0 ${
