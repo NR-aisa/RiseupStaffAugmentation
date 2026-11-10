@@ -492,7 +492,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.4,
                 x: 300,
                 opacity: 0,
-                filter: "blur(20px)",
+                filter: "blur(20px) brightness(1.2)",
               }}
               animate={
                 isQuestionVisible
@@ -500,17 +500,17 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px)",
+                      filter: "blur(0px) brightness(1)",
                     }
                   : {
                       scale: 1.4,
                       x: 300,
                       opacity: 0,
-                      filter: "blur(20px)",
+                      filter: "blur(20px) brightness(1.2)",
                     }
               }
               transition={{
-                duration: 1.15,
+                duration: 1.25,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
@@ -531,7 +531,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.5,
                 x: currentSlide3Variant === "2" ? -180 : 180,
                 opacity: 0,
-                filter: "blur(20px)",
+                filter: "blur(20px) brightness(1.2)",
               }}
               animate={
                 isQuestionVisible
@@ -539,17 +539,17 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px)",
+                      filter: "blur(0px) brightness(1)",
                     }
                   : {
                       scale: 1.5,
                       x: currentSlide3Variant === "2" ? -180 : 180,
                       opacity: 0,
-                      filter: "blur(20px)",
+                      filter: "blur(20px) brightness(1.2)",
                     }
               }
               transition={{
-                duration: 1.15,
+                duration: 1.25,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
@@ -569,7 +569,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.45,
                 x: 120,
                 opacity: 0,
-                filter: "blur(20px)",
+                filter: "blur(20px) brightness(1.2)",
               }}
               animate={
                 isQuestionVisible
@@ -577,13 +577,13 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px)",
+                      filter: "blur(0px) brightness(1)",
                     }
                   : {
                       scale: 1.45,
                       x: 120,
                       opacity: 0,
-                      filter: "blur(20px)",
+                      filter: "blur(20px) brightness(1.2)",
                     }
               }
               transition={{
@@ -610,22 +610,40 @@ const ProblemStorySlide: React.FC<{
           )}
         </div>
 
+        {/* Staged dynamic contrast overlay: Starts bright and clear during the dive, then smoothly dims down into dark theme to reveal the question */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 1 : 0,
+          }}
+          transition={{
+            duration: 1.1,
+            delay: 0.35, // Delays dimming so traveling starts in bright lighting, then smoothly darkens
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className={`pointer-events-none absolute inset-0 ${
+            isSlide3
+              ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
+              : isSlide2
+                ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/85 to-transparent w-full"
+                : "bg-gradient-to-l from-[#06070a]/92 via-[#06070a]/80 to-transparent w-full"
+          }`}
+        />
+
+        {/* Ambient slide overlay for initial resting state */}
         <motion.div
           initial={problem.stagedOverlay ? { opacity: 0.05 } : { opacity: 1 }}
-          animate={{ opacity: 1 }}
-          transition={
-            problem.stagedOverlay
-              ? { delay: 1.5, duration: 2.4, ease: [0.22, 1, 0.36, 1] }
-              : { duration: 0.3 }
-          }
+          animate={{
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.3 : 1,
+          }}
+          transition={{
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className={`absolute inset-0 ${
             isSlide3
               ? (mirrored ? "problem-story-overlay-slide3-clarity" : "problem-story-overlay")
-              : isSlide2 && isQuestionVisible
-                ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 to-transparent w-full"
-                : isSlide4 && isQuestionVisible
-                  ? "bg-gradient-to-l from-[#06070a]/90 via-[#06070a]/75 to-transparent w-full"
-                  : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+              : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
         <SlideHeader />
@@ -720,8 +738,8 @@ const ProblemStorySlide: React.FC<{
               }}
               exit={{ opacity: 0, scale: 0.9, x: isSlide3 ? -20 : 20 }}
               transition={{
-                duration: pulsePrompt ? 0.45 : 0.65,
-                delay: 0.25,
+                duration: pulsePrompt ? 0.45 : 0.7,
+                delay: 0.35, // Gives space for traveling to be seen bright first
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
