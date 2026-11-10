@@ -652,12 +652,12 @@ const ProblemStorySlide: React.FC<{
             opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0 : 1,
           }}
           transition={{
-            duration: isSlide2 ? 3.0 : 1.2,
+            duration: isSlide2 || isSlide3 || isSlide4 ? 3.0 : 1.2,
             ease: [0.22, 1, 0.36, 1],
           }}
           className={`absolute inset-0 ${
             isSlide3
-              ? (mirrored ? "problem-story-overlay-slide3-clarity" : "problem-story-overlay")
+              ? "problem-story-overlay-slide3-clarity"
               : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
