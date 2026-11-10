@@ -635,9 +635,9 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.38 : 0.42,
-                  x: isSlide4 ? 0 : isSlide3 ? 60 : 0,
-                  y: isSlide4 ? -125 : isSlide3 ? 240 : -125, // Slide 3 moved down to the bottom right (as marked by user arrow)
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.35 : 0.42,
+                  x: isSlide4 ? 0 : isSlide3 ? 340 : 0, // Pushed far to the right corner
+                  y: isSlide4 ? -125 : isSlide3 ? 380 : -125, // Dropped all the way to the bottom right corner
                   opacity: 0.95,
                 }
               : {
