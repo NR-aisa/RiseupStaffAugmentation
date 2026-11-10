@@ -641,7 +641,9 @@ const ProblemStorySlide: React.FC<{
           }}
           className={`pointer-events-none absolute inset-0 z-10 ${
             isSlide3
-              ? "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
+              ? (currentSlide3Variant === "1"
+                  ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
+                  : "bg-gradient-to-r from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full")
               : isSlide2
                 ? "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
                 : "bg-gradient-to-l from-[#06070a]/95 via-[#06070a]/80 via-55% to-transparent w-full"
@@ -650,9 +652,9 @@ const ProblemStorySlide: React.FC<{
 
         {/* Ambient slide overlay for initial resting state: darkens smoothly as headline words enter and settle */}
         <motion.div
-          initial={{ opacity: 0.2 }}
+          initial={{ opacity: 0.15 }}
           animate={{
-            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0 : 1,
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0 : 0.95,
           }}
           transition={{
             duration: isSlide2 || isSlide3 || isSlide4 ? 3.0 : 1.2,
@@ -660,7 +662,7 @@ const ProblemStorySlide: React.FC<{
           }}
           className={`absolute inset-0 ${
             isSlide3
-              ? "problem-story-overlay-slide3-clarity"
+              ? (currentSlide3Variant === "1" ? "problem-story-overlay-right" : "problem-story-overlay-slide3-clarity")
               : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
