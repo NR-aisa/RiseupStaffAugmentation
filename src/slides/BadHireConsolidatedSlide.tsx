@@ -323,9 +323,6 @@ export const BadHireConsolidatedSlide: React.FC<{
             </motion.div>
           </div>
 
-          {/* Elegant vertical hairline divider */}
-          <motion.div {...fadeIn(1.5)} className="h-[460px] w-px bg-gradient-to-b from-transparent via-pres-accent/30 to-transparent shrink-0 mx-[40px]" />
-
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
