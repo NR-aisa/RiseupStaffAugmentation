@@ -23,6 +23,7 @@ import { slide2OutageCloseupImage } from "@/assets/slide2OutageCloseupImageData"
 import { slide2OutageAltCloseupImage } from "@/assets/slide2OutageAltCloseupImageData";
 import { slide3FragileImage } from "@/assets/slide3FragileImageData";
 import { slide3FragileAltImage } from "@/assets/slide3FragileAltImageData";
+import { slide3FragileCloseupImage } from "@/assets/slide3FragileCloseupImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
 import { getInitialSlide2Variant, Slide2ImageVariant } from "@/lib/slide2Rotation";
 import { getInitialSlide3Variant, Slide3ImageVariant } from "@/lib/slide3Rotation";
@@ -192,7 +193,7 @@ const problems: Problem[] = [
   },
   {
     id: "architecture",
-    questionText: "Struggling to explain fragile AI-generated code?",
+    questionText: "Did this happen to you?",
     subText: "Velocity drops 3x. Architectural debt chokes your roadmap.",
     eyebrow: "Problem 02 · Technical Debt",
     beats: [
@@ -244,7 +245,7 @@ const problems: Problem[] = [
   },
   {
     id: "hiring",
-    questionText: "Burned 3+ months hiring engineers who couldn't deliver?",
+    questionText: "Have you hired a very good engineer in last 3 months?",
     subText: "Sunk salary, wasted recruiting fees, zero delivery guarantee.",
     eyebrow: "Problem 03 · Hiring Drag",
     beats: [
@@ -323,6 +324,10 @@ const ProblemStorySlide: React.FC<{
   const activeSlide2Closeup = currentSlide2Variant === "2" 
     ? slide2OutageAltCloseupImage 
     : slide2OutageCloseupImage;
+
+  const activeSlide3Closeup = currentSlide3Variant === "2"
+    ? null // will be provided for variant 2
+    : slide3FragileCloseupImage;
 
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
   const [pulsePrompt, setPulsePrompt] = useState(false);
@@ -430,10 +435,10 @@ const ProblemStorySlide: React.FC<{
             height={1088}
             loading="eager"
             animate={
-              isSlide2 && isQuestionVisible
+              (isSlide2 || isSlide3) && isQuestionVisible
                 ? {
                     scale: 3.4,
-                    x: -320,
+                    x: isSlide3 ? 320 : -320,
                     y: -120,
                     opacity: 0,
                     filter: "blur(18px) brightness(1.4)",
@@ -452,14 +457,14 @@ const ProblemStorySlide: React.FC<{
             }}
             className={`absolute inset-0 w-full h-full object-cover ${problem.imageClassName || ""}`}
             style={{
-              transformOrigin: "62% 48%", // Dives directly toward the code monitor
+              transformOrigin: isSlide3 ? "75% 50%" : "62% 48%", // Dives directly toward the code monitor
               ...(problem.id === "architecture"
                 ? undefined
                 : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
             }}
           />
 
-          {/* Destination Closeup Image: Flying into the foreground failed deployment desk monitor */}
+          {/* Destination Closeup Image for Slide 2 */}
           {isSlide2 && (
             <motion.img
               src={activeSlide2Closeup}
@@ -497,8 +502,46 @@ const ProblemStorySlide: React.FC<{
             />
           )}
 
+          {/* Destination Closeup Image for Slide 3 */}
+          {isSlide3 && activeSlide3Closeup && (
+            <motion.img
+              src={activeSlide3Closeup}
+              alt="Fragile AI Code Review Monitor Closeup"
+              width={1920}
+              height={1088}
+              loading="eager"
+              initial={{
+                scale: 1.4,
+                x: -250,
+                opacity: 0,
+                filter: "blur(20px)",
+              }}
+              animate={
+                isQuestionVisible
+                  ? {
+                      scale: 1,
+                      x: 0,
+                      opacity: 1,
+                      filter: "blur(0px)",
+                    }
+                  : {
+                      scale: 1.4,
+                      x: -250,
+                      opacity: 0,
+                      filter: "blur(20px)",
+                    }
+              }
+              transition={{
+                duration: 1.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ transformOrigin: "45% 50%" }}
+            />
+          )}
+
           {/* High-speed motion streak / warp light flash during transition */}
-          {isSlide2 && (
+          {(isSlide2 || isSlide3) && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={
@@ -507,7 +550,7 @@ const ProblemStorySlide: React.FC<{
                   : { opacity: 0 }
               }
               transition={{ duration: 0.8, times: [0, 0.35, 1], ease: "easeInOut" }}
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-red-600/25 via-amber-500/20 to-transparent mix-blend-screen"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-amber-600/25 via-amber-500/20 to-transparent mix-blend-screen"
             />
           )}
         </div>
@@ -533,11 +576,11 @@ const ProblemStorySlide: React.FC<{
         {/* Cinematic Problem Text: Zooms out to top tiny space while preserving exact sentences */}
         <motion.div
           animate={
-            isQuestionVisible && isSlide2
+            isQuestionVisible && (isSlide2 || isSlide3)
               ? {
-                  scale: 0.42,
-                  x: 0,
-                  y: -230,
+                  scale: isSlide3 ? 0.44 : 0.42,
+                  x: isSlide3 ? 140 : 0,
+                  y: isSlide3 ? -220 : -230,
                   opacity: 0.95,
                 }
               : {
@@ -551,7 +594,7 @@ const ProblemStorySlide: React.FC<{
             duration: 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
-          style={{ transformOrigin: "100px 300px" }}
+          style={{ transformOrigin: isSlide3 ? "850px 300px" : "100px 300px" }}
           className={`relative z-20 h-full flex flex-col justify-center pt-[40px] pointer-events-none ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
@@ -610,21 +653,23 @@ const ProblemStorySlide: React.FC<{
 
         {/* Roller Coaster Word-by-Word Question: Pure, Ultra-Minimal (No Box, No Tiny Writings, 100% Focus) */}
         <AnimatePresence>
-          {isQuestionVisible && !isNoQuestionMode && isSlide2 && (
+          {isQuestionVisible && !isNoQuestionMode && (isSlide2 || isSlide3) && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, x: 30 }}
+              initial={{ opacity: 0, scale: 0.95, x: isSlide3 ? -30 : 30 }}
               animate={{
                 opacity: 1,
                 scale: pulsePrompt ? [1, 1.04, 0.98, 1.02, 1] : 1,
                 x: 0,
               }}
-              exit={{ opacity: 0, scale: 0.9, x: 20 }}
+              exit={{ opacity: 0, scale: 0.9, x: isSlide3 ? -20 : 20 }}
               transition={{
                 duration: pulsePrompt ? 0.45 : 0.65,
                 delay: 0.25,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="absolute right-[100px] top-[48%] -translate-y-1/2 z-30 max-w-[620px] flex flex-col items-start gap-8 font-sans"
+              className={`absolute ${
+                isSlide3 ? "left-[100px]" : "right-[100px]"
+              } top-[48%] -translate-y-1/2 z-30 max-w-[620px] flex flex-col items-start gap-8 font-sans`}
             >
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
               <div
@@ -700,8 +745,8 @@ const ProblemStorySlide: React.FC<{
             </motion.div>
           )}
 
-          {/* Standard Question Card for Slide 3 & Slide 4 */}
-          {isQuestionVisible && !isNoQuestionMode && !isSlide2 && (
+          {/* Standard Question Card for Slide 4 */}
+          {isQuestionVisible && !isNoQuestionMode && !isSlide2 && !isSlide3 && (
             <motion.div
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{
