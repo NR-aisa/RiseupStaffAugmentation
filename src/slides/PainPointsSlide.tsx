@@ -24,6 +24,7 @@ import { slide2OutageAltCloseupImage } from "@/assets/slide2OutageAltCloseupImag
 import { slide3FragileImage } from "@/assets/slide3FragileImageData";
 import { slide3FragileAltImage } from "@/assets/slide3FragileAltImageData";
 import { slide3FragileCloseupImage } from "@/assets/slide3FragileCloseupImageData";
+import { slide3FragileAltCloseupImage } from "@/assets/slide3FragileAltCloseupImageData";
 import { slide4HiringImage } from "@/assets/slide4HiringImageData";
 import { getInitialSlide2Variant, Slide2ImageVariant } from "@/lib/slide2Rotation";
 import { getInitialSlide3Variant, Slide3ImageVariant } from "@/lib/slide3Rotation";
@@ -326,7 +327,7 @@ const ProblemStorySlide: React.FC<{
     : slide2OutageCloseupImage;
 
   const activeSlide3Closeup = currentSlide3Variant === "2"
-    ? null // will be provided for variant 2
+    ? slide3FragileAltCloseupImage
     : slide3FragileCloseupImage;
 
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
@@ -438,8 +439,8 @@ const ProblemStorySlide: React.FC<{
               (isSlide2 || isSlide3) && isQuestionVisible
                 ? {
                     scale: 3.6,
-                    x: isSlide3 ? -900 : -320,
-                    y: isSlide3 ? -140 : -120,
+                    x: isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
+                    y: isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
                     opacity: 0,
                     filter: "blur(18px) brightness(1.3)",
                   }
@@ -456,11 +457,17 @@ const ProblemStorySlide: React.FC<{
               ease: [0.12, 0.8, 0.2, 1], // Roller coaster acceleration curve
             }}
             className={`absolute inset-0 w-full h-full object-cover ${
-              isSlide3 ? "object-[88%_center]" : (problem.imageClassName || "")
+              isSlide3
+                ? (currentSlide3Variant === "2" ? "object-left object-cover" : "object-[88%_center]")
+                : (problem.imageClassName || "")
             }`}
             style={{
-              transformOrigin: isSlide3 ? "94% 48%" : "62% 48%", // S3 zooms precisely into the girl with laptop on the right!
-              transform: isSlide3 ? "scale(1.04)" : undefined,
+              transformOrigin: isSlide3
+                ? (currentSlide3Variant === "2" ? "35% 55%" : "94% 48%")
+                : "62% 48%",
+              transform: isSlide3
+                ? (currentSlide3Variant === "2" ? undefined : "scale(1.04)")
+                : undefined,
               ...(problem.id === "architecture"
                 ? undefined
                 : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
@@ -505,17 +512,18 @@ const ProblemStorySlide: React.FC<{
             />
           )}
 
-          {/* Destination Closeup Image for Slide 3: zooms right onto that girl and her laptop */}
+          {/* Destination Closeup Image for Slide 3 */}
           {isSlide3 && activeSlide3Closeup && (
             <motion.img
+              key={`s3-closeup-${currentSlide3Variant}`}
               src={activeSlide3Closeup}
-              alt="Fragile AI Code Review Laptop Closeup"
+              alt="Fragile AI Code Review Closeup"
               width={1920}
               height={1088}
               loading="eager"
               initial={{
                 scale: 1.5,
-                x: 180,
+                x: currentSlide3Variant === "2" ? -180 : 180,
                 opacity: 0,
                 filter: "blur(20px)",
               }}
@@ -529,7 +537,7 @@ const ProblemStorySlide: React.FC<{
                     }
                   : {
                       scale: 1.5,
-                      x: 180,
+                      x: currentSlide3Variant === "2" ? -180 : 180,
                       opacity: 0,
                       filter: "blur(20px)",
                     }
@@ -539,7 +547,7 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
-              style={{ transformOrigin: "60% 50%" }}
+              style={{ transformOrigin: currentSlide3Variant === "2" ? "40% 50%" : "60% 50%" }}
             />
           )}
 
