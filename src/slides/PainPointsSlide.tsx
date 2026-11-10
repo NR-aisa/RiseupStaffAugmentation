@@ -664,7 +664,9 @@ const ProblemStorySlide: React.FC<{
           className={`absolute inset-0 ${
             isSlide3
               ? (currentSlide3Variant === "1" ? "problem-story-overlay" : "problem-story-overlay-slide3-clarity")
-              : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
+              : isSlide4
+                ? "problem-story-overlay"
+                : problem.overlayClassName || (mirrored ? "problem-story-overlay-right" : "problem-story-overlay")
           }`}
         />
         <SlideHeader />
