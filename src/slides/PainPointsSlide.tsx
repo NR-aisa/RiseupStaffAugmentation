@@ -492,7 +492,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.4,
                 x: 300,
                 opacity: 0,
-                filter: "blur(20px)",
+                filter: "blur(20px) brightness(1.2)",
               }}
               animate={
                 isQuestionVisible
@@ -500,17 +500,17 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px)",
+                      filter: "blur(0px) brightness(0.7) contrast(1.1)",
                     }
                   : {
                       scale: 1.4,
                       x: 300,
                       opacity: 0,
-                      filter: "blur(20px)",
+                      filter: "blur(20px) brightness(1.2)",
                     }
               }
               transition={{
-                duration: 1.25,
+                duration: 1.35,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
@@ -531,7 +531,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.5,
                 x: currentSlide3Variant === "2" ? -180 : 180,
                 opacity: 0,
-                filter: "blur(20px)",
+                filter: "blur(20px) brightness(1.2)",
               }}
               animate={
                 isQuestionVisible
@@ -539,17 +539,17 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px)",
+                      filter: "blur(0px) brightness(0.7) contrast(1.1)",
                     }
                   : {
                       scale: 1.5,
                       x: currentSlide3Variant === "2" ? -180 : 180,
                       opacity: 0,
-                      filter: "blur(20px)",
+                      filter: "blur(20px) brightness(1.2)",
                     }
               }
               transition={{
-                duration: 1.25,
+                duration: 1.35,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
@@ -569,7 +569,7 @@ const ProblemStorySlide: React.FC<{
                 scale: 1.45,
                 x: 120,
                 opacity: 0,
-                filter: "blur(20px)",
+                filter: "blur(20px) brightness(1.2)",
               }}
               animate={
                 isQuestionVisible
@@ -577,13 +577,13 @@ const ProblemStorySlide: React.FC<{
                       scale: 1,
                       x: 0,
                       opacity: 1,
-                      filter: "blur(0px)",
+                      filter: "blur(0px) brightness(0.7) contrast(1.1)",
                     }
                   : {
                       scale: 1.45,
                       x: 120,
                       opacity: 0,
-                      filter: "blur(20px)",
+                      filter: "blur(20px) brightness(1.2)",
                     }
               }
               transition={{
