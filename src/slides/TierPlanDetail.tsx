@@ -443,8 +443,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 opacity: 1
               }}
               transition={{ 
-                duration: 1.75, 
-                ease: [0.12, 1, 0.28, 1] 
+                duration: 2.8, 
+                ease: [0.16, 1, 0.3, 1] 
               }}
               className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/25 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden"
             >
@@ -525,9 +525,19 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </div>
               </div>
 
-              {/* Workflow Diagram */}
-              <div className="p-4 rounded-2xl bg-black/60 border border-white/15 text-[16px] font-mono text-white/95">
-                <span className="text-pres-accent font-bold text-[17px]">Workflow:</span> {data.teamDiagram}
+              {/* Special Limited-Time Offer: Replaces Workflow */}
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/50 shadow-[0_0_25px_rgba(255,173,1,0.25)] relative overflow-hidden">
+                <div className="absolute top-0 right-0 px-2.5 py-0.5 rounded-bl-lg bg-amber-400 text-black font-extrabold text-[11px] uppercase tracking-wider">
+                  20% OFF
+                </div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[14px] font-black uppercase tracking-wider text-amber-300">
+                    SPECIAL LAUNCH OFFER
+                  </span>
+                </div>
+                <p className="text-[15px] font-semibold text-white/95 leading-snug">
+                  Get <span className="text-amber-300 font-bold">20% OFF</span> if you book before <span className="text-white font-extrabold underline decoration-amber-400 decoration-2">Nov 15</span>.
+                </p>
               </div>
 
               {/* Bottom curl accent */}
@@ -550,9 +560,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 scaleY: [1, 0.94, 0.45, 0]
               }}
               transition={{ 
-                duration: 1.78, 
-                ease: [0.12, 1, 0.28, 1],
-                times: [0, 0.88, 0.97, 1]
+                duration: 2.85, 
+                ease: [0.16, 1, 0.3, 1],
+                times: [0, 0.90, 0.98, 1]
               }}
               className="absolute left-[-10px] right-[-10px] -translate-y-1/2 h-14 pointer-events-none z-30 flex items-center justify-between"
             >
