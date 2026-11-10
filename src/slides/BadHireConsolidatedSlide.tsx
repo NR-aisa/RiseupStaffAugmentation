@@ -132,16 +132,13 @@ export const BadHireConsolidatedSlide: React.FC<{
   return (
     <ScaledSlide>
       <div className="slide-dark-bg problem-story relative w-[1920px] h-[1080px] overflow-hidden text-pres-text font-sans">
-        {/* Background photo: starts 100% crystal clear with natural brightness, dims down into night */}
+        {/* Background photo: starts 100% crystal clear, fades smoothly as writing emerges */}
         <motion.img
           src={activeImage}
           alt="Late-night office workspace depicting bad hire cost context"
           width={1920}
           height={1088}
           loading="eager"
-          initial={{ filter: "blur(0px) brightness(1.15) contrast(1.05)" }}
-          animate={{ filter: "blur(0px) brightness(0.72) contrast(1.15)" }}
-          transition={{ delay: 0.8, duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 w-full h-full object-cover"
         />
 
@@ -149,7 +146,7 @@ export const BadHireConsolidatedSlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.90 }}
-          transition={{ delay: 0.8, duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.9, duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 problem-story-overlay-slide5-blend pointer-events-none"
         />
 
@@ -304,37 +301,15 @@ export const BadHireConsolidatedSlide: React.FC<{
 
             {/* Clean white counter number with subtle neutral glow: position is permanently locked and stable */}
             <motion.div
-              initial={{ opacity: 0, y: 24, color: "#0b0c14" }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                color: ["#0b0c14", "#0b0c14", "#ffffff"],
-              }}
-              transition={{
-                delay: 0.2,
-                duration: 2.8,
-                times: [0, 0.25, 1],
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              {...fadeUp(0.2, 24)}
               className="font-price text-[148px] font-extrabold leading-none tracking-tight mb-2 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
               <CounterNumber target={35000} />
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 20, color: "#1e293b" }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                color: ["#1e293b", "#1e293b", "rgba(255, 255, 255, 0.90)"],
-              }}
-              transition={{
-                delay: 0.38,
-                duration: 2.6,
-                times: [0, 0.25, 1],
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="text-[28px] font-semibold mb-8"
+              {...fadeUp(0.38, 20)}
+              className="text-[28px] font-semibold text-white/90 mb-8"
             >
               lost in direct capital on one bad hire
             </motion.p>
