@@ -1,6 +1,6 @@
 import "@/types/navigation";
 import React, { useEffect, useState, useCallback } from "react";
-import { ChevronLeft, ChevronRight, Share2, Maximize, Minimize, Check, Volume2, VolumeX, Video, VideoOff, ShieldAlert } from "lucide-react";
+import { ChevronLeft, ChevronRight, Share2, Maximize, Minimize, Check, Volume2, VolumeX, Video, VideoOff, ShieldAlert, Download } from "lucide-react";
 import { toast } from "sonner";
 import { presentationSound } from "@/lib/presentationSound";
 import { CameraBubble } from "@/components/presentation/CameraBubble";
@@ -29,6 +29,29 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   const [soundMuted, setSoundMuted] = useState(() => presentationSound.isMuted());
   const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
   const [cameraError, setCameraError] = useState<null | "denied" | "notfound" | "other">(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [isInstallable, setIsInstallable] = useState(false);
+
+  useEffect(() => {
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setIsInstallable(true);
+    };
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+    return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+  }, []);
+
+  const handleInstallPwa = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === "accepted") {
+      setIsInstallable(false);
+      setDeferredPrompt(null);
+      toast.success("Riseup Pitch Deck installed successfully!");
+    }
+  };
 
   useEffect(() => presentationSound.subscribe(setSoundMuted), []);
 
@@ -364,6 +387,22 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         >
           {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
         </button>
+
+        {/* PWA Install Button (When prompt is available) */}
+        {isInstallable && (
+          <>
+            <div className="w-[1px] h-4 bg-white/20 mx-1" />
+            <button
+              type="button"
+              onClick={handleInstallPwa}
+              aria-label="Install App"
+              className="presentation-control p-1.5 rounded-full text-amber-300 hover:text-amber-200 cursor-pointer animate-pulse"
+              title="Install App (Offline)"
+            >
+              <Download className="w-4 h-4" />
+            </button>
+          </>
+        )}
       </div>
 
       {/* Interactive Gate Tooltip Bubble - Top Right */}
