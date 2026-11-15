@@ -94,24 +94,12 @@ export const BadHireConsolidatedSlide: React.FC<{
           className="absolute inset-0 w-full h-full object-cover"
         />
 
-        {/* Dynamic seamless blend overlay: begins completely transparent so the photo is crystal clear, then smoothly darkens */}
+        {/* Dynamic seamless blend overlay: begins completely transparent so the photo is crystal clear, then smoothly settles with balanced contrast */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.94 }}
+          animate={{ opacity: 0.82 }}
           transition={{ delay: 0.7, duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 problem-story-overlay-slide5-blend pointer-events-none"
-        />
-
-        {/* Dedicated deep dark shade behind text column so copy and numbers pop without background interference */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 1.4, ease: "easeOut" }}
-          className="absolute left-0 top-0 bottom-0 w-[960px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 85% 75% at 30% 48%, rgba(8, 9, 14, 0.96) 0%, rgba(8, 9, 14, 0.84) 48%, rgba(8, 9, 14, 0.4) 75%, transparent 100%)",
-          }}
         />
 
         <SlideHeader />
