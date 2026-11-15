@@ -766,12 +766,18 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
-                isSlide3 ? "left-[100px]" : "right-[80px]"
-              } top-[48%] -translate-y-1/2 z-30 ${isSlide4 ? "max-w-[700px]" : "max-w-[620px]"} flex flex-col items-start gap-8 font-sans`}
+                isSlide3 ? "left-[100px]" : "right-[70px]"
+              } top-[48%] -translate-y-1/2 z-30 ${
+                isSlide2 ? "max-w-[920px]" : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
+              } flex flex-col items-start gap-8 font-sans`}
             >
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
               <div
-                className={`font-heading font-black ${isSlide4 ? "text-[52px]" : "text-[64px]"} leading-[1.14] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2`}
+                className={`font-heading font-black ${
+                  isSlide4 ? "text-[52px]" : isSlide2 ? "text-[62px]" : "text-[64px]"
+                } leading-[1.14] text-white tracking-tight flex ${
+                  isSlide2 ? "flex-nowrap whitespace-nowrap" : "flex-wrap"
+                } gap-x-3.5 gap-y-2`}
                 style={{
                   filter: "drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9))",
                 }}
@@ -825,34 +831,38 @@ const ProblemStorySlide: React.FC<{
                     0.25,
                   duration: 0.45,
                 }}
-                className="flex items-center gap-5 pt-2"
+                className="flex items-center gap-5 pt-2 font-['Poppins',sans-serif]"
               >
                 <button
                   type="button"
                   onClick={() => handleAnswer(true)}
-                  className={`py-3.5 px-8 rounded-2xl text-[19px] font-extrabold flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer ${
+                  className={`py-3.5 px-8 rounded-2xl text-[18px] font-bold flex items-center justify-center gap-3 transition-all shadow-xl cursor-pointer ${
                     currentAnswer === true
                       ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_35px_rgba(255,173,1,0.9)] border-2 border-white scale-[1.04]"
                       : "bg-pres-accent text-pres-bg pres-dark-safe-accent hover:brightness-110 shadow-[0_0_25px_rgba(255,173,1,0.45)] hover:scale-[1.03]"
                   }`}
                 >
                   <Check className="w-5 h-5 stroke-[3]" />
-                  <span>YES {isSlide2 ? "— IT HAPPENED" : ""}</span>
-                  <span className="text-[13px] opacity-75 font-mono font-normal ml-0.5">[Y]</span>
+                  <span>{isSlide2 ? "Yes — It Happened" : "Yes"}</span>
+                  <kbd className="inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 text-[12px] font-mono font-bold rounded-md bg-black/15 border border-black/25 shadow-[inset_0_-1px_0_rgba(0,0,0,0.35),0_1px_1px_rgba(0,0,0,0.15)] text-[#181208] tracking-wider ml-1">
+                    Y
+                  </kbd>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleAnswer(false)}
-                  className={`py-3.5 px-7 rounded-2xl text-[17px] font-bold flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer ${
+                  className={`py-3.5 px-7 rounded-2xl text-[18px] font-semibold flex items-center justify-center gap-3 transition-all shadow-md cursor-pointer ${
                     currentAnswer === false
                       ? "bg-white/30 text-white border-2 border-white/70 scale-[1.02]"
-                      : "bg-white/10 hover:bg-white/20 text-white/85 hover:text-white border border-white/20 hover:border-white/40 hover:scale-[1.02] backdrop-blur-md"
+                      : "bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 hover:border-white/40 hover:scale-[1.02] backdrop-blur-md"
                   }`}
                 >
                   <X className="w-4 h-4 stroke-[2.5]" />
-                  <span>NO</span>
-                  <span className="text-[13px] opacity-50 font-mono font-normal ml-0.5">[N]</span>
+                  <span>No</span>
+                  <kbd className="inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 text-[12px] font-mono font-bold rounded-md bg-white/15 border border-white/25 shadow-[inset_0_-1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.5)] text-white/90 tracking-wider ml-1">
+                    N
+                  </kbd>
                 </button>
               </motion.div>
             </motion.div>
@@ -883,31 +893,35 @@ const ProblemStorySlide: React.FC<{
                 {problem.questionText}
               </h3>
 
-              <div className="flex items-center gap-5 pt-2">
+              <div className="flex items-center gap-5 pt-2 font-['Poppins',sans-serif]">
                 <button
                   type="button"
                   onClick={() => handleAnswer(true)}
-                  className={`flex-1 py-4 px-6 rounded-2xl text-[24px] font-extrabold flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer ${
+                  className={`flex-1 py-4 px-6 rounded-2xl text-[22px] font-bold flex items-center justify-center gap-3 transition-all shadow-lg cursor-pointer ${
                     currentAnswer === true
                       ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-[0_0_30px_rgba(255,173,1,0.8)] border-2 border-white scale-[1.03]"
                       : "bg-pres-accent/20 hover:bg-pres-accent text-pres-accent hover:text-black border-2 border-pres-accent/60 hover:border-pres-accent hover:scale-[1.02]"
                   }`}
                 >
-                  <span>YES</span>
-                  <span className="text-[14px] opacity-60 font-mono font-normal ml-1">[Y]</span>
+                  <span>Yes</span>
+                  <kbd className="inline-flex items-center justify-center min-w-[26px] h-[24px] px-1.5 text-[12px] font-mono font-bold rounded-md bg-black/15 border border-black/25 shadow-[inset_0_-1px_0_rgba(0,0,0,0.35),0_1px_1px_rgba(0,0,0,0.15)] text-current tracking-wider ml-1">
+                    Y
+                  </kbd>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleAnswer(false)}
-                  className={`flex-1 py-4 px-6 rounded-2xl text-[24px] font-bold flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer ${
+                  className={`flex-1 py-4 px-6 rounded-2xl text-[22px] font-semibold flex items-center justify-center gap-3 transition-all shadow-md cursor-pointer ${
                     currentAnswer === false
                       ? "bg-white/30 text-white border-2 border-white/60 scale-[1.02]"
                       : "bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border-2 border-white/20 hover:border-white/40 hover:scale-[1.02]"
                   }`}
                 >
-                  <span>NO</span>
-                  <span className="text-[14px] opacity-50 font-mono font-normal ml-1">[N]</span>
+                  <span>No</span>
+                  <kbd className="inline-flex items-center justify-center min-w-[26px] h-[24px] px-1.5 text-[12px] font-mono font-bold rounded-md bg-white/15 border border-white/25 shadow-[inset_0_-1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.5)] text-white/90 tracking-wider ml-1">
+                    N
+                  </kbd>
                 </button>
               </div>
             </motion.div>
