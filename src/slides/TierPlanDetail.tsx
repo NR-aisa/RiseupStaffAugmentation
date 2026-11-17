@@ -19,6 +19,7 @@ import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { presentationEase } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
+import { getRollingOfferDeadline } from "@/lib/offerDeadline";
 import {
   Tooltip,
   TooltipContent,
@@ -546,7 +547,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   </span>
                 </div>
                 <p className="text-[15px] font-semibold text-white/95 leading-snug">
-                  Get <span className="text-amber-300 font-bold">20% OFF</span> if you book before <span className="text-white font-extrabold underline decoration-amber-400 decoration-2">Nov 15</span>.
+                  Get <span className="text-amber-300 font-bold">20% OFF</span> if you book before <span className="text-white font-extrabold underline decoration-amber-400 decoration-2">{getRollingOfferDeadline()}</span>.
                 </p>
               </div>
 
