@@ -31,6 +31,13 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   const [cameraError, setCameraError] = useState<null | "denied" | "notfound" | "other">(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstallable, setIsInstallable] = useState(false);
+  const [hasVisitedPyramid, setHasVisitedPyramid] = useState(false);
+
+  useEffect(() => {
+    if (currentIndex >= 5) {
+      setHasVisitedPyramid(true);
+    }
+  }, [currentIndex]);
 
   useEffect(() => {
     const handleBeforeInstall = (e: Event) => {
@@ -485,25 +492,31 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   {`${idx + 1}. ${["Cover", "Outage Panic", "Fragile AI Code", "Hiring Sinkhole", "The True Cost", "The Solutions", "Pricing Tiers", "Expert Bonus", "What's Included", "How It Works", "Startup Offer", "Cost Savings", "Contact"][idx] ?? "Presentation"}`}
                 </span>
               </span>
-              {/* Batch 87 (owner: six levels between the solution and pricing dots; Batch 88 moved the solution slide from index 4 to index 6, sub-dots moved with it): while
-                  on slide 5, six small sub-dots appear between the slide 5
-                  and slide 6 dots — one per pyramid step, in order. Tap
-                  them one by one to walk the pyramid, or tap any one to
-                  jump straight to that level. Reached steps glow amber. */}
-              {idx === 5 && currentIndex === 5 && (
+              {/* Sub-dots for the 6 pyramid steps: appear when visiting Slide 5 and persist once crossed so navigation remains accessible */}
+              {idx === 5 && (currentIndex === 5 || hasVisitedPyramid) && (
                 <span className="flex items-center gap-1.5 mx-0.5" role="group" aria-label="Pyramid steps">
                   {["Reveal solution", "Initial Sign Up", "Training & Assessment", "Save Time Hiring", "Avoid Missing Deadlines", "Find Top 5% Talent"].map((label, i) => {
                     const stepNo = i + 1;
-                    const reached = gateStep !== null && gateStep >= stepNo;
+                    const reached = (currentIndex > 5) || (gateStep !== null && gateStep >= stepNo);
                     return (
                       <span key={stepNo} className="group relative flex">
                         <button
                           type="button"
                           aria-label={`Pyramid step ${stepNo}: ${label}`}
                           onClick={() => {
-                            const gate = window.__slideNavigationGate;
-                            if (gate && typeof gate.goToStep === "function") {
-                              gate.goToStep(stepNo);
+                            if (currentIndex !== 5) {
+                              onNavigate(5);
+                              setTimeout(() => {
+                                const gate = window.__slideNavigationGate;
+                                if (gate && typeof gate.goToStep === "function") {
+                                  gate.goToStep(stepNo);
+                                }
+                              }, 150);
+                            } else {
+                              const gate = window.__slideNavigationGate;
+                              if (gate && typeof gate.goToStep === "function") {
+                                gate.goToStep(stepNo);
+                              }
                             }
                           }}
                           className={`rounded-full transition-all duration-300 cursor-pointer ${
