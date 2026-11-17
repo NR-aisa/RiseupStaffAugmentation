@@ -69,6 +69,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   // gate step, so the pyramid sub-dots can light up as steps are reached)
   useEffect(() => {
     const updateGate = () => {
+      if (typeof window === "undefined") return;
       const gate = window.__slideNavigationGate;
       if (gate && gate.tooltip) {
         setGateTooltip(gate.tooltip);
