@@ -458,9 +458,9 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                   {/* Left Column: Stage Info & Big Deliverable */}
                   <div className="col-span-7 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
+                      <div className="flex items-center gap-3.5 mb-4">
                         <span 
-                          className="px-3 py-1 rounded-full text-[12px] font-mono font-black tracking-widest uppercase"
+                          className="px-3.5 py-1.5 rounded-full text-[14px] font-mono font-black tracking-widest uppercase"
                           style={{
                             backgroundColor: `${activeData.accent}25`,
                             color: activeData.accent,
@@ -470,13 +470,13 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                           {activeData.badge}
                         </span>
 
-                        <span className="text-[13.5px] font-mono font-bold text-white bg-white/[0.08] px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
-                          <Clock className="w-4 h-4" style={{ color: activeData.accent }} />
+                        <span className="text-[15px] font-mono font-bold text-white bg-white/[0.08] px-3.5 py-1.5 rounded-full border border-white/20 flex items-center gap-2">
+                          <Clock className="w-4.5 h-4.5" style={{ color: activeData.accent }} />
                           {activeData.time}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3.5">
+                      <div className="flex items-center gap-4">
                         <motion.div
                           key={`hero-emoji-${currentStep}`}
                           initial={{ y: -35, opacity: 0, scale: 0.3 }}
@@ -490,33 +490,33 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                             ease: [0.25, 1, 0.5, 1],
                             times: [0, 0.5, 0.75, 1]
                           }}
-                          className="w-12 h-12 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-[26px] shadow-lg shrink-0"
+                          className="w-14 h-14 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-[30px] shadow-lg shrink-0"
                         >
                           {activeData.emoji}
                         </motion.div>
-                        <h2 className="text-[44px] font-bold font-heading text-white tracking-tight leading-tight">
+                        <h2 className="text-[48px] font-bold font-heading text-white tracking-tight leading-tight">
                           {activeData.title}
                         </h2>
                       </div>
 
                       {/* Crisp high-contrast description text */}
-                      <p className="mt-3 text-[20px] text-slate-100 leading-relaxed font-normal">
+                      <p className="mt-4 text-[22px] text-slate-100 leading-relaxed font-normal">
                         {activeData.desc}
                       </p>
                     </div>
 
                     {/* Key Outcome Highlight Banner */}
                     <div 
-                      className="mt-6 p-4 rounded-xl border flex items-center gap-3"
+                      className="mt-7 p-4.5 rounded-xl border flex items-center gap-3.5"
                       style={{
                         backgroundColor: `${activeData.accent}18`,
                         borderColor: `${activeData.accent}50`,
                       }}
                     >
-                      <Zap className="w-5 h-5 shrink-0" style={{ color: activeData.accent }} />
+                      <Zap className="w-6 h-6 shrink-0" style={{ color: activeData.accent }} />
                       <div>
-                        <span className="text-[11.5px] font-mono uppercase tracking-wider text-slate-300 font-semibold block">Milestone Outcome</span>
-                        <strong className="text-[17px] text-white font-extrabold">{activeData.outcome}</strong>
+                        <span className="text-[13px] font-mono uppercase tracking-wider text-slate-300 font-semibold block">Milestone Outcome</span>
+                        <strong className="text-[19px] text-white font-extrabold">{activeData.outcome}</strong>
                       </div>
                     </div>
                   </div>
@@ -595,29 +595,29 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     >
                       <div>
                         <div className="flex items-center justify-between mb-4">
-                          <span className="text-[13px] font-mono font-black tracking-wider px-3 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
+                          <span className="text-[14.5px] font-mono font-black tracking-wider px-3.5 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
                             {step.stepTag}
                           </span>
-                          <span className="text-[13.5px] font-mono font-bold text-white bg-white/[0.08] px-3 py-1 rounded border border-white/20">
+                          <span className="text-[15px] font-mono font-bold text-white bg-white/[0.08] px-3.5 py-1 rounded border border-white/20">
                             {step.time}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-3.5 my-3.5">
-                          <div className="w-13 h-13 rounded-2xl flex items-center justify-center shrink-0 bg-amber-400/15 text-amber-400 border border-amber-400/40 group-hover:border-amber-400 transition-colors p-2.5">
-                            <Icon className="w-6 h-6 stroke-[2.4]" />
+                        <div className="flex items-center gap-3.5 my-4">
+                          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-amber-400/15 text-amber-400 border border-amber-400/40 group-hover:border-amber-400 transition-colors p-3">
+                            <Icon className="w-7 h-7 stroke-[2.4]" />
                           </div>
-                          <h3 className="text-[25px] font-bold font-heading text-white tracking-tight">{step.title}</h3>
+                          <h3 className="text-[28px] font-bold font-heading text-white tracking-tight">{step.title}</h3>
                         </div>
 
                         {/* Crisp readable description with larger presentation type */}
-                        <p className="text-[16px] text-slate-100 mt-3 leading-relaxed font-normal">
+                        <p className="text-[18px] text-slate-100 mt-3.5 leading-relaxed font-normal">
                           {step.desc}
                         </p>
                       </div>
 
                       <div className="mt-6 pt-4 border-t border-white/[0.1]">
-                        <div className="p-3 rounded-xl text-[13.5px] font-extrabold text-center bg-amber-400/15 text-amber-300 border border-amber-400/30 tracking-tight">
+                        <div className="p-3.5 rounded-xl text-[15px] font-extrabold text-center bg-amber-400/15 text-amber-300 border border-amber-400/30 tracking-tight">
                           {step.outcome}
                         </div>
                       </div>
