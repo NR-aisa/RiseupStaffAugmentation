@@ -248,21 +248,21 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         </motion.div>
 
         {/* PROGRESSIVE LASER TIMELINE TRACK (Ample clearance from subtitle and well above card) */}
-        <div className="relative z-30 px-[160px] pt-[115px] pb-[16px]">
+        <div className="relative z-30 px-[160px] pt-[75px] pb-[16px]">
           <div className="relative w-full">
-            {/* Base Wire Track */}
-            <div className="h-[4px] w-full bg-white/[0.12] rounded-full" />
-
-            {/* Glowing Active Laser Track filling up as steps advance */}
-            <motion.div 
-              className="absolute top-0 left-0 h-[4px] rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.5)]"
-              initial={false}
-              animate={{ width: `${progressPercent}%` }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            />
-
             {/* Step Station Nodes along the track */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-0">
+            <div className="relative w-full flex justify-between px-0">
+              {/* Base Wire Track & Glowing Active Track running horizontally underneath the floating balls */}
+              <div className="absolute top-[62px] left-0 right-0 h-[4px] pointer-events-none">
+                <div className="h-[4px] w-full bg-white/[0.12] rounded-full" />
+                <motion.div 
+                  className="absolute top-0 left-0 h-[4px] rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.5)]"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+
               {steps.map((step, idx) => {
                 const Icon = step.icon;
                 const isCurrent = currentStep === idx;
@@ -274,63 +274,77 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     onClick={() => goToStep(idx)}
                     className="relative flex flex-col items-center cursor-pointer group"
                   >
-                    {/* Floating Bouncing Emoji Drop Indicator above the active node */}
-                    <AnimatePresence>
-                      {isCurrent && (
-                        <motion.div
-                          key={`emoji-${idx}`}
-                          initial={{ y: -45, scale: 0, opacity: 0 }}
-                          animate={{ 
-                            y: [ -45, 0, -12, 0, -4, 0 ],
-                            scale: 1, 
-                            opacity: 1 
-                          }}
-                          exit={{ y: -20, scale: 0, opacity: 0 }}
-                          transition={{ 
-                            duration: 0.75,
-                            ease: [0.25, 1, 0.5, 1],
-                            times: [0, 0.45, 0.65, 0.8, 0.9, 1]
-                          }}
-                          className="absolute -top-[52px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none"
-                        >
-                          <span className="text-[20px] select-none leading-none drop-shadow">
-                            {step.emoji}
-                          </span>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Node Circle - Balanced executive styling, no overpowering neon halos */}
-                    <motion.div 
-                      className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
-                        isCurrent 
-                          ? "ring-4 ring-amber-400/40 bg-[#161824] text-amber-400" 
-                          : isPassed 
-                            ? "bg-[#141724] text-white/90 opacity-100" 
-                            : "bg-[#0f111a] text-white/40 opacity-70 hover:opacity-100"
-                      }`}
-                      style={{
-                        border: isCurrent 
-                          ? "2.5px solid #f59e0b" 
-                          : isPassed 
-                            ? "2px solid rgba(245, 158, 11, 0.5)" 
-                            : "2px solid rgba(255,255,255,0.18)",
-                        boxShadow: isCurrent 
-                          ? "0 0 22px rgba(245, 158, 11, 0.35), 0 8px 16px rgba(0,0,0,0.6)" 
-                          : isPassed
-                            ? "0 4px 12px rgba(0,0,0,0.5)"
-                            : "none"
+                    {/* Floating Ball with undulating wave motion */}
+                    <motion.div
+                      className="relative flex flex-col items-center"
+                      animate={{
+                        y: isCurrent ? [-10, -18, -10] : [-5, 5, -5],
                       }}
-                      whileHover={{
-                        borderColor: "#f59e0b",
-                        boxShadow: "0 0 16px rgba(245, 158, 11, 0.25)"
+                      transition={{
+                        duration: 3.2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: idx * 0.4,
                       }}
                     >
-                      <Icon className="w-6 h-6 stroke-[2.2]" />
+                      {/* Floating Bouncing Emoji Drop Indicator above the active node */}
+                      <AnimatePresence>
+                        {isCurrent && (
+                          <motion.div
+                            key={`emoji-${idx}`}
+                            initial={{ y: -45, scale: 0, opacity: 0 }}
+                            animate={{ 
+                              y: [ -45, 0, -12, 0, -4, 0 ],
+                              scale: 1, 
+                              opacity: 1 
+                            }}
+                            exit={{ y: -20, scale: 0, opacity: 0 }}
+                            transition={{ 
+                              duration: 0.75,
+                              ease: [0.25, 1, 0.5, 1],
+                              times: [0, 0.45, 0.65, 0.8, 0.9, 1]
+                            }}
+                            className="absolute -top-[48px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none"
+                          >
+                            <span className="text-[20px] select-none leading-none drop-shadow">
+                              {step.emoji}
+                            </span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
+                      {/* Node Circle - Floating cleanly above the track line */}
+                      <motion.div 
+                        className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
+                          isCurrent 
+                            ? "ring-4 ring-amber-400/40 bg-[#161824] text-amber-400" 
+                            : isPassed 
+                              ? "bg-[#141724] text-white/90 opacity-100" 
+                              : "bg-[#0f111a] text-white/40 opacity-70 hover:opacity-100"
+                        }`}
+                        style={{
+                          border: isCurrent 
+                            ? "2.5px solid #f59e0b" 
+                            : isPassed 
+                              ? "2px solid rgba(245, 158, 11, 0.5)" 
+                              : "2px solid rgba(255,255,255,0.18)",
+                          boxShadow: isCurrent 
+                            ? "0 0 22px rgba(245, 158, 11, 0.35), 0 8px 16px rgba(0,0,0,0.6)" 
+                            : isPassed
+                              ? "0 4px 12px rgba(0,0,0,0.5)"
+                              : "none"
+                        }}
+                        whileHover={{
+                          borderColor: "#f59e0b",
+                          boxShadow: "0 0 16px rgba(245, 158, 11, 0.25)"
+                        }}
+                      >
+                        <Icon className="w-6 h-6 stroke-[2.2]" />
+                      </motion.div>
                     </motion.div>
 
-                    {/* Step Label below node with HIGH CONTRAST */}
-                    <div className="mt-2.5 text-center">
+                    {/* Step Label cleanly below the line with HIGH CONTRAST */}
+                    <div className="mt-4 text-center">
                       <span 
                         className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${
                           isCurrent ? "font-black text-amber-400" : "text-slate-400"
@@ -351,44 +365,59 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 onClick={() => goToStep(4)}
                 className="relative flex flex-col items-center cursor-pointer group"
               >
-                {/* Floating Bouncing Layers Drop Indicator for All 4 (Clean Layers icon badge, NO Sparkles/AI icons) */}
-                <AnimatePresence>
-                  {isAllView && (
-                    <motion.div
-                      key="badge-all"
-                      initial={{ y: -45, scale: 0, opacity: 0 }}
-                      animate={{ 
-                        y: [ -45, 0, -12, 0, -4, 0 ],
-                        scale: 1, 
-                        opacity: 1 
-                      }}
-                      exit={{ y: -20, scale: 0, opacity: 0 }}
-                      transition={{ 
-                        duration: 0.75,
-                        ease: [0.25, 1, 0.5, 1],
-                        times: [0, 0.45, 0.65, 0.8, 0.9, 1]
-                      }}
-                      className="absolute -top-[52px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none text-amber-400"
-                    >
-                      <Layers className="w-5 h-5 stroke-[2.4]" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <motion.div 
-                  className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
-                    isAllView 
-                      ? "ring-4 ring-amber-400/40 bg-amber-400 text-black shadow-[0_0_20px_rgba(245,158,11,0.4)]" 
-                      : "bg-[#141724] border-2 border-white/20 text-white/70 hover:text-white hover:border-amber-400"
-                  }`}
-                  whileHover={{
-                    borderColor: "#f59e0b",
-                    boxShadow: "0 0 18px rgba(245, 158, 11, 0.3)"
+                {/* Floating Ball with wave motion */}
+                <motion.div
+                  className="relative flex flex-col items-center"
+                  animate={{
+                    y: isAllView ? [-10, -18, -10] : [-5, 5, -5],
+                  }}
+                  transition={{
+                    duration: 3.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 4 * 0.4,
                   }}
                 >
-                  <Layers className="w-6 h-6 stroke-[2.2]" />
+                  {/* Floating Bouncing Layers Drop Indicator for All 4 */}
+                  <AnimatePresence>
+                    {isAllView && (
+                      <motion.div
+                        key="badge-all"
+                        initial={{ y: -45, scale: 0, opacity: 0 }}
+                        animate={{ 
+                          y: [ -45, 0, -12, 0, -4, 0 ],
+                          scale: 1, 
+                          opacity: 1 
+                        }}
+                        exit={{ y: -20, scale: 0, opacity: 0 }}
+                        transition={{ 
+                          duration: 0.75,
+                          ease: [0.25, 1, 0.5, 1],
+                          times: [0, 0.45, 0.65, 0.8, 0.9, 1]
+                        }}
+                        className="absolute -top-[48px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none text-amber-400"
+                      >
+                        <Layers className="w-5 h-5 stroke-[2.4]" />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <motion.div 
+                    className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
+                      isAllView 
+                        ? "ring-4 ring-amber-400/40 bg-amber-400 text-black shadow-[0_0_20px_rgba(245,158,11,0.4)]" 
+                        : "bg-[#141724] border-2 border-white/20 text-white/70 hover:text-white hover:border-amber-400"
+                    }`}
+                    whileHover={{
+                      borderColor: "#f59e0b",
+                      boxShadow: "0 0 18px rgba(245, 158, 11, 0.3)"
+                    }}
+                  >
+                    <Layers className="w-6 h-6 stroke-[2.2]" />
+                  </motion.div>
                 </motion.div>
-                <div className="mt-2.5 text-center">
+
+                <div className="mt-4 text-center">
                   <span className={`text-[12px] font-mono font-bold tracking-wider uppercase block ${isAllView ? "text-amber-400" : "text-slate-400"}`}>
                     ALL 4
                   </span>
