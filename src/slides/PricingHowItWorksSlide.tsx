@@ -522,21 +522,21 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                   </div>
 
                   {/* Right Column: Execution Checklist & Fast Pills */}
-                  <div className="col-span-5 bg-[#0d101a]/95 rounded-2xl p-6 border border-white/15 shadow-inner flex flex-col justify-between">
-                    <h4 className="text-[14px] font-mono uppercase tracking-wider text-slate-200 font-bold mb-4 flex items-center justify-between">
+                  <div className="col-span-5 bg-[#0d101a]/95 rounded-2xl p-7 border border-white/15 shadow-inner flex flex-col justify-between">
+                    <h4 className="text-[16px] font-mono uppercase tracking-wider text-slate-200 font-bold mb-5 flex items-center justify-between">
                       <span>Execution Protocol</span>
-                      <span className="text-[12px] font-black" style={{ color: activeData.accent }}>Verified SLA</span>
+                      <span className="text-[14px] font-black" style={{ color: activeData.accent }}>Verified SLA</span>
                     </h4>
 
                     {/* High-Contrast Bullets */}
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-4">
                       {activeData.bullets.map((b, bIdx) => (
-                        <div key={bIdx} className="flex items-start gap-3 text-[15.5px] text-white font-medium">
+                        <div key={bIdx} className="flex items-start gap-3.5 text-[18px] text-white font-medium leading-snug">
                           <div 
-                            className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                            className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                             style={{ backgroundColor: `${activeData.accent}30`, color: activeData.accent }}
                           >
-                            <Check className="w-3.5 h-3.5 font-bold" />
+                            <Check className="w-4 h-4 font-bold" />
                           </div>
                           <span>{b}</span>
                         </div>
@@ -544,11 +544,11 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     </div>
 
                     {/* High-Contrast Meta Badges */}
-                    <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.12]">
+                    <div className="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/[0.12]">
                       {activeData.metaPills.map((pill, pIdx) => (
                         <span 
                           key={pIdx}
-                          className="px-3 py-1 text-[12.5px] font-mono font-semibold rounded bg-white/[0.08] border border-white/20 text-white"
+                          className="px-3.5 py-1.5 text-[14.5px] font-mono font-semibold rounded bg-white/[0.08] border border-white/20 text-white"
                         >
                           {pill}
                         </span>
