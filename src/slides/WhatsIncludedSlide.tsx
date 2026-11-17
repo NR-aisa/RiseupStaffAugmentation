@@ -244,23 +244,10 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                   className={`w-[680px] p-10 rounded-[32px] bg-gradient-to-br ${currentHeroCard.bgGradient} border-2 ${currentHeroCard.accentBorder} flex flex-col justify-between`}
                 >
                   <div>
-                    {/* Top Header: Badge, Step Number & Hero Icon */}
+                    {/* Top Header: Badge & Hero Icon */}
                     <div className="flex items-center justify-between mb-8">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center shadow-md ${currentHeroCard.iconBg}`}>
-                          {HeroIcon && <HeroIcon className="w-8 h-8 stroke-[2.4]" />}
-                        </div>
-                        <div>
-                          <span
-                            className="font-mono text-[13px] font-black uppercase tracking-[0.2em]"
-                            style={{ color: currentHeroCard.accentColor }}
-                          >
-                            GUARANTEE {currentHeroCard.num} OF 06
-                          </span>
-                          <div className="text-[14px] text-gray-500 font-bold">
-                            Institutional SLA Standard
-                          </div>
-                        </div>
+                      <div className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center shadow-md ${currentHeroCard.iconBg}`}>
+                        {HeroIcon && <HeroIcon className="w-8 h-8 stroke-[2.4]" />}
                       </div>
 
                       <div className={`px-4 py-1.5 rounded-full border font-black text-[13px] tracking-wide uppercase shadow-sm ${currentHeroCard.badgeBg}`}>
