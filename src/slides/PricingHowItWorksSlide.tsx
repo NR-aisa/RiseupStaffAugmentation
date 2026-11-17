@@ -572,21 +572,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => goToStep((currentStep - 1 + steps.length) % steps.length)}
-                      className="px-4 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/20 text-[13.5px] font-bold text-white transition-colors flex items-center gap-1"
-                    >
-                      <ChevronLeft className="w-4 h-4" /> Previous
-                    </button>
-                    <button
-                      onClick={() => goToStep((currentStep + 1) % (steps.length + 1))}
-                      className="px-5 py-1.5 rounded-lg text-[13.5px] font-bold text-slate-950 transition-all flex items-center gap-1.5 shadow-md"
-                      style={{ backgroundColor: activeData.accent }}
-                    >
-                      Next Step <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
+
                 </div>
               </motion.div>
             ) : (
