@@ -334,12 +334,9 @@ const ProblemStorySlide: React.FC<{
 
   const [answers, setAnswers] = useState(getDiagnosticAnswers());
   const [pulsePrompt, setPulsePrompt] = useState(false);
-  // Only reveal question card after clicking Next (Spacebar / Right Arrow / Next Button)
-  // If the user already answered previously, show it immediately.
-  const [isQuestionVisible, setIsQuestionVisible] = useState(() => {
-    const existing = getDiagnosticAnswers()[problem.id];
-    return existing !== undefined && existing !== null;
-  });
+  // Always start with question hidden on first view so the audience experiences
+  // the headline sentence first, then user presses Space/Next to trigger the transition & question.
+  const [isQuestionVisible, setIsQuestionVisible] = useState(false);
 
   useEffect(() => {
     return subscribeDiagnostic(() => {
@@ -387,7 +384,9 @@ const ProblemStorySlide: React.FC<{
       tooltip: !isQuestionVisible 
         ? "Click Next to experience the transition" 
         : "Answer the discovery check to advance",
-      step: (currentAnswer !== undefined && currentAnswer !== null) ? 2 : (isQuestionVisible ? 1 : 0),
+      step: !isQuestionVisible 
+        ? 0 
+        : ((currentAnswer !== undefined && currentAnswer !== null) ? 2 : 1),
       totalSteps: 2,
     };
     return () => {
