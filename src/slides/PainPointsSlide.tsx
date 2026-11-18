@@ -309,11 +309,8 @@ const ProblemStorySlide: React.FC<{
   const currentSlide3Variant = (imageVariant as Slide3ImageVariant) || getInitialSlide3Variant();
 
   // The user rule: the text must be placed on the side of the monitors so it NEVER covers human faces.
-  // In Slide 3 Variant 1: original image has developers on left, dark monitor on right -> text on right (mirrored = true).
-  // In Slide 3 Variant 2 (3 people): monitors are on the left -> text on left (mirrored = false).
-  const mirrored = isSlide3
-    ? (currentSlide3Variant === "1" ? true : false)
-    : problem.align === "right";
+  // In Slide 3: "Nobody can explain what the AI wrote" is ALWAYS on the right side (mirrored = true).
+  const mirrored = isSlide3 ? true : problem.align === "right";
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
   const isSlide3Variant1 = problem.id === "architecture" && currentSlide3Variant === "1";
@@ -671,7 +668,7 @@ const ProblemStorySlide: React.FC<{
                   x: isSlide4
                     ? 0
                     : isSlide3
-                      ? (mirrored ? 30 : -30)
+                      ? 30
                       : -20,
                   y: isSlide4
                     ? -125
@@ -691,7 +688,7 @@ const ProblemStorySlide: React.FC<{
             duration: isSlide4 ? 1.2 : 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
-          style={{ transformOrigin: isSlide3 ? (mirrored ? "right top" : "left top") : "100px 300px" }}
+          style={{ transformOrigin: isSlide3 ? "right top" : "100px 300px" }}
           className={`relative z-20 h-full flex flex-col justify-center pt-[40px] pointer-events-none ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
@@ -767,12 +764,12 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
-                isSlide3 ? "left-[240px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
+                isSlide3 ? "left-[120px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
               } top-[50%] -translate-y-1/2 z-30 ${
                 isSlide2
                   ? "p-10 rounded-3xl bg-[#090b12]/80 border border-white/15 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-[760px]"
                   : isSlide3
-                    ? "max-w-[760px]"
+                    ? "max-w-[720px]"
                     : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
               } flex flex-col items-start gap-8 font-sans`}
             >
