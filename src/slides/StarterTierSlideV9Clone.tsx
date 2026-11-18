@@ -251,13 +251,16 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   </div>
 
                   {/* Feature Checklist */}
-                  <ul className="space-y-3 mb-5 font-['Poppins',sans-serif]">
+                  <ul className="space-y-2.5 mb-5 font-['Poppins',sans-serif]">
                     {tierChecklist.map((item) => (
-                      <li key={item} className="flex items-center gap-3">
-                        <div className="w-5 h-5 rounded-full bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(255,173,1,0.25)]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-pres-accent" />
+                      <li
+                        key={item}
+                        className="group/item flex items-center gap-3 px-2.5 py-1.5 rounded-xl transition-all duration-300 hover:bg-white/[0.06] hover:translate-x-1.5 cursor-pointer"
+                      >
+                        <div className="w-5 h-5 rounded-full bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(255,173,1,0.25)] transition-all duration-300 group-hover/item:scale-125 group-hover/item:bg-pres-accent group-hover/item:shadow-[0_0_14px_rgba(255,173,1,0.7)] group-hover/item:border-amber-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-pres-accent transition-colors duration-300 group-hover/item:text-slate-950 stroke-[2.5]" />
                         </div>
-                        <span className="text-[17px] font-normal text-white/95 tracking-normal">
+                        <span className="text-[17px] font-normal text-white/90 group-hover/item:text-white transition-colors tracking-normal">
                           {item}
                         </span>
                       </li>

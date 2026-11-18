@@ -331,7 +331,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     {/* Divider */}
                     <div className="h-px w-full bg-white/10 mb-5" />
 
-                    {/* Features List with highlighted card rows & prominent emerald badges */}
+                    {/* Features List with interactive bubble hover & golden check badges */}
                     <ul className="space-y-3 font-['Poppins',sans-serif]">
                       {tier.features.map((f, fIdx) => (
                         <motion.li
@@ -343,12 +343,13 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                             duration: 0.45,
                             ease: presentationEase,
                           }}
-                          className="flex items-center gap-3.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] group-hover/card:border-white/10 group-hover/card:bg-white/[0.05] transition-all"
+                          className="group/item flex items-center gap-3.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-amber-400/40 hover:bg-white/[0.07] hover:scale-[1.02] hover:translate-x-1 hover:shadow-[0_4px_20px_rgba(255,173,1,0.15)] transition-all duration-300 ease-out cursor-pointer"
                         >
-                          <div className="w-7 h-7 rounded-full bg-emerald-400/20 border border-emerald-400/60 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(52,211,153,0.35)]">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-300 stroke-[2.4]" />
+                          {/* Default: Yellow badge; Hover: Light glowing mint/white-cyan bubble effect */}
+                          <div className="w-7 h-7 rounded-full bg-amber-400/15 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(255,173,1,0.3)] transition-all duration-300 group-hover/item:scale-125 group-hover/item:bg-gradient-to-tr group-hover/item:from-amber-200 group-hover/item:to-teal-200 group-hover/item:border-white group-hover/item:shadow-[0_0_18px_rgba(255,255,255,0.7)]">
+                            <CheckCircle2 className="h-4 w-4 text-amber-300 stroke-[2.4] transition-colors duration-300 group-hover/item:text-slate-950" />
                           </div>
-                          <span className="text-[21px] font-medium text-white/95 leading-snug tracking-normal">
+                          <span className="text-[21px] font-medium text-white/95 group-hover/item:text-white group-hover/item:translate-x-0.5 leading-snug tracking-normal transition-all duration-300">
                             {f}
                           </span>
                         </motion.li>
