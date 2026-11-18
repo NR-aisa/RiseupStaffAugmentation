@@ -374,6 +374,36 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     };
   }, [index, updatePaths]);
 
+  // Arrow key navigation between tiers:
+  // ArrowRight / ArrowDown -> Next Tier (or Compare All when on last tier)
+  // ArrowLeft / ArrowUp -> Previous Tier (or back to Plans when on first tier)
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
+
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (index < tiers.length - 1) {
+          onSelect(index + 1);
+        } else {
+          onCompare();
+        }
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (index > 0) {
+          onSelect(index - 1);
+        } else if (typeof window !== "undefined" && typeof window.__closeOverlay === "function") {
+          window.__closeOverlay();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [index, tiers.length, onSelect, onCompare]);
+
   // Pacing choreography:
   // Phase 0: Left Column Banner Unrolls like a parchment banner (slow, serene 2.4s cinematic unroll)
   // Phase 1: The 4 core subnodes appear one after another (2.5s, 3.2s, 3.9s, 4.6s)
