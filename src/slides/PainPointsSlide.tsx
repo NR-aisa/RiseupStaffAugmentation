@@ -507,7 +507,7 @@ const ProblemStorySlide: React.FC<{
                       filter: [
                         "blur(14px) brightness(1.2)",
                         "blur(6px) brightness(1.1)",
-                        "blur(0px) brightness(0.68) contrast(1.15)", // Dynamically darkens as the words arrive
+                        "blur(0px) brightness(0.82) contrast(1.10)", // Calibrated brightness so environment doesn't look pitch black
                       ],
                     }
                   : {
@@ -633,7 +633,7 @@ const ProblemStorySlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{
-            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.90 : 0,
+            opacity: isQuestionVisible && (isSlide2 || isSlide3 || isSlide4) ? 0.72 : 0,
           }}
           transition={{
             duration: 1.3,
@@ -668,7 +668,7 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.30 : 0.42,
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.30 : 0.62,
                   x: isSlide4
                     ? 0
                     : isSlide3
@@ -678,7 +678,7 @@ const ProblemStorySlide: React.FC<{
                     ? -125
                     : isSlide3
                       ? 460 // Kept at the bottom corner, without lifting it up
-                      : -125,
+                      : -75,
                   opacity: 0.95,
                 }
               : {
@@ -716,6 +716,26 @@ const ProblemStorySlide: React.FC<{
               highlightIndex={problem.highlightIndex}
             />
           </div>
+
+          {/* Slide 2 contextual pain-card: anchors the empty space beneath the headline */}
+          {isSlide2 && isQuestionVisible && (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 pointer-events-auto flex items-center gap-4 px-5 py-3 rounded-2xl bg-black/50 border border-white/15 backdrop-blur-md shadow-2xl"
+            >
+              <div className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
+              <div className="flex flex-col text-left">
+                <span className="text-[14px] font-mono font-bold text-red-400 uppercase tracking-widest">
+                  Live Production Outage
+                </span>
+                <span className="text-[16px] font-semibold text-white/90">
+                  $18,500/mo bleed in customer churn & lost pipeline
+                </span>
+              </div>
+            </motion.div>
+          )}
 
           {!problem.bare && (
             <motion.p
