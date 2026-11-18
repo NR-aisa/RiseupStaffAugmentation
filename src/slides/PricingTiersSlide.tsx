@@ -357,9 +357,9 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   </div>
 
                   {/* High-Impact Interactive Card Action Pill */}
-                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-pres-accent group-hover:text-white transition-colors">
-                    <span className="text-[17px] font-bold tracking-wide">{tier.matrixAction}</span>
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-pres-accent/15 border border-pres-accent/30 group-hover:bg-pres-accent group-hover:text-pres-bg transition-all">
+                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-white group-hover:text-pres-accent transition-colors">
+                    <span className="text-[17px] font-bold tracking-wide transition-colors">{tier.matrixAction}</span>
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white group-hover:bg-pres-accent group-hover:border-pres-accent group-hover:text-pres-bg transition-all">
                       <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
