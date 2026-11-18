@@ -668,17 +668,17 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.30 : 0.62,
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.30 : 0.72,
                   x: isSlide4
                     ? 0
                     : isSlide3
-                      ? (mirrored ? -30 : 520) // Kept in the same bottom-right corner, safely pulled inside the frame
-                      : 0,
+                      ? (mirrored ? -30 : 520)
+                      : -20,
                   y: isSlide4
                     ? -125
                     : isSlide3
-                      ? 460 // Kept at the bottom corner, without lifting it up
-                      : -75,
+                      ? 460
+                      : -10,
                   opacity: 0.95,
                 }
               : {
@@ -717,25 +717,7 @@ const ProblemStorySlide: React.FC<{
             />
           </div>
 
-          {/* Slide 2 contextual pain-card: anchors the empty space beneath the headline */}
-          {isSlide2 && isQuestionVisible && (
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 pointer-events-auto flex items-center gap-4 px-5 py-3 rounded-2xl bg-black/50 border border-white/15 backdrop-blur-md shadow-2xl"
-            >
-              <div className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
-              <div className="flex flex-col text-left">
-                <span className="text-[14px] font-mono font-bold text-red-400 uppercase tracking-widest">
-                  Live Production Outage
-                </span>
-                <span className="text-[16px] font-semibold text-white/90">
-                  $18,500/mo bleed in customer churn & lost pipeline
-                </span>
-              </div>
-            </motion.div>
-          )}
+
 
           {!problem.bare && (
             <motion.p
@@ -786,18 +768,18 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
-                isSlide3 ? "left-[100px]" : "right-[70px]"
-              } top-[48%] -translate-y-1/2 z-30 ${
-                isSlide2 ? "max-w-[920px]" : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
+                isSlide3 ? "left-[100px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
+              } top-[50%] -translate-y-1/2 z-30 ${
+                isSlide2 
+                  ? "p-10 rounded-3xl bg-[#090b12]/80 border border-white/15 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-[760px]"
+                  : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
               } flex flex-col items-start gap-8 font-sans`}
             >
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
               <div
                 className={`font-heading font-black ${
-                  isSlide4 ? "text-[52px]" : isSlide2 ? "text-[62px]" : "text-[64px]"
-                } leading-[1.14] text-white tracking-tight flex ${
-                  isSlide2 ? "flex-nowrap whitespace-nowrap" : "flex-wrap"
-                } gap-x-3.5 gap-y-2`}
+                  isSlide4 ? "text-[52px]" : isSlide2 ? "text-[58px]" : "text-[64px]"
+                } leading-[1.15] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2`}
                 style={{
                   filter: "drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9))",
                 }}
