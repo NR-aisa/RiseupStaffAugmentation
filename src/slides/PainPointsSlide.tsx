@@ -667,18 +667,18 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.30 : 0.72,
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.55 : 0.72,
                   x: isSlide4
                     ? 0
                     : isSlide3
-                      ? (mirrored ? -30 : 520)
+                      ? (mirrored ? 30 : -30)
                       : -20,
                   y: isSlide4
                     ? -125
                     : isSlide3
-                      ? 460
+                      ? -100
                       : -10,
-                  opacity: isSlide3 ? 0 : 0.95,
+                  opacity: 0.95,
                 }
               : {
                   scale: 1,
@@ -691,7 +691,7 @@ const ProblemStorySlide: React.FC<{
             duration: isSlide4 ? 1.2 : 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
-          style={{ transformOrigin: isSlide3 ? (mirrored ? "right bottom" : "left bottom") : "100px 300px" }}
+          style={{ transformOrigin: isSlide3 ? (mirrored ? "right top" : "left top") : "100px 300px" }}
           className={`relative z-20 h-full flex flex-col justify-center pt-[40px] pointer-events-none ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
@@ -767,11 +767,13 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
-                isSlide3 ? "left-[100px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
+                isSlide3 ? "left-[240px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
               } top-[50%] -translate-y-1/2 z-30 ${
-                isSlide2 || isSlide3
+                isSlide2
                   ? "p-10 rounded-3xl bg-[#090b12]/80 border border-white/15 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-[760px]"
-                  : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
+                  : isSlide3
+                    ? "max-w-[760px]"
+                    : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
               } flex flex-col items-start gap-8 font-sans`}
             >
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
