@@ -249,8 +249,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   transition={{ delay: staggerDelay(idx, 0.25, 0.1), duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className={`group cursor-pointer relative flex flex-col justify-between h-full p-8 rounded-3xl border-2 transition-all duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] shadow-xl ${
                     tier.highlight
-                      ? "bg-gradient-to-b from-[#0f1916] via-pres-surface to-[#0e0e12] border-emerald-500/50 shadow-[0_0_36px_rgba(52,211,153,0.18),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-emerald-400 hover:shadow-[0_0_48px_rgba(52,211,153,0.28)]"
-                      : "bg-pres-surface/95 border-white/10 hover:border-emerald-500/35 hover:bg-pres-surface hover:shadow-[0_0_20px_rgba(52,211,153,0.08)]"
+                      ? "bg-gradient-to-b from-[#18140c] via-pres-surface to-[#0e0e12] border-amber-500/60 shadow-[0_0_36px_rgba(255,173,1,0.22),inset_0_1px_1px_rgba(255,255,255,0.15)] hover:border-amber-400 hover:shadow-[0_0_48px_rgba(255,173,1,0.38)]"
+                      : "bg-pres-surface/95 border-white/10 hover:border-amber-400/60 hover:bg-[#12131b] hover:shadow-[0_0_32px_rgba(255,173,1,0.22)]"
                   }`}
                 >
                   {/* Subtle breathing aura behind the highlighted Best Value card */}
@@ -258,15 +258,15 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     <motion.div
                       aria-hidden
                       animate={{
-                        opacity: [0.3, 0.55, 0.3],
-                        scale: [0.99, 1.015, 0.99],
+                        opacity: [0.35, 0.65, 0.35],
+                        scale: [0.99, 1.018, 0.99],
                       }}
                       transition={{
                         duration: 3.5,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="pointer-events-none absolute -inset-1 rounded-[26px] bg-gradient-to-b from-emerald-500/25 via-emerald-500/10 to-transparent blur-xl -z-10"
+                      className="pointer-events-none absolute -inset-1 rounded-[26px] bg-gradient-to-b from-amber-500/25 via-amber-500/10 to-transparent blur-xl -z-10"
                     />
                   )}
 
@@ -331,8 +331,8 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     {/* Divider */}
                     <div className="h-px w-full bg-white/10 mb-5" />
 
-                    {/* Features List with Poppins font, not bold (font-normal/medium), bigger text, and soothing green ticks */}
-                    <ul className="space-y-4 font-['Poppins',sans-serif]">
+                    {/* Features List with highlighted card rows & prominent emerald badges */}
+                    <ul className="space-y-3 font-['Poppins',sans-serif]">
                       {tier.features.map((f, fIdx) => (
                         <motion.li
                           key={fIdx}
@@ -343,12 +343,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                             duration: 0.45,
                             ease: presentationEase,
                           }}
-                          className="flex items-center gap-3.5 group/item"
+                          className="flex items-center gap-3.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] group-hover/card:border-white/10 group-hover/card:bg-white/[0.05] transition-all"
                         >
-                          <div className="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(52,211,153,0.22)] group-hover/item:border-emerald-400 group-hover/item:bg-emerald-500/25 transition-all">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                          <div className="w-7 h-7 rounded-full bg-emerald-400/20 border border-emerald-400/60 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(52,211,153,0.35)]">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-300 stroke-[2.4]" />
                           </div>
-                          <span className="text-[23px] font-normal text-white/95 leading-snug tracking-normal">
+                          <span className="text-[21px] font-medium text-white/95 leading-snug tracking-normal">
                             {f}
                           </span>
                         </motion.li>
@@ -356,12 +356,16 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     </ul>
                   </div>
 
-                  {/* High-Impact Interactive Card Action Pill */}
-                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-white group-hover:text-pres-accent transition-colors">
-                    <span className="text-[17px] font-bold tracking-wide transition-colors">{tier.matrixAction}</span>
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white group-hover:bg-pres-accent group-hover:border-pres-accent group-hover:text-pres-bg transition-all">
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+                  {/* High-Impact Interactive Card Action Pill with Expanding Yellow Bubble */}
+                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-white">
+                    <span className="text-[17px] font-bold tracking-wide text-white/80 group-hover:text-pres-accent transition-colors">
+                      {tier.matrixAction}
                     </span>
+                    <div className="relative flex items-center justify-center">
+                      <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white shadow-md transition-all duration-300 ease-out group-hover:w-12 group-hover:h-12 group-hover:bg-pres-accent group-hover:border-pres-accent group-hover:text-pres-bg group-hover:shadow-[0_0_28px_rgba(255,173,1,0.75)] group-hover:scale-110">
+                        <ArrowRight className="w-4 h-4 group-hover:w-5 group-hover:h-5 transform group-hover:translate-x-0.5 transition-all duration-300" />
+                      </span>
+                    </div>
                   </div>
                 </motion.div>
               </div>
