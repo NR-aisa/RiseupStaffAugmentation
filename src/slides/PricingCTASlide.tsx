@@ -1,115 +1,161 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CalendarCheck, Mail, Phone, ArrowRight } from "lucide-react";
+import { MapPin, Mail, Phone, CalendarCheck, Linkedin, Github } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import qrCodeImg from "@/assets/qr-code.png";
 import { fadeUp, scaleIn } from "@/lib/presentationMotion";
-import { DeckButton } from "@/components/presentation/DeckButton";
+import { presentationSound } from "@/lib/presentationSound";
 
 interface PricingCTASlideProps {
   onNavigate?: (index: number) => void;
 }
 
 /**
- * Slide 13 — Contact / closing CTA.
- *
- * Batch 76 (owner direction, Oct 21 2026): CONTENT unchanged from the
- * previous build (eyebrow, "Let's Build Your Dream Team", subline,
- * email, Schedule a Call / Call Now, our QR + "Scan to connect").
- * DESIGN rebuilt to present-v1 slide 26 (its Contact slide, spec
- * "Slide 35 — Contact" in that deck): QR card on the LEFT, content
- * column on the RIGHT; white QR card with a thin gold border; gold
- * underline bar under the headline; contact rows with dark icon
- * badges; golden radial glow + halftone dot texture behind the
- * right-hand content.
+ * Slide 13 — Contact / Closing CTA.
+ * Exact Riseup-Asia Contact Layout & Direct Links matching design.
  */
 export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
   <ScaledSlide>
     <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
       <SlideHeader />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-pres-accent/[0.04] blur-[160px]" />
 
-      {/* Golden radial glow behind the right-hand content */}
-      <div className="absolute top-1/2 right-[110px] -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-pres-accent/10 blur-[120px] pointer-events-none" />
-
-      {/* Halftone dot texture, right half (reference design detail) */}
-      <div
-        className="absolute top-0 right-0 w-1/2 h-full pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1.6px)",
-          backgroundSize: "12px 12px",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 75% 65% at 55% 50%, black 25%, transparent 72%)",
-          maskImage:
-            "radial-gradient(ellipse 75% 65% at 55% 50%, black 25%, transparent 72%)",
-        }}
-      />
-
-      <div className="relative z-10 flex items-center gap-[80px]">
-        {/* LEFT — QR card in the reference style: white card, thin gold border */}
-        <motion.div {...scaleIn(0.1)} className="flex flex-col items-center gap-5 w-[412px] shrink-0">
-          <div className="bg-white rounded-[24px] border-2 border-pres-accent/80 p-4 shadow-[0_0_70px_rgba(255,173,1,0.14)]">
-            <img
-              src={qrCodeImg}
-              alt="QR code to contact RISE ASIA LLC"
-              className="w-[380px] h-[380px] object-contain block"
-            />
+      <div className="relative z-10 w-full max-w-[1320px] px-12 flex items-center justify-center gap-24">
+        {/* LEFT: QR Code Card */}
+        <motion.div {...scaleIn(0.08)} className="flex flex-col items-center gap-5 shrink-0">
+          <div className="p-4 rounded-[30px] bg-[#141418] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+            <div className="bg-white rounded-[22px] p-5">
+              <img
+                src={qrCodeImg}
+                alt="QR code to connect with RiseupAsia"
+                className="w-[420px] h-[420px] object-contain block"
+              />
+            </div>
           </div>
-          <span className="text-[20px] text-pres-text-dim">Scan to connect</span>
+          <span className="text-[20px] text-white/50 font-medium tracking-wide">
+            Scan to connect
+          </span>
         </motion.div>
 
-        {/* RIGHT — content column */}
-        <div className="w-[700px] flex flex-col items-start">
-          <motion.p {...fadeUp(0, 14)} className="text-[22px] tracking-[0.25em] uppercase text-pres-text-dim mb-6">
-            Ready to start?
-          </motion.p>
-          <motion.h1 {...fadeUp(0.08)} className="text-[80px] font-bold font-heading leading-[1.08] tracking-tight text-white mb-6">
-            <span className="block">Let's Build Your</span>
-            <span className="block">Dream Team</span>
-          </motion.h1>
-          {/* Short gold underline bar (reference headline treatment) */}
-          <motion.div {...fadeUp(0.14, 8)} className="w-[80px] h-[6px] rounded-full bg-pres-accent mb-8" />
-          <motion.p {...fadeUp(0.2)} className="text-[26px] leading-[1.5] text-pres-text-muted mb-9">
-            Book a call and get matched with the right talent in days.
-          </motion.p>
-          <motion.a
-            {...fadeUp(0.28, 12)}
-            href="mailto:contact@riseup-asia.com"
-            className="inline-flex items-center gap-4 text-[22px] text-pres-text-muted hover:text-white mb-10"
+        {/* RIGHT: RiseupAsia Contact Info & Direct Actions */}
+        <div className="flex flex-col justify-center">
+          <motion.div
+            {...fadeUp(0.05)}
+            className="text-[16px] font-mono font-semibold tracking-[0.28em] uppercase text-white/50 mb-3"
           >
-            <span className="w-[52px] h-[52px] rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-              <Mail className="w-6 h-6 text-pres-accent" />
-            </span>
-            contact@riseup-asia.com
-          </motion.a>
-          <div className="flex flex-col items-start gap-4">
-            <motion.div {...fadeUp(0.36, 12)}>
-              <DeckButton
-                variant="primary"
-                href="https://meet.rasia.pro/intro-call"
+            LET&apos;S BUILD TOGETHER
+          </motion.div>
+
+          <motion.h1
+            {...fadeUp(0.1)}
+            className="font-heading text-[64px] font-black tracking-tight leading-none mb-4"
+          >
+            <span className="text-white">Riseup</span>
+            <span className="text-pres-accent">Asia</span>
+          </motion.h1>
+
+          <motion.div
+            {...fadeUp(0.14)}
+            className="w-20 h-[4px] rounded-full bg-pres-accent mb-6"
+          />
+
+          {/* Contact Rows */}
+          <div className="space-y-6 mb-10">
+            {/* Address */}
+            <motion.div {...fadeUp(0.18)} className="flex items-start gap-5">
+              <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div className="text-[22px] text-white/80 leading-snug font-normal">
+                30 N Gould St, STE R, Sheridan,
+                <br />
+                Wyoming 82801, United States
+              </div>
+            </motion.div>
+
+            {/* Email */}
+            <motion.div {...fadeUp(0.24)} className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
+                <Mail className="w-6 h-6" />
+              </div>
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=info@riseup-asia.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-[400px] !py-[15px] !text-[19px] shadow-[0_0_25px_rgba(255,173,1,0.25)]"
+                onClick={() => presentationSound.play("click")}
+                className="text-[22px] text-white/80 hover:text-pres-accent transition-colors"
               >
-                <CalendarCheck className="w-[20px] h-[20px]" />
-                Schedule a Call
-                <ArrowRight className="w-[20px] h-[20px]" />
-              </DeckButton>
+                info@riseup-asia.com
+              </a>
             </motion.div>
-            <motion.div {...fadeUp(0.44, 12)}>
-              <DeckButton
-                variant="outline"
+
+            {/* Call Now */}
+            <motion.div {...fadeUp(0.30)} className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
+                <Phone className="w-6 h-6" />
+              </div>
+              <a
                 href="https://call.rasia.pro/riseup-offical-v1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-[400px] !py-[15px] !text-[19px] !border-white/20 !bg-white/[0.04] !text-white hover:!border-pres-accent hover:!text-pres-accent hover:!bg-pres-accent/10"
+                onClick={() => presentationSound.play("click")}
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-pres-accent hover:bg-amber-400 text-[#0b0b0e] font-heading font-bold text-[20px] shadow-[0_8px_24px_rgba(255,173,1,0.28)] transition-all active:scale-95"
               >
-                <Phone className="w-[20px] h-[20px]" />
                 Call Now
-              </DeckButton>
+              </a>
+            </motion.div>
+
+            {/* Schedule a Call */}
+            <motion.div {...fadeUp(0.36)} className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
+                <CalendarCheck className="w-6 h-6" />
+              </div>
+              <a
+                href="https://meet.rasia.pro/intro-call"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => presentationSound.play("launch")}
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-pres-accent hover:bg-amber-400 text-[#0b0b0e] font-heading font-bold text-[20px] shadow-[0_8px_24px_rgba(255,173,1,0.28)] transition-all active:scale-95"
+              >
+                Schedule a Call
+              </a>
             </motion.div>
           </div>
+
+          {/* Bottom Social Icons: LinkedIn, Email, GitHub */}
+          <motion.div {...fadeUp(0.42)} className="flex items-center gap-6 text-white/50">
+            <a
+              href="https://www.linkedin.com/company/riseup-asia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="RiseupAsia LinkedIn"
+              onClick={() => presentationSound.play("click")}
+              className="hover:text-pres-accent transition-colors"
+            >
+              <Linkedin className="w-8 h-8" strokeWidth={1.75} />
+            </a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=info@riseup-asia.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Email RiseupAsia"
+              onClick={() => presentationSound.play("click")}
+              className="hover:text-pres-accent transition-colors"
+            >
+              <Mail className="w-8 h-8" strokeWidth={1.75} />
+            </a>
+            <a
+              href="https://github.com/riseup-asia"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="RiseupAsia GitHub"
+              onClick={() => presentationSound.play("click")}
+              className="hover:text-pres-accent transition-colors"
+            >
+              <Github className="w-8 h-8" strokeWidth={1.75} />
+            </a>
+          </motion.div>
         </div>
       </div>
     </div>
