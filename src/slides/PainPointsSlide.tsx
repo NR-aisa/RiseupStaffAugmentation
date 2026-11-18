@@ -678,7 +678,7 @@ const ProblemStorySlide: React.FC<{
                     : isSlide3
                       ? 460
                       : -10,
-                  opacity: 0.95,
+                  opacity: isSlide3 ? 0 : 0.95,
                 }
               : {
                   scale: 1,
@@ -769,7 +769,7 @@ const ProblemStorySlide: React.FC<{
               className={`absolute ${
                 isSlide3 ? "left-[100px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
               } top-[50%] -translate-y-1/2 z-30 ${
-                isSlide2 
+                isSlide2 || isSlide3
                   ? "p-10 rounded-3xl bg-[#090b12]/80 border border-white/15 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-[760px]"
                   : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
               } flex flex-col items-start gap-8 font-sans`}
@@ -777,7 +777,7 @@ const ProblemStorySlide: React.FC<{
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
               <div
                 className={`font-heading font-black ${
-                  isSlide4 ? "text-[52px]" : isSlide2 ? "text-[58px]" : "text-[64px]"
+                  isSlide4 ? "text-[52px]" : "text-[58px]"
                 } leading-[1.15] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2`}
                 style={{
                   filter: "drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9))",
