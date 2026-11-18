@@ -678,7 +678,7 @@ const ProblemStorySlide: React.FC<{
                     : isSlide3
                       ? 460
                       : -10,
-                  opacity: isSlide3 ? 0 : 0.95,
+                  opacity: 0.95,
                 }
               : {
                   scale: 1,
@@ -771,29 +771,14 @@ const ProblemStorySlide: React.FC<{
               } top-[50%] -translate-y-1/2 z-30 ${
                 isSlide2 
                   ? "p-10 rounded-3xl bg-[#090b12]/80 border border-white/15 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-[760px]"
-                  : isSlide3
-                    ? "p-9 rounded-3xl bg-[#080a11]/88 border border-white/15 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.88),0_0_40px_rgba(255,173,1,0.06)] max-w-[780px]"
-                    : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
-              } flex flex-col items-start gap-7 font-sans`}
+                  : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
+              } flex flex-col items-start gap-8 font-sans`}
             >
-              {/* Contextual Eyebrow Badge for Slide 3 */}
-              {isSlide3 && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.55, duration: 0.4 }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[13px] font-mono font-bold tracking-wider uppercase shadow-[0_0_15px_rgba(245,158,11,0.15)]"
-                >
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>Problem 02 · Architectural Bottleneck</span>
-                </motion.div>
-              )}
-
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
               <div
                 className={`font-heading font-black ${
-                  isSlide4 ? "text-[52px]" : isSlide2 ? "text-[58px]" : "text-[52px]"
-                } leading-[1.16] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2`}
+                  isSlide4 ? "text-[52px]" : isSlide2 ? "text-[58px]" : "text-[64px]"
+                } leading-[1.15] text-white tracking-tight flex flex-wrap gap-x-3.5 gap-y-2`}
                 style={{
                   filter: "drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9))",
                 }}
@@ -836,28 +821,6 @@ const ProblemStorySlide: React.FC<{
                 })}
               </div>
 
-              {/* Slide 3 Bleed Metric & Context Subtext */}
-              {isSlide3 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.6, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col gap-3 pt-4 border-t border-white/10 w-full"
-                >
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="px-3 py-1 rounded-lg bg-red-500/20 border border-red-500/35 text-red-400 font-mono text-[13.5px] font-bold tracking-wide flex items-center gap-1.5">
-                      <span>⚡</span> 3× Slower Velocity
-                    </div>
-                    <div className="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-[13.5px] font-medium flex items-center gap-1.5">
-                      <span>⚠️</span> AI Hallucination Debt
-                    </div>
-                  </div>
-                  <p className="text-[16.5px] text-white/75 leading-relaxed font-normal">
-                    Velocity drops 3× when developers spend days prompting AI to fix unvetted spaghetti architecture instead of shipping features.
-                  </p>
-                </motion.div>
-              )}
-
               {/* Clean, Prominent Interactive Buttons directly below the question */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -866,10 +829,10 @@ const ProblemStorySlide: React.FC<{
                   delay:
                     0.65 +
                     (isSlide4 ? 11 * 0.12 : isSlide3 ? 6 * 0.16 : 5 * 0.22) +
-                    (isSlide3 ? 0.35 : 0.25),
+                    0.25,
                   duration: 0.45,
                 }}
-                className="flex items-center gap-5 pt-1 font-['Poppins',sans-serif]"
+                className="flex items-center gap-5 pt-2 font-['Poppins',sans-serif]"
               >
                 <button
                   type="button"
