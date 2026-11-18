@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { TierDetailSlide } from "@/slides/TierDetailSlide";
 import { TierPlanDetail } from "@/slides/TierPlanDetail";
@@ -33,7 +33,20 @@ interface PricingTiersSlideProps {
 }
 
 export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
-  const [overlay, setOverlay] = useState<null | "compare" | number>(null);
+  const [overlay, setOverlay] = useState<null | "compare" | number>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tierParam = params.get("tier");
+      if (tierParam === "compare") return "compare";
+      if (tierParam === "0" || tierParam === "growth") return 0;
+      if (tierParam === "1" || tierParam === "skilled") return 1;
+      if (tierParam === "2" || tierParam === "leadership") return 2;
+    } catch {
+      // ignore
+    }
+    return null;
+  });
   const [diagnosticAnswers, setDiagnosticAnswers] = useState(getDiagnosticAnswers());
   const compareOpen = overlay !== null;
   const setCompareOpen = (open: boolean) => setOverlay(open ? "compare" : null);
@@ -66,8 +79,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       const tierParam = params.get("tier");
       if (tierParam === "compare") {
         setOverlay("compare");
-      } else if (tierParam === "0" || tierParam === "1" || tierParam === "2") {
-        setOverlay(parseInt(tierParam, 10));
+      } else if (tierParam === "0" || tierParam === "growth") {
+        setOverlay(0);
+      } else if (tierParam === "1" || tierParam === "skilled") {
+        setOverlay(1);
+      } else if (tierParam === "2" || tierParam === "leadership") {
+        setOverlay(2);
       } else {
         setOverlay(null);
       }
@@ -77,10 +94,16 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Sync overlay changes to URL query param (?tier=0, ?tier=1, ?tier=2, or ?tier=compare)
+  // Sync overlay changes to URL query param (?tier=growth, ?tier=skilled, ?tier=leadership, or ?tier=compare)
   const openOverlay = (target: "compare" | number) => {
+    presentationSound.play("zoomIn");
     const params = new URLSearchParams(window.location.search);
-    params.set("tier", target.toString());
+    if (target === "compare") {
+      params.set("tier", "compare");
+    } else {
+      const tierKeys = ["growth", "skilled", "leadership"];
+      params.set("tier", tierKeys[target] || target.toString());
+    }
     const newUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.pushState({ tier: target }, "", newUrl);
     setOverlay(target);
@@ -106,14 +129,43 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
     };
   }, [overlay]);
 
-  // Listen for Mouse Back Button (auxclick with button === 3 or 4) and Escape key
+  const overlayRef = useRef(overlay);
+  overlayRef.current = overlay;
+
+  // Listen for Mouse Back Button (auxclick with button === 3 or 4), Escape, and Keyboard Arrows
   useEffect(() => {
     if (!compareOpen) return;
 
     const onKey = (e: KeyboardEvent) => {
+      // Don't intercept if user is typing in an input
+      if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
+
       if (e.key === "Escape") {
         e.preventDefault();
         closeOverlay();
+        return;
+      }
+
+      // Keyboard arrow navigation between tiers:
+      const current = overlayRef.current;
+      if (typeof current === "number") {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          e.preventDefault();
+          e.stopPropagation();
+          const nextIndex = (current + 1) % 3;
+          openOverlay(nextIndex);
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          e.stopPropagation();
+          const prevIndex = (current - 1 + 3) % 3;
+          openOverlay(prevIndex);
+        }
+      } else if (current === "compare") {
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          e.stopPropagation();
+          openOverlay(2);
+        }
       }
     };
 
@@ -402,6 +454,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
               <TierDetailSlide />
             ) : (
               <TierPlanDetail
+                key={`tier-${overlay}`}
                 tiers={effectiveTiers}
                 index={overlay as number}
                 onSelect={(i) => openOverlay(i)}
