@@ -270,9 +270,9 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                     />
                   )}
 
-                  {/* Top Corner Badge for Best Value - Eye-soothing Mint/Emerald Gradient */}
+                  {/* Top Corner Badge for Best Value - Premium Amber/Gold Gradient matching deck theme */}
                   {tier.badge && (
-                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 text-slate-950 text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_28px_rgba(52,211,153,0.6),0_4px_12px_rgba(0,0,0,0.5)] border-2 border-emerald-200">
+                    <div className="absolute -top-3.5 right-6 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-[#FFAD01] to-amber-500 text-slate-950 text-[14px] font-black tracking-widest uppercase flex items-center gap-2 shadow-[0_0_28px_rgba(255,173,1,0.65),0_4px_12px_rgba(0,0,0,0.5)] border-2 border-amber-200">
                       <Award className="w-4 h-4 fill-current stroke-[2.5]" />
                       <span>{tier.badge}</span>
                     </div>
