@@ -308,9 +308,9 @@ const ProblemStorySlide: React.FC<{
   const currentSlide2Variant = (imageVariant as Slide2ImageVariant) || getInitialSlide2Variant();
   const currentSlide3Variant = (imageVariant as Slide3ImageVariant) || getInitialSlide3Variant();
 
-  // The user rule: the text must be placed on the side of the monitors so it NEVER covers human faces.
-  // In Slide 3: "Nobody can explain what the AI wrote" is ALWAYS on the right side (mirrored = true).
-  const mirrored = isSlide3 ? true : problem.align === "right";
+  // In Slide 2 & Slide 4: text on left (mirrored = false).
+  // In Slide 3: exact setup like Slide 2 — initial headline on the left, question card on the right!
+  const mirrored = false;
   const beatsEnd = 0.15 + (problem.beats.length - 1) * 0.55;
 
   const isSlide3Variant1 = problem.id === "architecture" && currentSlide3Variant === "1";
@@ -664,16 +664,16 @@ const ProblemStorySlide: React.FC<{
           animate={
             isQuestionVisible && (isSlide2 || isSlide3 || isSlide4)
               ? {
-                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.55 : 0.72,
+                  scale: isSlide4 ? 0.45 : isSlide3 ? 0.72 : 0.72,
                   x: isSlide4
                     ? 0
                     : isSlide3
-                      ? 30
+                      ? -20
                       : -20,
                   y: isSlide4
                     ? -125
                     : isSlide3
-                      ? -100
+                      ? -10
                       : -10,
                   opacity: 0.95,
                 }
@@ -688,7 +688,7 @@ const ProblemStorySlide: React.FC<{
             duration: isSlide4 ? 1.2 : 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
-          style={{ transformOrigin: isSlide3 ? "right top" : "100px 300px" }}
+          style={{ transformOrigin: "100px 300px" }}
           className={`relative z-20 h-full flex flex-col justify-center pt-[40px] pointer-events-none ${
             mirrored
               ? "pl-[980px] pr-[100px] text-right items-end"
@@ -764,13 +764,11 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
-                isSlide3 ? "left-[120px]" : isSlide2 ? "right-[100px]" : "right-[70px]"
+                isSlide4 ? "right-[70px]" : "right-[100px]"
               } top-[50%] -translate-y-1/2 z-30 ${
-                isSlide2
+                isSlide2 || isSlide3
                   ? "p-10 rounded-3xl bg-[#090b12]/80 border border-white/15 backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-[760px]"
-                  : isSlide3
-                    ? "max-w-[720px]"
-                    : isSlide4 ? "max-w-[760px]" : "max-w-[680px]"
+                  : "max-w-[760px]"
               } flex flex-col items-start gap-8 font-sans`}
             >
               {/* Word-by-Word Drops Animation: Bold, Clean & Massive Impact */}
@@ -843,7 +841,7 @@ const ProblemStorySlide: React.FC<{
                   }`}
                 >
                   <Check className="w-5 h-5 stroke-[3]" />
-                  <span>{isSlide2 ? "Yes — It Happened" : "Yes"}</span>
+                  <span>{isSlide2 || isSlide3 ? "Yes — It Happened" : "Yes"}</span>
                   <kbd className="inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 text-[12px] font-mono font-bold rounded-md bg-black/15 border border-black/25 shadow-[inset_0_-1px_0_rgba(0,0,0,0.35),0_1px_1px_rgba(0,0,0,0.15)] text-[#181208] tracking-wider ml-1">
                     Y
                   </kbd>
