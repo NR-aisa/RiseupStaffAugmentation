@@ -195,7 +195,7 @@ const problems: Problem[] = [
   },
   {
     id: "architecture",
-    questionText: "Struggling to explain fragile AI-generated code?",
+    questionText: "Did this happen to you?",
     subText: "Velocity drops 3x. Architectural debt chokes your roadmap.",
     eyebrow: "Problem 02 · Technical Debt",
     beats: [
@@ -233,13 +233,7 @@ const problems: Problem[] = [
     highlight: "yellow",
     highlightStyle: "marker",
     highlightIndex: -1,
-    // Batch 52 (owner): right-side gradient-pill title, heading only
-    // (plan: gradient-pill-title-slide3-plan.md). Supersedes Batch 51's
-    // left placement of the old layout.
-    // Batch 62 (owner): the pill device is replaced by the design-tool
-    // SELECTION BOX (amber outline + corner handles + mouse arrow) on
-    // "explain" and "AI" — see SelectWord in PainBeats.
-    align: "right",
+    align: "left",
     bare: true,
     imageFlip: true,
     imageClassName: "",
@@ -782,16 +776,12 @@ const ProblemStorySlide: React.FC<{
               >
                 {(isSlide4
                   ? ["Have", "you", "hired", "a", "very", "good", "engineer", "in", "last", "3", "months?"]
-                  : isSlide3
-                    ? ["Struggling", "to", "explain", "fragile", "AI-generated", "code?"]
-                    : ["Did", "this", "happen", "to", "you?"]
+                  : ["Did", "this", "happen", "to", "you?"]
                 ).map((word, idx) => {
                   const isAccent = isSlide4
                     ? (word.toLowerCase().includes("hired") || word.toLowerCase().includes("engineer") || word.toLowerCase().includes("months"))
-                    : isSlide3
-                      ? (word.toLowerCase().includes("fragile") || word.toLowerCase().includes("ai"))
-                      : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
-                  const dropDelay = 0.65 + idx * (isSlide4 ? 0.12 : isSlide3 ? 0.16 : 0.22);
+                    : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
+                  const dropDelay = 0.65 + idx * (isSlide4 ? 0.12 : 0.22);
                   return (
                     <motion.span
                       key={idx}
@@ -825,7 +815,7 @@ const ProblemStorySlide: React.FC<{
                 transition={{
                   delay:
                     0.65 +
-                    (isSlide4 ? 11 * 0.12 : isSlide3 ? 6 * 0.16 : 5 * 0.22) +
+                    (isSlide4 ? 11 * 0.12 : 5 * 0.22) +
                     0.25,
                   duration: 0.45,
                 }}
