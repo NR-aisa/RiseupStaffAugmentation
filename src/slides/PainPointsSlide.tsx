@@ -431,6 +431,7 @@ const ProblemStorySlide: React.FC<{
               (isSlide2 || isSlide3 || isSlide4) && isQuestionVisible
                 ? {
                     scale: isSlide4 ? 3.4 : 3.6,
+                    scaleX: isSlide3 || problem.imageFlip ? -1 : 1,
                     x: isSlide4 ? -480 : isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
                     y: isSlide4 ? -70 : isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
                     opacity: [1, 0.8, 0], // Smooth crossfade so screen never drops to black!
@@ -438,6 +439,7 @@ const ProblemStorySlide: React.FC<{
                   }
                 : {
                     scale: 1,
+                    scaleX: isSlide3 || problem.imageFlip ? -1 : 1,
                     x: 0,
                     y: 0,
                     opacity: 1,
@@ -465,9 +467,6 @@ const ProblemStorySlide: React.FC<{
                 : isSlide3
                   ? (currentSlide3Variant === "2" ? "65% 55%" : "6% 48%")
                   : "62% 48%",
-              transform: isSlide3
-                ? (currentSlide3Variant === "2" ? "scaleX(-1)" : "scaleX(-1) scale(1.04)")
-                : (problem.imageFlip ? "scaleX(-1)" : undefined),
             }}
           />
 
