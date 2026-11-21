@@ -417,6 +417,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                 index={overlay as number}
                 onSelect={(i) => openOverlay(i)}
                 onCompare={() => openOverlay("compare")}
+                onClose={() => closeOverlay()}
               />
             )}
             <motion.button

@@ -38,6 +38,14 @@ export type TierSummary = {
   offerBadge?: string | null;
 };
 
+interface TierPlanDetailProps {
+  tiers: TierSummary[];
+  index: number;
+  onSelect: (index: number) => void;
+  onCompare: () => void;
+  onClose?: () => void;
+}
+
 const AUDIENCE = [
   "For teams that need a reliable engineer to stabilise code and ship weekly.",
   "For products that need senior engineers to fix AI-built logic and lead the stack.",
@@ -290,9 +298,10 @@ interface Props {
   index: number;
   onSelect: (index: number) => void;
   onCompare: () => void;
+  onClose?: () => void;
 }
 
-export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onCompare }) => {
+export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onCompare, onClose }) => {
   const tier = tiers[index];
   const data = TIER_MINDMAP_DATA[index];
   const HubIcon = data.icon;
@@ -550,16 +559,19 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 tabIndex={0}
                 aria-label="Claim 20% off launch offer - Go to Contact Page"
                 onClick={() => {
+                  presentationSound.play("launch");
+                  if (onClose) onClose();
                   if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
-                    // Contact slide is index 12 (13th slide)
-                    window.__goToSlide(12);
+                    window.__goToSlide(11); // Contact slide is index 11
                   }
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
+                    presentationSound.play("launch");
+                    if (onClose) onClose();
                     if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
-                      window.__goToSlide(12);
+                      window.__goToSlide(11);
                     }
                   }
                 }}
