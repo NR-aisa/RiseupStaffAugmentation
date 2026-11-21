@@ -562,7 +562,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   presentationSound.play("launch");
                   if (onClose) onClose();
                   if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
-                    window.__goToSlide(11); // Contact slide is index 11
+                    window.__goToSlide(-1); // Contact slide is always the last slide
                   }
                 }}
                 onKeyDown={(e) => {
@@ -571,7 +571,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                     presentationSound.play("launch");
                     if (onClose) onClose();
                     if (typeof window !== "undefined" && typeof window.__goToSlide === "function") {
-                      window.__goToSlide(11);
+                      window.__goToSlide(-1);
                     }
                   }
                 }}

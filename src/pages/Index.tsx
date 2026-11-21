@@ -150,6 +150,7 @@ const Index = () => {
       BadHireSlideWrapper,
       SolutionBridgeSlide,
       PricingTiersSlide,
+      PremiumExpertSlideV2,
       WhatsIncludedSlide,
       PricingHowItWorksSlide,
       StarterTierSlideV9Clone,
@@ -247,12 +248,16 @@ const Index = () => {
   // Expose global slide jump so SlideHeader Riseup logo can navigate to home slide
   useEffect(() => {
     window.__goToSlide = (targetIndex: number) => {
-      handleNavigate(targetIndex);
+      if (targetIndex === -1) {
+        handleNavigate(totalSlides - 1);
+      } else {
+        handleNavigate(targetIndex);
+      }
     };
     return () => {
       delete window.__goToSlide;
     };
-  }, [handleNavigate]);
+  }, [handleNavigate, totalSlides]);
 
   // Keep the slide number in the URL (?slide=N) on every slide change so reload stays on the current page
   useEffect(() => {
