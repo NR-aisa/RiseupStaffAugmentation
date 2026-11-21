@@ -235,7 +235,7 @@ const problems: Problem[] = [
     highlightIndex: -1,
     align: "left",
     bare: true,
-    imageFlip: true,
+    imageFlip: false,
     imageClassName: "",
     overlayClassName: "problem-story-overlay-slide3-clarity",
   },
@@ -431,15 +431,13 @@ const ProblemStorySlide: React.FC<{
               (isSlide2 || isSlide3 || isSlide4) && isQuestionVisible
                 ? {
                     scale: isSlide4 ? 3.4 : 3.6,
-                    scaleX: isSlide3 || problem.imageFlip ? -1 : 1,
-                    x: isSlide4 ? -480 : isSlide3 ? (currentSlide3Variant === "2" ? -350 : -900) : -320,
-                    y: isSlide4 ? -70 : isSlide3 ? (currentSlide3Variant === "2" ? -60 : -140) : -120,
+                    x: isSlide4 ? -480 : isSlide3 ? (currentSlide3Variant === "2" ? -350 : -320) : -320,
+                    y: isSlide4 ? -70 : isSlide3 ? (currentSlide3Variant === "2" ? -60 : -120) : -120,
                     opacity: [1, 0.8, 0], // Smooth crossfade so screen never drops to black!
                     filter: "blur(18px) brightness(1.3)",
                   }
                 : {
                     scale: 1,
-                    scaleX: isSlide3 || problem.imageFlip ? -1 : 1,
                     x: 0,
                     y: 0,
                     opacity: 1,
@@ -456,7 +454,7 @@ const ProblemStorySlide: React.FC<{
             }}
             className={`absolute inset-0 w-full h-full object-cover ${
               isSlide3
-                ? (currentSlide3Variant === "2" ? "object-left object-cover" : "object-[88%_center]")
+                ? (currentSlide3Variant === "2" ? "object-left object-cover" : "object-[12%_center]")
                 : isSlide4
                   ? "object-[70%_center] object-cover"
                   : (problem.imageClassName || "")
@@ -465,7 +463,7 @@ const ProblemStorySlide: React.FC<{
               transformOrigin: isSlide4
                 ? "78% 50%" // Zooms smoothly into the 2 colleagues sitting in background on right
                 : isSlide3
-                  ? (currentSlide3Variant === "2" ? "65% 55%" : "6% 48%")
+                  ? (currentSlide3Variant === "2" ? "40% 50%" : "40% 50%")
                   : "62% 48%",
             }}
           />
@@ -523,8 +521,8 @@ const ProblemStorySlide: React.FC<{
               height={1088}
               loading="eager"
               initial={{
-                scale: 1.5,
-                x: currentSlide3Variant === "2" ? -180 : 180,
+                scale: 1.4,
+                x: 300,
                 opacity: 0,
                 filter: "blur(20px) brightness(1.2)",
               }}
@@ -541,8 +539,8 @@ const ProblemStorySlide: React.FC<{
                       ],
                     }
                   : {
-                      scale: 1.5,
-                      x: currentSlide3Variant === "2" ? -180 : 180,
+                      scale: 1.4,
+                      x: 300,
                       opacity: 0,
                       filter: "blur(20px) brightness(1.2)",
                     }
@@ -553,7 +551,7 @@ const ProblemStorySlide: React.FC<{
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0 w-full h-full object-cover"
-              style={{ transformOrigin: currentSlide3Variant === "2" ? "40% 50%" : "60% 50%" }}
+              style={{ transformOrigin: "40% 50%" }}
             />
           )}
 
