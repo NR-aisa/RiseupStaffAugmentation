@@ -373,14 +373,24 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           <div className="absolute left-[80px] right-[80px] bottom-[26px] z-10 flex items-center justify-between">
             <UsdNote />
             
-            <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pres-surface/90 border border-pres-accent/30 shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
-              <ShieldCheck className="w-4 h-4 text-pres-accent" />
-              <span className="text-[13px] font-bold text-white tracking-wide">
-                14-Day Risk-Free Trial:
-              </span>
-              <span className="text-[13px] text-white/70">
-                Full refund if we do not ship production PRs in your first 2 weeks.
-              </span>
+            <div className="flex items-center gap-6">
+              {/* Architecture Oversight Bonus Badge */}
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                <Award className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-[12.5px] font-bold tracking-wide">
+                  Bonus: Free Chief Architect Guidance & Code Review included with all tiers
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pres-surface/90 border border-pres-accent/30 shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+                <ShieldCheck className="w-4 h-4 text-pres-accent" />
+                <span className="text-[13px] font-bold text-white tracking-wide">
+                  14-Day Risk-Free Trial:
+                </span>
+                <span className="text-[13px] text-white/70">
+                  Full refund if we do not ship production PRs in your first 2 weeks.
+                </span>
+              </div>
             </div>
           </div>
 

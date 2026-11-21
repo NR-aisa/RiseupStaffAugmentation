@@ -26,6 +26,18 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     },
     {
       num: "02",
+      icon: Users,
+      title: "Chief Architect Oversight",
+      desc: "Direct architecture reviews and technical direction bundled with every tier at no extra invoice.",
+      highlight: "$10K/mo Bonus Value",
+      accentColor: "#EAB308", // Golden Yellow
+      bgGradient: "from-[#FEFCE8] via-[#FFFFFF] to-[#FEF08A]",
+      badgeBg: "bg-yellow-100 text-yellow-900 border-yellow-300",
+      iconBg: "bg-yellow-500/15 border-yellow-400 text-yellow-600",
+      accentBorder: "border-yellow-400/80 shadow-[0_20px_60px_rgba(234,179,8,0.25)]",
+    },
+    {
+      num: "03",
       icon: Shield,
       title: "7-Stage Vetting",
       desc: "Technical tests, live coding, English fluency, culture fit, and 4 more stages — only top 5% pass.",
@@ -37,7 +49,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       accentBorder: "border-emerald-400/80 shadow-[0_20px_60px_rgba(16,185,129,0.25)]",
     },
     {
-      num: "03",
+      num: "04",
       icon: MessageSquare,
       title: "Direct Communication",
       desc: "Slack, Teams, or your preferred tool — no middlemen, no delays.",
@@ -49,7 +61,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       accentBorder: "border-sky-400/80 shadow-[0_20px_60px_rgba(2,132,199,0.25)]",
     },
     {
-      num: "04",
+      num: "05",
       icon: Zap,
       title: "Hire in 20 Minutes",
       desc: "Pre-vetted bench talent ready to start immediately. Niche roles filled within 30 days.",
@@ -59,18 +71,6 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       badgeBg: "bg-purple-100 text-purple-900 border-purple-300",
       iconBg: "bg-purple-500/15 border-purple-400 text-purple-600",
       accentBorder: "border-purple-400/80 shadow-[0_20px_60px_rgba(139,92,246,0.25)]",
-    },
-    {
-      num: "05",
-      icon: Users,
-      title: "Flexible Scaling",
-      desc: "Add or reduce team members as your project evolves. No lock-in.",
-      highlight: "Instant Elastic Scale",
-      accentColor: "#EC4899", // Rose / Pink
-      bgGradient: "from-[#FDF2F8] via-[#FFFFFF] to-[#FCE7F3]",
-      badgeBg: "bg-pink-100 text-pink-900 border-pink-300",
-      iconBg: "bg-pink-500/15 border-pink-400 text-pink-600",
-      accentBorder: "border-pink-400/80 shadow-[0_20px_60px_rgba(236,72,153,0.25)]",
     },
     {
       num: "06",

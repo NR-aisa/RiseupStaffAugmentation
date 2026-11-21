@@ -150,7 +150,6 @@ const Index = () => {
       BadHireSlideWrapper,
       SolutionBridgeSlide,
       PricingTiersSlide,
-      PremiumExpertSlideV2,
       WhatsIncludedSlide,
       PricingHowItWorksSlide,
       StarterTierSlideV9Clone,
