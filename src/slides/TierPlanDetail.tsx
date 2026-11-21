@@ -174,7 +174,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
         side: "left",
         headline: "Audits Fragile AI Logic",
         tag: "Security & Resilience",
-        color: "#F43F5E", // Rose
+        color: "#FB7185", // Vivid Rose
         icon: ShieldAlert,
         cloudTags: [
           { text: "AI Code Audit", weight: "hero" },
@@ -188,7 +188,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
         side: "right",
         headline: "Mentors 3 to 5 Devs",
         tag: "Team Multiplier",
-        color: "#A78BFA", // Purple
+        color: "#818CF8", // Electric Indigo
         icon: Users,
         cloudTags: [
           { text: "PR Review Gates", weight: "hero" },
@@ -202,7 +202,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
         side: "right",
         headline: "DevOps & Zero-Downtime",
         tag: "Infrastructure",
-        color: "#34D399", // Emerald
+        color: "#10B981", // Pure Vivid Emerald
         icon: Server,
         cloudTags: [
           { text: "AWS / GCP Pipelines", weight: "hero" },
@@ -565,20 +565,17 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 }}
                 className="group/offer p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/50 shadow-[0_0_25px_rgba(255,173,1,0.25)] hover:border-amber-300 hover:shadow-[0_0_35px_rgba(255,173,1,0.45)] hover:bg-amber-500/25 active:scale-[0.99] transition-all duration-200 cursor-pointer relative overflow-hidden select-none"
               >
-                <div className="absolute top-0 right-0 px-2.5 py-0.5 rounded-bl-lg bg-amber-400 text-black font-extrabold text-[11px] uppercase tracking-wider group-hover/offer:bg-amber-300 transition-colors">
+                <div className="absolute top-0 right-0 px-3 py-1 rounded-bl-xl bg-amber-400 text-black font-black text-[12px] uppercase tracking-wider">
                   20% OFF
                 </div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[14px] font-black uppercase tracking-wider text-amber-300">
-                    SPECIAL LAUNCH OFFER
+                <div className="flex items-center justify-between pr-14 py-1.5">
+                  <span className="text-[16px] font-black tracking-tight text-white">
+                    Book before <span className="text-amber-300 underline decoration-amber-400 decoration-2">{getRollingOfferDeadline()}</span>
                   </span>
-                  <span className="text-[12px] font-bold text-amber-300/80 group-hover/offer:text-white group-hover/offer:translate-x-0.5 transition-all inline-flex items-center gap-0.5">
-                    Claim Offer <ArrowRight className="w-3.5 h-3.5 inline" />
+                  <span className="text-[13px] font-bold text-amber-300 group-hover/offer:text-white group-hover/offer:translate-x-1 transition-all inline-flex items-center gap-1">
+                    Claim <ArrowRight className="w-4 h-4 inline" />
                   </span>
                 </div>
-                <p className="text-[15px] font-semibold text-white/95 leading-snug">
-                  Get <span className="text-amber-300 font-bold">20% OFF</span> if you book before <span className="text-white font-extrabold underline decoration-amber-400 decoration-2">{getRollingOfferDeadline()}</span>.
-                </p>
               </div>
 
               {/* Bottom curl accent */}
@@ -758,23 +755,23 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               style={
                                 isHero
                                   ? {
-                                      backgroundColor: `${branch.color}35`,
-                                      borderColor: `${branch.color}95`,
+                                      background: `linear-gradient(135deg, ${branch.color}25 0%, #0d121f 100%)`,
+                                      borderColor: `${branch.color}90`,
                                       color: "#ffffff",
-                                      boxShadow: "0 8px 18px -2px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5)",
+                                      boxShadow: "0 8px 20px -3px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.2)",
                                     }
                                   : isPrimary
                                   ? {
-                                      backgroundColor: `${branch.color}30`,
-                                      borderColor: `${branch.color}65`,
-                                      color: "#ffffff",
-                                      boxShadow: `0 4px 14px -2px rgba(0,0,0,0.65), 0 0 10px ${branch.color}25`,
+                                      background: `linear-gradient(135deg, ${branch.color}15 0%, #0a0e18 100%)`,
+                                      borderColor: `${branch.color}60`,
+                                      color: "#f8fafc",
+                                      boxShadow: "0 4px 14px -2px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.1)",
                                     }
                                   : {
-                                      backgroundColor: `${branch.color}20`,
-                                      borderColor: `${branch.color}45`,
-                                      color: "#f8fafc",
-                                      boxShadow: `0 3px 10px -2px rgba(0,0,0,0.55), 0 0 8px ${branch.color}15`,
+                                      background: "#080c14",
+                                      borderColor: `${branch.color}35`,
+                                      color: "#e2e8f0",
+                                      boxShadow: "0 3px 10px -2px rgba(0,0,0,0.65)",
                                     }
                               }
                             >
@@ -800,10 +797,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           boxShadow: "0 22px 40px -6px rgba(0,0,0,0.95), 0 8px 18px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.25)",
                           borderColor: "#ffffff",
                         }}
-                        className="group relative self-end w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
+                        className="group relative self-end w-[295px] px-5 py-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-300"
                         style={{
+                          background: `linear-gradient(135deg, ${branch.color}18 0%, #0c0f1a 85%)`,
                           borderColor: branch.color,
-                          boxShadow: "0 14px 28px -4px rgba(0,0,0,0.85), 0 4px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.12)",
+                          boxShadow: `0 16px 36px -4px rgba(0,0,0,0.9), 0 0 20px ${branch.color}20, inset 0 1px 1px rgba(255,255,255,0.2)`,
                         }}
                       >
                         <div className="flex items-center gap-3.5">
@@ -843,7 +841,12 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 }}
                 className="z-20 w-[305px] py-8 px-6 rounded-[30px] bg-gradient-to-br from-[#FFAD01] via-[#E59A00] to-[#C78200] text-white text-center shadow-[0_20px_45px_-8px_rgba(0,0,0,0.9),0_4px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.5)] border-2 border-amber-300/80 cursor-pointer select-none transition-all duration-300"
               >
-                <h3 className="font-body text-[25px] font-extrabold text-white leading-tight tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
+                <h3
+                  className="font-body text-[25px] font-extrabold text-white leading-tight tracking-tight"
+                  style={{
+                    textShadow: "0 2px 4px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.9)",
+                  }}
+                >
                   {data.centerTransformation}
                 </h3>
               </motion.div>
@@ -872,10 +875,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                           boxShadow: "0 22px 40px -6px rgba(0,0,0,0.95), 0 8px 18px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.25)",
                           borderColor: "#ffffff",
                         }}
-                        className="group relative self-start w-[295px] px-5 py-3.5 rounded-2xl bg-[#0d101a] border-2 cursor-pointer transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
+                        className="group relative self-start w-[295px] px-5 py-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-300"
                         style={{
+                          background: `linear-gradient(135deg, ${branch.color}18 0%, #0c0f1a 85%)`,
                           borderColor: branch.color,
-                          boxShadow: "0 14px 28px -4px rgba(0,0,0,0.85), 0 4px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.12)",
+                          boxShadow: `0 16px 36px -4px rgba(0,0,0,0.9), 0 0 20px ${branch.color}20, inset 0 1px 1px rgba(255,255,255,0.2)`,
                         }}
                       >
                         <div className="flex items-center gap-3.5">
@@ -930,23 +934,23 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                               style={
                                 isHero
                                   ? {
-                                      backgroundColor: `${branch.color}35`,
-                                      borderColor: `${branch.color}95`,
+                                      background: `linear-gradient(135deg, ${branch.color}25 0%, #0d121f 100%)`,
+                                      borderColor: `${branch.color}90`,
                                       color: "#ffffff",
-                                      boxShadow: "0 8px 18px -2px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5)",
+                                      boxShadow: "0 8px 20px -3px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.2)",
                                     }
                                   : isPrimary
                                   ? {
-                                      backgroundColor: `${branch.color}30`,
-                                      borderColor: `${branch.color}65`,
-                                      color: "#ffffff",
-                                      boxShadow: `0 4px 14px -2px rgba(0,0,0,0.65), 0 0 10px ${branch.color}25`,
+                                      background: `linear-gradient(135deg, ${branch.color}15 0%, #0a0e18 100%)`,
+                                      borderColor: `${branch.color}60`,
+                                      color: "#f8fafc",
+                                      boxShadow: "0 4px 14px -2px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.1)",
                                     }
                                   : {
-                                      backgroundColor: `${branch.color}20`,
-                                      borderColor: `${branch.color}45`,
-                                      color: "#f8fafc",
-                                      boxShadow: `0 3px 10px -2px rgba(0,0,0,0.55), 0 0 8px ${branch.color}15`,
+                                      background: "#080c14",
+                                      borderColor: `${branch.color}35`,
+                                      color: "#e2e8f0",
+                                      boxShadow: "0 3px 10px -2px rgba(0,0,0,0.65)",
                                     }
                               }
                             >
