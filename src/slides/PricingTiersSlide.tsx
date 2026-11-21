@@ -138,11 +138,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
 
   const tiers = [
     {
+      code: "T#2",
       name: "Tier 2 — Growth Engine",
       roleTitle: "Autonomous Feature Developer",
       key: "growth" as TierKey,
       meaning: "2x faster execution. Breaks down tasks and mentors 2 junior devs.",
-      experience: "2–3+ Years Industrial Experience",
+      experience: "2–3+ Yrs Exp",
       price: "$4,299",
       priceSuffix: "/mo",
       hours: "160 hrs/mo Dedicated",
@@ -159,11 +160,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       ],
     },
     {
+      code: "T#3A",
       name: "Tier 3.A — Skilled Architect",
       roleTitle: "System Architect & Designer",
       key: "skilled" as TierKey,
       meaning: "System Architect who commands architecture & mentors 3–5 engineers.",
-      experience: "7–15+ Years Architecture Mastery",
+      experience: "7–15+ Yrs Exp",
       price: "$6,800–$8,000",
       priceSuffix: "/mo",
       hours: "160 hrs/mo Dedicated",
@@ -180,11 +182,12 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
       ],
     },
     {
+      code: "T#3B",
       name: "Tier 3.B — Leadership / CTO",
       roleTitle: "Chief Architect & Director",
       key: "leadership" as TierKey,
       meaning: "Fractional CTO managing up to 15 developers with included QA.",
-      experience: "7–15+ Years Technical Leadership",
+      experience: "7–15+ Yrs Exp",
       price: "$7,500–$10,000",
       priceSuffix: "/mo",
       hours: "160 hrs/mo Dedicated",
@@ -279,23 +282,16 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                   )}
 
                   <div>
-                    {/* Tier Title */}
-                    <div className="flex items-center justify-between mb-1">
-                      <h3 className="text-[18px] font-black uppercase tracking-[0.14em] text-white">
-                        {tier.name}
-                      </h3>
-                    </div>
-
-                    {/* Role Specific Title */}
-                    <div className="text-[15px] font-bold text-white/70 mb-2.5">
-                      {tier.roleTitle}
-                    </div>
-
-                    {/* Experience Subtitle - Yellow Color as requested */}
-                    <div className="mb-3">
-                      <span className="text-[16px] font-bold text-amber-300 tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
-                        {tier.experience}
-                      </span>
+                    {/* Compact Bold Tier Code & Experience in Single Clean Row */}
+                    <div className="flex items-baseline justify-between mb-3 pt-1">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-heading font-black text-[38px] text-white tracking-tight leading-none drop-shadow-[0_2px_10px_rgba(255,255,255,0.15)]">
+                          {tier.code}
+                        </span>
+                        <span className="text-[17px] font-bold text-amber-300 font-mono tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+                          {tier.experience}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Clean, Elegant Pure White Price Amount */}
