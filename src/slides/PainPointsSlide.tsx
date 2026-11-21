@@ -463,14 +463,11 @@ const ProblemStorySlide: React.FC<{
               transformOrigin: isSlide4
                 ? "78% 50%" // Zooms smoothly into the 2 colleagues sitting in background on right
                 : isSlide3
-                  ? (currentSlide3Variant === "2" ? "35% 55%" : "94% 48%")
+                  ? (currentSlide3Variant === "2" ? "65% 55%" : "6% 48%")
                   : "62% 48%",
               transform: isSlide3
-                ? (currentSlide3Variant === "2" ? undefined : "scale(1.04)")
-                : undefined,
-              ...(problem.id === "architecture"
-                ? undefined
-                : (problem.imageFlip ? { transform: "scaleX(-1)" } : undefined)),
+                ? (currentSlide3Variant === "2" ? "scaleX(-1)" : "scaleX(-1) scale(1.04)")
+                : (problem.imageFlip ? "scaleX(-1)" : undefined),
             }}
           />
 
