@@ -1,11 +1,15 @@
 import "@/types/navigation";
-import React, { useEffect, useState, useCallback } from "react";
-import { ChevronLeft, ChevronRight, Share2, Maximize, Minimize, Check, Volume2, VolumeX, Video, VideoOff, ShieldAlert, Download } from "lucide-react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
+import { ChevronLeft, ChevronRight, Share2, Maximize, Minimize, Check, Volume2, VolumeX, Video, VideoOff, ShieldAlert, Download, Palette, Menu, Grid } from "lucide-react";
 import { toast } from "sonner";
 import { presentationSound } from "@/lib/presentationSound";
 import { CameraBubble } from "@/components/presentation/CameraBubble";
-
-import "@/types/navigation";
+import { OverviewGrid } from "@/components/presentation/OverviewGrid";
+import { SlideOutline } from "@/components/presentation/SlideOutline";
+import { ThemeMenu } from "@/components/presentation/ThemeMenu";
+import { PresenterMenu } from "@/components/presentation/PresenterMenu";
+import { KeyboardShortcutsModal } from "@/components/presentation/KeyboardShortcutsModal";
+import { SLIDE_REGISTRY } from "@/lib/slideRegistry";
 
 interface SlideNavigationProps {
   currentIndex: number;
@@ -32,6 +36,16 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstallable, setIsInstallable] = useState(false);
   const [hasVisitedPyramid, setHasVisitedPyramid] = useState(false);
+
+  // Shell Spec: Overview, Outline, Themes, Presenter, Shortcuts State
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [presenterOpen, setPresenterOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [jumpInputOpen, setJumpInputOpen] = useState(false);
+  const [jumpInputValue, setJumpInputValue] = useState("");
+  const jumpInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (currentIndex >= 5) {
@@ -217,7 +231,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     }
   }, [cameraStream]);
 
-  // Keyboard navigation
+  // Keyboard navigation & Shell Spec Shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't intercept if user is typing in an input
@@ -226,6 +240,37 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
       }
       // Comparison overlay owns the keyboard while open
       if (window.__comparisonOpen) return;
+
+      // Shell Spec: Overview Grid Toggle 'g' or 'G'
+      if ((e.key === "g" || e.key === "G") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setOverviewOpen((v) => !v);
+        setThemeOpen(false);
+        setPresenterOpen(false);
+        return;
+      }
+
+      // Shell Spec: Outline Sidebar Toggle 'Ctrl+1' / 'Cmd+1'
+      if ((e.ctrlKey || e.metaKey) && e.key === "1") {
+        e.preventDefault();
+        setOutlineOpen((v) => !v);
+        return;
+      }
+
+      // Shell Spec: Theme Picker Toggle 't' or 'T'
+      if ((e.key === "t" || e.key === "T") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setThemeOpen((v) => !v);
+        setPresenterOpen(false);
+        return;
+      }
+
+      // Shell Spec: Shortcuts Map '/'
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+        return;
+      }
 
       if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "Enter") {
         e.preventDefault();
@@ -244,6 +289,12 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         toggleCamera();
       } else if (e.key === "Escape") {
         setIsFullscreen(false);
+        setOverviewOpen(false);
+        setOutlineOpen(false);
+        setThemeOpen(false);
+        setPresenterOpen(false);
+        setShortcutsOpen(false);
+        setJumpInputOpen(false);
       }
     };
 
@@ -327,10 +378,41 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
           <ChevronLeft className="w-5 h-5" />
         </button>
 
-        {/* Counter */}
-        <span className="px-2 text-xs font-medium tracking-wider text-white/70 font-mono select-none">
-          {currentIndex + 1} / {totalSlides}
-        </span>
+        {/* Counter (Editable textbox on click) */}
+        {jumpInputOpen ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const num = parseInt(jumpInputValue, 10);
+              if (!isNaN(num) && num >= 1 && num <= totalSlides) {
+                onNavigate(num - 1);
+              }
+              setJumpInputOpen(false);
+            }}
+            className="inline-block"
+          >
+            <input
+              ref={jumpInputRef}
+              type="text"
+              value={jumpInputValue}
+              onChange={(e) => setJumpInputValue(e.target.value)}
+              onBlur={() => setJumpInputOpen(false)}
+              className="w-12 px-1 text-center text-xs font-mono font-bold bg-white/20 border border-pres-accent rounded text-white focus:outline-none"
+              autoFocus
+            />
+          </form>
+        ) : (
+          <span
+            onClick={() => {
+              setJumpInputValue((currentIndex + 1).toString());
+              setJumpInputOpen(true);
+            }}
+            title="Click to jump to slide number"
+            className="px-2 text-xs font-medium tracking-wider text-white/70 font-mono select-none hover:text-pres-accent cursor-pointer"
+          >
+            {currentIndex + 1} / {totalSlides}
+          </span>
+        )}
 
         {/* Next */}
         <button
@@ -345,6 +427,42 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
 
         {/* Divider */}
         <div className="w-[1px] h-4 bg-white/20 mx-1" />
+
+        {/* Overview Grid Toggle */}
+        <button
+          type="button"
+          onClick={() => {
+            setOverviewOpen((v) => !v);
+            setThemeOpen(false);
+            setPresenterOpen(false);
+          }}
+          aria-label="Overview Grid"
+          className={`presentation-control p-1.5 rounded-full cursor-pointer ${
+            overviewOpen ? "text-pres-accent bg-white/10" : "text-white/90 hover:text-pres-accent"
+          }`}
+          title="Slide Overview (G)"
+        >
+          <Grid className="w-4 h-4" />
+        </button>
+
+        {/* Theme Palette Toggle */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setThemeOpen((v) => !v);
+              setPresenterOpen(false);
+            }}
+            aria-label="Theme palette"
+            className={`presentation-control p-1.5 rounded-full cursor-pointer ${
+              themeOpen ? "text-pres-accent bg-white/10" : "text-white/90 hover:text-pres-accent"
+            }`}
+            title="Theme Palette (T)"
+          >
+            <Palette className="w-4 h-4" />
+          </button>
+          <ThemeMenu isOpen={themeOpen} onClose={() => setThemeOpen(false)} />
+        </div>
 
         <button
           type="button"
@@ -368,6 +486,32 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         >
           {cameraStream ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4" />}
         </button>
+
+        {/* Presenter Menu */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setPresenterOpen((v) => !v);
+              setThemeOpen(false);
+            }}
+            aria-label="Presenter menu"
+            className={`presentation-control p-1.5 rounded-full cursor-pointer ${
+              presenterOpen ? "text-pres-accent bg-white/10" : "text-white/90 hover:text-pres-accent"
+            }`}
+            title="Presenter Menu"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+          <PresenterMenu
+            isOpen={presenterOpen}
+            onClose={() => setPresenterOpen(false)}
+            onOpenOverview={() => setOverviewOpen(true)}
+            onOpenOutline={() => setOutlineOpen(true)}
+            onOpenTheme={() => setThemeOpen(true)}
+            onOpenShortcuts={() => setShortcutsOpen(true)}
+          />
+        </div>
 
         <div className="w-[1px] h-4 bg-white/20 mx-1" />
 
@@ -537,6 +681,44 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
           );
         })}
       </div>
+
+      {/* Gold Progress Bar at extreme bottom edge (Spec 03 Section 3) */}
+      <div className="fixed bottom-0 left-0 right-0 h-[3px] bg-white/10 z-[300] pointer-events-none">
+        <div
+          className="h-full bg-pres-accent transition-all duration-300 ease-out shadow-[0_0_10px_rgba(255,173,1,0.8)]"
+          style={{ width: `${((currentIndex + 1) / totalSlides) * 100}%` }}
+        />
+      </div>
+
+      {/* Left-edge Outline Tab Button */}
+      <button
+        type="button"
+        onClick={() => setOutlineOpen(true)}
+        className="fixed left-0 top-1/2 -translate-y-1/2 z-[250] bg-black/70 hover:bg-black/90 border border-l-0 border-white/20 rounded-r-xl px-2 py-4 text-white/50 hover:text-white transition-all shadow-xl text-xs font-mono [writing-mode:vertical-lr] cursor-pointer"
+        title="Open slide outline (Ctrl+1)"
+      >
+        SLIDES
+      </button>
+
+      {/* Overlays */}
+      <OverviewGrid
+        isOpen={overviewOpen}
+        currentIndex={currentIndex}
+        onClose={() => setOverviewOpen(false)}
+        onSelectSlide={onNavigate}
+      />
+
+      <SlideOutline
+        isOpen={outlineOpen}
+        currentIndex={currentIndex}
+        onClose={() => setOutlineOpen(false)}
+        onSelectSlide={onNavigate}
+      />
+
+      <KeyboardShortcutsModal
+        isOpen={shortcutsOpen}
+        onClose={() => setShortcutsOpen(false)}
+      />
     </>
   );
 };

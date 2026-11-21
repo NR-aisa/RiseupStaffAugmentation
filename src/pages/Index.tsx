@@ -19,10 +19,15 @@ import { getInitialSlide2Variant, nextSlide2Image, Slide2ImageVariant } from "@/
 import { getInitialSlide3Variant, nextSlide3Image, Slide3ImageVariant } from "@/lib/slide3Rotation";
 import { getInitialSlide5Variant, nextSlide5Image, Slide5ImageVariant } from "@/lib/slide5Rotation";
 import { presentationSound } from "@/lib/presentationSound";
+import { applyTheme, getActiveTheme } from "@/lib/themeEngine";
 
 preloadSlideImages();
 
 const Index = () => {
+  // Initialize theme from URL or storage
+  useEffect(() => {
+    applyTheme(getActiveTheme());
+  }, []);
   // Alternate between the two available covers on every full page load.
   const [coverVariant, setCoverVariant] = useState<"1" | "2">(() => {
     let last: string | null = null;
