@@ -5,6 +5,7 @@ import { PricingCoverV1 } from "@/slides/PricingCoverV1";
 import { OutagePanicSlide, FragileCodeSlide, HiringSinkholeSlide } from "@/slides/PainPointsSlide";
 import { SolutionBridgeSlide } from "@/slides/SolutionBridgeSlide";
 import { BadHireConsolidatedSlide } from "@/slides/BadHireConsolidatedSlide";
+import { ArchitectAuthoritySlide } from "@/slides/ArchitectAuthoritySlide";
 import { PricingTiersSlide } from "@/slides/PricingTiersSlide";
 import { PremiumExpertSlideV2 } from "@/slides/PremiumExpertSlideV2";
 import { PricingSavingsSlide } from "@/slides/PricingSavingsSlide";
@@ -149,6 +150,7 @@ const Index = () => {
       HiringSinkholeSlide,
       BadHireSlideWrapper,
       SolutionBridgeSlide,
+      ArchitectAuthoritySlide,
       PricingTiersSlide,
       PremiumExpertSlideV2,
       WhatsIncludedSlide,

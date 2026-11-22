@@ -122,33 +122,27 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
           </motion.div>
         </div>
 
-        {/* Top Section: Alim Card (Left) + 3 Valuation Metric Cards (Right) */}
-        <div className="flex gap-7 mb-6 items-stretch">
+        {/* Top Section: Compact Alim Bar + 3 Valuation Metric Cards */}
+        <div className="flex gap-6 mb-6 items-stretch">
           
-          {/* Alim Ul Karim Profile Card - Prominent, extra-large portrait photo */}
+          {/* Alim Ul Karim Profile Card - Compact anchor */}
           <motion.div
             {...fadeUp(0.16)}
-            className="w-[620px] shrink-0 p-6 rounded-3xl bg-pres-surface/90 border border-white/10 shadow-2xl flex items-center gap-7 hover:border-pres-accent/40 transition-colors"
+            className="w-[520px] shrink-0 p-5 rounded-3xl bg-pres-surface/90 border border-white/10 shadow-2xl flex items-center gap-5 hover:border-pres-accent/40 transition-colors"
           >
-            <div className="w-[235px] h-[265px] rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-black/60 shadow-lg">
+            <div className="w-[125px] h-[135px] rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-black/60 shadow-lg">
               <img src={alimImg} alt="Alim Ul Karim" className="w-full h-full object-cover object-top scale-105" />
             </div>
             <div className="flex flex-col justify-center">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-[13px] font-bold uppercase tracking-wider mb-2.5 w-fit">
-                Included Chief Architect
+              <div className="inline-flex items-center px-3 py-0.5 rounded-full bg-pres-accent/15 border border-pres-accent/30 text-pres-accent text-[12px] font-bold uppercase tracking-wider mb-1.5 w-fit">
+                Included With Every Tier
               </div>
-              <h2 className="font-heading text-[32px] font-bold text-white leading-tight mb-0.5">Alim Ul Karim</h2>
-              <p className="text-[18px] font-semibold text-pres-accent mb-3.5">Chief Software Engineer · 20+ Yrs</p>
-              <ul className="space-y-2 text-[16px] text-white/85">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-pres-accent shrink-0" />
-                  <span>Architect for 10M+ user platforms</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-pres-accent shrink-0" />
-                  <span>Personally vets and guides every dev</span>
-                </li>
-              </ul>
+              <h2 className="font-heading text-[26px] font-bold text-white leading-tight mb-0.5">Alim Ul Karim</h2>
+              <p className="text-[15px] font-semibold text-white/70 mb-2">Chief Software Engineer · 20+ Yrs</p>
+              <div className="flex items-center gap-2 text-[13.5px] text-white/85">
+                <CheckCircle2 className="w-4 h-4 text-pres-accent shrink-0" />
+                <span>Direct weekly code reviews & architecture RFCs</span>
+              </div>
             </div>
           </motion.div>
 
@@ -160,34 +154,34 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
                 <motion.div
                   key={stat.title}
                   {...fadeUp(staggerDelay(i, 0.22, 0.08))}
-                  className={`p-6 rounded-3xl border flex flex-col justify-center transition-all ${
+                  className={`p-5 rounded-3xl border flex flex-col justify-center transition-all ${
                     stat.highlight
                       ? "bg-gradient-to-b from-[#1c1810] via-pres-surface to-[#0e0e12] border-pres-accent/60 shadow-[0_0_35px_rgba(255,173,1,0.18)]"
                       : "bg-pres-surface/85 border-white/10 shadow-xl"
                   }`}
                 >
-                  <div className="flex items-center gap-3 mb-3">
+                  <div className="flex items-center gap-2.5 mb-2">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         stat.highlight
                           ? "bg-pres-accent text-pres-bg pres-dark-safe-accent shadow-sm"
                           : "bg-pres-accent/15 text-pres-accent"
                       }`}
                     >
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-[14px] font-bold uppercase tracking-wider text-pres-text-muted">
+                    <span className="text-[13px] font-bold uppercase tracking-wider text-pres-text-muted">
                       {stat.title}
                     </span>
                   </div>
                   <div
-                    className={`font-heading text-[44px] font-black leading-none mb-2 ${
+                    className={`font-heading text-[38px] font-black leading-none mb-1.5 ${
                       stat.highlight ? "text-pres-accent" : "text-white"
                     }`}
                   >
                     {stat.value}
                   </div>
-                  <p className="text-[15px] text-white/70 font-medium">{stat.sub}</p>
+                  <p className="text-[14px] text-white/70 font-medium">{stat.sub}</p>
                 </motion.div>
               );
             })}
