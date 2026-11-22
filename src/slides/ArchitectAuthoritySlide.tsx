@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, GitPullRequest, Database, Award, CheckCircle2, ChevronRight, Lock } from "lucide-react";
+import { GitPullRequest, Database, ShieldCheck, ChevronRight } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import alimImg from "@/assets/alim-updated.webp";
@@ -14,17 +14,20 @@ const PILLARS = [
   {
     icon: GitPullRequest,
     title: "Mandatory PR Audits",
-    desc: "Every critical merge passes senior architectural vetting before hitting your staging or production pipelines.",
+    metric: "100% Code Reviewed",
+    desc: "Every critical merge passes senior review before staging or production.",
   },
   {
     icon: Database,
-    title: "System & Data Scalability",
-    desc: "Clean schemas, high-throughput indexing, and microservice boundaries designed to scale past 10M+ users.",
+    title: "System & DB Scalability",
+    metric: "10M+ Users Benchmark",
+    desc: "Clean schemas and indexing built to handle exponential data growth.",
   },
   {
     icon: ShieldCheck,
     title: "Zero 'Fragile AI' Debt",
-    desc: "Rigorous code review prevents brittle copy-paste patterns and unvetted AI-generated vulnerabilities.",
+    metric: "Strict Engineering SLA",
+    desc: "Rigorous standards prevent unvetted AI copy-paste code from breaking production.",
   },
 ];
 
@@ -34,91 +37,108 @@ export const ArchitectAuthoritySlide: React.FC<ArchitectAuthoritySlideProps> = (
       <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
         <SlideHeader />
 
-        {/* Ambient subtle warm gold illumination */}
+        {/* Subtle background glow */}
         <div className="pointer-events-none absolute top-1/4 right-1/4 w-[900px] h-[500px] rounded-full bg-pres-accent/[0.04] blur-[180px]" />
 
-        <div className="relative z-10 w-full px-[80px] pt-[30px] flex flex-col justify-center">
+        <div className="relative z-10 w-full px-[100px] pt-[20px] flex flex-col justify-center">
           
-          {/* Eyebrow Pill + Headline */}
-          <div className="mb-8">
+          {/* Slide Headline - Big, punchy, minimal noise */}
+          <div className="mb-10">
             <motion.div
               {...fadeUp(0)}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pres-accent/15 border border-pres-accent/35 text-pres-accent text-[13px] font-bold tracking-widest uppercase mb-3"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pres-accent/15 border border-pres-accent/35 text-pres-accent text-[14px] font-bold tracking-wider uppercase mb-3"
             >
-              <Award className="w-4 h-4 fill-current" />
-              <span>Institutional Engineering Standards</span>
+              <span>Quality Assurance</span>
             </motion.div>
 
-            <motion.div {...fadeUp(0.08)} className="flex items-baseline justify-between">
-              <h1 className="font-heading text-[54px] font-bold tracking-tight text-white leading-tight">
+            <motion.div {...fadeUp(0.08)} className="flex items-end justify-between">
+              <h1 className="font-heading text-[58px] font-bold tracking-tight text-white leading-tight">
                 Architect-Led{" "}
-                <span className="relative inline-block px-3 py-0.5 ml-1 mr-1 rounded-xl bg-pres-accent text-pres-bg pres-dark-safe-accent font-extrabold shadow-[0_0_25px_rgba(255,173,1,0.35)]">
+                <span className="relative inline-block px-3.5 py-0.5 ml-1 mr-1 rounded-xl bg-pres-accent text-pres-bg pres-dark-safe-accent font-extrabold shadow-[0_0_25px_rgba(255,173,1,0.35)]">
                   Delivery
                 </span>{" "}
                 Standards
               </h1>
-              <span className="text-[18px] text-pres-text-muted font-medium">
-                You don't just hire a developer. Every line shipped is governed by veteran leadership.
-              </span>
+              <p className="text-[20px] text-white/80 font-medium pb-2">
+                Every developer you hire is governed by veteran enterprise leadership.
+              </p>
             </motion.div>
           </div>
 
-          {/* Main Content: Architect Profile Card (Left) + 3 Governance Pillars (Right) */}
-          <div className="flex gap-8 mb-8 items-stretch">
+          {/* Main Layout: Architect Focus Card (Left) + 3 Crisp Pillars (Right) */}
+          <div className="flex gap-10 mb-10 items-stretch">
             
-            {/* Chief Architect Profile Anchor Card */}
+            {/* Chief Architect Profile Hero Card */}
             <motion.div
               {...fadeUp(0.16)}
-              className="w-[580px] shrink-0 p-7 rounded-3xl bg-pres-surface/90 border border-white/10 shadow-2xl flex flex-col justify-between hover:border-pres-accent/40 transition-colors relative overflow-hidden"
+              className="w-[540px] shrink-0 p-8 rounded-3xl bg-pres-surface/95 border-2 border-white/10 shadow-2xl flex flex-col justify-between hover:border-pres-accent/40 transition-colors"
             >
-              <div className="flex items-center gap-6">
-                <div className="w-[190px] h-[220px] rounded-2xl overflow-hidden shrink-0 border border-white/15 bg-black/60 shadow-lg">
+              <div className="flex items-center gap-7">
+                <div className="w-[170px] h-[195px] rounded-2xl overflow-hidden shrink-0 border-2 border-white/20 bg-black/60 shadow-xl">
                   <img src={alimImg} alt="Alim Ul Karim" className="w-full h-full object-cover object-top scale-105" />
                 </div>
-                <div className="flex flex-col justify-center">
-                  <div className="inline-flex items-center px-3 py-1 rounded-full bg-pres-accent/15 border border-pres-accent/30 text-pres-accent text-[12px] font-bold uppercase tracking-wider mb-2.5 w-fit">
+                <div>
+                  <span className="inline-block px-3 py-1 rounded-full bg-pres-accent/20 border border-pres-accent/40 text-pres-accent text-[13px] font-bold uppercase tracking-wider mb-2">
                     Chief Software Architect
-                  </div>
-                  <h2 className="font-heading text-[30px] font-bold text-white leading-tight mb-1">Alim Ul Karim</h2>
-                  <p className="text-[16px] font-semibold text-white/70 mb-3">20+ Years Enterprise System Design</p>
-                  <p className="text-[14px] text-white/80 leading-relaxed">
-                    Personally vets every candidate, establishes repository design rules, and conducts ongoing code reviews.
+                  </span>
+                  <h2 className="font-heading text-[34px] font-black text-white leading-none mb-2">
+                    Alim Ul Karim
+                  </h2>
+                  <p className="text-[18px] font-bold text-white/80">
+                    20+ Years Enterprise System Design
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 gap-4">
-                <div className="rounded-xl bg-black/40 border border-white/10 p-3.5">
-                  <span className="text-[11px] font-mono uppercase text-pres-text-muted block mb-1">Scale Record</span>
-                  <span className="text-[17px] font-bold text-white">10M+ User Platforms</span>
+              {/* 2 Clean Institutional Stats */}
+              <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 gap-5">
+                <div className="rounded-2xl bg-black/50 border border-white/10 p-5">
+                  <span className="text-[13px] font-mono uppercase text-pres-text-muted block mb-1.5 font-semibold">
+                    Scale Record
+                  </span>
+                  <span className="text-[24px] font-black text-white block">
+                    10M+ Users
+                  </span>
                 </div>
-                <div className="rounded-xl bg-black/40 border border-white/10 p-3.5">
-                  <span className="text-[11px] font-mono uppercase text-pres-text-muted block mb-1">Engineering Benchmark</span>
-                  <span className="text-[17px] font-bold text-pres-accent">Top 5% Elite Code</span>
+                <div className="rounded-2xl bg-black/50 border border-white/10 p-5">
+                  <span className="text-[13px] font-mono uppercase text-pres-text-muted block mb-1.5 font-semibold">
+                    Vetting Standard
+                  </span>
+                  <span className="text-[24px] font-black text-pres-accent block">
+                    Top 5% Elite
+                  </span>
                 </div>
               </div>
             </motion.div>
 
-            {/* 3 Governance Pillars (Right) */}
-            <div className="flex-1 flex flex-col justify-between gap-4">
+            {/* 3 Pillars - Big bold typography, high contrast, zero tiny text */}
+            <div className="flex-1 flex flex-col justify-between gap-5">
               {PILLARS.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 return (
                   <motion.div
                     key={pillar.title}
                     {...fadeUp(0.22 + idx * 0.1)}
-                    className="p-6 rounded-3xl bg-[#0b0c11]/95 border border-white/10 shadow-xl flex items-center gap-6 hover:border-pres-accent/35 transition-colors"
+                    className="p-7 rounded-3xl bg-pres-surface/95 border-2 border-white/10 shadow-xl flex items-center justify-between gap-8 hover:border-pres-accent/40 hover:bg-[#16171f] transition-all"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-pres-accent/15 border border-pres-accent/35 flex items-center justify-center shrink-0 text-pres-accent">
-                      <Icon className="w-7 h-7" />
+                    <div className="flex items-center gap-6">
+                      <div className="w-16 h-16 rounded-2xl bg-pres-accent/15 border border-pres-accent/35 flex items-center justify-center shrink-0 text-pres-accent shadow-inner">
+                        <Icon className="w-8 h-8" />
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-[26px] font-black text-white tracking-tight mb-1">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-[17px] text-white/85 font-normal leading-snug max-w-[620px]">
+                          {pillar.desc}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-heading text-[22px] font-bold text-white mb-1.5 flex items-center gap-2.5">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-[15.5px] text-white/75 leading-relaxed">
-                        {pillar.desc}
-                      </p>
+
+                    <div className="shrink-0 text-right">
+                      <span className="inline-block px-4 py-1.5 rounded-xl bg-white/[0.06] border border-white/15 text-white font-mono text-[14px] font-bold">
+                        {pillar.metric}
+                      </span>
                     </div>
                   </motion.div>
                 );
@@ -126,25 +146,22 @@ export const ArchitectAuthoritySlide: React.FC<ArchitectAuthoritySlideProps> = (
             </div>
           </div>
 
-          {/* Bottom Bridge Banner Leading to Pricing */}
+          {/* Bottom Next Indicator */}
           <motion.div
             {...fadeUp(0.5)}
-            className="rounded-2xl bg-gradient-to-r from-white/[0.04] via-white/[0.07] to-white/[0.04] border border-white/15 px-8 py-4 flex items-center justify-between"
+            className="rounded-2xl bg-white/[0.04] border border-white/10 px-8 py-4 flex items-center justify-between"
           >
-            <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-pres-accent animate-pulse" />
-              <span className="text-[16px] font-medium text-white/90">
-                Next: Choose the dedicated developer tier that matches your current sprint velocity.
-              </span>
-            </div>
-            <div className="flex items-center gap-2 text-pres-accent font-bold text-[15px]">
-              <span>Review Engineering Tiers</span>
-              <ChevronRight className="w-4 h-4" />
+            <span className="text-[17px] font-medium text-white/90">
+              Next: Select the dedicated developer level tailored to your roadmap.
+            </span>
+            <div className="flex items-center gap-2 text-pres-accent font-bold text-[16px]">
+              <span>Choose Your Engineering Plan</span>
+              <ChevronRight className="w-5 h-5" />
             </div>
           </motion.div>
         </div>
 
-        {/* Bottom subtle accent hairline */}
+        {/* Subtle accent hairline */}
         <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
       </div>
     </ScaledSlide>
