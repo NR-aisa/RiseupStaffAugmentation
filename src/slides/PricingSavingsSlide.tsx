@@ -198,7 +198,7 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
                         stiffness: 260,
                         damping: 18,
                       }}
-                      className="px-4 py-1.5 rounded-full bg-gradient-to-r from-pres-accent/20 via-pres-accent/15 to-transparent border border-pres-accent/50 text-white shadow-[0_0_20px_rgba(255,173,1,0.25)] flex items-center gap-1.5"
+                      className="px-4 py-1.5 rounded-full bg-gradient-to-r from-pres-accent/12 via-pres-accent/8 to-transparent border border-pres-accent/35 text-white shadow-[0_0_8px_rgba(255,173,1,0.08)] flex items-center gap-1.5"
                     >
                       <span className="text-[19px] font-medium text-white/90">Up to</span>
                       <span className="text-[20px] font-black text-pres-accent">
