@@ -12,6 +12,29 @@ interface PricingSavingsSlideProps {
 
 export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
   const [savingsCount, setSavingsCount] = useState(0);
+  const [isComplete, setIsComplete] = useState(false);
+
+  useEffect(() => {
+    const completeTimer = window.setTimeout(() => setIsComplete(true), 5800);
+    return () => window.clearTimeout(completeTimer);
+  }, []);
+
+  useEffect(() => {
+    window.__slideNavigationGate = {
+      trigger: () => {
+        if (!isComplete) {
+          setIsComplete(true);
+          setSavingsCount(76);
+          return true;
+        }
+        return false;
+      },
+      tooltip: isComplete ? "Continue to Contact" : "Show Final State",
+    };
+    return () => {
+      delete window.__slideNavigationGate;
+    };
+  }, [isComplete]);
   const [effortCount, setEffortCount] = useState(0);
 
   // 1. Slower, measured Dynamic Counter Increment with satisfying liquid marimba acoustic ticks
@@ -60,19 +83,21 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
     [0, 1, 2, 3].forEach((idx) => {
       const baseDelay = rightSideStart + idx * 0.95;
 
-      // Cutting money slash animation sound using the user's uploaded authentic mp3
-      timers.push(
-        window.setTimeout(() => {
-          presentationSound.play("slashCut", idx);
-        }, Math.round((baseDelay + 0.55) * 1000))
-      );
+      if (idx === 0 || idx === 3) {
+        timers.push(
+          window.setTimeout(() => {
+            presentationSound.play("slashCut", idx);
+          }, Math.round((baseDelay + 0.55) * 1000))
+        );
+      }
 
-      // Golden savings badge whoosh sound
-      timers.push(
-        window.setTimeout(() => {
-          presentationSound.play("whooshFast");
-        }, Math.round((baseDelay + 0.82) * 1000))
-      );
+      if (idx === 0) {
+        timers.push(
+          window.setTimeout(() => {
+            presentationSound.play("whooshFast");
+          }, Math.round((baseDelay + 0.82) * 1000))
+        );
+      }
     });
 
     return () => {
