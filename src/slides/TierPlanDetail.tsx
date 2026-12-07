@@ -301,6 +301,37 @@ interface Props {
   onClose?: () => void;
 }
 
+const CountUpPrice: React.FC<{ target: string }> = ({ target }) => {
+  const numeric = parseInt(target.replace(/[^0-9]/g, ""), 10);
+  const [display, setDisplay] = React.useState(isNaN(numeric) ? target : "$0");
+
+  React.useEffect(() => {
+    if (isNaN(numeric)) {
+      setDisplay(target);
+      return;
+    }
+    const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setDisplay(target);
+      return;
+    }
+    let raf = 0;
+    const start = performance.now() + 1100;
+    const dur = 1200;
+    setDisplay("$0");
+    const tick = (t: number) => {
+      const p = Math.min(Math.max((t - start) / dur, 0), 1);
+      const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      setDisplay("$" + Math.round(numeric * e).toLocaleString("en-US"));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, numeric]);
+
+  return <span className="tabular-nums">{display}</span>;
+};
+
 export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onCompare, onClose }) => {
   const tier = tiers[index];
   const data = TIER_MINDMAP_DATA[index];
@@ -390,19 +421,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     const handleKeyDown = (e: KeyboardEvent) => {
       if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
 
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         e.stopPropagation();
-        if (index < tiers.length - 1) {
-          onSelect(index + 1);
-        } else {
-          onCompare();
-        }
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        e.preventDefault();
-        e.stopPropagation();
-        if (index > 0) {
-          onSelect(index - 1);
+        if (onClose) {
+          onClose();
         } else if (typeof window !== "undefined" && typeof window.__closeOverlay === "function") {
           window.__closeOverlay();
         }
@@ -419,12 +442,6 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   // Phase 2: ONLY after all 4 finished appearing (>= 5.5s), the tiny independent tags pop into view with sound
   React.useEffect(() => {
     const timers: number[] = [];
-
-    // Trigger paper unfold sound on mount / tier transition
-    const paperTimer = window.setTimeout(() => {
-      presentationSound.play("paperUnfold");
-    }, 40);
-    timers.push(paperTimer);
 
     // Trigger sound for each of the 4 subnodes
     subnodeDelays.forEach((delay, idx) => {
@@ -471,21 +488,12 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
           
           {/* LEFT COLUMN: Physical Paper Scroll Unroll (Cylindrical Roll Mechanism) */}
           <div className="relative w-[540px] shrink-0">
-            {/* The main parchment paper sheet that is revealed by the moving scroll cylinder */}
+            {/* Left Card: Staged Element Choreography */}
             <motion.div
               key={`paper-sheet-${index}`}
-              initial={{ 
-                clipPath: "inset(0% 0% 100% 0%)",
-                opacity: 0.95
-              }}
-              animate={{ 
-                clipPath: "inset(0% 0% 0% 0%)",
-                opacity: 1
-              }}
-              transition={{ 
-                duration: 2.8, 
-                ease: [0.16, 1, 0.3, 1] 
-              }}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/25 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden"
             >
               {/* Top paper boundary with subtle fiber texture */}
@@ -534,8 +542,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       Monthly Engineering Investment
                     </div>
                     <div className="flex items-baseline gap-2">
-                      <span className="font-heading text-[52px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)]">
-                        {tier.price}
+                      <span className="font-heading text-[52px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)] tabular-nums">
+                        <CountUpPrice target={tier.price} />
                       </span>
                       <span className="text-[22px] text-white/80 font-normal">
                         {tier.priceSuffix}
@@ -553,8 +561,11 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 </motion.div>
               </div>
 
-              {/* Special Limited-Time Offer: Clickable banner navigating directly to Contact Slide */}
-              <div
+              {/* Special Limited-Time Offer: Pops in at the end of the curtain reveal */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ delay: 1.2, type: "spring", stiffness: 320, damping: 18 }}
                 role="button"
                 tabIndex={0}
                 aria-label="Claim 20% off launch offer - Go to Contact Page"
@@ -577,68 +588,35 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 }}
                 className="group/offer p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/50 shadow-[0_0_25px_rgba(255,173,1,0.25)] hover:border-amber-300 hover:shadow-[0_0_35px_rgba(255,173,1,0.45)] hover:bg-amber-500/25 active:scale-[0.99] transition-all duration-200 cursor-pointer relative overflow-hidden select-none"
               >
-                <div className="absolute top-0 right-0 px-3 py-1 rounded-bl-xl bg-amber-400 text-black font-black text-[12px] uppercase tracking-wider">
+                <motion.div
+                  initial={{ opacity: 0, y: -16, scale: 0.85 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.45, delay: 2.8, ease: [0.3, 1.6, 0.4, 1] }}
+                  className="absolute top-0 right-0 px-3 py-1 rounded-bl-xl bg-amber-400 text-black font-black text-[12px] uppercase tracking-wider"
+                >
                   20% OFF
-                </div>
+                </motion.div>
                 <div className="flex items-center justify-between pr-14 py-1.5">
                   <span className="text-[16px] font-black tracking-tight text-white">
                     Book before <span className="text-amber-300 underline decoration-amber-400 decoration-2">{getRollingOfferDeadline()}</span>
                   </span>
-                  <span className="text-[13px] font-bold text-amber-300 group-hover/offer:text-white group-hover/offer:translate-x-1 transition-all inline-flex items-center gap-1">
-                    Claim <ArrowRight className="w-4 h-4 inline" />
+                  <span className="text-[13px] font-bold text-amber-300 group-hover/offer:text-white transition-all inline-flex items-center gap-1">
+                    Claim{" "}
+                    <motion.span
+                      animate={{ x: [0, 4, 0] }}
+                      transition={{ duration: 1.4, delay: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="inline-flex"
+                    >
+                      <ArrowRight className="w-4 h-4 inline" />
+                    </motion.span>
                   </span>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Bottom curl accent */}
               <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
             </motion.div>
 
-            {/* THE PHYSICAL PAPER ROLL CYLINDER: Rolls calmly, majestically and smoothly from top to bottom */}
-            <motion.div
-              aria-hidden
-              initial={{ 
-                top: 0, 
-                opacity: 1, 
-                scaleX: 1.02,
-                scaleY: 1
-              }}
-              animate={{ 
-                top: "100%", 
-                opacity: [1, 1, 0.9, 0], 
-                scaleX: [1.02, 1.01, 0.97, 0.92],
-                scaleY: [1, 0.94, 0.45, 0]
-              }}
-              transition={{ 
-                duration: 2.85, 
-                ease: [0.16, 1, 0.3, 1],
-                times: [0, 0.90, 0.98, 1]
-              }}
-              className="absolute left-[-10px] right-[-10px] -translate-y-1/2 h-14 pointer-events-none z-30 flex items-center justify-between"
-            >
-              {/* Dark contact shadow cast directly under the cylinder onto the unrolled paper */}
-              <div className="absolute inset-x-2 -bottom-2 h-4 bg-black/80 blur-[6px] rounded-full" />
-
-              {/* Left rolled paper tube edge (circular cap) */}
-              <div className="w-9 h-14 rounded-full bg-gradient-to-r from-[#2a261a] via-[#1a1710] to-[#0d0c08] border-2 border-amber-400/60 shadow-[0_0_12px_rgba(0,0,0,0.8)] relative flex items-center justify-center shrink-0">
-                {/* Spiral paper ring spirals */}
-                <div className="w-5 h-8 rounded-full border border-amber-300/40 bg-[#080705]" />
-                <div className="w-2.5 h-4 rounded-full bg-black border border-amber-500/30" />
-              </div>
-
-              {/* Main cylinder body (wrapped paper tube with parchment highlight & curvature gradient) */}
-              <div className="flex-1 h-12 bg-gradient-to-b from-[#352e1f] via-[#fff1cc] via-40% via-[#1f1a11] to-[#0a0805] rounded-lg shadow-[0_8px_25px_rgba(0,0,0,0.9)] border-t border-b border-amber-300/60 relative overflow-hidden">
-                {/* Surface sheen highlight reflecting off the cylindrical curve */}
-                <div className="absolute inset-x-0 top-1 h-[2.5px] bg-gradient-to-r from-amber-200/40 via-white/80 to-amber-200/40" />
-                <div className="absolute inset-x-0 bottom-1 h-[3px] bg-black/60" />
-              </div>
-
-              {/* Right rolled paper tube edge (circular cap) */}
-              <div className="w-9 h-14 rounded-full bg-gradient-to-l from-[#2a261a] via-[#1a1710] to-[#0d0c08] border-2 border-amber-400/60 shadow-[0_0_12px_rgba(0,0,0,0.8)] relative flex items-center justify-center shrink-0">
-                <div className="w-5 h-8 rounded-full border border-amber-300/40 bg-[#080705]" />
-                <div className="w-2.5 h-4 rounded-full bg-black border border-amber-500/30" />
-              </div>
-            </motion.div>
           </div>
 
           {/* RIGHT COLUMN: Authentic XMind Tree + amCharts Tech Cloud */}

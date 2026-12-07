@@ -16,6 +16,7 @@ import {
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import alimCinematicImg from "@/assets/alim-cinematic.jpg";
+import alimFrontImg from "@/assets/alim-updated.webp";
 import { presentationEase } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
 
@@ -337,7 +338,49 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
           style={{ background: CARDS[activeCard].accent }}
         />
 
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-[32px] pt-[30px] grid grid-cols-12 gap-12 items-center">
+        {/* Main Layout: 2-column grid when Tier Cards (03-06) are active */}
+        <div
+          className={`relative z-10 w-full h-full grid overflow-hidden ${
+            activeCard >= 2 ? "" : "items-center"
+          }`}
+          style={
+            activeCard >= 2
+              ? { gridTemplateColumns: "minmax(280px, 29%) 1fr" }
+              : { gridTemplateColumns: "1fr" }
+          }
+        >
+          {/* Column 1: Portrait (only for Tier Cards 03-06, strictly contained in its own column) */}
+          {activeCard >= 2 && (
+            <div className="relative min-w-0 h-full overflow-hidden">
+              <img
+                src={alimFrontImg}
+                alt="Alim Ul Karim"
+                className="absolute left-0 right-0 bottom-0 top-[95px] w-full h-[calc(100%-95px)] object-cover object-[50%_15%] brightness-90"
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent 70%, #06070a 100%), linear-gradient(0deg, #06070a 0%, transparent 30%), linear-gradient(180deg, #06070a 0%, transparent 16%)",
+                }}
+              />
+              <div className="absolute left-[32px] bottom-[64px] z-[2] flex flex-col gap-1.5">
+                <div className="w-[36px] h-[3px] bg-[#ffa500] rounded-full" />
+                <div className="text-[20px] font-bold text-white leading-tight">Alim</div>
+                <div className="text-[13px] font-semibold text-[#ffa500] leading-tight">Chief Architect</div>
+              </div>
+            </div>
+          )}
+
+          {/* Column 2: Content */}
+          <div
+            className={`relative z-[2] flex flex-col justify-center ${
+              activeCard >= 2
+                ? "px-[36px] py-[40px]"
+                : "max-w-[1400px] mx-auto px-[32px] pt-[30px] w-full"
+            }`}
+          >
+            <div className="w-full grid grid-cols-12 gap-8 items-center">
           {/* LEFT COLUMN: Dynamic Executive Summary (syncs with activeCard) */}
           <div className="col-span-5 flex flex-col justify-center">
             <AnimatePresence mode="wait">
@@ -688,19 +731,14 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
 
                   {/* CARDS 03-06: Individual Swapping Tier Cards (Managed Service Style) */}
                   {tierData && (
-                    <div className="w-full h-full flex flex-col justify-between p-9">
-                      <div className="flex items-center justify-between">
+                    <div className="relative w-full h-full flex flex-col justify-between p-9">
+                      <div className="relative z-10 flex items-center justify-between">
                         <h3 className="font-heading text-[34px] font-bold text-white leading-tight">
                           {tierData.title}
                         </h3>
-                        <span
-                          className={`px-3.5 py-1 rounded-full border font-mono text-[13px] font-bold tracking-wider ${tierData.badgeClass}`}
-                        >
-                          CARD {tierData.cardNum}
-                        </span>
                       </div>
 
-                      <div className="space-y-4 my-auto">
+                      <div className="relative z-10 space-y-4 my-auto">
                         {tierData.rows.map((row) => (
                           <div
                             key={row.label}
@@ -721,7 +759,7 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
                         ))}
                       </div>
 
-                      <div className="flex items-center justify-between pt-4 border-t border-white/15 text-[13px] font-mono uppercase tracking-wider">
+                      <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/15 text-[13px] font-mono uppercase tracking-wider">
                         <span className="text-white/75 font-bold">ACTIVE SELECTION</span>
                         <button
                           type="button"
@@ -740,8 +778,10 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
                 </motion.div>
               );
             })}
+            </div>
           </div>
         </div>
+      </div>
 
         {/* Optional On-Demand Tier Breakdown Overlay */}
         <AnimatePresence>
