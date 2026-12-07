@@ -281,6 +281,12 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
 
   useEffect(() => {
     window.__slideNavigationGate = {
+      goToStep: (target: number) => {
+        if (target >= 1 && target <= CARDS.length) {
+          presentationSound.play("cardSlideSnap", target - 1);
+          setActiveCard(target - 1);
+        }
+      },
       trigger: () => {
         if (showBreakdown) {
           setShowBreakdown(false);
@@ -289,6 +295,18 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
         if (activeCard < CARDS.length - 1) {
           presentationSound.play("cardSlideSnap", activeCard + 1);
           setActiveCard((c) => c + 1);
+          return true;
+        }
+        return false;
+      },
+      prevTrigger: () => {
+        if (showBreakdown) {
+          setShowBreakdown(false);
+          return true;
+        }
+        if (activeCard > 0) {
+          presentationSound.play("cardSlideSnap", activeCard - 1);
+          setActiveCard((c) => c - 1);
           return true;
         }
         return false;

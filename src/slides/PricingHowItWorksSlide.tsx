@@ -502,7 +502,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
 
                     {/* Key Outcome Highlight Banner */}
                     <div 
-                      className="mt-7 p-4.5 rounded-xl border flex items-center gap-3.5"
+                      className="mt-8 px-5 py-4 rounded-xl border flex items-center gap-3.5"
                       style={{
                         backgroundColor: `${activeData.accent}18`,
                         borderColor: `${activeData.accent}50`,

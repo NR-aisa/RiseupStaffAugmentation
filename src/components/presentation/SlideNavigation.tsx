@@ -76,6 +76,16 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
 
   useEffect(() => presentationSound.subscribe(setSoundMuted), []);
 
+  const [visitedSlides, setVisitedSlides] = useState<Set<number>>(() => new Set([currentIndex]));
+  useEffect(() => {
+    setVisitedSlides((prev) => {
+      if (prev.has(currentIndex)) return prev;
+      const next = new Set(prev);
+      next.add(currentIndex);
+      return next;
+    });
+  }, [currentIndex]);
+
   // Stop the webcam if the navigation unmounts while it is live
   useEffect(() => {
     return () => {
@@ -410,7 +420,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
             title="Click to jump to slide number"
             className="px-2 text-xs font-medium tracking-wider text-white/70 font-mono select-none hover:text-pres-accent cursor-pointer"
           >
-            {currentIndex + 1} / {totalSlides}
+            {gateStep !== null ? `${currentIndex + 1}.${gateStep}` : currentIndex + 1} / {totalSlides}
           </span>
         )}
 
@@ -613,14 +623,9 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
       <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[250] pointer-events-auto flex items-center gap-2 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 shadow-xl">
         {Array.from({ length: totalSlides }).map((_, idx) => {
           const isActive = idx === currentIndex;
+          const isVisited = visitedSlides.has(idx);
           return (
             <React.Fragment key={idx}>
-              {/* Batch 101 (owner: slide tooltips): instant custom tooltip
-                  above each dot — the native title tooltips were slow
-                  and invisible on touch. The wrapper span (not the
-                  button) carries the tooltip so the button's hover
-                  scale doesn't scale the tooltip text. Tap still
-                  navigates immediately; on touch, long-press shows it. */}
               <span className="group relative flex">
                 <button
                   type="button"
@@ -629,27 +634,36 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   className={`presentation-dot transition-all duration-300 rounded-full cursor-pointer ${
                     isActive
                       ? "w-7 h-2 bg-pres-accent shadow-[0_0_10px_rgba(255,173,1,0.5)]"
-                      : "w-2 h-2 bg-white/30 hover:bg-white/70"
+                      : isVisited
+                        ? "w-2 h-2 bg-white hover:bg-white/90"
+                        : "w-2 h-2 bg-white/30 hover:bg-white/70"
                   }`}
                 />
                 <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/90 px-3 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {`${idx + 1}. ${["Cover", "Outage Panic", "Fragile AI Code", "Hiring Sinkhole", "The True Cost", "The Solutions", "Pricing Tiers", "What's Included", "Chief Architect", "How It Works", "Startup Offer", "Cost Savings", "Contact"][idx] ?? "Presentation"}`}
                 </span>
               </span>
-              {/* Sub-dots for the 6 pyramid steps: appear when visiting Slide 5 and persist once crossed so navigation remains accessible */}
-              {idx === 5 && (currentIndex === 5 || hasVisitedPyramid) && (
-                <span className="flex items-center gap-1.5 mx-0.5" role="group" aria-label="Pyramid steps">
-                  {["Reveal solution", "Initial Sign Up", "Training & Assessment", "Save Time Hiring", "Avoid Missing Deadlines", "Find Top 5% Talent"].map((label, i) => {
+              {/* Sub-dots for multi-step slides (Slide 6 Pyramid, Slide 8 What's Included, Slide 9 Chief Architect) */}
+              {((idx === 5 && (currentIndex === 5 || hasVisitedPyramid)) ||
+                ((idx === 7 || idx === 8) && (currentIndex === idx || visitedSlides.has(idx)))) && (
+                <span className="flex items-center gap-1.5 mx-0.5" role="group" aria-label={`Slide ${idx + 1} steps`}>
+                  {(idx === 5
+                    ? ["Reveal solution", "Initial Sign Up", "Training & Assessment", "Save Time Hiring", "Avoid Missing Deadlines", "Find Top 5% Talent"]
+                    : idx === 7
+                      ? ["160 hrs/month", "Chief Architect", "7-Stage Vetting", "Hire in 20 Min", "Free Replacement", "All Guarantees"]
+                      : ["The Architect", "Delivery Standards", "Tier 1 — Starter", "Tier 2 — Growth", "Tier 3.A — Skilled", "Tier 3.B — Leadership"]
+                  ).map((label, i) => {
                     const stepNo = i + 1;
-                    const reached = (currentIndex > 5) || (gateStep !== null && gateStep >= stepNo);
+                    const isSubActive = currentIndex === idx && gateStep === stepNo;
+                    const isSubVisited = (currentIndex > idx) || (currentIndex === idx && gateStep !== null && gateStep > stepNo);
                     return (
                       <span key={stepNo} className="group relative flex">
                         <button
                           type="button"
-                          aria-label={`Pyramid step ${stepNo}: ${label}`}
+                          aria-label={`Step ${stepNo}: ${label}`}
                           onClick={() => {
-                            if (currentIndex !== 5) {
-                              onNavigate(5);
+                            if (currentIndex !== idx) {
+                              onNavigate(idx);
                               setTimeout(() => {
                                 const gate = window.__slideNavigationGate;
                                 if (gate && typeof gate.goToStep === "function") {
@@ -664,13 +678,15 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                             }
                           }}
                           className={`rounded-full transition-all duration-300 cursor-pointer ${
-                            reached
-                              ? "w-2 h-2 bg-pres-accent shadow-[0_0_8px_rgba(255,173,1,0.6)]"
-                              : "w-1.5 h-1.5 bg-white/30 hover:bg-white/70"
+                            isSubActive
+                              ? "w-4 h-2 bg-pres-accent shadow-[0_0_8px_rgba(255,173,1,0.6)]"
+                              : isSubVisited
+                                ? "w-2 h-2 bg-white hover:bg-white/90"
+                                : "w-1.5 h-1.5 bg-white/30 hover:bg-white/70"
                           }`}
                         />
                         <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/90 px-3 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-                          {`Pyramid step ${stepNo}: ${label}`}
+                          {`${idx + 1}.${stepNo} ${label}`}
                         </span>
                       </span>
                     );

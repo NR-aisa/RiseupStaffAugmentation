@@ -238,8 +238,16 @@ const Index = () => {
     }
   }, [currentIndex, totalSlides, handleNavigate]);
 
-  // Previous slide handler
+  // Previous slide handler (incorporates interactive navigation gate prevTrigger)
   const handlePrev = useCallback(() => {
+    const gate = window.__slideNavigationGate as { prevTrigger?: () => boolean } | undefined;
+    if (gate && typeof gate.prevTrigger === "function") {
+      const isHandled = gate.prevTrigger();
+      if (isHandled) {
+        return;
+      }
+    }
+
     if (currentIndex > 0) {
       handleNavigate(currentIndex - 1);
     }

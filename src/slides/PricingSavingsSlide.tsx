@@ -34,7 +34,7 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
       setEffortCount(curEffort);
 
       // Play subtle liquid marimba tick every 4% increment for tactile auditory feedback
-      if (curSavings !== lastPlayedPct && curSavings % 4 === 0 && curSavings > 0) {
+      if (curSavings !== lastPlayedPct && (curSavings === 38 || curSavings === 76)) {
         lastPlayedPct = curSavings;
         presentationSound.play("marimbaDrop", curSavings / 76);
       }

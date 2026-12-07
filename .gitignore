@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Antigravity Manager Workspace Files
+AGM_INSTANCE_STATUS.md
+*antigravity_resume_task*
+.antigravity_resume_task*
+.antigravity_goal_heartbeat.json
+.antigravity_goal_prompt.log

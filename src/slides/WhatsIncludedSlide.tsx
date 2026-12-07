@@ -50,18 +50,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     },
     {
       num: "04",
-      icon: MessageSquare,
-      title: "Direct Communication",
-      desc: "Slack, Teams, or your preferred tool — no middlemen, no delays.",
-      highlight: "Direct in your Slack",
-      accentColor: "#0284C7", // Cyan / Sky
-      bgGradient: "from-[#F0F9FF] via-[#FFFFFF] to-[#E0F2FE]",
-      badgeBg: "bg-sky-100 text-sky-900 border-sky-300",
-      iconBg: "bg-sky-500/15 border-sky-400 text-sky-600",
-      accentBorder: "border-sky-400/80 shadow-[0_20px_60px_rgba(2,132,199,0.25)]",
-    },
-    {
-      num: "05",
+      slug: "hire-in-20-min",
       icon: Zap,
       title: "Hire in 20 Minutes",
       desc: "Pre-vetted bench talent ready to start immediately. Niche roles filled within 30 days.",
@@ -73,7 +62,8 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       accentBorder: "border-purple-400/80 shadow-[0_20px_60px_rgba(139,92,246,0.25)]",
     },
     {
-      num: "06",
+      num: "05",
+      slug: "free-replacement",
       icon: RefreshCw,
       title: "Free Replacement",
       desc: "Not satisfied? We'll replace the developer at no extra cost.",
@@ -86,11 +76,33 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     },
   ];
 
-  // Stage: 0 to 5 = spotlighting individual cards (0=160 hrs, 1=7-stage vetting, ..., 5=free replacement)
-  // Stage: 6 = Grand finale with all 6 cards docked in full 3x2 grid view!
-  const [stage, setStage] = useState<number>(0);
-  const [isGridMode, setIsGridMode] = useState<boolean>(false);
+  const cardSlugs = ["160-hrs", "chief-architect", "7-stage-vetting", "hire-in-20-min", "free-replacement", "all-guarantees"];
+
+  const [stage, setStage] = useState<number>(() => {
+    try {
+      const cardParam = new URLSearchParams(window.location.search).get("card");
+      if (cardParam) {
+        const idx = cardSlugs.indexOf(cardParam);
+        if (idx >= 0) return idx;
+      }
+    } catch { /* ignore */ }
+    return 0;
+  });
+  const [isGridMode, setIsGridMode] = useState<boolean>(() => stage >= 5);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Sync active card slug to URL (?card=<slug>)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const slug = isGridMode ? "all-guarantees" : cardSlugs[Math.min(stage, 4)];
+      if (params.get("card") !== slug) {
+        params.set("card", slug);
+        window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+      }
+    } catch { /* ignore */ }
+  }, [stage, isGridMode]);
 
   // Play pendulum signboard entry sound on slide mount
   useEffect(() => {
@@ -110,18 +122,16 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     }
   }, [stage, isGridMode]);
 
-  // Automated progression:
-  // Each card displays in center for ~2.2s before gliding out to the left
-  // until card 6 finishes, then seamlessly switches to the 3x2 grid!
+  // Automated progression (pauses when user clicks a card):
   useEffect(() => {
-    if (isGridMode || stage >= 6) return;
+    if (isGridMode || stage >= 5 || isPaused) return;
 
     autoPlayTimerRef.current = setTimeout(() => {
       presentationSound.play("cardWhooshOut");
       setStage((prev) => {
-        if (prev >= 5) {
+        if (prev >= 4) {
           setIsGridMode(true);
-          return 6;
+          return 5;
         }
         return prev + 1;
       });
@@ -130,33 +140,55 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     return () => {
       if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
     };
-  }, [stage, isGridMode]);
+  }, [stage, isGridMode, isPaused]);
 
   // Slide navigation gate integration:
-  // Presenter tapping Next or Spacebar can advance card-by-card or advance to the grand finale grid!
   useEffect(() => {
     const tooltipText = isGridMode
       ? "Continue to next slide"
-      : `Guarantee ${stage + 1} of 6 (or Skip to Grid)`;
+      : `Guarantee ${stage + 1} of 5 (or Skip to Grid)`;
 
     window.__slideNavigationGate = {
+      goToStep: (target: number) => {
+        if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+        if (target >= 6) {
+          setIsGridMode(true);
+          setStage(5);
+        } else {
+          setIsGridMode(false);
+          setStage(Math.max(0, target - 1));
+        }
+      },
       trigger: () => {
         if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-        if (!isGridMode && stage < 5) {
+        if (!isGridMode && stage < 4) {
           presentationSound.play("cardWhooshOut");
           setStage((s) => s + 1);
-          return true; // consumed gate step
+          return true;
         }
-        if (!isGridMode && stage === 5) {
+        if (!isGridMode && stage === 4) {
           setIsGridMode(true);
-          setStage(6);
-          return true; // consumed gate step to reveal grid
+          setStage(5);
+          return true;
         }
-        return false; // let presentation engine advance to next slide
+        return false;
+      },
+      prevTrigger: () => {
+        if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+        if (isGridMode) {
+          setIsGridMode(false);
+          setStage(4);
+          return true;
+        }
+        if (stage > 0) {
+          setStage((s) => s - 1);
+          return true;
+        }
+        return false;
       },
       tooltip: tooltipText,
-      step: stage + 1,
-      totalSteps: 7,
+      step: isGridMode ? 6 : stage + 1,
+      totalSteps: 6,
     };
 
     return () => {
@@ -171,7 +203,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     setStage(6);
   };
 
-  const currentHeroCard = cards[Math.min(stage, 5)];
+  const currentHeroCard = cards[Math.min(stage, 4)];
   const HeroIcon = currentHeroCard?.icon;
 
   return (
@@ -220,7 +252,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
             className="absolute bottom-[44px] right-[80px] z-30 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d0e15]/90 border border-white/20 text-white/80 hover:text-white hover:border-pres-accent/60 hover:bg-pres-accent/15 transition-all shadow-lg text-[14px] font-bold tracking-wide"
           >
             <Eye className="w-4 h-4 text-pres-accent" />
-            <span>Show All 6 Guarantees</span>
+            <span>Show All 5 Guarantees</span>
             <ChevronRight className="w-4 h-4 text-white/50" />
           </motion.button>
         )}
@@ -241,7 +273,9 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                     duration: 0.45,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`w-[680px] p-10 rounded-[32px] bg-gradient-to-br ${currentHeroCard.bgGradient} border-2 ${currentHeroCard.accentBorder} flex flex-col justify-between`}
+                  onClick={() => setIsPaused((p) => !p)}
+                  title={isPaused ? "Click to resume auto-advance" : "Click to pause on this card"}
+                  className={`w-[680px] p-10 rounded-[32px] bg-gradient-to-br ${currentHeroCard.bgGradient} border-2 ${currentHeroCard.accentBorder} flex flex-col justify-between cursor-pointer`}
                 >
                   <div>
                     {/* Top Header: Badge & Hero Icon */}
@@ -301,7 +335,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
               transition={{ duration: 0.55, ease: presentationEase }}
               className="w-full flex flex-col items-center"
             >
-              <div className="grid grid-cols-3 gap-6 w-full mb-8">
+              <div className="flex flex-wrap justify-center gap-6 w-full mb-8">
                 {cards.map((item, idx) => {
                   const Icon = item.icon;
                   return (
@@ -320,7 +354,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                         boxShadow: "0 20px 40px -4px rgba(0,0,0,0.95), 0 0 25px rgba(255,173,1,0.18)",
                         borderColor: "#ffffff",
                       }}
-                      className="bg-[#0f1015]/95 border-2 border-white/10 rounded-3xl p-8 flex flex-col justify-start min-h-[220px] shadow-xl transition-all duration-300 group cursor-default"
+                      className="w-[calc((100%-48px)/3)] bg-[#0f1015]/95 border-2 border-white/10 rounded-3xl p-8 flex flex-col justify-start min-h-[220px] shadow-xl transition-all duration-300 group cursor-default"
                     >
                       {/* Icon Node in golden outline box */}
                       <div className="w-12 h-12 rounded-xl bg-pres-accent/10 border border-pres-accent/30 flex items-center justify-center text-pres-accent mb-6 group-hover:border-pres-accent group-hover:bg-pres-accent/20 transition-all shrink-0">
