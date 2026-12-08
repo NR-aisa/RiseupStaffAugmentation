@@ -33,7 +33,25 @@ interface PricingTiersSlideProps {
 }
 
 export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
-  const [overlay, setOverlay] = useState<null | "compare" | number>(null);
+  const [overlay, setOverlay] = useState<null | "compare" | number>(() => {
+    try {
+      const t = new URLSearchParams(window.location.search).get("tier");
+      if (t === "compare") return "compare";
+      if (t === "0" || t === "1" || t === "2") return parseInt(t, 10);
+    } catch { /* ignore */ }
+    return null;
+  });
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("card")) {
+        params.delete("card");
+        const next = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+        window.history.replaceState(null, "", next);
+      }
+    } catch { /* ignore */ }
+  }, []);
   const [diagnosticAnswers, setDiagnosticAnswers] = useState(getDiagnosticAnswers());
   const compareOpen = overlay !== null;
   const setCompareOpen = (open: boolean) => setOverlay(open ? "compare" : null);
@@ -342,7 +360,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
                           className="group/item flex items-center gap-3.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-amber-400/40 hover:bg-white/[0.07] hover:scale-[1.02] hover:translate-x-1 hover:shadow-[0_4px_20px_rgba(255,173,1,0.15)] transition-all duration-300 ease-out cursor-pointer"
                         >
                           {/* Default: Yellow badge; Hover: Light glowing mint/white-cyan bubble effect */}
-                          <div className="w-7 h-7 rounded-full bg-amber-400/15 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(255,173,1,0.3)] transition-all duration-300 group-hover/item:scale-125 group-hover/item:bg-gradient-to-tr group-hover/item:from-amber-200 group-hover/item:to-teal-200 group-hover/item:border-white group-hover/item:shadow-[0_0_18px_rgba(255,255,255,0.7)]">
+                          <div className="w-7 h-7 rounded-full bg-amber-400/10 border border-amber-400/35 flex items-center justify-center shrink-0 transition-all duration-300 group-hover/item:scale-125 group-hover/item:bg-gradient-to-tr group-hover/item:from-amber-200 group-hover/item:to-teal-200 group-hover/item:border-white group-hover/item:shadow-[0_0_14px_rgba(255,255,255,0.5)]">
                             <CheckCircle2 className="h-4 w-4 text-amber-300 stroke-[2.4] transition-colors duration-300 group-hover/item:text-slate-950" />
                           </div>
                           <span className="text-[21px] font-medium text-white/95 group-hover/item:text-white group-hover/item:translate-x-0.5 leading-snug tracking-normal transition-all duration-300">

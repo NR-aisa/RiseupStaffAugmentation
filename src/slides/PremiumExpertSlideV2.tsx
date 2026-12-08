@@ -239,45 +239,47 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
     setActiveCard(idx);
   };
 
+  const card1TimersRef = React.useRef<number[]>([]);
+  const stdTimersRef = React.useRef<number[]>([]);
+
+  const clearCard1Timers = () => {
+    card1TimersRef.current.forEach((t) => window.clearTimeout(t));
+    card1TimersRef.current = [];
+  };
+
+  const clearStdTimers = () => {
+    stdTimersRef.current.forEach((t) => window.clearTimeout(t));
+    stdTimersRef.current = [];
+  };
+
   useEffect(() => {
+    clearCard1Timers();
     if (activeCard !== 0) {
       setCard1Stage(0);
       return;
     }
     setCard1Stage(0);
-    const t1 = window.setTimeout(() => {
-      presentationSound.play("nodeReveal", 0);
-      setCard1Stage(1);
-    }, 650);
-    const t2 = window.setTimeout(() => {
-      presentationSound.play("nodeReveal", 1);
-      setCard1Stage(2);
-    }, 1050);
-    const t3 = window.setTimeout(() => {
-      presentationSound.play("nodeReveal", 2);
-      setCard1Stage(3);
-    }, 1450);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
+    card1TimersRef.current = [
+      window.setTimeout(() => { presentationSound.play("nodeReveal", 0); setCard1Stage(1); }, 650),
+      window.setTimeout(() => { presentationSound.play("nodeReveal", 1); setCard1Stage(2); }, 1050),
+      window.setTimeout(() => { presentationSound.play("nodeReveal", 2); setCard1Stage(3); }, 1450),
+    ];
+    return clearCard1Timers;
   }, [activeCard]);
 
   useEffect(() => {
+    clearStdTimers();
     if (activeCard !== 1) {
       setStdStage(0);
       return;
     }
     setStdStage(1);
-    const t1 = window.setTimeout(() => setStdStage(2), 1100);
-    const t2 = window.setTimeout(() => setStdStage(3), 2200);
-    const t3 = window.setTimeout(() => setStdStage(4), 3300);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
+    stdTimersRef.current = [
+      window.setTimeout(() => setStdStage(2), 1100),
+      window.setTimeout(() => setStdStage(3), 2200),
+      window.setTimeout(() => setStdStage(4), 3300),
+    ];
+    return clearStdTimers;
   }, [activeCard]);
 
   useEffect(() => {
@@ -294,10 +296,12 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
           return true;
         }
         if (activeCard === 0 && card1Stage < 3) {
+          clearCard1Timers();
           setCard1Stage(3);
           return true;
         }
         if (activeCard === 1 && stdStage < 4) {
+          clearStdTimers();
           setStdStage(4);
           return true;
         }

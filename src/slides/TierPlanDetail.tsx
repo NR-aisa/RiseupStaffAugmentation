@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
   Zap,
@@ -302,11 +302,14 @@ interface Props {
 }
 
 const CountUpPrice: React.FC<{ target: string }> = ({ target }) => {
-  const numeric = parseInt(target.replace(/[^0-9]/g, ""), 10);
-  const [display, setDisplay] = React.useState(isNaN(numeric) ? target : "$0");
+  const nums = React.useMemo(
+    () => (target.match(/[0-9,]+/g) || []).map((n) => parseInt(n.replace(/,/g, ""), 10)),
+    [target]
+  );
+  const [display, setDisplay] = React.useState(target);
 
   React.useEffect(() => {
-    if (isNaN(numeric)) {
+    if (nums.length === 0) {
       setDisplay(target);
       return;
     }
@@ -316,18 +319,24 @@ const CountUpPrice: React.FC<{ target: string }> = ({ target }) => {
       return;
     }
     let raf = 0;
-    const start = performance.now() + 1100;
-    const dur = 1200;
-    setDisplay("$0");
+    const start = performance.now();
+    const dur = 1100;
+    const formatVal = (e: number) => {
+      if (nums.length === 1) {
+        return "$" + Math.round(nums[0] * e).toLocaleString("en-US");
+      }
+      return `$${Math.round(nums[0] * e).toLocaleString("en-US")}–$${Math.round(nums[1] * e).toLocaleString("en-US")}`;
+    };
+    setDisplay(formatVal(0));
     const tick = (t: number) => {
       const p = Math.min(Math.max((t - start) / dur, 0), 1);
       const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      setDisplay("$" + Math.round(numeric * e).toLocaleString("en-US"));
+      setDisplay(formatVal(e));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, numeric]);
+  }, [target, nums]);
 
   return <span className="tabular-nums">{display}</span>;
 };
@@ -336,6 +345,71 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   const tier = tiers[index];
   const data = TIER_MINDMAP_DATA[index];
   const HubIcon = data.icon;
+  const tierThemes = [
+    {
+      bg: "linear-gradient(180deg, rgba(28, 22, 8, 0.96) 0%, rgba(14, 15, 22, 0.96) 100%)",
+      border: "rgba(251, 191, 36, 0.48)",
+    },
+    {
+      bg: "linear-gradient(180deg, rgba(7, 31, 26, 0.96) 0%, rgba(10, 18, 16, 0.96) 100%)",
+      border: "rgba(52, 211, 153, 0.48)",
+    },
+    {
+      bg: "linear-gradient(180deg, rgba(24, 13, 46, 0.96) 0%, rgba(13, 10, 22, 0.96) 100%)",
+      border: "rgba(167, 139, 250, 0.48)",
+    },
+  ];
+  const activeTheme = tierThemes[index % tierThemes.length];
+  const [stage, setStage] = React.useState(0);
+  const [ballPhase, setBallPhase] = React.useState<"dropping" | "rolling">("dropping");
+  const timersRef = React.useRef<number[]>([]);
+
+  const clearChoreoTimers = React.useCallback(() => {
+    timersRef.current.forEach((t) => window.clearTimeout(t));
+    timersRef.current = [];
+  }, []);
+
+  // Staged choreography for ALL tiers:
+  // 0: Title | 1: Exp | 2: 160h | 3: 4 dashes | 4: Price | 5: Card + glide left | 6: 6A Drop+Bounce -> 6B Roll | 7: Crush + Burst + Mind map | 8: Offer
+  React.useEffect(() => {
+    clearChoreoTimers();
+    setStage(0);
+    setBallPhase("dropping");
+    const add = (fn: () => void, ms: number) => {
+      timersRef.current.push(window.setTimeout(fn, ms));
+    };
+    add(() => { setStage(1); presentationSound.play("marimbaDrop", 0.25); }, 800);
+    add(() => { setStage(2); presentationSound.play("marimbaDrop", 0.5); }, 1500);
+    add(() => { setStage(3); presentationSound.play("marimbaDrop", 0.75); }, 2300);
+    add(() => presentationSound.play("marimbaDrop", 0.85), 2800);
+    add(() => presentationSound.play("marimbaDrop", 0.95), 3300);
+    add(() => presentationSound.play("marimbaDrop", 1.0), 3800);
+    add(() => { setStage(4); presentationSound.play("counterSwell"); }, 4400);
+    add(() => { setStage(5); presentationSound.play("transition"); }, 6000);
+    // Stage 6A: Roll up & drop (7100ms -> 8050ms)
+    add(() => { setStage(6); setBallPhase("dropping"); }, 7100);
+    add(() => presentationSound.play("pillDrop", 0.9), 7500);
+    add(() => presentationSound.play("tagPop", 0.45), 7950);
+    // Stage 6B: Continuous Floor Roll (8050ms -> 9400ms)
+    add(() => { setBallPhase("rolling"); presentationSound.play("whooshFast", 1.3); }, 8050);
+    // Stage 7: Pancake Crush + Shockwave + Mind Map Spring Burst (9400ms)
+    add(() => {
+      setStage(7);
+      presentationSound.play("pillDrop", 1.0);
+      add(() => presentationSound.play("counterSwell", 1.0), 180);
+    }, 9400);
+    // Stage 8 (Claim 20% off) is revealed ONLY when user clicks Next / tries to exit from Stage 7
+    return clearChoreoTimers;
+  }, [index, clearChoreoTimers]);
+
+  const skipToFinal = React.useCallback(() => {
+    if (stage < 8) {
+      clearChoreoTimers();
+      setStage(8);
+      return true;
+    }
+    return false;
+  }, [stage, clearChoreoTimers]);
 
   // The 4 subnodes reveal delays (paced comfortably right after the 1.75s banner roll completes)
   const subnodeDelays = [1.95, 2.75, 3.55, 4.35];
@@ -406,7 +480,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     const timer2 = setTimeout(updatePaths, 300);
     const timer3 = setTimeout(updatePaths, 800);
     window.addEventListener("resize", updatePaths);
-    return () => {
+
+  return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
       clearTimeout(timer3);
@@ -424,6 +499,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         e.stopPropagation();
+        if (e.key === "ArrowRight" && skipToFinal()) return;
         if (onClose) {
           onClose();
         } else if (typeof window !== "undefined" && typeof window.__closeOverlay === "function") {
@@ -433,7 +509,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+
+  return () => window.removeEventListener("keydown", handleKeyDown);
   }, [index, tiers.length, onSelect, onCompare]);
 
   // Pacing choreography:
@@ -441,6 +518,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
   // Phase 1: The 4 core subnodes appear one after another (2.5s, 3.2s, 3.9s, 4.6s)
   // Phase 2: ONLY after all 4 finished appearing (>= 5.5s), the tiny independent tags pop into view with sound
   React.useEffect(() => {
+    if (stage !== 7) return;
     const timers: number[] = [];
 
     // Trigger sound for each of the 4 subnodes
@@ -469,10 +547,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       });
     });
 
-    return () => {
+  return () => {
       timers.forEach((t) => window.clearTimeout(t));
     };
-  }, [index, data.branches]);
+  }, [index, data.branches, stage]);
 
   return (
     <ScaledSlide>
@@ -484,88 +562,162 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         <div className="pointer-events-none absolute left-[80px] bottom-[120px] h-[450px] w-[550px] rounded-full bg-pres-accent/[0.03] blur-[160px]" />
 
         {/* Main Two-Column Layout */}
-        <div className="absolute left-[70px] right-[70px] top-[105px] bottom-[85px] flex gap-8 items-stretch">
+        <div
+          onClick={() => skipToFinal()}
+          onContextMenu={(e) => {
+            if (skipToFinal()) e.preventDefault();
+          }}
+          className="absolute left-[70px] right-[70px] top-[105px] bottom-[85px] flex gap-8 items-stretch"
+        >
           
-          {/* LEFT COLUMN: Physical Paper Scroll Unroll (Cylindrical Roll Mechanism) */}
-          <div className="relative w-[540px] shrink-0">
-            {/* Left Card: Staged Element Choreography */}
+          {/* LEFT COLUMN: Slides in from the right like What's Included card, lands centered, glides left at stage 5 */}
+          <motion.div
+            className="relative w-[540px] shrink-0 z-20"
+            initial={{ x: 1270, opacity: 0, scale: 0.88, rotate: 3 }}
+            animate={{
+              x: stage >= 5 ? 0 : 620,
+              opacity: 1,
+              scale: 1,
+              rotate: 0,
+            }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Left Card: No border/bg until stage 5 */}
             <motion.div
               key={`paper-sheet-${index}`}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full h-full p-8 rounded-3xl bg-gradient-to-b from-[#131522] via-[#0c0d15] to-[#07080d] border border-amber-500/25 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden"
+              initial={{ opacity: 1 }}
+              animate={{
+                background: stage >= 5 ? activeTheme.bg : "rgba(14, 15, 22, 0)",
+                borderColor: stage >= 5 ? activeTheme.border : "rgba(245, 158, 11, 0)",
+                boxShadow: stage >= 5 ? "0 25px 70px rgba(0,0,0,0.95)" : "0 0 0 rgba(0,0,0,0)",
+              }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full h-full p-8 rounded-3xl border flex flex-col justify-between overflow-hidden"
             >
-              {/* Top paper boundary with subtle fiber texture */}
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
-
               <div>
-                {/* Prominent BEST VALUE or Role Scope Badge */}
-                <div className="flex items-center gap-3 mb-3">
+                {/* Badge (appears with card at stage 5) */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: stage >= 5 ? 1 : 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="flex items-center gap-3 mb-3"
+                >
                   {tier.badge ? (
-                    <motion.span
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 text-slate-950 font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_24px_rgba(52,211,153,0.55)] border border-emerald-200"
-                    >
+                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 text-slate-950 font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_24px_rgba(52,211,153,0.55)] border border-emerald-200">
                       <Award className="w-4 h-4 fill-slate-950" /> {tier.badge}
-                    </motion.span>
+                    </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-[13px] uppercase tracking-wider">
                       {data.scopeBadge}
                     </span>
                   )}
-                </div>
+                </motion.div>
 
-                {/* Tier Name */}
-                <h1 className="font-heading text-[38px] font-bold leading-tight text-white tracking-tight mb-2 whitespace-nowrap">
+                {/* Tier Name (stage 0: starts in middle of card, glides up at stage 1) */}
+                <motion.h1
+                  initial={{ opacity: 0, y: 180 }}
+                  animate={{ opacity: 1, y: stage >= 1 ? 0 : 180 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-heading text-[38px] font-bold leading-tight text-white tracking-tight mb-2 whitespace-nowrap"
+                >
                   {tier.name}
-                </h1>
+                </motion.h1>
 
-                {/* Experience Title - Yellow Color as requested */}
-                <div className="mb-6">
+                {/* Experience Title (stage 1) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: stage >= 1 ? 1 : 0, y: stage >= 1 ? 0 : 8 }}
+                  transition={{ duration: 0.4 }}
+                  className="mb-4"
+                >
                   <span className="text-[20px] font-bold text-amber-300 tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
                     {tier.experience}
                   </span>
-                </div>
+                </motion.div>
 
-                {/* Staggered Pricing Section: Reveals after parchment settles */}
+                {/* 160 hrs/month (stage 2) + 4 Yellow Arc Dashes (stage 3) -> vanishes at stage 6 when it drops & rolls */}
                 <motion.div
-                  initial={{ opacity: 0, y: 22 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 2.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-4 mb-4"
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: stage >= 2 ? 1 : 0, scale: stage >= 2 ? 1 : 0.92 }}
+                  transition={{ duration: 0.6 }}
+                  className="mt-10 mb-4 flex flex-col items-center"
                 >
-                  {/* Pricing Presentation */}
-                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm">
-                    <div className="text-[13px] uppercase tracking-wider font-extrabold text-white/60 mb-1.5">
-                      Monthly Engineering Investment
-                    </div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-heading text-[52px] font-extrabold text-white tracking-tight drop-shadow-[0_2px_14px_rgba(255,255,255,0.2)] tabular-nums">
-                        <CountUpPrice target={tier.price} />
+                  <motion.div
+                    animate={{ opacity: stage >= 6 ? 0 : 1, scale: stage >= 6 ? 0.6 : 1 }}
+                    transition={{ duration: 0.25 }}
+                    className="relative w-[180px] h-[180px] flex items-center justify-center"
+                  >
+                    <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
+                      {[0, 1, 2, 3].map((seg) => {
+                        const dashArray = 60;
+                        const rotation = seg * 90;
+                        return (
+                          <g key={seg} transform={`rotate(${rotation} 60 60)`}>
+                            <motion.circle
+                              cx="60"
+                              cy="60"
+                              r="50"
+                              fill="none"
+                              stroke={seg % 2 === 0 ? "#D97706" : "#F59E0B"}
+                              strokeWidth="8"
+                              strokeDasharray="58 256"
+                              strokeLinecap="butt"
+                              initial={{ strokeDashoffset: 58, opacity: 0 }}
+                              animate={{
+                                strokeDashoffset: stage >= 3 ? 0 : 58,
+                                opacity: stage >= 3 ? 1 : 0,
+                              }}
+                              transition={{
+                                duration: 0.35,
+                                delay: stage >= 8 ? 0 : seg * 0.32,
+                                ease: "easeOut",
+                              }}
+                            />
+                          </g>
+                        );
+                      })}
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span className="font-heading text-[42px] font-black text-white leading-none">
+                        160
                       </span>
-                      <span className="text-[22px] text-white/80 font-normal">
+                      <span className="text-[14px] text-white/70 font-medium mt-1">
+                        hrs / month
+                      </span>
+                    </div>
+                  </motion.div>
+
+                  {/* Subtitle + Incremental Price (stage 4) */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: stage >= 4 ? 1 : 0, y: stage >= 4 ? 0 : 10 }}
+                    transition={{ duration: 0.4 }}
+                    className="mt-3 text-center"
+                  >
+                    <p className="text-[14px] text-white/70 font-medium mb-1">
+                      4 weeks × 40 hrs, full-time dedicated
+                    </p>
+                    <div className="flex items-baseline justify-center gap-1.5">
+                      <span className="font-heading text-[48px] font-black text-white leading-none tabular-nums">
+                        {stage >= 4 ? <CountUpPrice target={tier.price} /> : "$0"}
+                      </span>
+                      <span className="text-[20px] text-white/75 font-normal">
                         {tier.priceSuffix}
                       </span>
                     </div>
-
-                    {/* 160 hrs Commitment Pill */}
-                    <div className="mt-3 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 bg-black/60 border border-white/15">
-                      <span className="h-2.5 w-2.5 rounded-full bg-pres-accent animate-pulse" />
-                      <span className="font-mono text-[14px] font-bold text-white tracking-wide">
-                        160 HRS / MONTH · FULL TIME DEDICATED
-                      </span>
-                    </div>
-                  </div>
+                  </motion.div>
                 </motion.div>
               </div>
 
-              {/* Special Limited-Time Offer: Pops in at the end of the curtain reveal */}
+              {/* Special Limited-Time Offer: Pops in at stage 8 after mind map finishes */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 1.2, type: "spring", stiffness: 320, damping: 18 }}
+                initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                animate={{
+                  opacity: stage >= 8 ? 1 : 0,
+                  scale: stage >= 8 ? 1 : 0.92,
+                  y: stage >= 8 ? 0 : 12,
+                }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 role="button"
                 tabIndex={0}
                 aria-label="Claim 20% off launch offer - Go to Contact Page"
@@ -586,7 +738,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                     }
                   }
                 }}
-                className="group/offer p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/50 shadow-[0_0_25px_rgba(255,173,1,0.25)] hover:border-amber-300 hover:shadow-[0_0_35px_rgba(255,173,1,0.45)] hover:bg-amber-500/25 active:scale-[0.99] transition-all duration-200 cursor-pointer relative overflow-hidden select-none"
+                className="group/offer p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border-2 border-amber-400/35 shadow-[0_0_8px_rgba(255,173,1,0.08)] hover:border-amber-300/60 hover:shadow-[0_0_14px_rgba(255,173,1,0.16)] hover:bg-amber-500/25 active:scale-[0.99] transition-all duration-200 cursor-pointer relative overflow-hidden select-none"
               >
                 <motion.div
                   initial={{ opacity: 0, y: -16, scale: 0.85 }}
@@ -617,14 +769,101 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
               <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
             </motion.div>
 
-          </div>
+          </motion.div>
 
-          {/* RIGHT COLUMN: Authentic XMind Tree + amCharts Tech Cloud */}
-          <motion.div
-            key={`right-${index}`}
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          {/* Rolling 160 hrs/month Ball: exact same 180px size, drops & rolls directly into Backlog Clearance Engine hub */}
+          <AnimatePresence>
+            {(stage === 6 || stage === 7) && (
+              <motion.div
+                key={`rolling-orb-${index}`}
+                initial={{ x: 180, y: 210, scaleX: 1, scaleY: 1, rotate: 0, opacity: 1 }}
+                animate={
+                  stage === 6
+                    ? ballPhase === "dropping"
+                      ? {
+                          x: [180, 250, 330, 360],
+                          y: [210, 175, 225, 420],
+                          scaleX: [1, 1, 1.04, 1.12],
+                          scaleY: [1, 1, 0.96, 0.88],
+                          rotate: [0, 90, 180, 240],
+                          opacity: 1,
+                        }
+                      : {
+                          x: [360, 1090],
+                          y: [420, 390],
+                          rotate: [240, 900],
+                          scaleX: 1,
+                          scaleY: 1,
+                          opacity: 1,
+                        }
+                    : {
+                        x: 1090,
+                        y: 390,
+                        scaleY: 0.06,
+                        scaleX: 2.0,
+                        opacity: 0,
+                      }
+                }
+                exit={{ opacity: 0 }}
+                transition={
+                  stage === 6
+                    ? ballPhase === "dropping"
+                      ? { duration: 0.95, times: [0, 0.45, 0.72, 1.0], ease: "easeOut" }
+                      : { duration: 1.35, ease: [0.25, 0.1, 0.25, 1.0] }
+                    : { duration: 0.24, ease: "easeIn" }
+                }
+                className="pointer-events-none absolute left-0 top-0 z-30 w-[180px] h-[180px] rounded-full bg-[#0e0f16] shadow-[0_0_10px_rgba(255,173,1,0.22)] flex flex-col items-center justify-center text-center"
+              >
+                <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full -rotate-90">
+                  {[0, 1, 2, 3].map((seg) => (
+                    <g key={seg} transform={`rotate(${seg * 90} 60 60)`}>
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        fill="none"
+                        stroke={seg % 2 === 0 ? "#D97706" : "#F59E0B"}
+                        strokeWidth="8"
+                        strokeDasharray="58 256"
+                        strokeLinecap="butt"
+                      />
+                    </g>
+                  ))}
+                </svg>
+                <span className="relative z-10 font-heading text-[42px] font-black text-white leading-none">
+                  160
+                </span>
+                <span className="relative z-10 text-[14px] text-white/75 font-medium mt-1">
+                  hrs / month
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Impact Shockwave Ring at Backlog Clearance Engine hub (x: 1180, y: 480) */}
+          {stage >= 7 && (
+            <motion.div
+              key={`crush-shockwave-${index}`}
+              initial={{ scale: 0.4, opacity: 0.95 }}
+              animate={{ scale: 3.8, opacity: 0 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              style={{ left: 1180, top: 480 }}
+              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-30 w-28 h-28 rounded-full border-2 border-[#FFAD01]/75 shadow-[0_0_25px_rgba(255,173,1,0.5)]"
+            />
+          )}
+
+          {/* RIGHT COLUMN: Mounts ONLY when stage >= 7 so splines/nodes burst fresh after impact */}
+          {stage >= 7 && (
+            <motion.div
+              key={`right-${index}`}
+              initial={{ opacity: 0, scale: 0.72, y: 40, filter: "blur(8px)" }}
+              animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+              transition={{
+                delay: 0.14,
+                type: "spring",
+                stiffness: 380,
+                damping: 22,
+              }}
             className="relative flex-1 rounded-3xl bg-[#090a10]/95 border border-white/10 backdrop-blur-2xl shadow-2xl p-7 overflow-hidden flex flex-col justify-between"
           >
             {/* Mind Map Canvas Background Grid */}
@@ -712,14 +951,16 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   const BranchIcon = branch.icon;
                   // Sequential pacing: Branch 0 at 3.05s, Branch 1 at 3.85s
                   const subnodeDelay = subnodeDelays[bIdx];
-                  return (
+
+  return (
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* amCharts Tag Cloud Clusters: Weighted typography */}
                       <div className="flex flex-wrap items-center gap-2 max-w-[360px]">
                         {branch.cloudTags.map((tag, tIdx) => {
                           const isHero = tag.weight === "hero";
                           const isPrimary = tag.weight === "primary";
-                          return (
+
+  return (
                             <motion.span
                               key={tag.text}
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
@@ -847,7 +1088,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   const BranchIcon = branch.icon;
                   // Sequential pacing: Branch 2 at 4.65s, Branch 3 at 5.45s
                   const subnodeDelay = subnodeDelays[bIdx + 2];
-                  return (
+
+  return (
                     <div key={branch.id} className="relative flex flex-col gap-3">
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
@@ -898,7 +1140,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         {branch.cloudTags.map((tag, tIdx) => {
                           const isHero = tag.weight === "hero";
                           const isPrimary = tag.weight === "primary";
-                          return (
+
+  return (
                             <motion.span
                               key={tag.text}
                               initial={{ opacity: 0, scale: 0.8, y: 10 }}
@@ -958,6 +1201,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
 
 
           </motion.div>
+          )}
         </div>
 
         {/* Centered Bottom Navigation Dock */}
