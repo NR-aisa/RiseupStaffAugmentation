@@ -527,8 +527,10 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
                   key={card.id}
                   onClick={() => isBehind && selectCard(idx)}
                   animate={{
-                    x: isPassed ? -60 : offset * 48,
-                    scale: isPassed ? 0.92 : 1 - Math.abs(offset) * 0.045,
+                    x: isPassed ? -150 : offset * 48,
+                    y: isPassed ? -12 : offset * 4,
+                    rotate: isPassed ? -5 : offset * 1.6,
+                    scale: isPassed ? 0.9 : 1 - Math.abs(offset) * 0.045,
                     opacity:
                       isPassed || (activeCard < 2 && isTierCard)
                         ? 0
@@ -537,7 +539,7 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
                           : 1 - Math.abs(offset) * 0.2,
                     zIndex: CARDS.length - Math.abs(offset),
                   }}
-                  transition={{ duration: 0.45, ease: presentationEase }}
+                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
                   style={{
                     pointerEvents:
                       isActive || (isBehind && offset <= 3 && !(activeCard < 2 && isTierCard))
