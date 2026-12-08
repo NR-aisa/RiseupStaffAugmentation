@@ -293,6 +293,14 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
           setShowBreakdown(false);
           return true;
         }
+        if (activeCard === 0 && card1Stage < 3) {
+          setCard1Stage(3);
+          return true;
+        }
+        if (activeCard === 1 && stdStage < 4) {
+          setStdStage(4);
+          return true;
+        }
         if (activeCard < CARDS.length - 1) {
           presentationSound.play("cardSlideSnap", activeCard + 1);
           setActiveCard((c) => c + 1);
@@ -323,7 +331,7 @@ export const PremiumExpertSlideV2: React.FC<PremiumExpertSlideV2Props> = () => {
     return () => {
       delete window.__slideNavigationGate;
     };
-  }, [activeCard, showBreakdown]);
+  }, [activeCard, showBreakdown, card1Stage, stdStage]);
 
   const left = LEFT_CONTENT[activeCard];
 

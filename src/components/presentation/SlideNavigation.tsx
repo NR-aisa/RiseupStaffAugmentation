@@ -297,6 +297,15 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         // (copy) is never hijacked.
         e.preventDefault();
         toggleCamera();
+      } else if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        presentationSound.toggleMute();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        onNavigate(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        onNavigate(totalSlides - 1);
       } else if (e.key === "Escape") {
         setIsFullscreen(false);
         setOverviewOpen(false);
@@ -310,7 +319,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goNext, goPrev, toggleFullscreen, toggleCamera]);
+  }, [goNext, goPrev, toggleFullscreen, toggleCamera, onNavigate, totalSlides]);
 
   // Mouse Back (button 3) and Forward (button 4) hardware button navigation
   useEffect(() => {
