@@ -299,7 +299,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         toggleCamera();
       } else if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        presentationSound.toggleMute();
+        presentationSound.setMuted(!presentationSound.isMuted());
       } else if (e.key === "Home") {
         e.preventDefault();
         onNavigate(0);
