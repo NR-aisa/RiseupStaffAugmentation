@@ -29,3 +29,7 @@ AGM_INSTANCE_STATUS.md
 .antigravity_resume_task*
 .antigravity_goal_heartbeat.json
 .antigravity_goal_prompt.log
+
+# GitMap ephemeral AI scratch
+.ai-memory/temp/
+.ai-memory/temp-agents/
