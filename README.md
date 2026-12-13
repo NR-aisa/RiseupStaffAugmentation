@@ -1,35 +1,37 @@
-# Stuff Augmentation Pricing v2
+# Riseup Asia — Staff Augmentation & Engineering Pricing Deck (`stuff-augmentation-v2`)
 
-Uh, let's, uh, analyze this, uh, presentation, this presentation. Your job is to, uh, uh, what I say, uh, need to, uh, understand the, uh, page design system, design analysis, how they actually design all the, uh, presentation slides, slides. So, uh, first analyze this, uh, gift image. So, uh, could you take, uh, all, uh, forty-something slides as a gift that is, uh, shared? Could you take all, uh, slides, uh, separately and how they actually designed the, uh, design the presentation. We need similar presentation. First, uh, could you share your thoughts on this presentation, how actually they design their presentation, uh, for their SEO services? So, uh, we have to make similar design, uh, presentation. How we can actually make this similar design? First, share your plan. Uh, make a, uh, markdown knowledge file, uh, and also, uh, make a, uh, detailed, uh, detailed plan, uh, markdown file where you can-- where we'll share all the, uh, thoughts, how actually we can make this type of, uh, presentation, uh, for any design. Uh, so, uh, to make this type of, uh, presentation, what would be the steps, uh, step-by-step, uh, guide or, uh, design principles, uh, collect, uh, their color palette, collect their font. Okay. Uh, what things we need to make similar, uh, presentation? Uh, we will first analyze the image that, uh, analyze, uh, share with me, um, um, what's your thought, how actually we can make. Uh, we can make it, uh, something like similar design with, uh, HTML, CSS, JavaScript, uh, so that, uh, we can, um, uh, upload that file in a domain so that we can, uh, browse, uh, this presentation on any web page. And also it need to be mobile optimized, mobile-friendly. So yeah, here's our-- this project, uh, initial plan, uh, for-- from me. Uh, you can ask me, uh, if any questions, uh, you have. Uh, and share the step-by-step process plan, everything to develop, uh, this kind of presentation. It will be on website. Yeah. So, uh, you can add your knowledge also and, uh, share what you think.
+Interactive 13-slide sales & pricing presentation deck for **Riseup Asia LLC Staff Augmentation & Engineering** (React 18, Vite 5, TypeScript, Tailwind CSS, Framer Motion, VitePWA, Vitest).
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://stuff-aug-v2.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/70e36d75-1663-40da-8e3c-29896a2d2748).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Current Release:** `v2.1.0` ([version.json](./version.json) | [CHANGELOG.md](./CHANGELOG.md))
+**Live Lovable App:** https://stuff-aug-v2.lovable.app
 
 ## Documentation & AI Memory (GitMap v28)
 
-- **Root Onboarding:** [what-to-read.md](./what-to-read.md)
+- **Root Onboarding & Restructuring Guide:** [what-to-read.md](./what-to-read.md)
 - **AI Memory & Rules:** [.ai-memory/what-to-read.md](./.ai-memory/what-to-read.md) | [.ai-memory/strictly-avoid.md](./.ai-memory/strictly-avoid.md) | [AGENTS.md](./AGENTS.md)
-- **Prompts & Automation:** [01-prompts/](./01-prompts/) | [03-ai-scripts/](./03-ai-scripts/)
+- **Prompts & Automation:** [01-prompts/](./01-prompts/) (`435` prompts) | [03-ai-scripts/](./03-ai-scripts/) (`133` scripts) | [.agents/skills/](./.agents/skills/) (`211` skills)
 - **Canonical Specs:** [02-spec/readme.md](./02-spec/readme.md) (`01..20`, `27-bug-reporting`, `21-app`, `24-app-ui-design-system`)
 - **App Specs & Slide Concepts:** [02-spec/21-app/readme.md](./02-spec/21-app/readme.md)
 - **UI & Shell Design System:** [02-spec/24-app-ui-design-system/readme.md](./02-spec/24-app-ui-design-system/readme.md)
 
+## How This Repository Was Restructured
+
+- Replaced `665` legacy generic `spec/01..08` and `src/assets/spec/` files with full GitMap v28 Root SSOT parity (`01-prompts/`, `02-spec/01..20/`, `02-spec/27-bug-reporting/`, `03-ai-scripts/`, `.agents/scripts/`, `.agents/skills/`, `.cursor/skills/`, `.cursorrules`, `coding-guideline.json`, and 7-domain `.ai-memory/`).
+- Preserved 100% of Staff Augmentation product history: migrated `.lovable/memories/` (`3` files), folded `35` `.lovable/plan/` records into `2` generational milestones in `.ai-memory/plans/completed/`, preserved `AGENTS.md` + `public/spec/assets/favicon.ico` (`vite.config.ts:22`), moved `public/spec/global/` + `riseup-presentation-shell-spec/` to `02-spec/24-app-ui-design-system/`, and consolidated `public/spec/slide-01..16` into `02-spec/21-app/03-slide-design-concepts/`.
+- Full executed steps summary and methodology live in [what-to-read.md](./what-to-read.md).
+
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+npm install
+npm run dev     # Local Vite dev server (port 3000)
+npm run build   # Production Vite + PWA build
+npm test        # Vitest unit tests (11/11)
 ```
+
+## Changelog
+
+### v2.1.0 (2026-12-13)
+- Adopted full GitMap v28 7-domain `.ai-memory/` architecture, `01-prompts/` (`435`), `02-spec/01..20/` (`22` modules + `35/35` consolidated guidelines), `02-spec/27-bug-reporting/`, `03-ai-scripts/` (`133`), `.agents/scripts/` (`35`), and `211` 1:1 mirrored skills (Thanks to @aukgit).
+- Migrated `.lovable/` memories & `35` plans, `AGENTS.md` rules, `public/spec/global/`, `riseup-presentation-shell-spec/`, `spec/02-features/`, and `spec/feedback/` into canonical `02-spec/` and `.ai-memory/` while locking `public/spec/assets/favicon.ico` intact (Thanks to @aukgit).
+- Verified Vite production build, Vitest suite (`11/11`), `C11_FAVICON_INVARIANT`, and `16/16` automated GitMap migration gates (Thanks to @aukgit).
