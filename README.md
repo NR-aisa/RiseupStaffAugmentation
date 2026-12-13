@@ -16,7 +16,10 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Documentation & AI Memory (GitMap v28)
 
+- **Root Onboarding:** [what-to-read.md](./what-to-read.md)
 - **AI Memory & Rules:** [.ai-memory/what-to-read.md](./.ai-memory/what-to-read.md) | [.ai-memory/strictly-avoid.md](./.ai-memory/strictly-avoid.md) | [AGENTS.md](./AGENTS.md)
+- **Prompts & Automation:** [01-prompts/](./01-prompts/) | [03-ai-scripts/](./03-ai-scripts/)
+- **Canonical Specs:** [02-spec/readme.md](./02-spec/readme.md) (`01..20`, `27-bug-reporting`, `21-app`, `24-app-ui-design-system`)
 - **App Specs & Slide Concepts:** [02-spec/21-app/readme.md](./02-spec/21-app/readme.md)
 - **UI & Shell Design System:** [02-spec/24-app-ui-design-system/readme.md](./02-spec/24-app-ui-design-system/readme.md)
 
