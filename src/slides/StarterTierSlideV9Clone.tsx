@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShieldCheck, Check, Plus, Equal, Sparkles, Flame } from "lucide-react";
+import { ShieldCheck, Check, Plus, Equal, Flame } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { RocketAnimation } from "@/components/presentation/RocketAnimation";
@@ -246,7 +246,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                 </motion.div>
               </motion.div>
             ) : (
-              /* MERGED OUTCOME CARD (+ -> = Unified Starter Package) */
+              /* MERGED OUTCOME CARD (+ -> = Unified Starter Package — high clarity, zero tiny filler text) */
               <motion.div
                 key="merged-outcome"
                 initial={{ opacity: 0, scale: 0.88 }}
@@ -259,61 +259,38 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                     <div className="w-12 h-12 rounded-full bg-pres-accent text-pres-bg pres-dark-safe-accent flex items-center justify-center shrink-0">
                       <Equal className="w-6 h-6 stroke-[3]" />
                     </div>
-                    <div>
-                      <span className="text-[13px] font-mono uppercase tracking-widest text-pres-accent font-bold block">
-                        ZERO RISK + $10,000 UPSIDE
-                      </span>
-                      <h2 className="font-heading text-[38px] font-black text-white leading-tight">
-                        Your Unfair Engineering Advantage
-                      </h2>
-                    </div>
+                    <h2 className="font-heading text-[40px] font-black text-white leading-tight">
+                      Your Unfair Engineering Advantage
+                    </h2>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[12px] font-bold uppercase tracking-wider mb-1">
-                      <Sparkles className="w-3.5 h-3.5" /> 100% Risk-Free Start
+                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[13px] font-bold uppercase tracking-wider mb-1.5">
+                      100% Risk-Free Start
                     </span>
-                    <div className="font-heading text-[48px] font-black text-white leading-none">
+                    <div className="font-heading text-[52px] font-black text-white leading-none">
                       {starterPrice}
-                      <span className="text-[20px] font-semibold text-white/60">/mo</span>
+                      <span className="text-[22px] font-semibold text-white/60">/mo</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-5">
-                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-                    <div className="text-[13px] font-mono uppercase tracking-wider text-indigo-300 font-bold mb-1">
-                      Risk Protection
-                    </div>
-                    <div className="text-[19px] font-bold text-white">
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-center">
+                    <div className="text-[24px] font-bold text-white leading-snug">
                       Cancel anytime · Top 5%
                     </div>
-                    <div className="text-[14px] text-white/60 mt-1">
-                      Zero lock-in, shipping in under an hour.
-                    </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-emerald-500/35">
-                    <div className="text-[13px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
-                      Free Architect Bonus
-                    </div>
-                    <div className="text-[19px] font-bold text-white">
+                  <div className="p-6 rounded-2xl bg-white/[0.04] border border-emerald-500/35 flex items-center justify-center text-center">
+                    <div className="text-[24px] font-bold text-emerald-300 leading-snug">
                       $10,000 Value Included
                     </div>
-                    <div className="text-[14px] text-white/60 mt-1">
-                      Chief Architect kickoff audit at $0 extra.
-                    </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-pres-accent/40">
-                    <div className="text-[13px] font-mono uppercase tracking-wider text-pres-accent font-bold mb-1">
-                      Dedicated Output
-                    </div>
-                    <div className="text-[19px] font-bold text-white">
+                  <div className="p-6 rounded-2xl bg-white/[0.04] border border-pres-accent/40 flex items-center justify-center text-center">
+                    <div className="text-[24px] font-bold text-pres-accent leading-snug">
                       160h/mo · 3x Faster
-                    </div>
-                    <div className="text-[14px] text-white/60 mt-1">
-                      Full-time embedded capacity from Day 1.
                     </div>
                   </div>
                 </div>
@@ -321,14 +298,11 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
             )}
           </AnimatePresence>
 
-          {/* Bottom Pill + Quiet Pricing Footer */}
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#1a1409] border border-pres-accent/35 text-pres-accent text-[15px] font-semibold">
+          {/* Bottom Pill */}
+          <div className="mt-8 flex flex-col items-center">
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#1a1409] border border-pres-accent/35 text-pres-accent text-[16px] font-semibold">
               <Flame className="w-4 h-4 text-pres-accent fill-pres-accent/30" />
               <span>Limited slots this quarter</span>
-            </div>
-            <div className="text-[15px] text-white/45 font-medium">
-              Starter from {starterPrice}/mo · 160 hrs/month · $2K onboarding deposit
             </div>
           </div>
         </motion.div>

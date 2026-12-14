@@ -247,17 +247,33 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
           {/* Ambient subtle lighting - toned down for calm luxury */}
           <div className="pointer-events-none absolute left-1/2 top-[180px] -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-pres-accent/[0.04] blur-[180px]" />
 
-          {/* Header */}
-          <motion.div {...fadeUp(0)} className="absolute left-[80px] right-[80px] top-[100px] z-20 flex items-center justify-between">
+          {/* Header + Integrated Trust Highlights (clear of bottom navigation dots) */}
+          <motion.div {...fadeUp(0)} className="absolute left-[80px] right-[80px] top-[96px] z-20 flex items-center justify-between gap-6">
             <div className="flex flex-col">
               <h1 className="font-heading text-[48px] font-bold text-white tracking-tight leading-tight">
                 Choose Your <span className="text-pres-accent">Engineering Plan</span>
               </h1>
             </div>
+
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                <Award className="w-4 h-4 text-amber-400 shrink-0" />
+                <span className="text-[14px] font-bold tracking-wide">
+                  Free Chief Architect Oversight
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-pres-surface/90 border border-pres-accent/35">
+                <ShieldCheck className="w-4 h-4 text-pres-accent shrink-0" />
+                <span className="text-[14px] font-bold text-white tracking-wide">
+                  14-Day Risk-Free Trial
+                </span>
+              </div>
+            </div>
           </motion.div>
 
           {/* 3-Column Tier Cards Grid */}
-          <div className="absolute left-[80px] right-[80px] top-[195px] bottom-[75px] z-10 grid grid-cols-3 gap-8 items-stretch">
+          <div className="absolute left-[80px] right-[80px] top-[185px] bottom-[96px] z-10 grid grid-cols-3 gap-8 items-stretch">
             {effectiveTiers.map((tier, idx) => (
               <div key={idx} className="flex flex-col h-full">
                 <motion.div
@@ -387,30 +403,7 @@ export const PricingTiersSlide: React.FC<PricingTiersSlideProps> = () => {
             ))}
           </div>
 
-          {/* Bottom Action & Trial Banner */}
-          <div className="absolute left-[80px] right-[80px] bottom-[26px] z-10 flex items-center justify-between">
-            <UsdNote />
-            
-            <div className="flex items-center gap-6">
-              {/* Architecture Oversight Bonus Badge */}
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
-                <Award className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-[12.5px] font-bold tracking-wide">
-                  Bonus: Free Chief Architect Guidance & Code Review included with all tiers
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pres-surface/90 border border-pres-accent/30 shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
-                <ShieldCheck className="w-4 h-4 text-pres-accent" />
-                <span className="text-[13px] font-bold text-white tracking-wide">
-                  14-Day Risk-Free Trial:
-                </span>
-                <span className="text-[13px] text-white/70">
-                  Full refund if we do not ship production PRs in your first 2 weeks.
-                </span>
-              </div>
-            </div>
-          </div>
+          <UsdNote />
 
           {/* Bottom subtle accent line */}
           <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />

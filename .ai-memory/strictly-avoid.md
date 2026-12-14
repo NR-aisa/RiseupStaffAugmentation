@@ -22,3 +22,4 @@
 - **Never randomize Slide 1 cover rotation:** Always alternate deterministically via `coverRotation`.
 - **Never place Features Comparison in the linear slide sequence:** Open only as an overlay from Pricing Tiers.
 - **Keep problem slide dimming timing exact:** Initial `~0.65s` zoom travel must remain 100% bright (`blur(14px) brightness(1.2) -> blur(6px) brightness(1.1) -> blur(0px) brightness(0.68) contrast(1.15)`).
+- **NO Tiny Writing / Micro-Labels on Presentation Slides — TOTAL BAN:** Presentation means fewer words and explain more verbally. Never add tiny uppercase eyebrows, filler micro-captions, or redundant small sub-copy beneath bold card headlines, and never place bottom trust banners where they collide with the floating bottom navigation dot pill.
