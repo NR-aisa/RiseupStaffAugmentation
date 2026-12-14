@@ -182,17 +182,22 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                     </h2>
                   </div>
 
-                  <div className="space-y-6">
+                  <div className="space-y-3">
                     {zeroRiskItems.map((item) => (
-                      <div key={item.title} className="flex items-start gap-4">
-                        <div className="w-7 h-7 rounded-full border border-indigo-300/40 bg-indigo-400/10 flex items-center justify-center text-indigo-300 shrink-0 mt-0.5">
+                      <div
+                        key={item.title}
+                        className="group/item flex items-start gap-4 px-4 py-3 -mx-4 rounded-xl border border-transparent hover:border-amber-400/40 hover:bg-white/[0.06] transition-all duration-300 ease-out cursor-pointer"
+                      >
+                        <div className="w-8 h-8 rounded-full border border-indigo-300/40 bg-indigo-400/10 flex items-center justify-center text-indigo-300 shrink-0 mt-0.5 transition-all duration-300 group-hover/item:scale-110 group-hover/item:bg-gradient-to-tr group-hover/item:from-amber-200 group-hover/item:to-teal-200 group-hover/item:border-white group-hover/item:shadow-[0_0_12px_rgba(255,255,255,0.45)] group-hover/item:text-slate-950">
                           <Check className="w-4 h-4 stroke-[2.5]" />
                         </div>
                         <div>
-                          <div className="text-[22px] font-bold text-white leading-tight">
+                          <div className="text-[22px] font-bold text-white leading-tight group-hover/item:text-amber-300 transition-colors">
                             {item.title}
                           </div>
-                          <div className="text-[16px] text-white/55 mt-1">{item.desc}</div>
+                          <div className="text-[16px] text-white/55 group-hover/item:text-white/80 transition-colors mt-1">
+                            {item.desc}
+                          </div>
                         </div>
                       </div>
                     ))}
