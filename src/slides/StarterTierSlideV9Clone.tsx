@@ -1,446 +1,363 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Shield,
-  Clock,
-  CheckCircle2,
-  Flame,
-  ArrowUpRight,
-  Gift,
-  Award,
-} from "lucide-react";
+import { ShieldCheck, Check, Plus, Equal, Sparkles, Flame } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { RocketAnimation } from "@/components/presentation/RocketAnimation";
 import { presentationSound } from "@/lib/presentationSound";
 import { fadeUp } from "@/lib/presentationMotion";
 import { UsdNote } from "@/components/presentation/UsdNote";
-import {
-  getUrlOffer,
-  isDiscounted,
-  formatOfferPrice,
-  offerBadgeText,
-} from "@/lib/urlOffers";
+import { markSavingsHeaderHandoff } from "@/lib/rocketHandoff";
+import { getUrlOffer, isDiscounted, formatOfferPrice } from "@/lib/urlOffers";
 
 interface StarterTierSlideV9CloneProps {
   onNavigate?: (index: number) => void;
 }
 
-export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = () => {
-  const [showBonusCard, setShowBonusCard] = useState(false);
+export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = ({ onNavigate }) => {
+  // 1: Zero Risk card | 2: + All Upside ($10,000) | 3: + -> = Merged Outcome | 4: Rocket Pull-Up -> Slide 12
+  const [step, setStep] = useState<number>(1);
   const [rocketActive, setRocketActive] = useState(false);
-  const [gateStep, setGateStep] = useState<number>(0);
 
   const starterOffer = getUrlOffer("starter");
   const starterDiscounted = isDiscounted("starter");
+  const starterPrice = starterDiscounted ? formatOfferPrice(starterOffer!.amount!) : "$1,900";
 
-  // Multi-beat gate:
-  // Step 0 -> Press Next: Drops Chief Architect Bonus card with a punchy bounce into the blank space!
-  // Step 1 -> Press Next: Launches the illustrated 3D Rocket with its sound!
-  // Step 2 -> Press Next: Advances presentation to the next slide smoothly.
+  // Auto-reveal Beat 1 -> Beat 2 shortly after slide opens so the 2-card equation feels alive
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setStep((s) => {
+        if (s < 2) {
+          presentationSound.play("nodeReveal", 1);
+          return 2;
+        }
+        return s;
+      });
+    }, 950);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const advanceRocketToNext = useCallback(() => {
+    setRocketActive(false);
+    markSavingsHeaderHandoff();
+    window.__slideNavigationGate = undefined;
+    if (onNavigate) {
+      onNavigate(11);
+    } else {
+      window.__goToSlide?.(11);
+    }
+  }, [onNavigate]);
+
+  // Multi-beat gate wired to Shell sub-dots & Next/Prev keys
   useEffect(() => {
     const tooltipText =
-      gateStep === 0
-        ? "Reveal bonus (1 of 2)"
-        : gateStep === 1
-        ? "Launch rocket (2 of 2)"
-        : "Continue";
+      step < 2
+        ? "Reveal All Upside (1 of 3)"
+        : step === 2
+        ? "Combine Risk + Upside (2 of 3)"
+        : step === 3
+        ? "Launch Growth Booster (3 of 3)"
+        : "Pulling Pay Less. Ship More...";
 
     window.__slideNavigationGate = {
       trigger: () => {
-        if (gateStep === 0) {
-          presentationSound.play("reveal");
-          setShowBonusCard(true);
-          setGateStep(1);
-          return true; // handled, don't leave slide yet
+        if (step < 2) {
+          presentationSound.play("nodeReveal", 1);
+          setStep(2);
+          return true;
         }
-        if (gateStep === 1) {
+        if (step === 2) {
+          presentationSound.play("counterSwell");
+          setStep(3);
+          return true;
+        }
+        if (step === 3) {
           presentationSound.play("launch");
+          setStep(4);
           setRocketActive(true);
-          setGateStep(2);
-          return true; // handled, launch rocket
+          return true;
         }
-        return false; // unblock advance to next slide
+        return false;
+      },
+      prev: () => {
+        if (step === 4) {
+          setRocketActive(false);
+          setStep(3);
+          return true;
+        }
+        if (step === 3) {
+          setStep(2);
+          return true;
+        }
+        return false;
+      },
+      goToStep: (targetStep: number) => {
+        const clamped = Math.max(1, Math.min(4, targetStep));
+        setRocketActive(clamped === 4);
+        setStep(clamped);
       },
       tooltip: tooltipText,
-      step: gateStep,
-      totalSteps: 2,
+      step,
+      totalSteps: 4,
+      locked: step === 4,
     };
 
     return () => {
       window.__slideNavigationGate = undefined;
     };
-  }, [gateStep]);
+  }, [step]);
 
-  // Audio orchestrator for the 3 benefit rows + bottom underground banner
-  useEffect(() => {
-    const timers: number[] = [];
+  const isMerged = step >= 3;
+  const isPullingUp = step === 4;
 
-    // Row 0: Icon enters 0.6s (nodeReveal), text expands 0.95s (whoosh/slide)
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("nodeReveal", 0);
-      }, 600)
-    );
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("tagPop");
-      }, 950)
-    );
-
-    // Row 1: Icon enters 1.8s (nodeReveal), text expands 2.15s (tagPop)
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("nodeReveal", 1);
-      }, 1800)
-    );
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("tagPop");
-      }, 2150)
-    );
-
-    // Row 2: Icon enters 3.0s (nodeReveal), text expands 3.35s (tagPop)
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("nodeReveal", 2);
-      }, 3000)
-    );
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("tagPop");
-      }, 3350)
-    );
-
-    // Underground banner: Rises at 4.2s with counterSwell / chime
-    timers.push(
-      window.setTimeout(() => {
-        presentationSound.play("counterSwell");
-      }, 4200)
-    );
-
-    return () => {
-      timers.forEach((t) => window.clearTimeout(t));
-    };
-  }, []);
-
-  const features = [
-    {
-      icon: Shield,
-      title: "Zero Risk",
-      desc: "Cancel anytime. No lock-in contracts.",
-      color: "#FFAD01",
-      iconDelay: 0.6,
-      textDelay: 0.95,
-    },
-    {
-      icon: Clock,
-      title: "20 Min Onboarding",
-      desc: "Developer matched & shipping in under an hour.",
-      color: "#38bdf8",
-      iconDelay: 1.8,
-      textDelay: 2.15,
-    },
-    {
-      icon: Award,
-      title: "Top 5% Engineers",
-      desc: "Rigorously vetted. Only the best pass.",
-      color: "#34d399",
-      iconDelay: 3.0,
-      textDelay: 3.35,
-    },
-  ];
-
-  const tierChecklist = [
-    "3+ yrs coding, 1+ yr industry exp",
-    "160 dedicated hours/month",
-    "Tech-stack specific developer",
-    "Task guidance from senior lead",
-    "Daily standups & Slack access",
-    "Weekly progress reports",
+  const zeroRiskItems = [
+    { title: "Cancel anytime", desc: "No lock-in contracts" },
+    { title: "Shipping in under an hour", desc: "Developer matched in 20 minutes" },
+    { title: "Top 5% engineers", desc: "Rigorously vetted, only the best pass" },
   ];
 
   return (
     <ScaledSlide>
       <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
-        {/* The Illustrated Retro 3D Rocket Animation with sound */}
+        {/* Growth Booster Rocket in middle of screen pulling Slide 12 header upward */}
         <RocketAnimation
           active={rocketActive}
+          centerScreen
           flyingLabel="Growth booster"
-          onComplete={() => setRocketActive(false)}
+          onComplete={advanceRocketToNext}
         />
 
         <SlideHeader />
 
-        {/* Ambient subtle glow */}
-        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] rounded-full bg-pres-accent/[0.03] blur-[180px] pointer-events-none" />
+        {/* Subtle warm ambient radial glow */}
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[540px] rounded-full bg-pres-accent/[0.04] blur-[160px]" />
 
-        {/* Main Content Container */}
-        <div className="relative z-10 w-full px-[100px] flex flex-col justify-center">
-          
-          {/* Header row matching exact reference UI */}
-          <div className="mb-7">
+        {/* Slide 11 Content Canvas — glides upward when Growth Booster Rocket ignites */}
+        <motion.div
+          animate={{
+            y: isPullingUp ? -1080 : 0,
+            opacity: isPullingUp ? 0 : 1,
+          }}
+          transition={{ duration: 1.45, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 w-full max-w-[1520px] px-[80px] flex flex-col justify-center"
+        >
+          {/* Clean Header matching reference UI */}
+          <div className="mb-10">
             <motion.h1
               {...fadeUp(0)}
-              className="font-heading text-[56px] font-bold tracking-tight text-white leading-none mb-2.5"
+              className="font-heading text-[64px] font-black tracking-tight text-white leading-none mb-3"
             >
-              Zero Risk. <span className="text-pres-accent">All Upside.</span>
+              Zero risk. <span className="text-pres-accent">All upside.</span>
             </motion.h1>
             <motion.p
               {...fadeUp(0.08)}
-              className="text-[19px] text-pres-text-muted font-normal"
+              className="text-[22px] text-pres-text-muted font-normal"
             >
-              We removed every excuse not to start. No contracts. No hiring risk. Just results.
+              We removed every excuse not to start.
             </motion.p>
           </div>
 
-          {/* 2-Column Main Layout */}
-          <div className="flex gap-8 w-full items-stretch">
-            
-            {/* Left Column: Pricing Card with Gold Border & STARTER Flag */}
-            <motion.div
-              {...fadeUp(0.16)}
-              className="w-[520px] shrink-0"
-            >
-              <div className="relative h-full min-h-[640px] p-7 rounded-3xl bg-[#0e0f14]/95 border-2 border-pres-accent/80 shadow-[0_0_35px_rgba(255,173,1,0.12)] flex flex-col justify-between">
-                
-                {/* Top Corner Flag: STARTER */}
-                <div className="absolute top-0 right-0 px-4 py-1.5 rounded-bl-2xl rounded-tr-3xl bg-pres-accent text-pres-bg pres-dark-safe-accent text-[13px] font-black tracking-wider uppercase shadow-md">
-                  STARTER
-                </div>
-
-                <div>
-                  {/* Eyebrow */}
-                  <span className="text-[13px] font-bold tracking-widest text-pres-text-dim uppercase mb-0.5 block">
-                    TIER 1
-                  </span>
-
-                  {/* Experience Subtitle */}
-                  <h3 className="font-['Poppins',sans-serif] text-[18px] font-medium text-pres-accent mb-3 tracking-normal">
-                    3+ Years Coding · 1+ Year Industry
-                  </h3>
-
-                  {/* Discounted price banner if present */}
-                  {(starterDiscounted || starterOffer?.featured) && (
-                    <div className="flex items-center gap-2.5 mb-1.5 font-['Poppins',sans-serif]">
-                      {starterDiscounted && (
-                        <span className="text-[19px] text-pres-text-muted line-through">$1,900/mo</span>
-                      )}
-                      <span className="rounded-full bg-pres-accent px-2.5 py-0.5 text-[12px] font-bold text-pres-bg pres-dark-safe-accent">
-                        {offerBadgeText("starter")}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Clean Price Amount */}
-                  <div className="flex items-baseline gap-1.5 mb-3 font-['Poppins',sans-serif]">
-                    <span className="font-heading text-[54px] font-black leading-none text-white tracking-tight">
-                      {starterDiscounted ? formatOfferPrice(starterOffer!.amount!) : "$1,900"}
-                    </span>
-                    <span className="text-[20px] text-white/60 font-semibold">/mo</span>
-                  </div>
-
-                  {/* Badges: 160 hrs/month + deposit */}
-                  <div className="flex items-center gap-2.5 mb-5 font-['Poppins',sans-serif]">
-                    <span className="px-3 py-1 rounded-xl bg-pres-accent/15 border border-pres-accent/35 text-pres-accent font-mono text-[13px] font-bold">
-                      160 hrs/month
-                    </span>
-                    <span className="text-[14px] text-white/70 font-normal">
-                      + $2K onboarding deposit
-                    </span>
-                  </div>
-
-                  {/* Feature Checklist */}
-                  <ul className="space-y-2.5 mb-5 font-['Poppins',sans-serif]">
-                    {tierChecklist.map((item) => (
-                      <li
-                        key={item}
-                        className="group/item flex items-center gap-3 px-2.5 py-1.5 rounded-xl transition-all duration-300 hover:bg-white/[0.06] hover:translate-x-1.5 cursor-pointer"
-                      >
-                        <div className="w-5 h-5 rounded-full bg-pres-accent/20 border border-pres-accent/50 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(255,173,1,0.25)] transition-all duration-300 group-hover/item:scale-125 group-hover/item:bg-pres-accent group-hover/item:shadow-[0_0_14px_rgba(255,173,1,0.7)] group-hover/item:border-amber-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-pres-accent transition-colors duration-300 group-hover/item:text-slate-950 stroke-[2.5]" />
-                        </div>
-                        <span className="text-[17px] font-normal text-white/90 group-hover/item:text-white transition-colors tracking-normal">
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Blank Reserved Space: Chief Architect Bonus Drops Here With Bounce on Next press */}
-                <div className="relative min-h-[105px] w-full flex items-center justify-center">
-                  <AnimatePresence>
-                    {showBonusCard && (
-                      <motion.div
-                        initial={{ y: -80, opacity: 0, scale: 0.85 }}
-                        animate={{ y: 0, opacity: 1, scale: 1 }}
-                        transition={{
-                          type: "spring",
-                          damping: 12,
-                          stiffness: 180,
-                          mass: 0.8,
-                        }}
-                        className="w-full p-3.5 rounded-2xl bg-white/[0.04] border border-pres-accent/40 backdrop-blur-md shadow-[0_8px_30px_rgba(255,173,1,0.12)]"
-                      >
-                        <div className="flex items-center justify-between mb-0.5">
-                          <span className="text-[13px] font-black text-white uppercase tracking-wider">
-                            Chief Architect Bonus Included
-                          </span>
-                        </div>
-                        <p className="text-[15px] font-bold text-white mb-0.5">
-                          Alim Ul Karim · 20+ Yr Enterprise Veteran
-                        </p>
-                        <p className="text-[13px] text-white/75 mb-1.5">
-                          Kickoff audit included · <span className="text-white font-semibold">$2,500/M</span> value FREE
-                        </p>
-                        <div className="text-[12px] font-semibold text-white/75 bg-white/5 border border-white/10 px-2 py-1 rounded-lg text-center">
-                          Upgrade to Tier 2 or 3 for ongoing weekly architecture hours
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right Column: 3 Stat Cards + 3 Feature Rows + Urgency Banner */}
-            <div className="flex-1 flex flex-col justify-between gap-5">
-              
-              {/* Top 3 Stat Cards */}
-              <div className="grid grid-cols-3 gap-5">
-                <motion.div
-                  {...fadeUp(0.22)}
-                  className="p-5 rounded-2xl bg-[#0f1015]/90 border border-white/10 flex flex-col items-center justify-center text-center shadow-lg"
-                >
-                  <div className="font-heading text-[44px] font-black leading-none text-pres-accent mb-2">
-                    3x
-                  </div>
-                  <div className="text-[15px] font-bold text-white/80">
-                    Faster than hiring
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  {...fadeUp(0.28)}
-                  className="p-5 rounded-2xl bg-[#0f1015]/90 border border-white/10 flex flex-col items-center justify-center text-center shadow-lg"
-                >
-                  <div className="font-heading text-[44px] font-black leading-none text-pres-accent mb-2">
-                    160h
-                  </div>
-                  <div className="text-[15px] font-bold text-white/80">
-                    Pure dev time/mo
-                  </div>
-                </motion.div>
-
-                {/* Third Card: Redesigned to clearly show 100% FREE BONUS Value so it is never confused for extra charges */}
-                <motion.div
-                  {...fadeUp(0.34)}
-                  className="p-5 rounded-2xl bg-gradient-to-b from-[#141820] to-[#0f1015] border-2 border-emerald-500/40 relative overflow-hidden flex flex-col items-center justify-center text-center shadow-[0_0_25px_rgba(16,185,129,0.12)]"
-                >
-                  <div className="absolute top-0 right-0 left-0 bg-emerald-500/20 text-emerald-300 border-b border-emerald-500/30 py-0.5 text-[11px] font-extrabold tracking-wider uppercase">
-                    100% Free Bonus
-                  </div>
-                  <div className="mt-2.5 flex items-baseline gap-1">
-                    <span className="font-heading text-[38px] font-black leading-none text-emerald-400">
-                      $10,000
-                    </span>
-                    <span className="text-[12px] font-bold uppercase tracking-wider text-emerald-300/80">
-                      Value
-                    </span>
-                  </div>
-                  <div className="text-[14px] font-bold text-white mt-1">
-                    Chief Architect Included
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* 3 Horizontal Benefit Rows: Two-Phase Sequential Reveal (Icon first from left -> Text expands with sound) */}
-              <div className="space-y-3.5">
-                {features.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="px-5 py-4 rounded-2xl bg-[#0f1015]/90 border border-white/10 flex items-center gap-5 hover:border-pres-accent/40 transition-colors shadow-sm overflow-hidden"
-                    >
-                      {/* Phase 1: High-impact Glowing Badge slides in from the left */}
-                      <motion.div
-                        initial={{ opacity: 0, x: -60, scale: 0.6 }}
-                        animate={{ opacity: 1, x: 0, scale: 1 }}
-                        transition={{
-                          delay: item.iconDelay,
-                          duration: 0.55,
-                          type: "spring",
-                          stiffness: 240,
-                          damping: 18,
-                        }}
-                        className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg"
-                        style={{
-                          backgroundColor: `${item.color}22`,
-                          borderColor: `${item.color}88`,
-                          borderWidth: "1.5px",
-                          boxShadow: `0 0 16px ${item.color}40`,
-                          color: item.color,
-                        }}
-                      >
-                        <Icon className="w-6 h-6 stroke-[2.2]" />
-                      </motion.div>
-
-                      {/* Phase 2: Benefit text reveals and expands from the icon */}
-                      <motion.div
-                        initial={{ opacity: 0, x: -20, filter: "blur(4px)" }}
-                        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                        transition={{
-                          delay: item.textDelay,
-                          duration: 0.5,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                        className="flex-1"
-                      >
-                        <h4 className="text-[20px] font-extrabold font-heading text-white leading-tight tracking-tight">
-                          {item.title}
-                        </h4>
-                        <p className="text-[15px] font-medium text-white/80 mt-0.5">
-                          {item.desc}
-                        </p>
-                      </motion.div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Urgency Banner: Rises from underground with satisfying audio */}
+          {/* Stage 1-2 Equation vs Stage 3 Merged Outcome */}
+          <AnimatePresence mode="wait">
+            {!isMerged ? (
               <motion.div
-                initial={{ opacity: 0, y: 70 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 4.2,
-                  duration: 0.75,
-                  type: "spring",
-                  stiffness: 160,
-                  damping: 18,
-                }}
-                className="px-6 py-4 rounded-2xl bg-gradient-to-r from-pres-accent/[0.12] via-[#161410] to-transparent border border-pres-accent/40 flex items-center justify-between shadow-[0_4px_25px_rgba(255,173,1,0.15)]"
+                key="equation-view"
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex items-stretch justify-center gap-6 w-full"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-pres-accent/20 border border-pres-accent/40 flex items-center justify-center text-pres-accent shrink-0">
-                    <Flame className="w-5 h-5 text-pres-accent fill-pres-accent/30" />
+                {/* LEFT CARD: Zero risk */}
+                <motion.div
+                  initial={{ opacity: 0, x: -70 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex-1 rounded-[28px] bg-[#11131b]/95 border border-white/12 p-10 flex flex-col justify-center shadow-[0_24px_55px_rgba(0,0,0,0.55)]"
+                >
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="w-12 h-12 rounded-2xl bg-indigo-400/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300">
+                      <ShieldCheck className="w-7 h-7" />
+                    </div>
+                    <h2 className="font-heading text-[38px] font-bold text-white tracking-tight">
+                      Zero risk
+                    </h2>
                   </div>
-                  <div>
-                    <span className="text-[17px] font-black text-white block tracking-wide">
-                      Limited Slots This Quarter
+
+                  <div className="space-y-6">
+                    {zeroRiskItems.map((item) => (
+                      <div key={item.title} className="flex items-start gap-4">
+                        <div className="w-7 h-7 rounded-full border border-indigo-300/40 bg-indigo-400/10 flex items-center justify-center text-indigo-300 shrink-0 mt-0.5">
+                          <Check className="w-4 h-4 stroke-[2.5]" />
+                        </div>
+                        <div>
+                          <div className="text-[22px] font-bold text-white leading-tight">
+                            {item.title}
+                          </div>
+                          <div className="text-[16px] text-white/55 mt-1">{item.desc}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* CENTER '+' OPERATOR BADGE */}
+                <div className="flex items-center justify-center z-20 -mx-3">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.4, rotate: -90 }}
+                    animate={
+                      step >= 2
+                        ? { opacity: 1, scale: 1, rotate: 0 }
+                        : { opacity: 0, scale: 0.4, rotate: -90 }
+                    }
+                    transition={{ duration: 0.45, type: "spring", stiffness: 260, damping: 18 }}
+                    className="w-14 h-14 rounded-full bg-[#1a150b] border-2 border-pres-accent text-pres-accent flex items-center justify-center shadow-[0_0_24px_rgba(255,173,1,0.3)]"
+                  >
+                    <Plus className="w-7 h-7 stroke-[2.8]" />
+                  </motion.div>
+                </div>
+
+                {/* RIGHT CARD: All upside ($10,000) */}
+                <motion.div
+                  initial={{ opacity: 0, x: 70 }}
+                  animate={step >= 2 ? { opacity: 1, x: 0 } : { opacity: 0, x: 70 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex-1 rounded-[28px] bg-gradient-to-br from-[#1f180b]/95 to-[#12100a]/95 border-2 border-pres-accent/70 p-10 flex flex-col justify-center shadow-[0_24px_55px_rgba(0,0,0,0.55)]"
+                >
+                  <div className="text-[30px] font-bold text-pres-accent font-heading mb-2">
+                    All upside
+                  </div>
+                  <div className="font-heading text-[104px] font-black leading-none text-emerald-400 tracking-tight mb-3">
+                    $10,000
+                  </div>
+                  <div className="text-[23px] text-white/85 font-medium mb-8">
+                    of Chief Architect guidance, free
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-pres-accent/12 border border-pres-accent/35 text-[16px] font-semibold text-amber-100">
+                      <span className="w-2.5 h-2.5 rounded-full bg-pres-accent shrink-0" />
+                      3x faster than hiring
+                    </div>
+                    <br />
+                    <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-pres-accent/12 border border-pres-accent/35 text-[16px] font-semibold text-amber-100">
+                      <span className="w-2.5 h-2.5 rounded-full bg-pres-accent shrink-0" />
+                      160h of dev time every month
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            ) : (
+              /* MERGED OUTCOME CARD (+ -> = Unified Starter Package) */
+              <motion.div
+                key="merged-outcome"
+                initial={{ opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, type: "spring", stiffness: 200, damping: 22 }}
+                className="mx-auto w-full max-w-[1160px] rounded-[32px] bg-gradient-to-br from-[#191610] via-[#10121a] to-[#0b0d14] border-2 border-pres-accent p-11 shadow-[0_0_45px_rgba(255,173,1,0.18)]"
+              >
+                <div className="flex items-center justify-between gap-8 mb-8 pb-6 border-b border-white/10">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-pres-accent text-pres-bg pres-dark-safe-accent flex items-center justify-center shrink-0">
+                      <Equal className="w-6 h-6 stroke-[3]" />
+                    </div>
+                    <div>
+                      <span className="text-[13px] font-mono uppercase tracking-widest text-pres-accent font-bold block">
+                        ZERO RISK + $10,000 UPSIDE
+                      </span>
+                      <h2 className="font-heading text-[38px] font-black text-white leading-tight">
+                        Your Unfair Engineering Advantage
+                      </h2>
+                    </div>
+                  </div>
+
+                  <div className="text-right shrink-0">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[12px] font-bold uppercase tracking-wider mb-1">
+                      <Sparkles className="w-3.5 h-3.5" /> 100% Risk-Free Start
                     </span>
-                    <span className="text-[14px] font-medium text-white/70">
-                      We cap clients to maintain quality. Start today before spots fill.
-                    </span>
+                    <div className="font-heading text-[48px] font-black text-white leading-none">
+                      {starterPrice}
+                      <span className="text-[20px] font-semibold text-white/60">/mo</span>
+                    </div>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-pres-accent shrink-0 stroke-[2.5]" />
+
+                <div className="grid grid-cols-3 gap-5">
+                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                    <div className="text-[13px] font-mono uppercase tracking-wider text-indigo-300 font-bold mb-1">
+                      Risk Protection
+                    </div>
+                    <div className="text-[19px] font-bold text-white">
+                      Cancel anytime · Top 5%
+                    </div>
+                    <div className="text-[14px] text-white/60 mt-1">
+                      Zero lock-in, shipping in under an hour.
+                    </div>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-emerald-500/35">
+                    <div className="text-[13px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1">
+                      Free Architect Bonus
+                    </div>
+                    <div className="text-[19px] font-bold text-white">
+                      $10,000 Value Included
+                    </div>
+                    <div className="text-[14px] text-white/60 mt-1">
+                      Chief Architect kickoff audit at $0 extra.
+                    </div>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-white/[0.04] border border-pres-accent/40">
+                    <div className="text-[13px] font-mono uppercase tracking-wider text-pres-accent font-bold mb-1">
+                      Dedicated Output
+                    </div>
+                    <div className="text-[19px] font-bold text-white">
+                      160h/mo · 3x Faster
+                    </div>
+                    <div className="text-[14px] text-white/60 mt-1">
+                      Full-time embedded capacity from Day 1.
+                    </div>
+                  </div>
+                </div>
               </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Bottom Pill + Quiet Pricing Footer */}
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#1a1409] border border-pres-accent/35 text-pres-accent text-[15px] font-semibold">
+              <Flame className="w-4 h-4 text-pres-accent fill-pres-accent/30" />
+              <span>Limited slots this quarter</span>
+            </div>
+            <div className="text-[15px] text-white/45 font-medium">
+              Starter from {starterPrice}/mo · 160 hrs/month · $2K onboarding deposit
             </div>
           </div>
-        </div>
+        </motion.div>
+
+        {/* Preview of Slide 12 Header ("Pay Less. Ship More.") towed upward by Growth Booster Rocket */}
+        {isPullingUp && (
+          <motion.div
+            initial={{ y: 1120 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 1.45, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+          >
+            <div className="w-full max-w-[1760px] px-[80px] flex items-center justify-between gap-16">
+              <div className="w-[650px] flex flex-col justify-center">
+                <div className="mb-10">
+                  <h1 className="pres-title font-bold font-heading tracking-tight text-white mb-4">
+                    Pay <span className="text-pres-accent">Less.</span>
+                    <br />
+                    Ship <span className="text-pres-accent">More.</span>
+                  </h1>
+                  <p className="text-[26px] text-pres-text-muted">Top talent, a fraction of US rates.</p>
+                  <div className="mt-6 h-[56px]" />
+                </div>
+                <div className="h-[224px] max-w-[480px]" />
+              </div>
+              <div className="flex-1 max-w-[960px]" />
+            </div>
+          </motion.div>
+        )}
 
         <UsdNote />
 

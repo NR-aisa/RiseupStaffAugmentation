@@ -28,7 +28,7 @@ interface PresentationEngineProps {
   slides: React.ComponentType<{ onNavigate?: (slideIndex: number) => void }>[];
   currentIndex?: number;
   direction?: number;
-  onNavigate?: (newIndex: number) => void;
+  onNavigate?: (newIndex: number, step?: number) => void;
   onNext?: () => void;
   onPrev?: () => void;
 }
@@ -94,12 +94,13 @@ export const PresentationEngine: React.FC<PresentationEngineProps> = ({
   }, [isControlled, internalIndex, searchParams, setSearchParams]);
 
   const handleNavigate = useCallback(
-    (newIndex: number) => {
-      if (newIndex < 0 || newIndex >= totalSlides || newIndex === currentIndex) return;
+    (newIndex: number, step?: number) => {
+      if (newIndex < 0 || newIndex >= totalSlides) return;
+      if (newIndex === currentIndex && typeof step !== "number") return;
       presentationSound.play("transition");
       if (controlledOnNavigate) {
-        controlledOnNavigate(newIndex);
-      } else {
+        controlledOnNavigate(newIndex, step);
+      } else if (newIndex !== currentIndex) {
         setInternalDirection(newIndex > internalIndex ? 1 : -1);
         setInternalIndex(newIndex);
       }

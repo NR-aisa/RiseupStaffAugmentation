@@ -301,9 +301,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                             }}
                             className="absolute -top-[48px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none"
                           >
-                            <span className="text-[20px] select-none leading-none drop-shadow">
-                              {step.emoji}
-                            </span>
+                            <Icon className="w-5 h-5 stroke-[2.2]" style={{ color: step.accent }} />
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -428,7 +426,9 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
         {/* DYNAMIC CONTENT AREA */}
         <div className="relative z-20 px-[80px] flex-grow flex items-center justify-center my-1">
           <AnimatePresence mode="wait">
-            {!isAllView && activeData ? (
+            {!isAllView && activeData ? (() => {
+              const ActiveIcon = activeData.icon;
+              return (
               /* VIEW MODE A: SINGLE STEP SPOTLIGHT CARD */
               <motion.div
                 key={currentStep}
@@ -436,100 +436,86 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-[1280px] bg-gradient-to-br from-white/[0.1] via-[#121420]/95 to-[#0a0c14]/98 rounded-3xl p-9 border shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl relative overflow-hidden"
+                className="w-full max-w-[1280px] bg-gradient-to-br from-white/[0.08] via-[#121420]/95 to-[#0a0c14]/98 rounded-3xl p-10 border shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl relative overflow-hidden"
                 style={{
                   borderColor: activeData.accentBorder,
-                  boxShadow: `0 0 45px ${activeData.glowColor}, inset 0 1px 1px rgba(255,255,255,0.25)`
+                  boxShadow: `0 0 28px ${activeData.glowColor}, inset 0 1px 1px rgba(255,255,255,0.2)`,
                 }}
               >
-                {/* Glowing Top Stripe */}
-                <div 
+                {/* Top Hairline */}
+                <div
                   className="absolute top-0 left-0 right-0 h-[3px]"
                   style={{ background: `linear-gradient(90deg, transparent, ${activeData.accent}, transparent)` }}
                 />
 
-                <div className="grid grid-cols-12 gap-8 items-center">
-                  
-                  {/* Left Column: Stage Info & Big Deliverable */}
+                <div className="grid grid-cols-12 gap-10 items-center">
+                  {/* Left Column: Unified Eyebrow + Brand Icon + Outcome Readout */}
                   <div className="col-span-7 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-3.5 mb-4">
-                        <span 
-                          className="px-3.5 py-1.5 rounded-full text-[14px] font-mono font-black tracking-widest uppercase"
-                          style={{
-                            backgroundColor: `${activeData.accent}25`,
-                            color: activeData.accent,
-                            border: `1px solid ${activeData.accent}60`
-                          }}
-                        >
-                          {activeData.badge}
-                        </span>
-
-                        <span className="text-[15px] font-mono font-bold text-white bg-white/[0.08] px-3.5 py-1.5 rounded-full border border-white/20 flex items-center gap-2">
-                          <Clock className="w-4.5 h-4.5" style={{ color: activeData.accent }} />
+                      <div className="flex items-center gap-2.5 mb-4 text-[13px] font-mono font-bold tracking-widest uppercase">
+                        <span style={{ color: activeData.accent }}>{activeData.badge}</span>
+                        <span className="text-white/30">·</span>
+                        <span className="inline-flex items-center gap-1.5 text-white/75">
+                          <Clock className="w-3.5 h-3.5" style={{ color: activeData.accent }} />
                           {activeData.time}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-4">
                         <motion.div
-                          key={`hero-emoji-${currentStep}`}
-                          initial={{ y: -35, opacity: 0, scale: 0.3 }}
-                          animate={{ 
-                            y: [ -35, 0, -8, 0 ],
-                            opacity: 1, 
-                            scale: 1 
+                          key={`hero-icon-${currentStep}`}
+                          initial={{ y: -24, opacity: 0, scale: 0.5 }}
+                          animate={{ y: 0, opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                          className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border"
+                          style={{
+                            backgroundColor: `${activeData.accent}1A`,
+                            borderColor: `${activeData.accent}55`,
+                            color: activeData.accent,
                           }}
-                          transition={{ 
-                            duration: 0.6,
-                            ease: [0.25, 1, 0.5, 1],
-                            times: [0, 0.5, 0.75, 1]
-                          }}
-                          className="w-14 h-14 rounded-2xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-[30px] shadow-lg shrink-0"
                         >
-                          {activeData.emoji}
+                          <ActiveIcon className="w-7 h-7 stroke-[2.2]" />
                         </motion.div>
                         <h2 className="text-[48px] font-bold font-heading text-white tracking-tight leading-tight">
                           {activeData.title}
                         </h2>
                       </div>
 
-                      {/* Crisp high-contrast description text */}
                       <p className="mt-4 text-[22px] text-slate-100 leading-relaxed font-normal">
                         {activeData.desc}
                       </p>
                     </div>
 
-                    {/* Key Outcome Highlight Banner */}
-                    <div 
-                      className="mt-8 px-5 py-4 rounded-xl border flex items-center gap-3.5"
-                      style={{
-                        backgroundColor: `${activeData.accent}18`,
-                        borderColor: `${activeData.accent}50`,
-                      }}
+                    {/* Clean Metric Outcome Readout (non-button left-accent strip) */}
+                    <div
+                      className="mt-8 pl-4 py-1 border-l-2 flex items-start gap-3"
+                      style={{ borderColor: activeData.accent }}
                     >
-                      <Zap className="w-6 h-6 shrink-0" style={{ color: activeData.accent }} />
+                      <Zap className="w-5 h-5 shrink-0 mt-1" style={{ color: activeData.accent }} />
                       <div>
-                        <span className="text-[13px] font-mono uppercase tracking-wider text-slate-300 font-semibold block">Milestone Outcome</span>
-                        <strong className="text-[19px] text-white font-extrabold">{activeData.outcome}</strong>
+                        <span className="text-[12px] font-mono uppercase tracking-wider text-slate-400 font-semibold block">
+                          Milestone Outcome
+                        </span>
+                        <strong className="text-[19px] text-white font-bold">{activeData.outcome}</strong>
                       </div>
                     </div>
                   </div>
 
-                  {/* Right Column: Execution Checklist & Fast Pills */}
-                  <div className="col-span-5 bg-[#0d101a]/95 rounded-2xl p-7 border border-white/15 shadow-inner flex flex-col justify-between">
-                    <h4 className="text-[16px] font-mono uppercase tracking-wider text-slate-200 font-bold mb-5 flex items-center justify-between">
+                  {/* Right Column: Clean Checklist + Single Metadata Line */}
+                  <div className="col-span-5 bg-[#0d101a]/95 rounded-2xl p-7 border border-white/12 shadow-inner flex flex-col justify-between">
+                    <h4 className="text-[14px] font-mono uppercase tracking-wider text-slate-300 font-bold mb-5 flex items-center justify-between">
                       <span>Execution Protocol</span>
-                      <span className="text-[14px] font-black" style={{ color: activeData.accent }}>Verified SLA</span>
+                      <span className="text-[13px] font-bold" style={{ color: activeData.accent }}>
+                        Verified SLA
+                      </span>
                     </h4>
 
-                    {/* High-Contrast Bullets */}
                     <div className="flex flex-col gap-4">
                       {activeData.bullets.map((b, bIdx) => (
                         <div key={bIdx} className="flex items-start gap-3.5 text-[18px] text-white font-medium leading-snug">
-                          <div 
+                          <div
                             className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                            style={{ backgroundColor: `${activeData.accent}30`, color: activeData.accent }}
+                            style={{ backgroundColor: `${activeData.accent}28`, color: activeData.accent }}
                           >
                             <Check className="w-4 h-4 font-bold" />
                           </div>
@@ -538,39 +524,14 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                       ))}
                     </div>
 
-                    {/* High-Contrast Meta Badges */}
-                    <div className="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/[0.12]">
-                      {activeData.metaPills.map((pill, pIdx) => (
-                        <span 
-                          key={pIdx}
-                          className="px-3.5 py-1.5 text-[14.5px] font-mono font-semibold rounded bg-white/[0.08] border border-white/20 text-white"
-                        >
-                          {pill}
-                        </span>
-                      ))}
+                    <div className="mt-6 pt-4 border-t border-white/[0.1] text-[13.5px] font-mono text-white/65">
+                      {activeData.metaPills.join(" · ")}
                     </div>
                   </div>
-
-                </div>
-
-                {/* Bottom Step Indicator Navigation */}
-                <div className="mt-7 pt-4 border-t border-white/[0.1] flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    {steps.map((_, dotIdx) => (
-                      <button
-                        key={dotIdx}
-                        onClick={() => goToStep(dotIdx)}
-                        className={`h-2.5 rounded-full transition-all duration-300 ${
-                          currentStep === dotIdx ? "w-9 bg-amber-400" : "w-2.5 bg-white/30 hover:bg-white/60"
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-
                 </div>
               </motion.div>
-            ) : (
+              );
+            })() : (
               /* VIEW MODE B: GRAND FINALE (Showcase all 4 together - enlarged cards for maximum clarity and focus) */
               <motion.div
                 key="all"

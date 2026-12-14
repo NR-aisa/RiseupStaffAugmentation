@@ -7,6 +7,7 @@ interface RocketAnimationProps {
   intensity?: number;
   profile?: "compact" | "full";
   flyingLabel?: string;
+  centerScreen?: boolean;
   onComplete?: () => void;
 }
 
@@ -143,6 +144,7 @@ const IllustratedRocket: React.FC = () => (
 export const RocketAnimation: React.FC<RocketAnimationProps> = ({
   active = false,
   flyingLabel = "Growth booster",
+  centerScreen = false,
   onComplete,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -185,7 +187,9 @@ export const RocketAnimation: React.FC<RocketAnimationProps> = ({
               times: [0, 0.25, 0.32, 0.4, 0.48, 0.72, 1],
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute left-[33%] top-0 -ml-[110px] flex w-[240px] flex-col items-center"
+            className={`absolute top-0 flex w-[240px] flex-col items-center ${
+              centerScreen ? "left-1/2 -ml-[120px]" : "left-[33%] -ml-[110px]"
+            }`}
           >
             <div className="relative">
               <IllustratedRocket />

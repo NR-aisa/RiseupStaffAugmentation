@@ -182,7 +182,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
         side: "left",
         headline: "Audits Fragile AI Logic",
         tag: "Security & Resilience",
-        color: "#FB7185", // Vivid Rose
+        color: "#FFAD01", // Amber
         icon: ShieldAlert,
         cloudTags: [
           { text: "AI Code Audit", weight: "hero" },
@@ -196,7 +196,7 @@ const TIER_MINDMAP_DATA: TierMindMapConfig[] = [
         side: "right",
         headline: "Mentors 3 to 5 Devs",
         tag: "Team Multiplier",
-        color: "#818CF8", // Electric Indigo
+        color: "#A78BFA", // Violet
         icon: Users,
         cloudTags: [
           { text: "PR Review Gates", weight: "hero" },
@@ -300,6 +300,42 @@ interface Props {
   onCompare: () => void;
   onClose?: () => void;
 }
+
+const getTierMonthlySavings = (price: string): string => {
+  const nums = (price.match(/[0-9,]+/g) || []).map((n) => parseInt(n.replace(/,/g, ""), 10));
+  if (nums.length === 0) return "20% monthly savings";
+  if (nums.length === 1) {
+    const saved = Math.round(nums[0] * 0.2);
+    return `Save $${saved.toLocaleString("en-US")}/mo`;
+  }
+  const saved = Math.round(nums[nums.length - 1] * 0.2);
+  return `Save up to $${saved.toLocaleString("en-US")}/mo`;
+};
+
+const getMindMapTagStyle = (color: string, weight: CloudTag["weight"]): React.CSSProperties => {
+  if (weight === "hero") {
+    return {
+      background: `linear-gradient(135deg, ${color}2E 0%, #111626 100%)`,
+      borderColor: `${color}A8`,
+      color: "#ffffff",
+      boxShadow: `0 8px 20px -3px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.22)`,
+    };
+  }
+  if (weight === "primary") {
+    return {
+      background: `linear-gradient(135deg, ${color}1F 0%, #0f1422 100%)`,
+      borderColor: `${color}78`,
+      color: "#f8fafc",
+      boxShadow: "0 4px 14px -2px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.12)",
+    };
+  }
+  return {
+    background: `linear-gradient(135deg, ${color}14 0%, #0d121e 100%)`,
+    borderColor: `${color}55`,
+    color: "#e2e8f0",
+    boxShadow: "0 3px 10px -2px rgba(0,0,0,0.65)",
+  };
+};
 
 const CountUpPrice: React.FC<{ target: string }> = ({ target }) => {
   const nums = React.useMemo(
@@ -441,8 +477,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     const toSvgY = (py: number) => ((py - svgRect.top) / svgRect.height) * 715;
 
     const cRect = centerRef.current.getBoundingClientRect();
-    const cLeftX = toSvgX(cRect.left);
-    const cRightX = toSvgX(cRect.right);
+    // Anchor 4px inside borders under z-10/z-20 capsules so bezier strokes never detach on rounded padding
+    const cLeftX = toSvgX(cRect.left) + 4;
+    const cRightX = toSvgX(cRect.right) - 4;
     const cMidY = toSvgY((cRect.top + cRect.bottom) / 2);
 
     const newPaths: string[] = [];
@@ -455,13 +492,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       const capMidY = toSvgY((r.top + r.bottom) / 2);
 
       if (i < 2) {
-        const capRightX = toSvgX(r.right);
+        const capRightX = toSvgX(r.right) - 4;
         const midX = cLeftX - (cLeftX - capRightX) * 0.45;
         newPaths.push(
           `M ${cLeftX} ${cMidY} C ${midX} ${cMidY}, ${midX} ${capMidY}, ${capRightX} ${capMidY}`
         );
       } else {
-        const capLeftX = toSvgX(r.left);
+        const capLeftX = toSvgX(r.left) + 4;
         const midX = cRightX + (capLeftX - cRightX) * 0.45;
         newPaths.push(
           `M ${cRightX} ${cMidY} C ${midX} ${cMidY}, ${midX} ${capMidY}, ${capLeftX} ${capMidY}`
@@ -469,25 +506,34 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       }
     });
 
-    if (newPaths.length === 4 && newPaths.every(p => Boolean(p))) {
+    if (newPaths.length === 4 && newPaths.every((p) => Boolean(p))) {
       setBranchPaths(newPaths);
     }
   }, []);
 
   React.useLayoutEffect(() => {
+    if (stage < 7) return;
     updatePaths();
-    const timer1 = setTimeout(updatePaths, 60);
-    const timer2 = setTimeout(updatePaths, 300);
-    const timer3 = setTimeout(updatePaths, 800);
+    const timeouts = [60, 250, 600, 1200, 2100, 3000, 3800, 4600].map((ms) =>
+      window.setTimeout(updatePaths, ms)
+    );
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => updatePaths());
+      if (svgRef.current) ro.observe(svgRef.current);
+      if (centerRef.current) ro.observe(centerRef.current);
+      capsuleRefs.current.forEach((el) => {
+        if (el) ro?.observe(el);
+      });
+    }
     window.addEventListener("resize", updatePaths);
 
-  return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
+    return () => {
+      timeouts.forEach((t) => window.clearTimeout(t));
+      ro?.disconnect();
       window.removeEventListener("resize", updatePaths);
     };
-  }, [index, updatePaths]);
+  }, [index, stage, updatePaths]);
 
   // Arrow key navigation between tiers:
   // ArrowRight / ArrowDown -> Next Tier (or Compare All when on last tier)
@@ -743,20 +789,28 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                 <motion.div
                   initial={{ opacity: 0, y: -16, scale: 0.85 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.45, delay: 2.8, ease: [0.3, 1.6, 0.4, 1] }}
-                  className="absolute top-0 right-0 px-3 py-1 rounded-bl-xl bg-amber-400 text-black font-black text-[12px] uppercase tracking-wider"
+                  transition={{ duration: 0.45, delay: 0.25, ease: [0.3, 1.6, 0.4, 1] }}
+                  className="absolute top-0 right-0 px-3 py-1 rounded-bl-xl bg-pres-accent text-pres-bg pres-dark-safe-accent font-black text-[12px] uppercase tracking-wider"
                 >
                   20% OFF
                 </motion.div>
-                <div className="flex items-center justify-between pr-14 py-1.5">
-                  <span className="text-[16px] font-black tracking-tight text-white">
-                    Book before <span className="text-amber-300 underline decoration-amber-400 decoration-2">{getRollingOfferDeadline()}</span>
-                  </span>
-                  <span className="text-[13px] font-bold text-amber-300 group-hover/offer:text-white transition-all inline-flex items-center gap-1">
+                <div className="flex items-center justify-between pr-16 py-1 gap-3">
+                  <div>
+                    <div className="text-[16px] font-black tracking-tight text-white">
+                      Book before{" "}
+                      <span className="text-amber-300 underline decoration-amber-400 decoration-2">
+                        {getRollingOfferDeadline()}
+                      </span>
+                    </div>
+                    <div className="text-[13px] font-bold text-emerald-400 mt-0.5">
+                      {getTierMonthlySavings(tier.price)}
+                    </div>
+                  </div>
+                  <span className="px-3.5 py-1.5 rounded-lg bg-pres-accent text-pres-bg pres-dark-safe-accent text-[13px] font-extrabold inline-flex items-center gap-1 shrink-0 shadow-sm group-hover/offer:brightness-110 transition-all">
                     Claim{" "}
                     <motion.span
-                      animate={{ x: [0, 4, 0] }}
-                      transition={{ duration: 1.4, delay: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                      animate={{ x: [0, 3, 0] }}
+                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
                       className="inline-flex"
                     >
                       <ArrowRight className="w-4 h-4 inline" />
@@ -983,28 +1037,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                   ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border"
                                   : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/95 border"
                               }`}
-                              style={
-                                isHero
-                                  ? {
-                                      background: `linear-gradient(135deg, ${branch.color}25 0%, #0d121f 100%)`,
-                                      borderColor: `${branch.color}90`,
-                                      color: "#ffffff",
-                                      boxShadow: "0 8px 20px -3px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.2)",
-                                    }
-                                  : isPrimary
-                                  ? {
-                                      background: `linear-gradient(135deg, ${branch.color}15 0%, #0a0e18 100%)`,
-                                      borderColor: `${branch.color}60`,
-                                      color: "#f8fafc",
-                                      boxShadow: "0 4px 14px -2px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.1)",
-                                    }
-                                  : {
-                                      background: "#080c14",
-                                      borderColor: `${branch.color}35`,
-                                      color: "#e2e8f0",
-                                      boxShadow: "0 3px 10px -2px rgba(0,0,0,0.65)",
-                                    }
-                              }
+                              style={getMindMapTagStyle(branch.color, tag.weight)}
                             >
                               {tag.text}
                             </motion.span>
@@ -1015,8 +1048,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
                         ref={(el) => { capsuleRefs.current[bIdx] = el; }}
-                        initial={{ opacity: 0, scale: 0.8, x: 30 }}
-                        animate={{ opacity: 1, scale: 1, x: 0 }}
+                        initial={{ opacity: 0, scale: 0.92 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        onAnimationComplete={updatePaths}
                         transition={{
                           delay: subnodeDelay,
                           duration: 0.65,
@@ -1094,8 +1128,9 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                       {/* Main Branch Pillar Capsule - Enlarged & Highly Visual */}
                       <motion.div
                         ref={(el) => { capsuleRefs.current[bIdx + 2] = el; }}
-                        initial={{ opacity: 0, scale: 0.8, x: -30 }}
-                        animate={{ opacity: 1, scale: 1, x: 0 }}
+                        initial={{ opacity: 0, scale: 0.92 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        onAnimationComplete={updatePaths}
                         transition={{
                           delay: subnodeDelay,
                           duration: 0.65,
@@ -1164,28 +1199,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                                   ? "px-3.5 py-1.5 rounded-xl font-body text-[15px] font-medium text-white border"
                                   : "px-3.5 py-1.5 rounded-xl font-body text-[14px] font-medium text-white/95 border"
                               }`}
-                              style={
-                                isHero
-                                  ? {
-                                      background: `linear-gradient(135deg, ${branch.color}25 0%, #0d121f 100%)`,
-                                      borderColor: `${branch.color}90`,
-                                      color: "#ffffff",
-                                      boxShadow: "0 8px 20px -3px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.2)",
-                                    }
-                                  : isPrimary
-                                  ? {
-                                      background: `linear-gradient(135deg, ${branch.color}15 0%, #0a0e18 100%)`,
-                                      borderColor: `${branch.color}60`,
-                                      color: "#f8fafc",
-                                      boxShadow: "0 4px 14px -2px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.1)",
-                                    }
-                                  : {
-                                      background: "#080c14",
-                                      borderColor: `${branch.color}35`,
-                                      color: "#e2e8f0",
-                                      boxShadow: "0 3px 10px -2px rgba(0,0,0,0.65)",
-                                    }
-                              }
+                              style={getMindMapTagStyle(branch.color, tag.weight)}
                             >
                               {tag.text}
                             </motion.span>

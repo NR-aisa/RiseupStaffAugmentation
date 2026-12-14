@@ -1,10 +1,13 @@
 export interface SlideNavigationGate {
   trigger: () => boolean;
-  /** Batch 87: jump the pyramid gate to an exact step (1 = reveal, 2..6 = levels 1..5). */
+  prev?: () => boolean;
+  /** Jump the slide gate to an exact 1-based sub-step. */
   goToStep?: (step: number) => void;
   tooltip?: string;
   step?: number;
   totalSteps?: number;
+  subSteps?: string[];
+  locked?: boolean;
 }
 
 declare global {
@@ -12,6 +15,6 @@ declare global {
     __slideNavigationGate?: SlideNavigationGate;
     __comparisonOpen?: boolean;
     __closeOverlay?: () => void;
-    __goToSlide?: (index: number) => void;
+    __goToSlide?: (index: number, step?: number) => void;
   }
 }

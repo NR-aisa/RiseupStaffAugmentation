@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Mail, Phone, CalendarCheck, Linkedin, Github } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
@@ -11,9 +11,150 @@ interface PricingCTASlideProps {
   onNavigate?: (index: number) => void;
 }
 
+const liquidWavePoints = (level: number, phase: number): string[] => {
+  const pts: string[] = [];
+  for (let x = 0; x <= 100; x += 5) {
+    const waveAmp = level <= 0 || level >= 100 ? 0 : 5;
+    const y = level + Math.sin((x / 100) * Math.PI * 3 + phase) * waveAmp;
+    pts.push(`${x}% ${y.toFixed(2)}%`);
+  }
+  return pts;
+};
+
+const liquidButtonPolygon = (level: number, phase: number): string => {
+  const pts = liquidWavePoints(level, phase);
+  return `polygon(${pts.join(", ")}, 100% 105%, 0% 105%)`;
+};
+
+const liquidInverseButtonPolygon = (level: number, phase: number): string => {
+  const pts = liquidWavePoints(level, phase);
+  return `polygon(0% -5%, 100% -5%, ${[...pts].reverse().join(", ")})`;
+};
+
+const LIQUID_IDLE_CLIP = liquidButtonPolygon(104, 0);
+const LIQUID_INVERSE_IDLE_CLIP = liquidInverseButtonPolygon(104, 0);
+
+const LIQUID_RISE_FRAMES = Array.from({ length: 14 }, (_, i) => {
+  const progress = i / 13;
+  return liquidButtonPolygon(104 - 108 * progress, progress * Math.PI * 4);
+});
+
+const LIQUID_INVERSE_RISE_FRAMES = Array.from({ length: 14 }, (_, i) => {
+  const progress = i / 13;
+  return liquidInverseButtonPolygon(104 - 108 * progress, progress * Math.PI * 4);
+});
+
+const LiquidWaterButton: React.FC<{
+  href?: string;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  label: string;
+  onClickSound?: () => void;
+  className?: string;
+}> = ({
+  href,
+  onClick,
+  label,
+  onClickSound,
+  className = "px-8 py-3.5 rounded-xl text-[20px] font-bold",
+}) => {
+  const [hovered, setHovered] = useState(false);
+
+  const renderContent = (isWhite: boolean) => (
+    <span
+      className={`inline-flex items-center justify-center gap-2.5 ${
+        isWhite ? "text-white" : "text-[#0b0b0e]"
+      }`}
+      style={
+        isWhite
+          ? {
+              textShadow:
+                "0 1px 1px rgba(120, 60, 0, 0.45), 0 2px 5px rgba(90, 42, 0, 0.25)",
+            }
+          : undefined
+      }
+    >
+      <span>{label}</span>
+    </span>
+  );
+
+  const sharedProps = {
+    "aria-label": label,
+    onClick: (e: React.MouseEvent<HTMLElement>) => {
+      onClickSound?.();
+      onClick?.(e);
+    },
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => setHovered(false),
+    onFocus: () => setHovered(true),
+    onBlur: () => setHovered(false),
+    className: `relative overflow-hidden inline-flex items-center justify-center bg-white text-[#0b0b0e] font-heading transition-all active:scale-95 border border-white/85 hover:border-[#FFAD01] cursor-pointer ${className}`,
+    style: {
+      boxShadow: hovered
+        ? "0 10px 28px rgba(255, 173, 1, 0.38)"
+        : "0 8px 24px rgba(255, 255, 255, 0.16)",
+    },
+  };
+
+  const innerLayers = (
+    <>
+      <span className="opacity-0 select-none inline-flex items-center justify-center gap-2.5">
+        <span>{label}</span>
+      </span>
+
+      <motion.span
+        aria-hidden="true"
+        initial={{ clipPath: LIQUID_INVERSE_IDLE_CLIP }}
+        animate={{
+          clipPath: hovered ? LIQUID_INVERSE_RISE_FRAMES : LIQUID_INVERSE_IDLE_CLIP,
+        }}
+        transition={{
+          duration: hovered ? 0.65 : 0.38,
+          ease: [0.25, 1, 0.5, 1],
+        }}
+        className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
+      >
+        {renderContent(false)}
+      </motion.span>
+
+      <motion.span
+        aria-hidden="true"
+        initial={{ clipPath: LIQUID_IDLE_CLIP }}
+        animate={{
+          clipPath: hovered ? LIQUID_RISE_FRAMES : LIQUID_IDLE_CLIP,
+        }}
+        transition={{
+          duration: hovered ? 0.65 : 0.38,
+          ease: [0.25, 1, 0.5, 1],
+        }}
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+        style={{
+          background:
+            "linear-gradient(180deg, var(--theme-accent-glow, #FFE066) 0%, var(--theme-accent, #FFAD01) 45%, var(--theme-accent-dark, #E69300) 100%)",
+        }}
+      >
+        {renderContent(true)}
+      </motion.span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" {...sharedProps}>
+        {innerLayers}
+      </a>
+    );
+  }
+
+  return (
+    <button type="button" {...sharedProps}>
+      {innerLayers}
+    </button>
+  );
+};
+
 /**
  * Slide 13 — Contact / Closing CTA.
- * Exact Riseup-Asia Contact Layout & Direct Links matching design.
+ * Ported with LiquidWaterButton animations from Managed Service Presentation.
  */
 export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
   <ScaledSlide>
@@ -29,6 +170,8 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
               <img
                 src={qrCodeImg}
                 alt="QR code to connect with RiseupAsia"
+                loading="eager"
+                decoding="sync"
                 className="w-[420px] h-[420px] object-contain block"
               />
             </div>
@@ -95,15 +238,11 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
               <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
                 <Phone className="w-6 h-6" />
               </div>
-              <a
+              <LiquidWaterButton
                 href="https://call.rasia.pro/riseup-offical-v1"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => presentationSound.play("click")}
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-pres-accent hover:bg-amber-400 text-[#0b0b0e] font-heading font-bold text-[20px] shadow-[0_8px_24px_rgba(255,173,1,0.28)] transition-all active:scale-95"
-              >
-                Call Now
-              </a>
+                label="Call Now"
+                onClickSound={() => presentationSound.play("click")}
+              />
             </motion.div>
 
             {/* Schedule a Call */}
@@ -111,15 +250,11 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
               <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
                 <CalendarCheck className="w-6 h-6" />
               </div>
-              <a
+              <LiquidWaterButton
                 href="https://meet.rasia.pro/intro-call"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => presentationSound.play("launch")}
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-pres-accent hover:bg-amber-400 text-[#0b0b0e] font-heading font-bold text-[20px] shadow-[0_8px_24px_rgba(255,173,1,0.28)] transition-all active:scale-95"
-              >
-                Schedule a Call
-              </a>
+                label="Schedule a Call"
+                onClickSound={() => presentationSound.play("launch")}
+              />
             </motion.div>
           </div>
 
@@ -161,3 +296,5 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
     </div>
   </ScaledSlide>
 );
+
+export default PricingCTASlide;

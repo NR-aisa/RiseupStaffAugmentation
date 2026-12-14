@@ -5,12 +5,14 @@ import { SlideHeader } from "@/components/presentation/SlideHeader";
 import { fadeUp, staggerDelay } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
 import { UsdNote } from "@/components/presentation/UsdNote";
+import { consumeSavingsHeaderHandoff } from "@/lib/rocketHandoff";
 
 interface PricingSavingsSlideProps {
   onNavigate?: (index: number) => void;
 }
 
 export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
+  const [towedHeader] = useState(() => consumeSavingsHeaderHandoff());
   const [savingsCount, setSavingsCount] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
 
@@ -151,16 +153,24 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
         <div className="relative z-10 w-full max-w-[1760px] px-[80px] flex items-center justify-between gap-16">
           {/* Left Column (Title & Value Callout) */}
           <div className="w-[650px] flex flex-col justify-center">
-            {/* Title Area */}
+            {/* Title Area — locks immediately if towed upward by Slide 11's rocket */}
             <div className="mb-10">
-              <motion.h1
-                {...fadeUp(0)}
-                className="pres-title font-bold font-heading tracking-tight text-white mb-4"
-              >
-                Pay <span className="text-pres-accent">Less.</span>
-                <br />
-                Ship <span className="text-pres-accent">More.</span>
-              </motion.h1>
+              {towedHeader ? (
+                <h1 className="pres-title font-bold font-heading tracking-tight text-white mb-4">
+                  Pay <span className="text-pres-accent">Less.</span>
+                  <br />
+                  Ship <span className="text-pres-accent">More.</span>
+                </h1>
+              ) : (
+                <motion.h1
+                  {...fadeUp(0)}
+                  className="pres-title font-bold font-heading tracking-tight text-white mb-4"
+                >
+                  Pay <span className="text-pres-accent">Less.</span>
+                  <br />
+                  Ship <span className="text-pres-accent">More.</span>
+                </motion.h1>
+              )}
               <p className="text-[26px] text-pres-text-muted">Top talent, a fraction of US rates.</p>
               
               {/* Dynamic incremental 76% counter */}

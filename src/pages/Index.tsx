@@ -181,8 +181,15 @@ const Index = () => {
 
   // Core navigation handler: updates state cleanly in memory
   const handleNavigate = useCallback(
-    (newIndex: number) => {
+    (newIndex: number, step?: number) => {
       if (newIndex === currentIndex) {
+        if (typeof step === "number") {
+          const gate = window.__slideNavigationGate;
+          if (gate && typeof gate.goToStep === "function") {
+            gate.goToStep(step);
+            return;
+          }
+        }
         const gate = window.__slideNavigationGate;
         if (gate && typeof gate.trigger === "function") {
           const isHandled = gate.trigger();
@@ -197,7 +204,7 @@ const Index = () => {
         return;
       }
 
-      if (newIndex > currentIndex) {
+      if (newIndex > currentIndex && typeof step !== "number") {
         const gate = window.__slideNavigationGate;
         if (gate && typeof gate.trigger === "function") {
           const isHandled = gate.trigger();
@@ -218,6 +225,11 @@ const Index = () => {
         if (newIndex === 4) setSlide5Variant((prev) => nextSlide5Image(prev));
         setDirection(newIndex > currentIndex ? 1 : -1);
         setCurrentIndex(newIndex);
+        if (typeof step === "number") {
+          window.setTimeout(() => {
+            window.__slideNavigationGate?.goToStep?.(step);
+          }, 120);
+        }
       }
     },
     [totalSlides, currentIndex]
