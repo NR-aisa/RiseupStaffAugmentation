@@ -1,29 +1,26 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, Check, Plus, Equal, Flame } from "lucide-react";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
-import { RocketAnimation } from "@/components/presentation/RocketAnimation";
 import { presentationSound } from "@/lib/presentationSound";
 import { fadeUp } from "@/lib/presentationMotion";
 import { UsdNote } from "@/components/presentation/UsdNote";
-import { markSavingsHeaderHandoff } from "@/lib/rocketHandoff";
 import { getUrlOffer, isDiscounted, formatOfferPrice } from "@/lib/urlOffers";
 
 interface StarterTierSlideV9CloneProps {
   onNavigate?: (index: number) => void;
 }
 
-export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = ({ onNavigate }) => {
-  // 1: Zero Risk card | 2: + All Upside ($10,000) | 3: + -> = Merged Outcome | 4: Rocket Pull-Up -> Slide 12
+export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = () => {
+  // 1: Low Risk card | 2: + All Upside ($10,000) | 3: + -> = Merged Outcome (clean exit to Slide 12)
   const [step, setStep] = useState<number>(1);
-  const [rocketActive, setRocketActive] = useState(false);
 
   const starterOffer = getUrlOffer("starter");
   const starterDiscounted = isDiscounted("starter");
   const starterPrice = starterDiscounted ? formatOfferPrice(starterOffer!.amount!) : "$1,900";
 
-  // Auto-reveal Beat 1 -> Beat 2 shortly after slide opens so the 2-card equation feels alive
+  // Auto-reveal Beat 1 -> Beat 2 shortly after slide opens
   useEffect(() => {
     const t = window.setTimeout(() => {
       setStep((s) => {
@@ -37,27 +34,14 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
     return () => window.clearTimeout(t);
   }, []);
 
-  const advanceRocketToNext = useCallback(() => {
-    setRocketActive(false);
-    markSavingsHeaderHandoff();
-    window.__slideNavigationGate = undefined;
-    if (onNavigate) {
-      onNavigate(11);
-    } else {
-      window.__goToSlide?.(11);
-    }
-  }, [onNavigate]);
-
-  // Multi-beat gate wired to Shell sub-dots & Next/Prev keys
+  // Multi-beat gate wired to Shell sub-dots & Next/Prev keys (no rocket on Slide 11 -> Slide 12)
   useEffect(() => {
     const tooltipText =
       step < 2
-        ? "Reveal All Upside (1 of 3)"
+        ? "Reveal All Upside (1 of 2)"
         : step === 2
-        ? "Combine Risk + Upside (2 of 3)"
-        : step === 3
-        ? "Launch Growth Booster (3 of 3)"
-        : "Pulling Pay Less. Ship More...";
+        ? "Combine Risk + Upside (2 of 2)"
+        : "Continue to Cost Savings";
 
     window.__slideNavigationGate = {
       trigger: () => {
@@ -71,20 +55,9 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
           setStep(3);
           return true;
         }
-        if (step === 3) {
-          presentationSound.play("launch");
-          setStep(4);
-          setRocketActive(true);
-          return true;
-        }
-        return false;
+        return false; // Step 3 advances normally to Slide 12
       },
       prev: () => {
-        if (step === 4) {
-          setRocketActive(false);
-          setStep(3);
-          return true;
-        }
         if (step === 3) {
           setStep(2);
           return true;
@@ -92,14 +65,12 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
         return false;
       },
       goToStep: (targetStep: number) => {
-        const clamped = Math.max(1, Math.min(4, targetStep));
-        setRocketActive(clamped === 4);
+        const clamped = Math.max(1, Math.min(3, targetStep));
         setStep(clamped);
       },
       tooltip: tooltipText,
       step,
-      totalSteps: 4,
-      locked: step === 4,
+      totalSteps: 3,
     };
 
     return () => {
@@ -108,9 +79,8 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
   }, [step]);
 
   const isMerged = step >= 3;
-  const isPullingUp = step === 4;
 
-  const zeroRiskItems = [
+  const lowRiskItems = [
     { title: "Flexible cancellation", desc: "Month-to-month terms with prior notice" },
     { title: "Fast onboarding kickoff", desc: "Initial match in ~20 mins, per stack fit" },
     { title: "Pre-vetted engineers", desc: "Screened via our 7-stage evaluation" },
@@ -119,29 +89,13 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
   return (
     <ScaledSlide>
       <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
-        {/* Growth Booster Rocket in middle of screen pulling Slide 12 header upward */}
-        <RocketAnimation
-          active={rocketActive}
-          centerScreen
-          flyingLabel="Growth booster"
-          onComplete={advanceRocketToNext}
-        />
-
         <SlideHeader />
 
         {/* Subtle warm ambient radial glow */}
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[540px] rounded-full bg-pres-accent/[0.04] blur-[160px]" />
 
-        {/* Slide 11 Content Canvas — glides upward when Growth Booster Rocket ignites */}
-        <motion.div
-          animate={{
-            y: isPullingUp ? -1080 : 0,
-            opacity: isPullingUp ? 0 : 1,
-          }}
-          transition={{ duration: 1.45, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 w-full max-w-[1520px] px-[80px] flex flex-col justify-center"
-        >
-          {/* Clean Header matching reference UI */}
+        <div className="relative z-10 w-full max-w-[1520px] px-[80px] flex flex-col justify-center">
+          {/* Clean Header */}
           <div className="mb-10">
             <motion.h1
               {...fadeUp(0)}
@@ -157,7 +111,6 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
             </motion.p>
           </div>
 
-          {/* Stage 1-2 Equation vs Stage 3 Merged Outcome */}
           <AnimatePresence mode="wait">
             {!isMerged ? (
               <motion.div
@@ -166,7 +119,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex items-stretch justify-center gap-6 w-full"
               >
-                {/* LEFT CARD: Zero risk */}
+                {/* LEFT CARD: Low Risk */}
                 <motion.div
                   initial={{ opacity: 0, x: -70 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -183,7 +136,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   </div>
 
                   <div className="space-y-3">
-                    {zeroRiskItems.map((item) => (
+                    {lowRiskItems.map((item) => (
                       <div
                         key={item.title}
                         className="group/item flex items-start gap-4 px-4 py-3 -mx-4 rounded-xl border border-transparent hover:border-amber-400/40 hover:bg-white/[0.06] transition-all duration-300 ease-out cursor-pointer"
@@ -254,7 +207,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                 </motion.div>
               </motion.div>
             ) : (
-              /* MERGED OUTCOME CARD (+ -> = Unified Starter Package — high clarity, zero tiny filler text) */
+              /* MERGED OUTCOME CARD (+ -> = Unified Package) */
               <motion.div
                 key="merged-outcome"
                 initial={{ opacity: 0, scale: 0.88 }}
@@ -316,38 +269,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
               <span>Limited slots this quarter</span>
             </div>
           </div>
-        </motion.div>
-
-        {/* Full Slide 12 Deck Canvas physically towed upward right behind Growth Booster Rocket */}
-        {isPullingUp && (
-          <motion.div
-            initial={{ y: 1120 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1.55, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute inset-0 z-30 slide-dark-bg border-t-2 border-pres-accent shadow-[0_-25px_70px_rgba(255,173,1,0.22)] flex items-center justify-center"
-          >
-            {/* Glowing tow cable connecting ascending rocket tail directly to the top center of Slide 12 */}
-            <div className="absolute -top-[420px] left-1/2 -translate-x-1/2 w-[4px] h-[420px] bg-gradient-to-t from-amber-300 via-pres-accent/70 to-transparent shadow-[0_0_24px_rgba(255,173,1,0.85)]" />
-            <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-pres-accent shadow-[0_0_18px_rgba(255,173,1,0.95)] border-2 border-white" />
-
-            <SlideHeader />
-            <div className="w-full max-w-[1760px] px-[80px] flex items-center justify-between gap-16">
-              <div className="w-[650px] flex flex-col justify-center">
-                <div className="mb-10">
-                  <h1 className="pres-title font-bold font-heading tracking-tight text-white mb-4">
-                    Pay <span className="text-pres-accent">Less.</span>
-                    <br />
-                    Ship <span className="text-pres-accent">More.</span>
-                  </h1>
-                  <p className="text-[26px] text-pres-text-muted">Top talent, a fraction of US rates.</p>
-                  <div className="mt-6 h-[56px]" />
-                </div>
-                <div className="h-[224px] max-w-[480px]" />
-              </div>
-              <div className="flex-1 max-w-[960px]" />
-            </div>
-          </motion.div>
-        )}
+        </div>
 
         <UsdNote />
 

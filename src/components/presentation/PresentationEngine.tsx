@@ -4,7 +4,7 @@ import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-
 import { SlideNavigation } from "./SlideNavigation";
 import { presentationEase, slideTransitionVariants, type PresentationTransition } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
-import { peekSavingsHeaderHandoff } from "@/lib/rocketHandoff";
+import { peekContactEntranceSkip } from "@/lib/rocketHandoff";
 
 const TRANSITION_STYLES: PresentationTransition[] = [
   "fade", // Cover
@@ -110,7 +110,7 @@ export const PresentationEngine: React.FC<PresentationEngineProps> = ({
   );
 
   const transitionType = TRANSITION_STYLES[currentIndex] ?? "fade";
-  const isRocketTowed = currentIndex === 11 && peekSavingsHeaderHandoff();
+  const isRocketTowed = currentIndex === 12 && peekContactEntranceSkip();
   const variants = slideTransitionVariants(transitionType);
   const CurrentSlideComponent = slides[currentIndex];
 

@@ -12,7 +12,7 @@ interface RocketAnimationProps {
 }
 
 /** Illustrated Retro Cartoon 3D Rocket matching the uploaded screenshot */
-const IllustratedRocket: React.FC = () => (
+export const IllustratedRocket: React.FC = () => (
   <svg viewBox="0 0 120 240" className="h-[250px] w-[130px] filter drop-shadow-[0_0_30px_rgba(56,189,248,0.65)]" aria-hidden="true">
     <defs>
       {/* Fuselage silver gradient */}

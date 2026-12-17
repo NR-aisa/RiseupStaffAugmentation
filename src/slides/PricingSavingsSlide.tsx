@@ -1,29 +1,67 @@
-import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
-import { fadeUp, staggerDelay } from "@/lib/presentationMotion";
+import { IllustratedRocket } from "@/components/presentation/RocketAnimation";
+import { fadeUp } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
 import { UsdNote } from "@/components/presentation/UsdNote";
-import { consumeSavingsHeaderHandoff } from "@/lib/rocketHandoff";
+import { ContactSlideContent } from "@/slides/PricingCTASlide";
+import { markContactEntranceSkip } from "@/lib/rocketHandoff";
 
 interface PricingSavingsSlideProps {
   onNavigate?: (index: number) => void;
 }
 
-export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
-  const [towedHeader] = useState(() => consumeSavingsHeaderHandoff());
+export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavigate }) => {
   const [savingsCount, setSavingsCount] = useState(0);
   const [effortCount, setEffortCount] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
   const [isSnapped, setIsSnapped] = useState(false);
+  const [isRocketCurtainActive, setIsRocketCurtainActive] = useState(false);
+  const isRocketCurtainRef = useRef(false);
+  const rocketTimerRef = useRef<number | null>(null);
   const snappedRef = useRef(false);
   const soundTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     const completeTimer = window.setTimeout(() => setIsComplete(true), 6600);
-    return () => window.clearTimeout(completeTimer);
+    return () => {
+      window.clearTimeout(completeTimer);
+      if (rocketTimerRef.current !== null) {
+        window.clearTimeout(rocketTimerRef.current);
+      }
+    };
   }, []);
+
+  const navigateToContactFromRocket = useCallback(() => {
+    if (rocketTimerRef.current !== null) {
+      window.clearTimeout(rocketTimerRef.current);
+      rocketTimerRef.current = null;
+    }
+    markContactEntranceSkip();
+    isRocketCurtainRef.current = false;
+    setIsRocketCurtainActive(false);
+    window.__slideNavigationGate = undefined;
+    if (onNavigate) {
+      onNavigate(12);
+    } else if (typeof window !== "undefined" && window.__goToSlide) {
+      window.__goToSlide(12);
+    }
+  }, [onNavigate]);
+
+  const triggerRocketToContact = useCallback(() => {
+    if (isRocketCurtainRef.current) {
+      navigateToContactFromRocket();
+      return;
+    }
+    isRocketCurtainRef.current = true;
+    setIsRocketCurtainActive(true);
+    presentationSound.play("rocket");
+    rocketTimerRef.current = window.setTimeout(() => {
+      navigateToContactFromRocket();
+    }, 4250);
+  }, [navigateToContactFromRocket]);
 
   useEffect(() => {
     window.__slideNavigationGate = {
@@ -38,14 +76,19 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
           setEffortCount(80);
           return true;
         }
-        return false;
+        triggerRocketToContact();
+        return true;
       },
-      tooltip: isComplete ? "Continue to Contact" : "Show Final State",
+      tooltip: isRocketCurtainActive
+        ? "Pulling Contact Page..."
+        : isComplete
+        ? "Launch Rocket to Contact"
+        : "Show Final State",
     };
     return () => {
       delete window.__slideNavigationGate;
     };
-  }, [isComplete]);
+  }, [isComplete, isRocketCurtainActive, triggerRocketToContact]);
 
   // 1. Slower, measured Dynamic Counter Increment with satisfying liquid marimba acoustic ticks
   useEffect(() => {
@@ -164,24 +207,16 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
         <div className="relative z-10 w-full max-w-[1760px] px-[80px] flex items-center justify-between gap-16">
           {/* Left Column (Title & Value Callout) */}
           <div className="w-[650px] flex flex-col justify-center">
-            {/* Title Area — locks immediately if towed upward by Slide 11's rocket */}
+            {/* Title Area */}
             <div className="mb-10">
-              {towedHeader ? (
-                <h1 className="pres-title font-bold font-heading tracking-tight text-white mb-4">
-                  Pay <span className="text-pres-accent">Less.</span>
-                  <br />
-                  Ship <span className="text-pres-accent">More.</span>
-                </h1>
-              ) : (
-                <motion.h1
-                  {...fadeUp(0)}
-                  className="pres-title font-bold font-heading tracking-tight text-white mb-4"
-                >
-                  Pay <span className="text-pres-accent">Less.</span>
-                  <br />
-                  Ship <span className="text-pres-accent">More.</span>
-                </motion.h1>
-              )}
+              <motion.h1
+                {...fadeUp(0)}
+                className="pres-title font-bold font-heading tracking-tight text-white mb-4"
+              >
+                Pay <span className="text-pres-accent">Less.</span>
+                <br />
+                Ship <span className="text-pres-accent">More.</span>
+              </motion.h1>
               <p className="text-[26px] text-pres-text-muted">Top talent, a fraction of US rates.</p>
               
               {/* Dynamic incremental 76% counter */}
@@ -307,6 +342,50 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
 
         {/* Bottom subtle accent line */}
         <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-transparent via-pres-accent to-transparent opacity-80" />
+
+        {/* ROCKET CURTAIN PULL OVERLAY: 3D Rocket lifts Contact Page curtain from bottom to top */}
+        <AnimatePresence>
+          {isRocketCurtainActive && (
+            <motion.div
+              key="rocket-contact-curtain"
+              initial={{ y: 1120 }}
+              animate={{
+                y: [1120, 880, 888, 876, 440, 0],
+                x: [0, 0, -2, 2, 0, 0],
+              }}
+              transition={{
+                duration: 4.2,
+                times: [0, 0.16, 0.24, 0.32, 0.68, 1],
+                ease: "easeInOut",
+              }}
+              className="absolute inset-0 z-[90] pointer-events-none"
+            >
+              {/* Illustrated 3D Rocket anchored atop the curtain's leading edge */}
+              <div className="absolute -top-[198px] left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-30">
+                <div className="relative">
+                  <IllustratedRocket />
+                  {/* Floating Banner Tag */}
+                  <motion.span
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: [0, 1.1, 1], opacity: 1 }}
+                    transition={{ delay: 0.75, duration: 0.45, ease: "easeOut" }}
+                    className="pres-dark-safe-accent absolute top-[82px] left-[132px] whitespace-nowrap rounded-full bg-pres-accent px-4 py-1.5 font-heading text-[20px] font-bold uppercase text-pres-bg shadow-[0_0_20px_rgba(255,173,1,0.6)] border border-amber-300"
+                  >
+                    Grow With Us
+                  </motion.span>
+                </div>
+                {/* Thruster Exhaust & Gold Curtain-Pull Tether Beam */}
+                <div className="-mt-12 h-[120px] w-[54px] rounded-full bg-gradient-to-b from-sky-400/50 via-[#FFAD01]/35 to-transparent blur-xl" />
+                <div className="w-[3px] h-[28px] -mt-[52px] bg-gradient-to-b from-white via-[#FFAD01] to-[#FFAD01] shadow-[0_0_12px_rgba(255,173,1,0.9)] rounded-full" />
+              </div>
+
+              {/* Rising Curtain Frame holding the Contact Page seamlessly */}
+              <div className="relative w-[1920px] h-[1080px] border-t-[3px] border-[#FFAD01] shadow-[0_-24px_65px_rgba(255,173,1,0.28)] overflow-hidden">
+                <ContactSlideContent immediate={true} />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </ScaledSlide>
   );

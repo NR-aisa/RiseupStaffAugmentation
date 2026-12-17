@@ -6,6 +6,7 @@ import { SlideHeader } from "@/components/presentation/SlideHeader";
 import qrCodeImg from "@/assets/qr-code.png";
 import { fadeUp, scaleIn } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
+import { consumeContactEntranceSkip } from "@/lib/rocketHandoff";
 
 interface PricingCTASlideProps {
   onNavigate?: (index: number) => void;
@@ -152,19 +153,18 @@ const LiquidWaterButton: React.FC<{
   );
 };
 
-/**
- * Slide 13 — Contact / Closing CTA.
- * Ported with LiquidWaterButton animations from Managed Service Presentation.
- */
-export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
-  <ScaledSlide>
+export const ContactSlideContent: React.FC<{ immediate?: boolean }> = ({ immediate = false }) => {
+  const animFade = (delay: number) => (immediate ? {} : fadeUp(delay));
+  const animScale = (delay: number) => (immediate ? {} : scaleIn(delay));
+
+  return (
     <div className="slide-dark-bg relative w-[1920px] h-[1080px] overflow-hidden text-white font-sans flex items-center justify-center">
       <SlideHeader />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-pres-accent/[0.04] blur-[160px]" />
 
       <div className="relative z-10 w-full max-w-[1320px] px-12 flex items-center justify-center gap-24">
         {/* LEFT: QR Code Card */}
-        <motion.div {...scaleIn(0.08)} className="flex flex-col items-center gap-5 shrink-0">
+        <motion.div {...animScale(0.08)} className="flex flex-col items-center gap-5 shrink-0">
           <div className="p-4 rounded-[30px] bg-[#141418] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
             <div className="bg-white rounded-[22px] p-5">
               <img
@@ -184,14 +184,14 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
         {/* RIGHT: RiseupAsia Contact Info & Direct Actions */}
         <div className="flex flex-col justify-center">
           <motion.div
-            {...fadeUp(0.05)}
+            {...animFade(0.05)}
             className="text-[16px] font-mono font-semibold tracking-[0.28em] uppercase text-white/50 mb-3"
           >
             LET&apos;S BUILD TOGETHER
           </motion.div>
 
           <motion.h1
-            {...fadeUp(0.1)}
+            {...animFade(0.1)}
             className="font-heading text-[64px] font-black tracking-tight leading-none mb-4"
           >
             <span className="text-white">Riseup</span>
@@ -199,14 +199,14 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
           </motion.h1>
 
           <motion.div
-            {...fadeUp(0.14)}
+            {...animFade(0.14)}
             className="w-20 h-[4px] rounded-full bg-pres-accent mb-6"
           />
 
           {/* Contact Rows */}
           <div className="space-y-6 mb-10">
             {/* Address */}
-            <motion.div {...fadeUp(0.18)} className="flex items-start gap-5">
+            <motion.div {...animFade(0.18)} className="flex items-start gap-5">
               <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
                 <MapPin className="w-6 h-6" />
               </div>
@@ -218,7 +218,7 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
             </motion.div>
 
             {/* Email */}
-            <motion.div {...fadeUp(0.24)} className="flex items-center gap-5">
+            <motion.div {...animFade(0.24)} className="flex items-center gap-5">
               <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
                 <Mail className="w-6 h-6" />
               </div>
@@ -234,7 +234,7 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
             </motion.div>
 
             {/* Call Now */}
-            <motion.div {...fadeUp(0.30)} className="flex items-center gap-5">
+            <motion.div {...animFade(0.30)} className="flex items-center gap-5">
               <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
                 <Phone className="w-6 h-6" />
               </div>
@@ -246,7 +246,7 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
             </motion.div>
 
             {/* Schedule a Call */}
-            <motion.div {...fadeUp(0.36)} className="flex items-center gap-5">
+            <motion.div {...animFade(0.36)} className="flex items-center gap-5">
               <div className="w-12 h-12 rounded-xl bg-pres-accent/15 border border-pres-accent/30 text-pres-accent flex items-center justify-center shrink-0">
                 <CalendarCheck className="w-6 h-6" />
               </div>
@@ -259,7 +259,7 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
           </div>
 
           {/* Bottom Social Icons: LinkedIn, Email, GitHub */}
-          <motion.div {...fadeUp(0.42)} className="flex items-center gap-6 text-white/50">
+          <motion.div {...animFade(0.42)} className="flex items-center gap-6 text-white/50">
             <a
               href="https://www.linkedin.com/company/riseup-asia/"
               target="_blank"
@@ -294,7 +294,20 @@ export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => (
         </div>
       </div>
     </div>
-  </ScaledSlide>
-);
+  );
+};
+
+/**
+ * Slide 13 — Contact / Closing CTA.
+ * Ported with LiquidWaterButton & rocket curtain handoff from Managed Service Presentation.
+ */
+export const PricingCTASlide: React.FC<PricingCTASlideProps> = () => {
+  const [immediate] = useState(() => consumeContactEntranceSkip());
+  return (
+    <ScaledSlide>
+      <ContactSlideContent immediate={immediate} />
+    </ScaledSlide>
+  );
+};
 
 export default PricingCTASlide;

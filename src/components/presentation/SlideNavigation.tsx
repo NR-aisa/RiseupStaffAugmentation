@@ -109,8 +109,8 @@ export const SLIDES_METADATA: SlideMetadata[] = [
   {
     title: "Zero Risk. All Upside.",
     section: "OFFERING",
-    description: "Zero risk guarantees combined with $10,000 Chief Architect upside.",
-    subSteps: ["Zero Risk", "All Upside", "Merged Outcome", "Growth Booster"],
+    description: "Low-risk safeguards combined with $10,000 Chief Architect upside.",
+    subSteps: ["Low Risk", "All Upside", "Merged Outcome"],
   },
   {
     title: "Pay Less. Ship More.",
