@@ -36,6 +36,7 @@ interface TopControllerPillProps {
   cameraStream: MediaStream | null;
   isInstallable?: boolean;
   onInstallPwa?: () => void;
+  onPanelOpenChange?: (open: boolean) => void;
 }
 
 type ActivePanel = "share" | "theme" | "sound" | "presenter" | null;
@@ -57,12 +58,17 @@ export const TopControllerPill: React.FC<TopControllerPillProps> = ({
   cameraStream,
   isInstallable = false,
   onInstallPwa,
+  onPanelOpenChange,
 }) => {
   const pillRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [soundMuted, setSoundMuted] = useState(() => presentationSound.isMuted());
 
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
+
+  useEffect(() => {
+    onPanelOpenChange?.(activePanel !== null);
+  }, [activePanel, onPanelOpenChange]);
   const [isLatched, setIsLatched] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

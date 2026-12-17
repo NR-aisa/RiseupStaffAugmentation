@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ScaledSlide } from "@/components/presentation/ScaledSlide";
 import { SlideHeader } from "@/components/presentation/SlideHeader";
@@ -14,10 +14,14 @@ interface PricingSavingsSlideProps {
 export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
   const [towedHeader] = useState(() => consumeSavingsHeaderHandoff());
   const [savingsCount, setSavingsCount] = useState(0);
+  const [effortCount, setEffortCount] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
+  const [isSnapped, setIsSnapped] = useState(false);
+  const snappedRef = useRef(false);
+  const soundTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
-    const completeTimer = window.setTimeout(() => setIsComplete(true), 5800);
+    const completeTimer = window.setTimeout(() => setIsComplete(true), 6600);
     return () => window.clearTimeout(completeTimer);
   }, []);
 
@@ -25,8 +29,13 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
     window.__slideNavigationGate = {
       trigger: () => {
         if (!isComplete) {
+          snappedRef.current = true;
+          soundTimersRef.current.forEach((t) => window.clearTimeout(t));
+          soundTimersRef.current = [];
           setIsComplete(true);
+          setIsSnapped(true);
           setSavingsCount(76);
+          setEffortCount(80);
           return true;
         }
         return false;
@@ -37,7 +46,6 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
       delete window.__slideNavigationGate;
     };
   }, [isComplete]);
-  const [effortCount, setEffortCount] = useState(0);
 
   // 1. Slower, measured Dynamic Counter Increment with satisfying liquid marimba acoustic ticks
   useEffect(() => {
@@ -47,6 +55,7 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
     let lastPlayedPct = -1;
 
     const updateCounters = (now: number) => {
+      if (snappedRef.current) return;
       const elapsed = now - startTime;
       const progress = Math.min(1, Math.max(0, (elapsed - 200) / duration));
       // Ease out quartic for sleek, deliberate deceleration
@@ -88,7 +97,7 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
       if (idx === 0 || idx === 3) {
         timers.push(
           window.setTimeout(() => {
-            presentationSound.play("slashCut", idx);
+            if (!snappedRef.current) presentationSound.play("slashCut", idx);
           }, Math.round((baseDelay + 0.55) * 1000))
         );
       }
@@ -96,14 +105,16 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
       if (idx === 0) {
         timers.push(
           window.setTimeout(() => {
-            presentationSound.play("whooshFast");
+            if (!snappedRef.current) presentationSound.play("whooshFast");
           }, Math.round((baseDelay + 0.82) * 1000))
         );
       }
     });
 
+    soundTimersRef.current = timers;
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
+      soundTimersRef.current = [];
     };
   }, []);
   const comparisons = [
@@ -198,19 +209,22 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
           {/* Right Column: 4 Tier Cards with Zoom-out Drop Slash Cut + Whoosh Badge */}
           <div className="flex-1 max-w-[960px] flex flex-col justify-center gap-5">
             {comparisons.map((item, idx) => {
-              // Right side starts strictly after left side finishes (2.4s)
-              const cardBaseDelay = 2.4 + idx * 0.95;
-              // 1. First US rate is shown clean/uncut (at cardBaseDelay)
-              const usShowDelay = cardBaseDelay;
-              // 2. Then the strikethrough slash cut animates across (at +0.55s) with slash sound
-              const slashLineDelay = cardBaseDelay + 0.55;
-              // 3. Then the savings badge whooshes in from the right (at +0.82s)
-              const badgeWhooshDelay = cardBaseDelay + 0.82;
+              // Right side starts strictly after left side finishes (2.4s) unless snapped immediately via Next click
+              const cardBaseDelay = isSnapped ? 0 : 2.4 + idx * 0.95;
+              const usShowDelay = isSnapped ? 0 : cardBaseDelay;
+              const slashLineDelay = isSnapped ? 0 : cardBaseDelay + 0.55;
+              const badgeWhooshDelay = isSnapped ? 0 : cardBaseDelay + 0.82;
 
               return (
                 <motion.div
                   key={idx}
-                  {...fadeUp(cardBaseDelay, 14)}
+                  initial={isSnapped ? { opacity: 1, y: 0 } : fadeUp(cardBaseDelay, 14).initial}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    isSnapped
+                      ? { duration: 0.12 }
+                      : { ...fadeUp(cardBaseDelay, 14).transition }
+                  }
                   className="px-8 py-5 rounded-2xl bg-pres-surface/80 border border-white/10 hover:border-pres-accent/30 backdrop-blur-md shadow-xl overflow-hidden relative"
                 >
                   {/* Top Row: Role + Tier on Left, Sliding Whoosh Badge on Right */}
@@ -228,8 +242,8 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       transition={{
                         delay: badgeWhooshDelay,
-                        duration: 0.5,
-                        type: "spring",
+                        duration: isSnapped ? 0.12 : 0.5,
+                        type: isSnapped ? "tween" : "spring",
                         stiffness: 260,
                         damping: 18,
                       }}
@@ -254,8 +268,8 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
                           delay: usShowDelay,
-                          duration: 0.42,
-                          type: "spring",
+                          duration: isSnapped ? 0.12 : 0.42,
+                          type: isSnapped ? "tween" : "spring",
                           stiffness: 300,
                           damping: 20,
                         }}
@@ -270,7 +284,7 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = () => {
                           animate={{ width: "100%" }}
                           transition={{
                             delay: slashLineDelay,
-                            duration: 0.28,
+                            duration: isSnapped ? 0.12 : 0.28,
                             ease: [0.16, 1, 0.3, 1],
                           }}
                           className="absolute left-0 top-1/2 -translate-y-1/2 h-[2.5px] bg-gradient-to-r from-rose-500 via-red-400 to-rose-500 rounded-full shadow-[0_0_8px_rgba(244,63,94,0.8)] pointer-events-none"

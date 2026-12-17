@@ -111,9 +111,9 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
   const isPullingUp = step === 4;
 
   const zeroRiskItems = [
-    { title: "Cancel anytime", desc: "No lock-in contracts" },
-    { title: "Shipping in under an hour", desc: "Developer matched in 20 minutes" },
-    { title: "Top 5% engineers", desc: "Rigorously vetted, only the best pass" },
+    { title: "Flexible cancellation", desc: "Month-to-month terms with prior notice" },
+    { title: "Fast onboarding kickoff", desc: "Initial match in ~20 mins, per stack fit" },
+    { title: "Pre-vetted engineers", desc: "Screened via our 7-stage evaluation" },
   ];
 
   return (
@@ -147,13 +147,13 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
               {...fadeUp(0)}
               className="font-heading text-[64px] font-black tracking-tight text-white leading-none mb-3"
             >
-              Zero risk. <span className="text-pres-accent">All upside.</span>
+              Low Risk. <span className="text-pres-accent">All Upside.</span>
             </motion.h1>
             <motion.p
               {...fadeUp(0.08)}
               className="text-[22px] text-pres-text-muted font-normal"
             >
-              We removed every excuse not to start.
+              Structured safeguards so you can start with confidence.
             </motion.p>
           </div>
 
@@ -178,7 +178,7 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                       <ShieldCheck className="w-7 h-7" />
                     </div>
                     <h2 className="font-heading text-[38px] font-bold text-white tracking-tight">
-                      Zero risk
+                      Low Risk
                     </h2>
                   </div>
 
@@ -230,11 +230,14 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                   <div className="text-[30px] font-bold text-pres-accent font-heading mb-2">
                     All upside
                   </div>
-                  <div className="font-heading text-[104px] font-black leading-none text-emerald-400 tracking-tight mb-3">
+                  <div
+                    className="font-heading text-[104px] font-black leading-none text-white tracking-tight mb-3"
+                    style={{ textShadow: "0 2px 10px rgba(0, 0, 0, 0.45)" }}
+                  >
                     $10,000
                   </div>
                   <div className="text-[23px] text-white/85 font-medium mb-8">
-                    of Chief Architect guidance, free
+                    of Chief Architect guidance, included
                   </div>
 
                   <div className="space-y-3">
@@ -265,15 +268,18 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                       <Equal className="w-6 h-6 stroke-[3]" />
                     </div>
                     <h2 className="font-heading text-[40px] font-black text-white leading-tight">
-                      Your Unfair Engineering Advantage
+                      Your Engineering Advantage
                     </h2>
                   </div>
 
                   <div className="text-right shrink-0">
                     <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[13px] font-bold uppercase tracking-wider mb-1.5">
-                      100% Risk-Free Start
+                      Flexible Terms
                     </span>
-                    <div className="font-heading text-[52px] font-black text-white leading-none">
+                    <div
+                      className="font-heading text-[52px] font-black text-white leading-none"
+                      style={{ textShadow: "0 2px 10px rgba(0, 0, 0, 0.45)" }}
+                    >
                       {starterPrice}
                       <span className="text-[22px] font-semibold text-white/60">/mo</span>
                     </div>
@@ -283,19 +289,19 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
                 <div className="grid grid-cols-3 gap-6">
                   <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-center">
                     <div className="text-[24px] font-bold text-white leading-snug">
-                      Cancel anytime · Top 5%
+                      Flexible Notice · Pre-Vetted
                     </div>
                   </div>
 
                   <div className="p-6 rounded-2xl bg-white/[0.04] border border-emerald-500/35 flex items-center justify-center text-center">
                     <div className="text-[24px] font-bold text-emerald-300 leading-snug">
-                      $10,000 Value Included
+                      Up to $10,000 Value Included
                     </div>
                   </div>
 
                   <div className="p-6 rounded-2xl bg-white/[0.04] border border-pres-accent/40 flex items-center justify-center text-center">
                     <div className="text-[24px] font-bold text-pres-accent leading-snug">
-                      160h/mo · 3x Faster
+                      160h/mo · Fast Kickoff
                     </div>
                   </div>
                 </div>
@@ -312,14 +318,19 @@ export const StarterTierSlideV9Clone: React.FC<StarterTierSlideV9CloneProps> = (
           </div>
         </motion.div>
 
-        {/* Preview of Slide 12 Header ("Pay Less. Ship More.") towed upward by Growth Booster Rocket */}
+        {/* Full Slide 12 Deck Canvas physically towed upward right behind Growth Booster Rocket */}
         {isPullingUp && (
           <motion.div
             initial={{ y: 1120 }}
             animate={{ y: 0 }}
-            transition={{ duration: 1.45, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+            transition={{ duration: 1.55, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0 z-30 slide-dark-bg border-t-2 border-pres-accent shadow-[0_-25px_70px_rgba(255,173,1,0.22)] flex items-center justify-center"
           >
+            {/* Glowing tow cable connecting ascending rocket tail directly to the top center of Slide 12 */}
+            <div className="absolute -top-[420px] left-1/2 -translate-x-1/2 w-[4px] h-[420px] bg-gradient-to-t from-amber-300 via-pres-accent/70 to-transparent shadow-[0_0_24px_rgba(255,173,1,0.85)]" />
+            <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-pres-accent shadow-[0_0_18px_rgba(255,173,1,0.95)] border-2 border-white" />
+
+            <SlideHeader />
             <div className="w-full max-w-[1760px] px-[80px] flex items-center justify-between gap-16">
               <div className="w-[650px] flex flex-col justify-center">
                 <div className="mb-10">

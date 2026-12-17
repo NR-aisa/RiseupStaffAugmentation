@@ -4,6 +4,7 @@ import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-
 import { SlideNavigation } from "./SlideNavigation";
 import { presentationEase, slideTransitionVariants, type PresentationTransition } from "@/lib/presentationMotion";
 import { presentationSound } from "@/lib/presentationSound";
+import { peekSavingsHeaderHandoff } from "@/lib/rocketHandoff";
 
 const TRANSITION_STYLES: PresentationTransition[] = [
   "fade", // Cover
@@ -109,6 +110,7 @@ export const PresentationEngine: React.FC<PresentationEngineProps> = ({
   );
 
   const transitionType = TRANSITION_STYLES[currentIndex] ?? "fade";
+  const isRocketTowed = currentIndex === 11 && peekSavingsHeaderHandoff();
   const variants = slideTransitionVariants(transitionType);
   const CurrentSlideComponent = slides[currentIndex];
 
@@ -120,16 +122,16 @@ export const PresentationEngine: React.FC<PresentationEngineProps> = ({
 
       {/* Main Slide Presentation Canvas with 3D Perspective */}
       <div className="relative w-full h-full overflow-hidden select-none">
-        <AnimatePresence mode="wait" custom={direction}>
+        <AnimatePresence mode={isRocketTowed ? "sync" : "wait"} custom={direction}>
           <motion.div
             key={currentIndex}
             custom={direction}
             variants={variants}
-            initial="enter"
+            initial={isRocketTowed ? false : "enter"}
             animate="center"
-            exit="exit"
+            exit={isRocketTowed ? { opacity: 0 } : "exit"}
             transition={{
-              duration: reduceMotion ? 0.01 : 0.45,
+              duration: reduceMotion || isRocketTowed ? 0.01 : 0.45,
               ease: presentationEase,
             }}
             className="w-full h-full flex items-center justify-center"

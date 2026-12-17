@@ -46,14 +46,14 @@ const LEFT_CONTENT = [
     titleBefore: "Architect-Led ",
     titleHighlight: "Standards",
     subtitle:
-      "Every critical merge, database schema, and AI-assisted module is vetted before it reaches production.",
+      "Critical merges, database schemas, and AI-assisted modules go through senior review before production (per project scope).",
     strike: "Unvetted Code",
-    target: "100% Audited",
-    badge: "Zero Fragile Debt",
+    target: "PR-Gated",
+    badge: "Per Scope SLA",
     kpis: [
-      { value: "100%", label: "Critical PRs Audited", accent: true },
-      { value: "10M+ Scale", label: "DB & System Architecture", accent: false },
-      { value: "Zero", label: "Fragile AI Debt", accent: false },
+      { value: "PR-Gated", label: "Critical Merges Audited", accent: true },
+      { value: "High Scale", label: "DB & Schema Standards", accent: false },
+      { value: "Controlled", label: "AI Code Debt Checks", accent: false },
       { value: "Weekly", label: "RFC & Design Sign-offs", accent: false },
     ],
   },
@@ -127,20 +127,20 @@ const DELIVERY_STANDARDS = [
   {
     icon: GitPullRequest,
     title: "Mandatory PR Audits",
-    badge: "100% Reviewed",
-    desc: "Every critical merge passes senior architectural vetting before staging or production.",
+    badge: "Review Gate",
+    desc: "Critical merges pass senior architectural vetting before staging or production (per scope).",
   },
   {
     icon: Database,
     title: "System & DB Scalability",
-    badge: "10M+ Scale",
-    desc: "Clean schemas and indexing built to handle exponential data growth.",
+    badge: "High-Scale Design",
+    desc: "Clean schemas and indexing structured to handle demanding growth workloads.",
   },
   {
     icon: ShieldCheck,
-    title: "Zero 'Fragile AI' Debt",
-    badge: "Strict SLA",
-    desc: "Rigorous standards prevent unvetted AI copy-paste code from breaking production.",
+    title: "Controlled 'Fragile AI' Debt",
+    badge: "Review SLA",
+    desc: "Defined PR gates reduce unvetted AI copy-paste debt under agreed code standards.",
   },
 ];
 

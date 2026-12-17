@@ -152,6 +152,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   const [isOverviewOpen, setIsOverviewOpen] = useState(false);
   const [isOutlineOpen, setIsOutlineOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+  const [isTopMenuOpen, setIsTopMenuOpen] = useState(false);
 
   useEffect(() => {
     setVisitedSlides((prev) => {
@@ -502,13 +503,33 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
       }
     };
 
+    const handleContextMenu = (e: MouseEvent) => {
+      if (window.__comparisonOpen) return;
+      if (isOverviewOpen || isOutlineOpen || isShortcutsOpen || isTopMenuOpen) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (["INPUT", "TEXTAREA", "A"].includes(target.tagName) ||
+          target.closest(".presentation-controls, a, input, textarea"))
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const gate = window.__slideNavigationGate;
+      if (gate?.locked || isGateLocked) return;
+      goNext();
+    };
+
     window.addEventListener("mouseup", handleMouseAux, { capture: true });
-    window.addEventListener("pointerup", handleMouseAux, { capture: true });
+    window.addEventListener("contextmenu", handleContextMenu, { capture: true });
     return () => {
       window.removeEventListener("mouseup", handleMouseAux, { capture: true });
-      window.removeEventListener("pointerup", handleMouseAux, { capture: true });
+      window.removeEventListener("contextmenu", handleContextMenu, { capture: true });
     };
-  }, [goNext, goPrev, isGateLocked]);
+  }, [goNext, goPrev, isGateLocked, isOverviewOpen, isOutlineOpen, isShortcutsOpen, isTopMenuOpen]);
 
   const stopCamera = useCallback(() => {
     setCameraStream((s) => {
@@ -543,6 +564,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         cameraStream={cameraStream}
         isInstallable={isInstallable}
         onInstallPwa={handleInstallPwa}
+        onPanelOpenChange={setIsTopMenuOpen}
       />
 
       <OverviewGridModal
@@ -564,10 +586,10 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         onClose={() => setIsShortcutsOpen(false)}
       />
 
-      {gateTooltip && (
+      {gateTooltip && !isTopMenuOpen && (
         <div
           key={gateTooltip}
-          className="gate-hint fixed top-[78px] right-7 z-[250] pointer-events-none"
+          className="gate-hint fixed top-[78px] right-7 z-[240] pointer-events-none"
         >
           <span className="text-[13px] font-medium tracking-wide text-white/55">
             {gateTooltip}
