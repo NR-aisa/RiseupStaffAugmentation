@@ -80,16 +80,26 @@ export const BadHireConsolidatedSlide: React.FC<{
   imageVariant?: Slide5ImageVariant;
 }> = ({ imageVariant }) => {
   const [isSnapped, setIsSnapped] = useState(false);
+  const autoCompleteTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsSnapped(true), 3900);
-    return () => window.clearTimeout(timer);
+    // Allow full animation sequence to finish (last card ends at ~4.08s) before unlocking auto-advance
+    autoCompleteTimerRef.current = window.setTimeout(() => setIsSnapped(true), 4200);
+    return () => {
+      if (autoCompleteTimerRef.current !== null) {
+        window.clearTimeout(autoCompleteTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
     window.__slideNavigationGate = {
       trigger: () => {
         if (!isSnapped) {
+          if (autoCompleteTimerRef.current !== null) {
+            window.clearTimeout(autoCompleteTimerRef.current);
+            autoCompleteTimerRef.current = null;
+          }
           setIsSnapped(true);
           return true;
         }
@@ -125,9 +135,10 @@ export const BadHireConsolidatedSlide: React.FC<{
 
         {/* Dynamic seamless blend overlay: begins completely transparent so the photo is crystal clear, then smoothly settles with balanced contrast */}
         <motion.div
-          initial={{ opacity: 0 }}
+          key={isSnapped ? "overlay-snapped" : "overlay-anim"}
+          initial={isSnapped ? false : { opacity: 0 }}
           animate={{ opacity: 0.82 }}
-          transition={{ delay: isSnapped ? 0 : 0.7, duration: isSnapped ? 0.15 : 1.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={isSnapped ? { duration: 0 } : { delay: 0.7, duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 problem-story-overlay-slide5-blend pointer-events-none"
         />
 
@@ -135,9 +146,10 @@ export const BadHireConsolidatedSlide: React.FC<{
 
         {/* Ambient neutral radial glow behind the money metric */}
         <motion.div
-          initial={{ opacity: 0 }}
+          key={isSnapped ? "glow-snapped" : "glow-anim"}
+          initial={isSnapped ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: isSnapped ? 0 : 1.2, duration: isSnapped ? 0.15 : 1.5 }}
+          transition={isSnapped ? { duration: 0 } : { delay: 1.2, duration: 1.5 }}
           className="absolute left-[180px] top-[280px] w-[550px] h-[450px] pointer-events-none rounded-full"
           style={{
             background: "radial-gradient(circle, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 75%)",
@@ -149,14 +161,20 @@ export const BadHireConsolidatedSlide: React.FC<{
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
             {/* Clean white counter number with subtle neutral glow: position is permanently locked and stable */}
             <motion.div
-              {...fadeUp(isSnapped ? 0 : 0.2, 24)}
+              key={isSnapped ? "counter-snapped" : "counter-anim"}
+              initial={isSnapped ? false : fadeUp(0.2, 24).initial}
+              animate={{ opacity: 1, y: 0 }}
+              transition={isSnapped ? { duration: 0 } : fadeUp(0.2, 24).transition}
               className="font-price text-[152px] font-extrabold leading-none tracking-tight mb-3 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
               <CounterNumber target={35000} snap={isSnapped} />
             </motion.div>
 
             <motion.p
-              {...fadeUp(isSnapped ? 0 : 0.38, 20)}
+              key={isSnapped ? "subtitle-snapped" : "subtitle-anim"}
+              initial={isSnapped ? false : fadeUp(0.38, 20).initial}
+              animate={{ opacity: 1, y: 0 }}
+              transition={isSnapped ? { duration: 0 } : fadeUp(0.38, 20).transition}
               className="text-[32px] font-semibold text-white/90 mb-9 leading-snug max-w-[680px]"
             >
               lost in direct capital on one bad hire
@@ -164,7 +182,10 @@ export const BadHireConsolidatedSlide: React.FC<{
 
             {/* Punchline */}
             <motion.div
-              {...fadeUp(isSnapped ? 0 : 1.2, 16)}
+              key={isSnapped ? "punchline-snapped" : "punchline-anim"}
+              initial={isSnapped ? false : fadeUp(1.2, 16).initial}
+              animate={{ opacity: 1, y: 0 }}
+              transition={isSnapped ? { duration: 0 } : fadeUp(1.2, 16).transition}
               className="px-6 py-3.5 rounded-2xl bg-[#0e1017]/85 border border-white/12 text-[22px] font-heading font-medium text-white/85 shadow-xl backdrop-blur-md"
             >
               <span className="text-pres-accent font-bold">And that is only</span> what you can count on a spreadsheet.
@@ -174,7 +195,10 @@ export const BadHireConsolidatedSlide: React.FC<{
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
-              {...fadeUp(isSnapped ? 0 : 1.6, 16)}
+              key={isSnapped ? "right-title-snapped" : "right-title-anim"}
+              initial={isSnapped ? false : fadeUp(1.6, 16).initial}
+              animate={{ opacity: 1, y: 0 }}
+              transition={isSnapped ? { duration: 0 } : fadeUp(1.6, 16).transition}
               className="text-[19px] uppercase tracking-[0.22em] font-bold text-white/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] mb-1 ml-[82px]"
             >
               What the money doesn't cover
@@ -183,46 +207,56 @@ export const BadHireConsolidatedSlide: React.FC<{
             <div className="relative flex flex-col gap-5">
               {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
               <motion.div
-                {...fadeIn(isSnapped ? 0 : 1.6)}
+                key={isSnapped ? "spine-snapped" : "spine-anim"}
+                initial={isSnapped ? false : fadeIn(1.6).initial}
+                animate={{ opacity: 1 }}
+                transition={isSnapped ? { duration: 0 } : fadeIn(1.6).transition}
                 className="absolute left-[30px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
               />
 
               {UNPRICED_POINTS.map((pt, i) => {
                 const Icon = pt.icon;
-                const landTime = isSnapped ? 0 : pt.dropDelay + 0.55; // Moment icon finishes dropping onto its station
+                const landTime = pt.dropDelay + 0.55; // Moment icon finishes dropping onto its station
                 // Distance to drop along the line (drops from the top of the timeline downwards)
-                const dropDistance = isSnapped ? 0 : -80 - i * 45;
+                const dropDistance = -80 - i * 45;
 
                 return (
                   <div key={pt.title} className="relative flex items-center gap-5">
                     {/* Icon container: drops down along the line track */}
                     <div className="relative z-10 w-[62px] h-[62px] shrink-0">
                       {/* Landing shockwave pulse */}
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: [0, 0.8, 0], scale: [0.6, 1.4, 1.8] }}
-                        transition={{
-                          duration: isSnapped ? 0.1 : 0.75,
-                          delay: landTime,
-                          ease: "easeOut",
-                        }}
-                        className="absolute inset-[-4px] rounded-full border border-pres-accent/80 pointer-events-none"
-                      />
+                      {!isSnapped && (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          animate={{ opacity: [0, 0.8, 0], scale: [0.6, 1.4, 1.8] }}
+                          transition={{
+                            duration: 0.75,
+                            delay: landTime,
+                            ease: "easeOut",
+                          }}
+                          className="absolute inset-[-4px] rounded-full border border-pres-accent/80 pointer-events-none"
+                        />
+                      )}
 
                       {/* Dropping circular icon node */}
                       <motion.div
-                        initial={{ y: dropDistance, opacity: 0, scale: 0.7 }}
+                        key={isSnapped ? `node-snapped-${i}` : `node-anim-${i}`}
+                        initial={isSnapped ? false : { y: dropDistance, opacity: 0, scale: 0.7 }}
                         animate={{ y: 0, opacity: 1, scale: 1 }}
-                        transition={{
-                          y: {
-                            type: "spring",
-                            stiffness: 170,
-                            damping: 20,
-                            delay: isSnapped ? 0 : pt.dropDelay,
-                          },
-                          opacity: { duration: isSnapped ? 0.1 : 0.28, delay: isSnapped ? 0 : pt.dropDelay },
-                          scale: { duration: isSnapped ? 0.1 : 0.45, delay: isSnapped ? 0 : pt.dropDelay },
-                        }}
+                        transition={
+                          isSnapped
+                            ? { duration: 0 }
+                            : {
+                                y: {
+                                  type: "spring",
+                                  stiffness: 170,
+                                  damping: 20,
+                                  delay: pt.dropDelay,
+                                },
+                                opacity: { duration: 0.28, delay: pt.dropDelay },
+                                scale: { duration: 0.45, delay: pt.dropDelay },
+                              }
+                        }
                         className="w-full h-full rounded-full bg-[#12131a] border border-pres-accent/60 flex items-center justify-center text-pres-accent shadow-[0_0_24px_rgba(255,173,1,0.35)]"
                       >
                         <Icon className="w-7 h-7" />
@@ -231,27 +265,34 @@ export const BadHireConsolidatedSlide: React.FC<{
 
                     {/* Folder card: solid high-contrast dark card preventing background bleed */}
                     <motion.div
-                      initial={{ opacity: 0, x: -28, scaleX: 0.85 }}
+                      key={isSnapped ? `card-snapped-${i}` : `card-anim-${i}`}
+                      initial={isSnapped ? false : { opacity: 0, x: -28, scaleX: 0.85 }}
                       animate={{ opacity: 1, x: 0, scaleX: 1 }}
-                      transition={{
-                        duration: isSnapped ? 0.15 : 0.65,
-                        delay: isSnapped ? 0 : landTime + 0.08,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
+                      transition={
+                        isSnapped
+                          ? { duration: 0 }
+                          : {
+                              duration: 0.65,
+                              delay: landTime + 0.08,
+                              ease: [0.16, 1, 0.3, 1],
+                            }
+                      }
                       style={{ transformOrigin: "left center" }}
                       className="group relative flex-1 px-7 py-5 rounded-2xl bg-[#0b0c12]/96 border border-white/15 hover:border-pres-accent/60 backdrop-blur-xl transition-all duration-300 shadow-[0_12px_40px_rgba(0,0,0,0.65)] overflow-hidden"
                     >
                       {/* Emergence light sweep */}
-                      <motion.div
-                        initial={{ x: "-100%", opacity: 0.6 }}
-                        animate={{ x: "100%", opacity: 0 }}
-                        transition={{
-                          duration: 0.85,
-                          delay: landTime + 0.12,
-                          ease: "easeOut",
-                        }}
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-pres-accent/20 to-transparent pointer-events-none"
-                      />
+                      {!isSnapped && (
+                        <motion.div
+                          initial={{ x: "-100%", opacity: 0.6 }}
+                          animate={{ x: "100%", opacity: 0 }}
+                          transition={{
+                            duration: 0.85,
+                            delay: landTime + 0.12,
+                            ease: "easeOut",
+                          }}
+                          className="absolute inset-0 bg-gradient-to-r from-transparent via-pres-accent/20 to-transparent pointer-events-none"
+                        />
+                      )}
 
                       <div className="py-1">
                         <h3 className="text-[28px] font-bold font-heading text-white leading-snug mb-1.5 flex items-center gap-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">

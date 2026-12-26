@@ -21,13 +21,16 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavi
   const [isRocketCurtainActive, setIsRocketCurtainActive] = useState(false);
   const isRocketCurtainRef = useRef(false);
   const rocketTimerRef = useRef<number | null>(null);
+  const completeTimerRef = useRef<number | null>(null);
   const snappedRef = useRef(false);
   const soundTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
-    const completeTimer = window.setTimeout(() => setIsComplete(true), 6600);
+    completeTimerRef.current = window.setTimeout(() => setIsComplete(true), 6600);
     return () => {
-      window.clearTimeout(completeTimer);
+      if (completeTimerRef.current !== null) {
+        window.clearTimeout(completeTimerRef.current);
+      }
       if (rocketTimerRef.current !== null) {
         window.clearTimeout(rocketTimerRef.current);
       }
@@ -68,6 +71,10 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavi
       trigger: () => {
         if (!isComplete) {
           snappedRef.current = true;
+          if (completeTimerRef.current !== null) {
+            window.clearTimeout(completeTimerRef.current);
+            completeTimerRef.current = null;
+          }
           soundTimersRef.current.forEach((t) => window.clearTimeout(t));
           soundTimersRef.current = [];
           setIsComplete(true);
@@ -244,20 +251,20 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavi
           {/* Right Column: 4 Tier Cards with Zoom-out Drop Slash Cut + Whoosh Badge */}
           <div className="flex-1 max-w-[960px] flex flex-col justify-center gap-5">
             {comparisons.map((item, idx) => {
-              // Right side starts strictly after left side finishes (2.4s) unless snapped immediately via Next click
-              const cardBaseDelay = isSnapped ? 0 : 2.4 + idx * 0.95;
-              const usShowDelay = isSnapped ? 0 : cardBaseDelay;
-              const slashLineDelay = isSnapped ? 0 : cardBaseDelay + 0.55;
-              const badgeWhooshDelay = isSnapped ? 0 : cardBaseDelay + 0.82;
+              // Right side starts strictly after left side finishes (2.4s) unless snapped immediately via click/Next
+              const cardBaseDelay = 2.4 + idx * 0.95;
+              const usShowDelay = cardBaseDelay;
+              const slashLineDelay = cardBaseDelay + 0.55;
+              const badgeWhooshDelay = cardBaseDelay + 0.82;
 
               return (
                 <motion.div
-                  key={idx}
-                  initial={isSnapped ? { opacity: 1, y: 0 } : fadeUp(cardBaseDelay, 14).initial}
+                  key={isSnapped ? `card-snapped-${idx}` : `card-anim-${idx}`}
+                  initial={isSnapped ? false : fadeUp(cardBaseDelay, 14).initial}
                   animate={{ opacity: 1, y: 0 }}
                   transition={
                     isSnapped
-                      ? { duration: 0.12 }
+                      ? { duration: 0 }
                       : { ...fadeUp(cardBaseDelay, 14).transition }
                   }
                   className="px-8 py-5 rounded-2xl bg-pres-surface/80 border border-white/10 hover:border-pres-accent/30 backdrop-blur-md shadow-xl overflow-hidden relative"
@@ -273,15 +280,20 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavi
 
                     {/* Golden Savings Badge: Slides in from the right with fast whoosh sound */}
                     <motion.div
-                      initial={{ opacity: 0, x: 140, scale: 0.85 }}
+                      key={isSnapped ? `badge-snapped-${idx}` : `badge-anim-${idx}`}
+                      initial={isSnapped ? false : { opacity: 0, x: 140, scale: 0.85 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
-                      transition={{
-                        delay: badgeWhooshDelay,
-                        duration: isSnapped ? 0.12 : 0.5,
-                        type: isSnapped ? "tween" : "spring",
-                        stiffness: 260,
-                        damping: 18,
-                      }}
+                      transition={
+                        isSnapped
+                          ? { duration: 0 }
+                          : {
+                              delay: badgeWhooshDelay,
+                              duration: 0.5,
+                              type: "spring",
+                              stiffness: 260,
+                              damping: 18,
+                            }
+                      }
                       className="px-4 py-1.5 rounded-full bg-gradient-to-r from-pres-accent/12 via-pres-accent/8 to-transparent border border-pres-accent/35 text-white shadow-[0_0_8px_rgba(255,173,1,0.08)] flex items-center gap-1.5"
                     >
                       <span className="text-[19px] font-medium text-white/90">Up to</span>
@@ -299,15 +311,20 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavi
                     {/* US Rate: Zoom-out drop from screen foreground into card + knife slash cut */}
                     <div className="relative inline-flex items-center">
                       <motion.div
-                        initial={{ opacity: 0, y: 15 }}
+                        key={isSnapped ? `us-snapped-${idx}` : `us-anim-${idx}`}
+                        initial={isSnapped ? false : { opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          delay: usShowDelay,
-                          duration: isSnapped ? 0.12 : 0.42,
-                          type: isSnapped ? "tween" : "spring",
-                          stiffness: 300,
-                          damping: 20,
-                        }}
+                        transition={
+                          isSnapped
+                            ? { duration: 0 }
+                            : {
+                                delay: usShowDelay,
+                                duration: 0.42,
+                                type: "spring",
+                                stiffness: 300,
+                                damping: 20,
+                              }
+                        }
                         className="relative text-white/50 font-medium"
                       >
                         <span className="text-white/40 mr-1.5">US</span>
@@ -315,13 +332,18 @@ export const PricingSavingsSlide: React.FC<PricingSavingsSlideProps> = ({ onNavi
 
                         {/* Slash Line: Rapidly cuts through the text with metallic blade sound */}
                         <motion.span
-                          initial={{ width: 0 }}
+                          key={isSnapped ? `slash-snapped-${idx}` : `slash-anim-${idx}`}
+                          initial={isSnapped ? false : { width: 0 }}
                           animate={{ width: "100%" }}
-                          transition={{
-                            delay: slashLineDelay,
-                            duration: isSnapped ? 0.12 : 0.28,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
+                          transition={
+                            isSnapped
+                              ? { duration: 0 }
+                              : {
+                                  delay: slashLineDelay,
+                                  duration: 0.28,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }
+                          }
                           className="absolute left-0 top-1/2 -translate-y-1/2 h-[2.5px] bg-gradient-to-r from-rose-500 via-red-400 to-rose-500 rounded-full shadow-[0_0_8px_rgba(244,63,94,0.8)] pointer-events-none"
                         />
                       </motion.div>
