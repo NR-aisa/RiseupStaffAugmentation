@@ -387,8 +387,8 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       border: "rgba(251, 191, 36, 0.48)",
     },
     {
-      bg: "linear-gradient(180deg, rgba(7, 31, 26, 0.96) 0%, rgba(10, 18, 16, 0.96) 100%)",
-      border: "rgba(52, 211, 153, 0.48)",
+      bg: "linear-gradient(180deg, rgba(20, 23, 36, 0.96) 0%, rgba(11, 13, 21, 0.96) 100%)",
+      border: "rgba(255, 173, 1, 0.42)",
     },
     {
       bg: "linear-gradient(180deg, rgba(24, 13, 46, 0.96) 0%, rgba(13, 10, 22, 0.96) 100%)",
@@ -535,9 +535,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
     };
   }, [index, stage, updatePaths]);
 
-  // Arrow key navigation between tiers:
-  // ArrowRight / ArrowDown -> Next Tier (or Compare All when on last tier)
-  // ArrowLeft / ArrowUp -> Previous Tier (or back to Plans when on first tier)
+  // Arrow key navigation inside any tier detail slide returns directly to the Tiers homepage
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
@@ -545,7 +543,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         e.stopPropagation();
-        if (e.key === "ArrowRight" && skipToFinal()) return;
+        clearChoreoTimers();
         if (onClose) {
           onClose();
         } else if (typeof window !== "undefined" && typeof window.__closeOverlay === "function") {
@@ -554,10 +552,10 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, { capture: true });
 
-  return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [index, tiers.length, onSelect, onCompare]);
+    return () => window.removeEventListener("keydown", handleKeyDown, { capture: true });
+  }, [onClose, clearChoreoTimers]);
 
   // Pacing choreography:
   // Phase 0: Left Column Banner Unrolls like a parchment banner (slow, serene 2.4s cinematic unroll)
@@ -611,7 +609,13 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
         <div
           onClick={() => skipToFinal()}
           onContextMenu={(e) => {
-            if (skipToFinal()) e.preventDefault();
+            e.preventDefault();
+            if (skipToFinal()) return;
+            if (onClose) {
+              onClose();
+            } else if (typeof window !== "undefined" && typeof window.__closeOverlay === "function") {
+              window.__closeOverlay();
+            }
           }}
           className="absolute left-[70px] right-[70px] top-[105px] bottom-[85px] flex gap-8 items-stretch"
         >
@@ -649,7 +653,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                   className="flex items-center gap-3 mb-3"
                 >
                   {tier.badge ? (
-                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 text-slate-950 font-extrabold text-[13px] uppercase tracking-wider shadow-[0_0_24px_rgba(52,211,153,0.55)] border border-emerald-200">
+                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-[#FFAD01] to-amber-500 text-slate-950 pres-dark-safe-accent font-extrabold text-[13px] uppercase tracking-wider shadow-[0_4px_14px_rgba(255,173,1,0.28)] border border-amber-200/80">
                       <Award className="w-4 h-4 fill-slate-950" /> {tier.badge}
                     </span>
                   ) : (
@@ -802,7 +806,7 @@ export const TierPlanDetail: React.FC<Props> = ({ tiers, index, onSelect, onComp
                         {getRollingOfferDeadline()}
                       </span>
                     </div>
-                    <div className="text-[13px] font-bold text-emerald-400 mt-0.5">
+                    <div className="text-[13px] font-bold text-amber-300 mt-0.5">
                       {getTierMonthlySavings(tier.price)}
                     </div>
                   </div>

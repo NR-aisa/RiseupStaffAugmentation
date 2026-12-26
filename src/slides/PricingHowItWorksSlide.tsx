@@ -104,7 +104,7 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
     {
       num: "04",
       stepTag: "STEP 04",
-      badge: "GUARANTEED SCALE",
+      badge: "ONGOING SCALE",
       emoji: "🤝",
       icon: HeartHandshake,
       title: "Ongoing Support",
@@ -114,14 +114,14 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
       accent: "#c084fc", // Purple
       accentBorder: "rgba(192, 132, 252, 0.45)",
       glowColor: "rgba(192, 132, 252, 0.18)",
-      pillTag: "Zero Lock-In",
-      outcome: "100% Performance Guarantee & Free Replacement",
+      pillTag: "Flexible Terms",
+      outcome: "Scoped Performance SLA & Replacement",
       bullets: [
         "Monthly code quality & velocity reviews",
         "Dedicated Account Executive support",
-        "Instant flexible scale up or down without penalty"
+        "Flexible scale up or down per notice terms"
       ],
-      metaPills: ["99.8% Retention", "Free Replacement", "Elastic Team"]
+      metaPills: ["SLA Backed", "Replacement Included", "Elastic Team"]
     },
   ];
 
@@ -355,14 +355,17 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
 
               {/* Complete Flow (All 4) Button Node - Professional Layers Icon */}
               <div
-                onClick={() => goToStep(4)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToStep(4);
+                }}
                 className="relative flex flex-col items-center cursor-pointer group"
               >
                 {/* Floating Ball with wave motion */}
                 <motion.div
                   className="relative flex flex-col items-center"
                   animate={{
-                    y: isAllView ? [-10, -18, -10] : [-5, 5, -5],
+                    y: isAllView ? [-6, -12, -6] : [-4, 4, -4],
                   }}
                   transition={{
                     duration: 3.2,
@@ -371,40 +374,28 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                     delay: 4 * 0.4,
                   }}
                 >
-                  {/* Floating Bouncing Layers Drop Indicator for All 4 */}
+                  {/* Subtle Layer Indicator for All 4 (toned down, non-bloated halo) */}
                   <AnimatePresence>
                     {isAllView && (
                       <motion.div
                         key="badge-all"
-                        initial={{ y: -45, scale: 0, opacity: 0 }}
-                        animate={{ 
-                          y: [ -45, 0, -12, 0, -4, 0 ],
-                          scale: 1, 
-                          opacity: 1 
-                        }}
-                        exit={{ y: -20, scale: 0, opacity: 0 }}
-                        transition={{ 
-                          duration: 0.75,
-                          ease: [0.25, 1, 0.5, 1],
-                          times: [0, 0.45, 0.65, 0.8, 0.9, 1]
-                        }}
-                        className="absolute -top-[48px] z-30 flex items-center justify-center w-10 h-10 rounded-full bg-[#161824]/95 border-2 border-amber-400 shadow-[0_8px_20px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.4)] pointer-events-none text-amber-400"
+                        initial={{ y: -24, scale: 0.7, opacity: 0 }}
+                        animate={{ y: 0, scale: 1, opacity: 1 }}
+                        exit={{ y: -16, scale: 0.7, opacity: 0 }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute -top-[42px] z-30 flex items-center justify-center w-8 h-8 rounded-full bg-[#161824]/95 border border-amber-400/60 shadow-md pointer-events-none text-amber-300"
                       >
-                        <Layers className="w-5 h-5 stroke-[2.4]" />
+                        <Layers className="w-4 h-4 stroke-[2.2]" />
                       </motion.div>
                     )}
                   </AnimatePresence>
 
-                  <motion.div 
-                    className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl ${
-                      isAllView 
-                        ? "ring-4 ring-amber-400/40 bg-amber-400 text-black shadow-[0_0_20px_rgba(245,158,11,0.4)]" 
-                        : "bg-[#141724] border-2 border-white/20 text-white/70 hover:text-white hover:border-amber-400"
+                  <motion.div
+                    className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg ${
+                      isAllView
+                        ? "ring-2 ring-amber-400/35 bg-[#1e1910] border-2 border-amber-400 text-amber-300"
+                        : "bg-[#141724] border-2 border-white/20 text-white/70 hover:text-white hover:border-amber-400/70"
                     }`}
-                    whileHover={{
-                      borderColor: "#f59e0b",
-                      boxShadow: "0 0 18px rgba(245, 158, 11, 0.3)"
-                    }}
                   >
                     <Layers className="w-6 h-6 stroke-[2.2]" />
                   </motion.div>
@@ -546,34 +537,55 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
                   return (
                     <div
                       key={idx}
-                      onClick={() => goToStep(idx)}
-                      className="group rounded-3xl p-7 bg-[#0a0b12]/98 border-2 border-amber-400/35 hover:border-amber-400 backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-[0_16px_45px_rgba(0,0,0,0.92)] hover:shadow-[0_0_35px_rgba(245,158,11,0.28)] hover:-translate-y-1 min-h-[350px]"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goToStep(idx);
+                      }}
+                      className="group rounded-2xl p-7 bg-[#0c0e16]/95 border border-white/12 hover:border-white/30 backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-[0_14px_38px_rgba(0,0,0,0.8)] hover:-translate-y-1 min-h-[340px]"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-4">
-                          <span className="text-[14.5px] font-mono font-black tracking-wider px-3.5 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
+                          <span
+                            className="text-[13.5px] font-mono font-bold tracking-wider px-3 py-1 rounded-md border"
+                            style={{
+                              backgroundColor: `${step.accent}18`,
+                              color: step.accent,
+                              borderColor: `${step.accent}40`,
+                            }}
+                          >
                             {step.stepTag}
                           </span>
-                          <span className="text-[15px] font-mono font-bold text-white bg-white/[0.08] px-3.5 py-1 rounded border border-white/20">
+                          <span className="text-[14px] font-mono font-semibold text-white/85 bg-white/[0.06] px-3 py-1 rounded-md border border-white/15">
                             {step.time}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-3.5 my-4">
-                          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-amber-400/15 text-amber-400 border border-amber-400/40 group-hover:border-amber-400 transition-colors p-3">
-                            <Icon className="w-7 h-7 stroke-[2.4]" />
+                          <div
+                            className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border p-2.5 transition-colors"
+                            style={{
+                              backgroundColor: `${step.accent}15`,
+                              color: step.accent,
+                              borderColor: `${step.accent}45`,
+                            }}
+                          >
+                            <Icon className="w-6 h-6 stroke-[2.2]" />
                           </div>
-                          <h3 className="text-[28px] font-bold font-heading text-white tracking-tight">{step.title}</h3>
+                          <h3 className="text-[26px] font-bold font-heading text-white tracking-tight">
+                            {step.title}
+                          </h3>
                         </div>
 
-                        {/* Crisp readable description with larger presentation type */}
-                        <p className="text-[18px] text-slate-100 mt-3.5 leading-relaxed font-normal">
+                        <p className="text-[17.5px] text-slate-200 mt-3 leading-relaxed font-normal">
                           {step.desc}
                         </p>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-white/[0.1]">
-                        <div className="p-3.5 rounded-xl text-[15px] font-extrabold text-center bg-amber-400/15 text-amber-300 border border-amber-400/30 tracking-tight">
+                      <div className="mt-6 pt-4 border-t border-white/[0.08]">
+                        <div
+                          className="pl-3.5 py-2 border-l-2 text-[14.5px] font-semibold text-white/90 bg-white/[0.03] rounded-r-lg"
+                          style={{ borderColor: step.accent }}
+                        >
                           {step.outcome}
                         </div>
                       </div>
@@ -585,29 +597,41 @@ export const PricingHowItWorksSlide: React.FC<PricingHowItWorksSlideProps> = () 
           </AnimatePresence>
         </div>
 
-        {/* Bottom Control / SLA Bar */}
-        <motion.div 
+        {/* Bottom Control / SLA Bar — positioned cleanly above bottom floating dot pill */}
+        <motion.div
           {...fadeUp(0.6)}
-          className="relative z-20 pb-[28px] flex items-center justify-between px-[140px]"
+          className="relative z-20 pb-[84px] flex items-center justify-between px-[100px]"
         >
-          {/* Left: SLA badge */}
-          <div className="flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#12141c]/90 border border-white/15 shadow-lg text-[13.5px] text-slate-200 backdrop-blur-md">
-            <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
-            <span>Riseup Speed SLA: <strong className="text-white font-bold underline decoration-amber-400">Active in 14 Calendar Days</strong> or 100% refund.</span>
+          {/* Left: SLA summary without font collision or bottom-bar overlap */}
+          <div className="flex items-center gap-3 px-5 py-2 rounded-full bg-[#12141c]/95 border border-white/15 shadow-lg text-[14.5px] font-sans text-slate-200 backdrop-blur-md">
+            <Zap className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
+            <span>
+              Riseup Speed SLA:{" "}
+              <strong className="text-white font-semibold">Active in 14 Calendar Days</strong>{" "}
+              under scoped onboarding terms.
+            </span>
           </div>
 
           {/* Right: Autoplay Toggle Controller */}
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-mono border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white transition-colors"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsPlaying(!isPlaying);
+              }}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-mono border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white transition-colors cursor-pointer"
             >
-              <Play className={`w-3 h-3 ${isPlaying ? "text-amber-400" : "text-slate-400"}`} />
+              <Play className={`w-3.5 h-3.5 ${isPlaying ? "text-amber-400" : "text-slate-400"}`} />
               <span>{isPlaying ? "Auto-Advancing" : "Paused"}</span>
             </button>
             <button
-              onClick={() => goToStep(0)}
-              className="p-1 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white transition-colors"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goToStep(0);
+              }}
+              className="p-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-white transition-colors cursor-pointer"
               title="Restart from Step 1"
             >
               <RotateCcw className="w-3.5 h-3.5" />

@@ -31,13 +31,19 @@ const UNPRICED_POINTS = [
 ];
 
 // Rolling counter from 0 to 35,000 with satisfying ascending Liquid Marimba drops
-const CounterNumber = ({ target }: { target: number }) => {
+const CounterNumber = ({ target, snap }: { target: number; snap?: boolean }) => {
   const spring = useSpring(0, { stiffness: 35, damping: 22 });
   const [displayValue, setDisplayValue] = useState("$0");
   const lastTickThreshold = useRef(0);
   const swellPlayed = useRef(false);
 
   useEffect(() => {
+    if (snap) {
+      spring.jump(target);
+      setDisplayValue(`$${target.toLocaleString("en-US")}`);
+      return;
+    }
+
     // Start counter right away as the primary anchor on slide entrance
     const timer = setTimeout(() => {
       spring.set(target);
@@ -65,7 +71,7 @@ const CounterNumber = ({ target }: { target: number }) => {
       clearTimeout(timer);
       unsubscribe();
     };
-  }, [spring, target]);
+  }, [spring, target, snap]);
 
   return <span>{displayValue}</span>;
 };
@@ -73,6 +79,29 @@ const CounterNumber = ({ target }: { target: number }) => {
 export const BadHireConsolidatedSlide: React.FC<{
   imageVariant?: Slide5ImageVariant;
 }> = ({ imageVariant }) => {
+  const [isSnapped, setIsSnapped] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsSnapped(true), 3900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    window.__slideNavigationGate = {
+      trigger: () => {
+        if (!isSnapped) {
+          setIsSnapped(true);
+          return true;
+        }
+        return false;
+      },
+      tooltip: isSnapped ? "Continue" : "Finish animation",
+    };
+    return () => {
+      delete window.__slideNavigationGate;
+    };
+  }, [isSnapped]);
+
   let paramVariant: Slide5ImageVariant | null = null;
   if (typeof window !== "undefined") {
     const p = new URLSearchParams(window.location.search).get("v5img");
@@ -98,7 +127,7 @@ export const BadHireConsolidatedSlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.82 }}
-          transition={{ delay: 0.7, duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: isSnapped ? 0 : 0.7, duration: isSnapped ? 0.15 : 1.8, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 problem-story-overlay-slide5-blend pointer-events-none"
         />
 
@@ -108,7 +137,7 @@ export const BadHireConsolidatedSlide: React.FC<{
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1.5 }}
+          transition={{ delay: isSnapped ? 0 : 1.2, duration: isSnapped ? 0.15 : 1.5 }}
           className="absolute left-[180px] top-[280px] w-[550px] h-[450px] pointer-events-none rounded-full"
           style={{
             background: "radial-gradient(circle, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 75%)",
@@ -120,14 +149,14 @@ export const BadHireConsolidatedSlide: React.FC<{
           <div className="w-[840px] shrink-0 flex flex-col items-start pr-12">
             {/* Clean white counter number with subtle neutral glow: position is permanently locked and stable */}
             <motion.div
-              {...fadeUp(0.2, 24)}
+              {...fadeUp(isSnapped ? 0 : 0.2, 24)}
               className="font-price text-[152px] font-extrabold leading-none tracking-tight mb-3 text-white drop-shadow-[0_10px_35px_rgba(255,255,255,0.22)]"
             >
-              <CounterNumber target={35000} />
+              <CounterNumber target={35000} snap={isSnapped} />
             </motion.div>
 
             <motion.p
-              {...fadeUp(0.38, 20)}
+              {...fadeUp(isSnapped ? 0 : 0.38, 20)}
               className="text-[32px] font-semibold text-white/90 mb-9 leading-snug max-w-[680px]"
             >
               lost in direct capital on one bad hire
@@ -135,7 +164,7 @@ export const BadHireConsolidatedSlide: React.FC<{
 
             {/* Punchline */}
             <motion.div
-              {...fadeUp(1.2, 16)}
+              {...fadeUp(isSnapped ? 0 : 1.2, 16)}
               className="px-6 py-3.5 rounded-2xl bg-[#0e1017]/85 border border-white/12 text-[22px] font-heading font-medium text-white/85 shadow-xl backdrop-blur-md"
             >
               <span className="text-pres-accent font-bold">And that is only</span> what you can count on a spreadsheet.
@@ -145,7 +174,7 @@ export const BadHireConsolidatedSlide: React.FC<{
           {/* Right Column: The Uncountable Hidden Toll - Stepper Timeline Folder Reveal */}
           <div className="flex-1 flex flex-col justify-center gap-5 pl-2">
             <motion.p
-              {...fadeUp(1.6, 16)}
+              {...fadeUp(isSnapped ? 0 : 1.6, 16)}
               className="text-[19px] uppercase tracking-[0.22em] font-bold text-white/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] mb-1 ml-[82px]"
             >
               What the money doesn't cover
@@ -154,15 +183,15 @@ export const BadHireConsolidatedSlide: React.FC<{
             <div className="relative flex flex-col gap-5">
               {/* Vertical timeline spine connecting the icon nodes - extended above and below like reference UI */}
               <motion.div
-                {...fadeIn(1.6)}
+                {...fadeIn(isSnapped ? 0 : 1.6)}
                 className="absolute left-[30px] -top-16 -bottom-16 w-[2px] bg-gradient-to-b from-transparent via-pres-accent/60 to-transparent pointer-events-none"
               />
 
               {UNPRICED_POINTS.map((pt, i) => {
                 const Icon = pt.icon;
-                const landTime = pt.dropDelay + 0.55; // Moment icon finishes dropping onto its station
+                const landTime = isSnapped ? 0 : pt.dropDelay + 0.55; // Moment icon finishes dropping onto its station
                 // Distance to drop along the line (drops from the top of the timeline downwards)
-                const dropDistance = -80 - i * 45;
+                const dropDistance = isSnapped ? 0 : -80 - i * 45;
 
                 return (
                   <div key={pt.title} className="relative flex items-center gap-5">
@@ -173,7 +202,7 @@ export const BadHireConsolidatedSlide: React.FC<{
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: [0, 0.8, 0], scale: [0.6, 1.4, 1.8] }}
                         transition={{
-                          duration: 0.75,
+                          duration: isSnapped ? 0.1 : 0.75,
                           delay: landTime,
                           ease: "easeOut",
                         }}
@@ -189,10 +218,10 @@ export const BadHireConsolidatedSlide: React.FC<{
                             type: "spring",
                             stiffness: 170,
                             damping: 20,
-                            delay: pt.dropDelay,
+                            delay: isSnapped ? 0 : pt.dropDelay,
                           },
-                          opacity: { duration: 0.28, delay: pt.dropDelay },
-                          scale: { duration: 0.45, delay: pt.dropDelay },
+                          opacity: { duration: isSnapped ? 0.1 : 0.28, delay: isSnapped ? 0 : pt.dropDelay },
+                          scale: { duration: isSnapped ? 0.1 : 0.45, delay: isSnapped ? 0 : pt.dropDelay },
                         }}
                         className="w-full h-full rounded-full bg-[#12131a] border border-pres-accent/60 flex items-center justify-center text-pres-accent shadow-[0_0_24px_rgba(255,173,1,0.35)]"
                       >
@@ -205,8 +234,8 @@ export const BadHireConsolidatedSlide: React.FC<{
                       initial={{ opacity: 0, x: -28, scaleX: 0.85 }}
                       animate={{ opacity: 1, x: 0, scaleX: 1 }}
                       transition={{
-                        duration: 0.65,
-                        delay: landTime + 0.08,
+                        duration: isSnapped ? 0.15 : 0.65,
+                        delay: isSnapped ? 0 : landTime + 0.08,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "left center" }}

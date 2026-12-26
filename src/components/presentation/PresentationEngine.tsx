@@ -121,7 +121,7 @@ export const PresentationEngine: React.FC<PresentationEngineProps> = ({
       <div className="noise-overlay pointer-events-none" />
 
       {/* Main Slide Presentation Canvas with 3D Perspective */}
-      <div className="relative w-full h-full overflow-hidden select-none">
+      <div className="presentation-slide-canvas relative w-full h-full overflow-hidden select-none">
         <AnimatePresence mode={isRocketTowed ? "sync" : "wait"} custom={direction}>
           <motion.div
             key={currentIndex}

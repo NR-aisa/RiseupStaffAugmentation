@@ -342,6 +342,16 @@ const ProblemStorySlide: React.FC<{
   // Always start with question hidden on first view so the audience experiences
   // the headline sentence first, then user presses Space/Next to trigger the transition & question.
   const [isQuestionVisible, setIsQuestionVisible] = useState(false);
+  const [isQuestionSnapped, setIsQuestionSnapped] = useState(false);
+
+  useEffect(() => {
+    if (!isQuestionVisible) {
+      setIsQuestionSnapped(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setIsQuestionSnapped(true), 1700);
+    return () => window.clearTimeout(timer);
+  }, [isQuestionVisible]);
 
   useEffect(() => {
     return subscribeDiagnostic(() => {
@@ -375,6 +385,12 @@ const ProblemStorySlide: React.FC<{
           return true; // gate intercepts and reveals card
         }
 
+        // Fast-forward active word-by-word drop animation if clicked/pressed mid-flow
+        if (!isQuestionSnapped) {
+          setIsQuestionSnapped(true);
+          return true;
+        }
+
         // Step 2: If question is visible but not answered yet, pulse it
         const latest = getDiagnosticAnswers()[problem.id];
         if (latest === undefined || latest === null) {
@@ -386,18 +402,20 @@ const ProblemStorySlide: React.FC<{
 
         return false; // gate allows advancing to next slide
       },
-      tooltip: !isQuestionVisible 
-        ? "Click Next to experience the transition" 
+      tooltip: !isQuestionVisible
+        ? "Click Next to experience the transition"
+        : !isQuestionSnapped
+        ? "Finish question animation"
         : "Answer the discovery check to advance",
-      step: !isQuestionVisible 
-        ? 0 
+      step: !isQuestionVisible
+        ? 0
         : ((currentAnswer !== undefined && currentAnswer !== null) ? 2 : 1),
       totalSteps: 2,
     };
     return () => {
       window.__slideNavigationGate = undefined;
     };
-  }, [problem.id, isQuestionVisible, currentAnswer]);
+  }, [problem.id, isQuestionVisible, isQuestionSnapped, currentAnswer]);
 
   const handleAnswer = (ans: boolean) => {
     presentationSound.play("reveal");
@@ -761,8 +779,8 @@ const ProblemStorySlide: React.FC<{
               }}
               exit={{ opacity: 0, scale: 0.9, x: isSlide3 ? -20 : 20 }}
               transition={{
-                duration: pulsePrompt ? 0.45 : 0.7,
-                delay: 0.55, // Synchronized with the gradual darkening of that side
+                duration: pulsePrompt ? 0.45 : isQuestionSnapped ? 0.15 : 0.7,
+                delay: isQuestionSnapped ? 0 : 0.55, // Synchronized with the gradual darkening of that side
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`absolute ${
@@ -789,7 +807,7 @@ const ProblemStorySlide: React.FC<{
                   const isAccent = isSlide4
                     ? (word.toLowerCase().includes("hired") || word.toLowerCase().includes("engineer") || word.toLowerCase().includes("months"))
                     : (word.toLowerCase().includes("this") || word.toLowerCase().includes("happen"));
-                  const dropDelay = 0.65 + idx * (isSlide4 ? 0.12 : 0.22);
+                  const dropDelay = isQuestionSnapped ? 0 : 0.65 + idx * (isSlide4 ? 0.12 : 0.22);
                   return (
                     <motion.span
                       key={idx}
@@ -798,7 +816,7 @@ const ProblemStorySlide: React.FC<{
                       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                       transition={{
                         delay: dropDelay,
-                        duration: 0.5,
+                        duration: isQuestionSnapped ? 0.12 : 0.5,
                         ease: presentationEase,
                       }}
                     >
@@ -821,11 +839,12 @@ const ProblemStorySlide: React.FC<{
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  delay:
-                    0.65 +
-                    (isSlide4 ? 11 * 0.12 : 5 * 0.22) +
-                    0.25,
-                  duration: 0.45,
+                  delay: isQuestionSnapped
+                    ? 0
+                    : 0.65 +
+                      (isSlide4 ? 11 * 0.12 : 5 * 0.22) +
+                      0.25,
+                  duration: isQuestionSnapped ? 0.12 : 0.45,
                 }}
                 className="flex items-center gap-5 pt-2 font-['Poppins',sans-serif]"
               >

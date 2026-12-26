@@ -77,14 +77,14 @@ export const SLIDES_METADATA: SlideMetadata[] = [
   {
     title: "What's Included",
     section: "OFFERING",
-    description: "160 dedicated hours/month, Chief Architect, 7-stage vetting, and guarantees.",
+    description: "160 dedicated hours/month, Chief Architect, 7-stage vetting, and SLA commitments.",
     subSteps: [
       "160 hrs/month",
       "Chief Architect",
       "7-Stage Vetting",
-      "Hire in 20 Min",
+      "Rapid Bench Match",
       "Free Replacement",
-      "All Guarantees",
+      "All Commitments",
     ],
   },
   {
@@ -523,11 +523,32 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
       goNext();
     };
 
+    const handleCanvasClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.defaultPrevented) return;
+      if (window.__comparisonOpen) return;
+      if (isOverviewOpen || isOutlineOpen || isShortcutsOpen || isTopMenuOpen) return;
+
+      const target = e.target as HTMLElement | null;
+      if (!target || !target.closest(".presentation-slide-canvas")) return;
+      if (
+        ["INPUT", "TEXTAREA", "SELECT", "A", "BUTTON"].includes(target.tagName) ||
+        target.closest("button, a, input, textarea, select, [role='button'], [role='dialog'], .presentation-controls")
+      ) {
+        return;
+      }
+
+      const gate = window.__slideNavigationGate;
+      if (gate?.locked || isGateLocked) return;
+      goNext();
+    };
+
     window.addEventListener("mouseup", handleMouseAux, { capture: true });
     window.addEventListener("contextmenu", handleContextMenu, { capture: true });
+    window.addEventListener("click", handleCanvasClick);
     return () => {
       window.removeEventListener("mouseup", handleMouseAux, { capture: true });
       window.removeEventListener("contextmenu", handleContextMenu, { capture: true });
+      window.removeEventListener("click", handleCanvasClick);
     };
   }, [goNext, goPrev, isGateLocked, isOverviewOpen, isOutlineOpen, isShortcutsOpen, isTopMenuOpen]);
 

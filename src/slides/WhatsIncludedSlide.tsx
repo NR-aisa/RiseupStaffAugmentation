@@ -16,7 +16,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       num: "01",
       icon: Clock,
       title: "160 hrs/month",
-      desc: "Guaranteed dedicated hours — full-time commitment to your project.",
+      desc: "Dedicated full-time monthly hours allocated exclusively to your roadmap.",
       highlight: "Full-Time Dedicated",
       accentColor: "#F59E0B", // Warm Amber
       bgGradient: "from-[#FFFBEB] via-[#FFFFFF] to-[#FEF3C7]",
@@ -50,11 +50,11 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     },
     {
       num: "04",
-      slug: "hire-in-20-min",
+      slug: "rapid-bench-match",
       icon: Zap,
-      title: "Hire in 20 Minutes",
-      desc: "Pre-vetted bench talent ready to start immediately. Niche roles filled within 30 days.",
-      highlight: "Zero Recruiter Lag",
+      title: "Rapid Bench Matching",
+      desc: "Pre-vetted bench engineers ready for intro calls right away; niche roles sourced within 30 days.",
+      highlight: "Pre-Vetted Bench",
       accentColor: "#8B5CF6", // Purple / Violet
       bgGradient: "from-[#F5F3FF] via-[#FFFFFF] to-[#EDE9FE]",
       badgeBg: "bg-purple-100 text-purple-900 border-purple-300",
@@ -66,8 +66,8 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
       slug: "free-replacement",
       icon: RefreshCw,
       title: "Free Replacement",
-      desc: "Not satisfied? We'll replace the developer at no extra cost.",
-      highlight: "100% Risk Protected",
+      desc: "Not satisfied? We'll replace the developer at no extra cost under our replacement SLA.",
+      highlight: "Replacement SLA",
       accentColor: "#F97316", // Coral Orange
       bgGradient: "from-[#FFF7ED] via-[#FFFFFF] to-[#FFEDD5]",
       badgeBg: "bg-orange-100 text-orange-900 border-orange-300",
@@ -76,12 +76,13 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     },
   ];
 
-  const cardSlugs = ["160-hrs", "chief-architect", "7-stage-vetting", "hire-in-20-min", "free-replacement", "all-guarantees"];
+  const cardSlugs = ["160-hrs", "chief-architect", "7-stage-vetting", "rapid-bench-match", "free-replacement", "all-guarantees"];
 
   const [stage, setStage] = useState<number>(() => {
     try {
       const cardParam = new URLSearchParams(window.location.search).get("card");
       if (cardParam) {
+        if (cardParam === "hire-in-20-min") return 3;
         const idx = cardSlugs.indexOf(cardParam);
         if (idx >= 0) return idx;
       }
@@ -89,7 +90,6 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     return 0;
   });
   const [isGridMode, setIsGridMode] = useState<boolean>(() => stage >= 5);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Sync active card slug to URL (?card=<slug>)
@@ -122,9 +122,9 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     }
   }, [stage, isGridMode]);
 
-  // Automated progression (pauses when user clicks a card):
+  // Automated progression:
   useEffect(() => {
-    if (isGridMode || stage >= 5 || isPaused) return;
+    if (isGridMode || stage >= 5) return;
 
     autoPlayTimerRef.current = setTimeout(() => {
       presentationSound.play("cardWhooshOut");
@@ -140,13 +140,13 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
     return () => {
       if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
     };
-  }, [stage, isGridMode, isPaused]);
+  }, [stage, isGridMode]);
 
   // Slide navigation gate integration:
   useEffect(() => {
     const tooltipText = isGridMode
       ? "Continue to next slide"
-      : `Guarantee ${stage + 1} of 5 (or Skip to Grid)`;
+      : `Commitment ${stage + 1} of 5 (or Skip to Overview)`;
 
     window.__slideNavigationGate = {
       goToStep: (target: number) => {
@@ -169,6 +169,19 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
         if (!isGridMode && stage === 4) {
           setIsGridMode(true);
           setStage(5);
+          return true;
+        }
+        return false;
+      },
+      prev: () => {
+        if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+        if (isGridMode) {
+          setIsGridMode(false);
+          setStage(4);
+          return true;
+        }
+        if (stage > 0) {
+          setStage((s) => s - 1);
           return true;
         }
         return false;
@@ -236,7 +249,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
               What's <span className="text-pres-accent">Included</span>
             </h1>
             <p className="text-[17px] text-pres-text-muted font-normal mt-1 text-center">
-              Every plan comes with these guarantees — no extra charges.
+              Every plan includes these core commitments — transparent SLA terms apply.
             </p>
           </motion.div>
         </div>
@@ -249,10 +262,10 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
             transition={{ delay: 0.4 }}
             type="button"
             onClick={handleSkipToGrid}
-            className="absolute bottom-[44px] right-[80px] z-30 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d0e15]/90 border border-white/20 text-white/80 hover:text-white hover:border-pres-accent/60 hover:bg-pres-accent/15 transition-all shadow-lg text-[14px] font-bold tracking-wide"
+            className="absolute bottom-[44px] right-[80px] z-30 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d0e15]/90 border border-white/20 text-white/80 hover:text-white hover:border-pres-accent/60 hover:bg-pres-accent/15 transition-all shadow-lg text-[14px] font-bold tracking-wide cursor-pointer"
           >
             <Eye className="w-4 h-4 text-pres-accent" />
-            <span>Show All 5 Guarantees</span>
+            <span>Show All 5 Commitments</span>
             <ChevronRight className="w-4 h-4 text-white/50" />
           </motion.button>
         )}
@@ -273,8 +286,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                     duration: 0.45,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onClick={() => setIsPaused((p) => !p)}
-                  title={isPaused ? "Click to resume auto-advance" : "Click to pause on this card"}
+                  title="Click or press Space to advance"
                   className={`w-[680px] p-10 rounded-[32px] bg-gradient-to-br ${currentHeroCard.bgGradient} border-2 ${currentHeroCard.accentBorder} flex flex-col justify-between cursor-pointer`}
                 >
                   <div>
@@ -373,7 +385,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                 })}
               </div>
 
-              {/* Bottom Guarantee Banner */}
+              {/* Bottom SLA Summary Pill */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -381,7 +393,7 @@ export const WhatsIncludedSlide: React.FC<WhatsIncludedSlideProps> = () => {
                 className="flex items-center justify-center gap-3 px-6 py-2 rounded-full bg-black/60 border border-white/15 text-white/80 text-[18px]"
               >
                 <CheckCircle2 className="w-5 h-5 text-pres-accent shrink-0" />
-                <span>14-day trial with money-back guarantee (conditions apply).</span>
+                <span>14-day trial period with scoped refund & replacement SLA terms.</span>
               </motion.div>
             </motion.div>
           )}
